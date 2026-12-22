@@ -50,7 +50,7 @@ running the files through Jekyll.
 
 ### Other formats
 
-- [`SERVIR-Engineering-Plan.pptx`](SERVIR-Engineering-Plan.pptx) — the plan as a 50-slide deck, generated
+- [`SERVIR-Engineering-Plan.pptx`](SERVIR-Engineering-Plan.pptx) — the plan as a 54-slide deck, generated
   from the same corrected content as the site (v5.0). Headings use Roboto Condensed where available,
   substituting on machines without it.
 - [`SERVIR-Engineering-Plan-doc.html`](SERVIR-Engineering-Plan-doc.html) — a Google Docs–importable export

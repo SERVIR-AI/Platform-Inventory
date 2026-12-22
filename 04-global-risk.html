@@ -39,12 +39,12 @@
 <h2>Global Risk Platform</h2>
 <p class="g4-dek">Open models that show where 23 natural hazards are likely to strike, how hard, and what they could cost.</p>
 <p>Each hazard is answered on three clocks: what is happening now, what an average year brings, and how the climate will change it.</p>
-<dl class="g4-nums"><div><dt>23</dt><dd>hazards with an open model of the average year</dd></div><div><dt>19</dt><dd>checked against real data</dd></div><div><dt>12</dt><dd>documented use cases to serve</dd></div><div><dt>0</dt><dd>reviewed by outside experts so far</dd></div></dl>
+<dl class="g4-nums"><div><dt>23</dt><dd>hazards with an open model of the average year</dd></div><div><dt>20</dt><dd>checked against real data</dd></div><div><dt>12</dt><dd>documented use cases to serve</dd></div><div><dt>0</dt><dd>reviewed by outside experts so far</dd></div></dl>
 </div>
 <figure><img src="assets/maps/hero-bengal-delta.jpg" alt="Map of the Bengal delta in Bangladesh showing the depth of a 1-in-100-year coastal flood" width="1500" height="1140"><figcaption>Coastal flood depth in a 1-in-100-year storm tide, Bengal delta, Bangladesh. Lighter blue is deeper. Embankments are left out.</figcaption></figure>
 </div></div>
 <p class="g4-status"><span class="wrap"><b>Tested, not yet approved for decisions.</b> The checks were run by the team that built the models, many pass marks were set after the first scores, and no outside review has happened yet. Use the maps to compare places, and do not rely on the loss figures yet. Status on 22 December 2026.</span></p>
-<nav class="g4-nav" aria-label="On this page"><div class="wrap"><a href="#gr-decisions">Who needs it</a><a href="#gr-matrix">What we have built</a><a href="#gr-maps">What you get</a><a href="#gr-tests">How good it is</a><a href="#gr-compare">How it compares</a><a href="#gr-architecture">How it fits</a><a href="#gr-next-steps">What comes next</a><a href="04-global-risk-engineering.html">Engineering detail</a></div></nav>
+<nav class="g4-nav" aria-label="On this page"><div class="wrap"><a href="#gr-decisions">Who needs it</a><a href="#gr-matrix">What we have built</a><a href="#gr-maps">What you get</a><a href="#gr-tests">How good it is</a><a href="#gr-country">By country</a><a href="#gr-compare">How it compares</a><a href="#gr-architecture">How it fits</a><a href="#gr-next-steps">What comes next</a><a href="04-global-risk-engineering.html">Engineering detail</a></div></nav>
 <div class="g4-band" id="gr-decisions"><div class="wrap">
 <header class="g4-head"><h3>Agencies already have decisions waiting on this</h3><div><p>The SERVIR archive holds twelve documented hazard services, each with a named agency and decision. They are the demand this platform is built for, and its acceptance tests. Eight are about river floods. Eleven of the twelve need answers in near real time, while the models built so far describe the average year. Joining the two is the step that would help the most people.</p></div></header>
 <div class="table-scroll g4-table"><table>
@@ -64,10 +64,10 @@
 <p class="g4-after">Two cases cover both floods and drought, so the counts add up to more than twelve. For the other twelve hazards we found no archive use case, so their demand still has to be shown. <a href="04-global-risk-engineering.html#gr-cases">Read the twelve use cases in full</a></p>
 </div></div>
 <div class="g4-band alt" id="gr-matrix"><div class="wrap">
-<header class="g4-head"><h3>All 23 average-year models are built, and 19 are checked</h3><div><p>This is the plan and the progress report in one. Each row is a hazard, and each column is one of the three clocks. Open a row for the method, the test and the known weak spot.</p></div></header>
+<header class="g4-head"><h3>All 23 average-year models are built, and 20 are checked</h3><div><p>This is the plan and the progress report in one. Each row is a hazard, and each column is one of the three clocks. Open a row for the method, the test and the known weak spot.</p></div></header>
 <div class="g4-clocks">
 <div><h4>Now</h4><p>What is happening, from minutes to days after an event.</p><p><b>4 in use</b>, 12 designed, 6 partial, 1 out of scope</p></div>
-<div><h4>Average year</h4><p>What a hazard costs in a normal year, and in a rare bad one.</p><p><b>19 checked</b>, 2 in review, 2 waiting for data</p></div>
+<div><h4>Average year</h4><p>What a hazard costs in a normal year, and in a rare bad one.</p><p><b>20 checked</b>, 1 in review, 2 waiting for data</p></div>
 <div><h4>Future climate</h4><p>How the average year moves under climate scenarios.</p><p><b>5 with code</b>, 8 designed, 8 partial, 2 out of scope</p></div>
 </div>
 <div class="g4-matrix">
@@ -115,7 +115,7 @@
 <div class="g4-more"><div><b>Now</b><p>Ash dispersion forecasts once an eruption starts</p></div><div><b>Average year</b><p>Smithsonian GVP eruption rates: ash fall, pyroclastic flows, lahars and lava</p></div><div><b>Future climate</b><p>Not climate-driven</p></div><div><b>Tested against</b><p>World eruption record, ten regions</p></div><div><b>Result</b><p>World eruption rates are within 20% of the long record.</p></div><div><b>Known weak spot</b><p>Deaths run above the record in crowded places.</p></div></div></details>
 <details class="g4-haz"><summary><span class="g4-name">Landslide</span><span class="g4-chip s-partner"><i>Now</i>Designed</span><span class="g4-chip s-live"><i>Average year</i>Checked</span><span class="g4-chip s-gap"><i>Future climate</i>Partial</span><span class="g4-res">Deaths within a factor of three in 9 of 11 countries</span></summary>
 <div class="g4-more"><div><b>Now</b><p>NASA LHASA daily nowcast, the same base as the annual model; LHASA-Mekong in the Lower Mekong</p></div><div><b>Average year</b><p>LHASA-style susceptibility calibrated to annual rates, plus an earthquake trigger</p></div><div><b>Future climate</b><p>Rainfall change on triggers; low confidence</p></div><div><b>Tested against</b><p>National records in 11 countries</p></div><div><b>Result</b><p>Deaths are within a factor of three in 9 of 11.</p></div><div><b>Known weak spot</b><p>Too low in Ecuador and Peru.</p></div></div></details>
-<details class="g4-haz"><summary><span class="g4-name">Land subsidence</span><span class="g4-chip s-gap"><i>Now</i>Partial</span><span class="g4-chip s-build"><i>Average year</i>In review</span><span class="g4-chip s-gap"><i>Future climate</i>Partial</span><span class="g4-res">All 12 checks pass, now in review</span></summary>
+<details class="g4-haz"><summary><span class="g4-name">Land subsidence</span><span class="g4-chip s-gap"><i>Now</i>Partial</span><span class="g4-chip s-live"><i>Average year</i>Checked</span><span class="g4-chip s-gap"><i>Future climate</i>Partial</span><span class="g4-res">All 12 checks pass</span></summary>
 <div class="g4-more"><div><b>Now</b><p>Satellite radar updates every few months</p></div><div><b>Average year</b><p>InSAR ground motion, drought-driven clay shrink-swell and sinkholes</p></div><div><b>Future climate</b><p>Clay shrink-swell under drought scenarios only</p></div><div><b>Tested against</b><p>Open ground motion data</p></div><div><b>Result</b><p>All 12 checks pass.</p></div><div><b>Known weak spot</b><p>No loss record to test settlement against.</p></div></div></details>
 <h4 class="g4-group">Snow, ice and glaciers</h4>
 <details class="g4-haz"><summary><span class="g4-name">Glacial lake outburst flood</span><span class="g4-chip s-gap"><i>Now</i>Partial</span><span class="g4-chip s-live"><i>Average year</i>Checked</span><span class="g4-chip s-partner"><i>Future climate</i>Designed</span><span class="g4-res">All eight required checks pass, most in the Himalaya</span></summary>
@@ -186,7 +186,28 @@
 </div>
 <p class="g4-after">Some records were also used to set the models, for example eruption rates, homes lost to landslides and Swiss avalanche damage. Results marked in review are not final. Heat, cold and rain were tested on years the models had not seen. The global earthquake route uses no local data, and it runs high. Published models also disagree with each other: two earthquake models differ four times over for the United Kingdom and eight times for Poland.</p>
 </div></div>
-<div class="g4-band" id="gr-compare"><div class="wrap">
+<div class="g4-band" id="gr-country"><div class="wrap">
+<header class="g4-head"><h3>Which model fits each country, and how sure we are</h3><div><p>Each hazard starts from one global model, with a regional version where better data or methods exist. So far 134 regional versions have been chosen. Nine came out closer than the global model on independent records and seven came out closer in weaker tests. The other 118 still need that comparison. Choose a hazard and a country, or click the map.</p></div></header>
+<div class="mm" hidden>
+<div class="mm-tools">
+<label>Hazard<select id="mm-hazard"></select></label>
+<div class="mm-step"><button type="button" id="mm-prev" aria-label="Previous hazard">Previous</button><button type="button" id="mm-next" aria-label="Next hazard">Next</button></div>
+<label>Country<select id="mm-country"></select></label>
+<label>Zoom to<select id="mm-zoom"><option value="-487 -238 974 420">World</option><option value="-110 -115 230 220">Africa</option><option value="110 -165 260 190">Asia</option><option value="-332 -82 128 62">Caribbean and Central America</option><option value="-100 -230 190 130">Europe</option><option value="25 -150 150 110">Middle East and Central Asia</option><option value="-460 -225 330 210">North America</option><option value="230 -60 250 200">Oceania and Pacific</option><option value="-330 -70 230 250">South America</option></select></label>
+</div>
+<div class="mm-duo">
+<div class="mm-map"><svg id="mm-svg" viewBox="-487 -238 974 420" role="img" aria-label="World map of the model version used in each country"><defs><pattern id="mm-hatch-p" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.2" height="4" fill="#fff" opacity=".6"/></pattern></defs><g id="mm-land"></g><g id="mm-hatch"></g><g id="mm-ring"></g><g id="mm-dots"></g></svg>
+<ul class="mm-key" id="mm-key"></ul></div>
+<div class="mm-side" id="mm-side" aria-live="polite"></div>
+</div>
+<div class="mm-all" id="mm-all"></div>
+<details class="mm-more" id="mm-versions"><summary></summary><div id="mm-list"></div></details>
+<div id="mm-tip" role="tooltip" hidden></div>
+</div>
+<noscript><p>The map needs JavaScript. The <a href="SERVIR-Engineering-Plan-doc.html">document version</a> lists the same results in a table.</p></noscript>
+<p class="g4-after">The 23 hazards use 25 models, because surface and flash floods are separate, and so are coastal floods and cyclone surge. Colours cover whole countries, but many choices were tested in one place. The grades are our own reading of the tests. Borders are from Natural Earth and imply no position on status.</p>
+</div></div>
+<div class="g4-band alt" id="gr-compare"><div class="wrap">
 <header class="g4-head"><h3>Broader than the industry, but less proven</h3><div><p>We compared SERVIR-GRP with commercial risk models as a group, from their public documents. No company is named. We show no commercial loss figure, because our runs use different building values and would not compare like with like. A fair test needs the same places, buildings, years and prices. It is planned for the United States, where independent records are best.</p></div></header>
 <div class="table-scroll g4-table"><table>
 <thead><tr><th>What matters</th><th>Commercial models, in general</th><th>SERVIR-GRP</th><th>Where we stand</th></tr></thead>
@@ -201,7 +222,7 @@
 </table></div>
 <div class="g4-gap"><h4>The gap this fills</h4><p>We know of no open platform that joins near-real-time monitoring with average-year and climate-adjusted risk for this many hazards. Alert services have no yearly baseline, global risk indexes do not follow events, and emergency mapping starts only on request. Today an analyst joins them by hand.</p></div>
 </div></div>
-<div class="g4-band alt" id="gr-architecture"><div class="wrap">
+<div class="g4-band" id="gr-architecture"><div class="wrap">
 <header class="g4-head"><h3>One part of a shared SERVIR platform</h3><div><p>Global Risk sits beside Food Security and Natural Resource Management. It adds the hazard models and the risk pack that answers questions. The gateway (§02), job layer, data catalog and server are shared by all three (§07).</p></div></header>
 <div class="gr-map">
 <div class="gr-band">
@@ -225,7 +246,7 @@
 <div class="gr-down">one task per hazard and area</div>
 <div class="gr-part">
 <h5>SERVIR-GRP hazard and loss models</h5>
-<p>One container. 22 of 23 hazards have their run command so far. A last task combines every hazard into one annual product.</p>
+<p>One container. All 23 hazards have their run command. A last task combines every hazard into one annual product.</p>
 <p class="gr-formula">Hazard map × exposure × damage curve = year loss table</p>
 <span class="pill pill-partner">In testing</span>
 </div>
@@ -273,11 +294,11 @@
 </div>
 <p class="g4-after">The two halves are not joined yet. The live server answers risk questions from maps it already holds, and SERVIR-GRP produces new results from open data. The shared parts between them are proposals under review, and no SERVIR-GRP result has travelled the whole route yet. <a href="04-global-risk-engineering.html#gr-engineering">See the calls and the connection steps</a></p>
 </div></div>
-<div class="g4-band" id="gr-next-steps"><div class="wrap">
+<div class="g4-band alt" id="gr-next-steps"><div class="wrap">
 <header class="g4-head"><h3>Forecasts first, then outside review</h3><div><p>Most of the use cases need answers while an event is unfolding, so joining the models to forecasts leads the list. The steps are in order.</p></div></header>
 <ol class="g4-next">
 <li><b>Join the average-year models to forecasts</b>Starting with floods, the need behind most of the use cases.</li>
-<li><b>Finish the last four hazards</b>Wildfire and land subsidence are in review. Air quality and dust wait for data.</li>
+<li><b>Finish the last three hazards</b>Wildfire is in review. Air quality and dust wait for data.</li>
 <li><b>Bring in outside reviewers</b>So that hub scientists and independent experts test the results.</li>
 <li><b>Tune to recorded losses</b>In international and national disaster databases, and test on records that were held back.</li>
 <li><b>Run the places users asked for</b>Myanmar, Nepal and the Lower Mekong first.</li>
@@ -291,5 +312,7 @@
 <a href="05-food-security.html" style="text-align:right;"><span class="lbl">Next →</span>05 · Food Security Platform — Engineering Detail</a>
 </div></div>
 <footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
+<script src="assets/model-map-data.js" defer></script>
+<script src="assets/model-map.js" defer></script>
 </body>
 </html>
