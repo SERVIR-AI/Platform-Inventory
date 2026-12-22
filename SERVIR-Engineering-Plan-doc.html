@@ -551,6 +551,101 @@ GET  /api/resolve/receipt/{id}   open any receipt, no sign-in</pre>
 <h2><span style="color:#1c212a;font-family:Roboto Condensed,Arial Narrow,sans-serif;">Fig. 3 — How the elements interact</span></h2>
 <p><i>[Diagram] Interaction diagram: sources feed ingestion and a STAC catalog, 23 hazard modules emit one hazard footprint schema, a shared exposure join adds people, nature and assets, two risk clocks compute from the same data model, peril agents register with Agent2Agent, and an orchestrator routes everything through a human approval checkpoint to the access layer.</i></p>
 <p><i>Fig. 3 — The interaction contract. Elements E1–E6 are specified below; every peril module plugs into the same three seams.</i></p>
+<h2><span style="color:#1c212a;font-family:Roboto Condensed,Arial Narrow,sans-serif;">Fig. 3a: How Global Risk runs on the shared platform</span></h2>
+<p>Fig. 3 shows the logic: footprints, exposure, clocks and agents. Fig. 3a shows the software that carries it. Global Risk adds two things of its own: the hazard models and the risk pack. The rest is shared with Food Security and NRM (§07).</p>
+<table border='1'>
+<tr><th>Stage</th><th>Part</th><th>What it does</th><th>Status</th></tr>
+<tr><td>In front</td><td><b>Gateway</b></td><td>One sign-in and one address for every part (§02). Until it exists, AI assistants sign in to the MCP server directly.</td><td>Not built</td></tr>
+<tr><td>A. Run a model</td><td><b>Job layer</b></td><td>Takes a request, starts the model's container, stores the outputs and records what produced them. Uses the open OGC API Processes standard.</td><td>Partly built</td></tr>
+<tr><td>A. Run a model</td><td><b>SERVIR-GRP hazard and loss models</b></td><td>One container. 11 of 23 hazards have their run command so far. A last task combines every hazard into one annual product.</td><td>In testing</td></tr>
+<tr><td>A. Run a model</td><td><b>Open data, read where it lives</b></td><td>JRC, GEM, STORM, ERA5, CHIRPS and WorldPop. Earth Engine does the large map calculations.</td><td>Used by the models</td></tr>
+<tr><td>B. Publish a public map</td><td><b>SERVIR private cloud storage</b></td><td>Holds run outputs, loss tables and anything whose licence does not allow public release.</td><td>Proposed</td></tr>
+<tr><td>B. Publish a public map</td><td><b>SERVIR data catalog</b></td><td>Checks each public map and publishes it to Source Cooperative with its licence, source and legend. Anyone can read it without signing in.</td><td>Partly built</td></tr>
+<tr><td>C. Answer a question</td><td><b>Risk pack on the MCP server</b></td><td>Finds the hazard map for a place, then counts the people, buildings and roads in it. Each piece of evidence gets a number.</td><td>Live</td></tr>
+<tr><td>C. Answer a question</td><td><b>Checked answer with a receipt</b></td><td>The assistant drafts the words. The server checks the draft against the evidence, then issues a receipt that anyone can open.</td><td>Live</td></tr>
+</table>
+<p><b>Two halves, not yet joined.</b> The live server answers risk questions from maps it already holds. SERVIR-GRP produces new results from open data. The shared parts between them are proposals under review, and no SERVIR-GRP result has travelled the whole route yet. Status as of 21 December 2026.</p>
+<h2><span style="color:#1c212a;font-family:Roboto Condensed,Arial Narrow,sans-serif;">Fig. 3b: The calls, end to end</span></h2>
+<p>One example runs through all three parts: river flood in one country, from starting the model to a cited answer. It shows the route, not a finished result. The river flood model has only been tested on made-up data so far.</p>
+<h3><span style="color:#6d6e71;font-family:Roboto Condensed,Arial Narrow,sans-serif;">A. Run a model</span></h3>
+<p><i>Designed: each side is written, not yet run together</i></p>
+<table border='1'>
+<tr><th>Step</th><th>Who</th><th>What happens</th><th>Call</th></tr>
+<tr><td>1</td><td>You to the job layer</td><td>Ask for a river flood run</td><td>POST /processes/servir-grp.river_flood_annual/execution</td></tr>
+<tr><td>2</td><td>Job layer to you</td><td>Get the job's address back</td><td>201 Created</td></tr>
+<tr><td>3</td><td>Job layer to SERVIR-GRP</td><td>Start the task in its container</td><td>servir-grp run river-flood …</td></tr>
+<tr><td>4</td><td>SERVIR-GRP to the data stores</td><td>Read the open data</td><td></td></tr>
+<tr><td>5</td><td>SERVIR-GRP to the job layer</td><td>Return a list of outputs and a provenance record</td><td>manifest.json</td></tr>
+<tr><td>6</td><td>Job layer to the data stores</td><td>Copy the outputs and save the record</td><td>provenance.json</td></tr>
+<tr><td>7</td><td>You to the job layer</td><td>Check progress, then collect the results</td><td>GET /jobs/{id}<br>GET /jobs/{id}/results</td></tr>
+</table>
+<p>Each hazard is a <b>task</b>: a program that starts, writes its results and stops. The caller names the task and its inputs. The job layer runs it inside the SERVIR-GRP container, so the same task works on a laptop, a cluster or the cloud.</p>
+<pre>{"inputs": {
+  "exposure": "gs://BUCKET/exposure/COUNTRY.parquet",
+  "exposure_licence": "LICENCE OF THE EXPOSURE DATA",
+  "hazard_dir": "gs://BUCKET/jrc-flood-maps/",
+  "n_years": 10000,
+  "seed": 0,
+  "dest": "gs://BUCKET/runs/RUN/"
+}}</pre>
+<p>Every run leaves the same things behind: small results, a manifest that lists each output with its size, checksum and address, and one provenance record. The record names the code version, each input with its licence, the settings and the random seed.</p>
+<p>The output takes the strictest licence among its inputs, or is marked unknown if any licence is missing.</p>
+<p>When the hazards are done, <code>servir-grp.combine_annual</code> takes their year loss tables and builds the combined annual product.</p>
+<h3><span style="color:#6d6e71;font-family:Roboto Condensed,Arial Narrow,sans-serif;">B. Publish a public map</span></h3>
+<p><i>Designed: the catalog works for other data, no hazard map yet</i></p>
+<table border='1'>
+<tr><th>Step</th><th>Who</th><th>What happens</th><th>Call</th></tr>
+<tr><td>8</td><td>Reviewer</td><td>Check the result, its licence and the owner's consent</td><td></td></tr>
+<tr><td>9</td><td>Data stores to the catalog</td><td>Convert, check and publish the map</td><td>servir-catalog ingest<br>servir-catalog build<br>servir-catalog publish</td></tr>
+<tr><td>10</td><td>MCP server to the catalog</td><td>Read the published map as evidence</td><td></td></tr>
+</table>
+<p>The MCP server already has the code to read a published catalog. For the risk pack to use a map, its catalog entry must carry three things:</p>
+<pre>layer name  starts with hazard_
+values      classes 1 to 5 (0 = none)
+legend      a label for each class</pre>
+<p>A published map cannot replace one the server already holds. It needs its own name, so old and new maps can be compared side by side.</p>
+<h3><span style="color:#6d6e71;font-family:Roboto Condensed,Arial Narrow,sans-serif;">C. Answer a question</span></h3>
+<p><i>Live today, with the maps the server already holds</i></p>
+<table border='1'>
+<tr><th>Step</th><th>Who</th><th>What happens</th><th>Call</th></tr>
+<tr><td>11</td><td>Assistant to the MCP server</td><td>Find the right pack and its inputs</td><td>start_here(question)</td></tr>
+<tr><td>12</td><td>Assistant to the MCP server</td><td>Gather the evidence</td><td>assemble_pack(pack="risk", place, hazard)</td></tr>
+<tr><td>13</td><td>Inside the MCP server</td><td>Clip the hazard map to the place and count what is in each class</td><td></td></tr>
+<tr><td>14</td><td>MCP server to the assistant</td><td>Return numbered evidence, and say what is missing</td><td>pack_id, evidence [1]…[n], gaps</td></tr>
+<tr><td>15</td><td>Assistant to the MCP server</td><td>Submit the drafted answer for checking</td><td>publish_answer(pack_id, draft, question)</td></tr>
+<tr><td>16</td><td>MCP server to the assistant</td><td>Issue a receipt, or the reasons it was blocked</td><td></td></tr>
+</table>
+<p>The assistant writes the words. The server supplies the evidence and checks the result, using fixed code and no language model.</p>
+<p>Anyone can open the receipt, with no sign-in:</p>
+<pre>GET /api/resolve/receipt/{id}</pre>
+<p>Once SERVIR-GRP maps are in the catalog, these calls stay the same. Only the evidence behind them changes. That is why the models and the server can be built separately.</p>
+<h3><span style="color:#6d6e71;font-family:Roboto Condensed,Arial Narrow,sans-serif;">Which hazards can be called today</span></h3>
+<p>All 23 hazards have model code. To run on the platform, a hazard also needs its own command and an entry on the task card that the job layer reads. To reach the risk pack, it needs a 1 to 5 class map.</p>
+<table border='1'>
+<tr><th>Readiness</th><th>Hazards</th></tr>
+<tr><td><b>9 hazards: command and task card</b><br>Next: a first run through the job layer.</td><td>River flood, Tropical cyclone wind, Earthquake, Wildfire, Drought, Extreme heat, Cold and frost, Extreme precipitation, Water stress</td></tr>
+<tr><td><b>2 hazards: command only</b><br>Next: add them to the task card.</td><td>Sea level rise, Dust and sand storm</td></tr>
+<tr><td><b>12 hazards: model code only</b><br>Next: add a command, then the task card.</td><td>Pluvial and flash flood, Coastal flood and storm surge, Hail and severe convective storm, Non-tropical windstorm, Air quality and smoke, Tsunami, Volcano, Landslide, Land subsidence, Glacial lake outburst flood, Snow avalanche, Ice storm</td></tr>
+</table>
+<p>Six hazards can already write a 1 to 5 class map: extreme heat, cold and frost, extreme precipitation, drought, water stress and dust. Wildfire and sea level rise write the classes as a table. River flood, tropical cyclone wind and earthquake write losses but no class map yet. The class breaks are provisional.</p>
+<h3><span style="color:#6d6e71;font-family:Roboto Condensed,Arial Narrow,sans-serif;">What has to be connected, in order</span></h3>
+<table border='1'>
+<tr><th>Step</th><th>Missing today</th><th>Status</th></tr>
+<tr><td><b>1. Release the container</b></td><td>The build is automated, but no version of the SERVIR-GRP container has been released.</td><td>Ready to do</td></tr>
+<tr><td><b>2. Run a task on the job layer</b></td><td>The job layer runs jobs on a developer's machine. It has no public interface yet, and tasks cannot be given storage credentials or more than a small amount of memory.</td><td>Partly built</td></tr>
+<tr><td><b>3. Publish the first hazard map</b></td><td>The catalog needs a hazard collection and one top-level index that the MCP server can read. Its entries do not carry the layer name yet.</td><td>Not started</td></tr>
+<tr><td><b>4. Point the risk pack at the catalog</b></td><td>This is a setting on the live server, to be agreed with its maintainers first (Decision #12).</td><td>Not started</td></tr>
+<tr><td><b>5. Give loss figures a route</b></td><td>The risk pack reads class maps, not loss tables. How annual losses reach an answer is still an open question.</td><td>To decide</td></tr>
+<tr><td><b>6. Put the gateway in front</b></td><td>Until then, the MCP server checks its own sign-ins.</td><td>Not built</td></tr>
+</table>
+<h3><span style="color:#6d6e71;font-family:Roboto Condensed,Arial Narrow,sans-serif;">How the three clocks use the same route</span></h3>
+<table border='1'>
+<tr><th>Clock</th><th>How it would run</th></tr>
+<tr><td><b>1. Near-real-time</b></td><td>Someone is waiting for the answer, so this becomes an always-on service or a short task started by an event. Not designed in detail yet.</td></tr>
+<tr><td><b>2. Annualized</b></td><td>The tasks above, run by country or map tile and then combined.</td></tr>
+<tr><td><b>3. Climate-adjusted</b></td><td>The same tasks with future climate inputs and a scenario label. The combined product can already compare a future scenario with today.</td></tr>
+</table>
+<p>The six seams below still hold. E1 becomes the class map and its catalog entry. E3 is the counting step inside <code>assemble_pack</code>. E5 is the provenance record on each run and the receipt on each answer. The agents in E4 would call these same tools.</p>
 <h2><span style="color:#1c212a;font-family:Roboto Condensed,Arial Narrow,sans-serif;">The companion exposure layer</span></h2>
 <p>The matrix above answers <i>what hazard, on what clock</i>. It deliberately does not carry exposure, because exposure is not a per-peril question — the same population grid, the same protected-area layer and the same building footprints are joined against all 23 hazards on all three clocks. Building it once, as a service rather than a per-peril lookup, is what keeps 69 cells from becoming 69 data pipelines. SERVIR-GRP already has a shared exposure layer in code: buildings, floor area, people and replacement value per grid cell, from Open Buildings, GHSL, WorldPop and GEM. It still has to be run on real data for the pilot regions.</p>
 <table border='1'>
