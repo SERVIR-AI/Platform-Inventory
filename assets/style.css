@@ -631,6 +631,10 @@ section.plan-section.g4{padding:0; border-top:0;}
 .g4-table .gx-keep td:nth-child(2){white-space:normal;}
 .g4-sub td{background:var(--paper); font-weight:600; color:var(--ink-soft);}
 .g4-after{margin:18px 0 0; font-size:15px; color:var(--ink-soft); max-width:none;}
+.g4-clocks{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px 40px; margin-bottom:40px;}
+.g4-clocks h4{font-size:21px; line-height:1.25;}
+.g4-clocks p{margin:4px 0 0; font-size:15px; line-height:1.5; color:var(--ink-soft);}
+.g4-clocks b{color:var(--ink);}
 .g4-cols, .g4-haz summary{display:grid; grid-template-columns:250px 118px 132px 118px minmax(0,1fr) 20px; gap:0 12px; align-items:center;}
 .g4-cols{font-size:13px; font-weight:600; color:var(--ink-soft); padding:0 0 10px; border-bottom:2px solid var(--ink);}
 .g4-group{font-size:15.5px; color:var(--accent-strong); padding:20px 0 6px;}
@@ -653,6 +657,7 @@ section.plan-section.g4{padding:0; border-top:0;}
 .g4-key i{display:inline-block; width:14px; height:14px; border-radius:3px; border:1px solid var(--line); margin-right:8px; vertical-align:-2px;}
 .g4-maps{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px;}
 .g4-maps .gx-map{box-shadow:none;}
+.g4-maps .gx-map.big{grid-column:span 2; grid-row:span 2;}
 .g4-two{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px 56px;}
 .g4-two h4{font-size:21px; line-height:1.25;}
 .g4-two > div{display:flex; flex-direction:column;}
@@ -690,7 +695,7 @@ section.plan-section.g4{padding:0; border-top:0;}
   .g4-hero figure{margin:0 -18px;}
   .g4-nums{grid-template-columns:1fr 1fr;}
   .g4-band{padding:46px 0 50px;}
-  .g4-head, .g4-gap, .g4-next, .g4-deeper, .g4-more{grid-template-columns:minmax(0,1fr);}
+  .g4-head, .g4-gap, .g4-clocks, .g4-next, .g4-deeper, .g4-more{grid-template-columns:minmax(0,1fr);}
   .g4-table{border:0; border-radius:0; background:none; overflow:visible;}
   .g4-table table, .g4-table tbody{display:block; min-width:0; font-size:15px;}
   .g4-table thead{display:none;}
@@ -704,5 +709,5 @@ section.plan-section.g4{padding:0; border-top:0;}
   .g4-gap{padding:22px 18px;}
   .g4 .gx-row{grid-template-columns:minmax(0,1fr) auto; min-height:0;}
 }
-@media (max-width:560px){.g4-maps{grid-template-columns:minmax(0,1fr);}}
+@media (max-width:560px){.g4-maps{grid-template-columns:minmax(0,1fr);} .g4-maps .gx-map.big{grid-column:auto; grid-row:auto;}}
 @media print{.gr-stage, .gr-call, .gr-part{break-inside:avoid;}}

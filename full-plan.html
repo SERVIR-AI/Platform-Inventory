@@ -597,6 +597,10 @@ section.plan-section.g4{padding:0; border-top:0;}
 .g4-table .gx-keep td:nth-child(2){white-space:normal;}
 .g4-sub td{background:var(--paper); font-weight:600; color:var(--ink-soft);}
 .g4-after{margin:18px 0 0; font-size:15px; color:var(--ink-soft); max-width:none;}
+.g4-clocks{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px 40px; margin-bottom:40px;}
+.g4-clocks h4{font-size:21px; line-height:1.25;}
+.g4-clocks p{margin:4px 0 0; font-size:15px; line-height:1.5; color:var(--ink-soft);}
+.g4-clocks b{color:var(--ink);}
 .g4-cols, .g4-haz summary{display:grid; grid-template-columns:250px 118px 132px 118px minmax(0,1fr) 20px; gap:0 12px; align-items:center;}
 .g4-cols{font-size:13px; font-weight:600; color:var(--ink-soft); padding:0 0 10px; border-bottom:2px solid var(--ink);}
 .g4-group{font-size:15.5px; color:var(--accent-strong); padding:20px 0 6px;}
@@ -619,6 +623,7 @@ section.plan-section.g4{padding:0; border-top:0;}
 .g4-key i{display:inline-block; width:14px; height:14px; border-radius:3px; border:1px solid var(--line); margin-right:8px; vertical-align:-2px;}
 .g4-maps{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px;}
 .g4-maps .gx-map{box-shadow:none;}
+.g4-maps .gx-map.big{grid-column:span 2; grid-row:span 2;}
 .g4-two{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px 56px;}
 .g4-two h4{font-size:21px; line-height:1.25;}
 .g4-two > div{display:flex; flex-direction:column;}
@@ -656,7 +661,7 @@ section.plan-section.g4{padding:0; border-top:0;}
   .g4-hero figure{margin:0 -18px;}
   .g4-nums{grid-template-columns:1fr 1fr;}
   .g4-band{padding:46px 0 50px;}
-  .g4-head, .g4-gap, .g4-next, .g4-deeper, .g4-more{grid-template-columns:minmax(0,1fr);}
+  .g4-head, .g4-gap, .g4-clocks, .g4-next, .g4-deeper, .g4-more{grid-template-columns:minmax(0,1fr);}
   .g4-table{border:0; border-radius:0; background:none; overflow:visible;}
   .g4-table table, .g4-table tbody{display:block; min-width:0; font-size:15px;}
   .g4-table thead{display:none;}
@@ -670,7 +675,7 @@ section.plan-section.g4{padding:0; border-top:0;}
   .g4-gap{padding:22px 18px;}
   .g4 .gx-row{grid-template-columns:minmax(0,1fr) auto; min-height:0;}
 }
-@media (max-width:560px){.g4-maps{grid-template-columns:minmax(0,1fr);}}
+@media (max-width:560px){.g4-maps{grid-template-columns:minmax(0,1fr);} .g4-maps .gx-map.big{grid-column:auto; grid-row:auto;}}
 @media print{.gr-stage, .gr-call, .gr-part{break-inside:avoid;}}
 </style>
 </head>
@@ -1389,10 +1394,10 @@ GET  /api/resolve/receipt/{id}   open any receipt, no sign-in</div>
 </div>
 <figure><img src="assets/maps/hero-bengal-delta.jpg" alt="Map of the Bengal delta in Bangladesh showing the depth of a 1-in-100-year coastal flood" width="1500" height="1140"><figcaption>Coastal flood depth in a 1-in-100-year storm tide, Bengal delta, Bangladesh. Lighter blue is deeper. Embankments are left out.</figcaption></figure>
 </div></div>
-<p class="g4-status"><span class="wrap"><b>Tested, not yet approved for decisions.</b> The checks were run by the team that built the models. Use the maps to compare places, and do not rely on the loss figures yet. Status on 22 December 2026.</span></p>
+<p class="g4-status"><span class="wrap"><b>Tested, not yet approved for decisions.</b> The checks were run by the team that built the models, many pass marks were set after the first scores, and no outside review has happened yet. Use the maps to compare places, and do not rely on the loss figures yet. Status on 22 December 2026.</span></p>
 <nav class="g4-nav" aria-label="On this page"><div class="wrap"><a href="#gr-decisions">Who needs it</a><a href="#gr-matrix">What we have built</a><a href="#gr-maps">What you get</a><a href="#gr-tests">How good it is</a><a href="#gr-compare">How it compares</a><a href="#gr-architecture">How it fits</a><a href="#gr-next-steps">What comes next</a><a href="#global-risk-engineering">Engineering detail</a></div></nav>
 <div class="g4-band" id="gr-decisions"><div class="wrap">
-<header class="g4-head"><h3>Agencies already have decisions waiting on this</h3><div><p>The SERVIR archive holds twelve documented hazard services, each with a named agency and decision. Eight are about river floods. Eleven of the twelve need answers in near real time, while the models built so far describe the average year. Joining the two is the step that would help the most people.</p></div></header>
+<header class="g4-head"><h3>Agencies already have decisions waiting on this</h3><div><p>The SERVIR archive holds twelve documented hazard services, each with a named agency and decision. They are the demand this platform is built for, and its acceptance tests. Eight are about river floods. Eleven of the twelve need answers in near real time, while the models built so far describe the average year. Joining the two is the step that would help the most people.</p></div></header>
 <div class="table-scroll g4-table"><table>
 <thead><tr><th>Hazard</th><th>Use cases</th><th>Who decides</th><th>What they need</th><th>What the models do today</th><th>Still missing</th></tr></thead>
 <tbody>
@@ -1401,7 +1406,7 @@ GET  /api/resolve/receipt/{id}   open any receipt, no sign-in</div>
 <tr><td data-l="Hazard"><b>Air quality and smoke</b></td><td data-l="Use cases">2 of 12</td><td data-l="Who decides">Thai PCD, GISTDA, Laos MONRE and UN ESCAP; MARN (El Salvador) and IMN (Costa Rica)</td><td data-l="What they need">Now and average year</td><td data-l="What the models do today">Smoke passes in seven of nine test regions.</td><td data-l="Still missing">The full PM2.5 and ozone runs, which wait for data.</td></tr>
 <tr><td data-l="Hazard"><b>Hail and severe storm</b></td><td data-l="Use cases">1 of 12</td><td data-l="Who decides">BMD (Bangladesh)</td><td data-l="What they need">Now</td><td data-l="What the models do today">Hail, wind and tornado maps tested in Texas only.</td><td data-l="Still missing">A South Asian test, and a link to HIWAT forecasts.</td></tr>
 <tr><td data-l="Hazard"><b>Wildfire</b></td><td data-l="Use cases">1 of 12</td><td data-l="Who decides">DoFSC (Nepal)</td><td data-l="What they need">Now and average year</td><td data-l="What the models do today">Burn probability run in 14 regions, in review.</td><td data-l="Still missing">A run for Nepal's forests.</td></tr>
-<tr class="g4-sub"><td colspan="6">Also in the archive, as services without a full use case</td></tr>
+<tr class="g4-sub"><td colspan="6">Also in the archive, in the wider list of hub services (§09), without a full use case</td></tr>
 <tr><td data-l="Hazard"><b>Glacial lake flood</b></td><td data-l="Use cases">Service list</td><td colspan="2" data-l="Who decides">Glacial lake databases for Afghanistan and the Hindu Kush Himalaya</td><td colspan="2" data-l="What the models do today">Checked on past Himalayan floods. Bhutan and eastern Nepal are done; Afghanistan is not.</td></tr>
 <tr><td data-l="Hazard"><b>Landslide and earthquake</b></td><td data-l="Use cases">Service list</td><td colspan="2" data-l="Who decides">Nepal 2015 earthquake recovery platform; LHASA-Mekong</td><td colspan="2" data-l="What the models do today">Landslide deaths match Nepal's national record. Earthquake losses for Nepal look too high.</td></tr>
 <tr><td data-l="Hazard"><b>Extreme rain</b></td><td data-l="Use cases">Service list</td><td colspan="2" data-l="Who decides">Rainstorm Tracker for the Mekong River Commission; HIWAT in Nepal and El Salvador</td><td colspan="2" data-l="What the models do today">Rain levels checked at 222 stations. Hourly maps are missing.</td></tr>
@@ -1410,7 +1415,12 @@ GET  /api/resolve/receipt/{id}   open any receipt, no sign-in</div>
 <p class="g4-after">Two cases cover both floods and drought, so the counts add up to more than twelve. For the other twelve hazards we found no archive use case, so their demand still has to be shown. <a href="#gr-cases">Read the twelve use cases in full</a></p>
 </div></div>
 <div class="g4-band alt" id="gr-matrix"><div class="wrap">
-<header class="g4-head"><h3>All 23 average-year models are built, and 19 are checked</h3><div><p>Read across for each clock. Four hazards already have a near-real-time tool in use, and twelve more are designed for one. Thirteen can extend to future climate, and five of those have code. Open a row for the method, the test and the known weak spot.</p></div></header>
+<header class="g4-head"><h3>All 23 average-year models are built, and 19 are checked</h3><div><p>This is the plan and the progress report in one. Each row is a hazard, and each column is one of the three clocks. Open a row for the method, the test and the known weak spot.</p></div></header>
+<div class="g4-clocks">
+<div><h4>Now</h4><p>What is happening, from minutes to days after an event.</p><p><b>4 in use</b>, 12 designed, 6 partial, 1 out of scope</p></div>
+<div><h4>Average year</h4><p>What a hazard costs in a normal year, and in a rare bad one.</p><p><b>19 checked</b>, 2 in review, 2 waiting for data</p></div>
+<div><h4>Future climate</h4><p>How the average year moves under climate scenarios.</p><p><b>5 with code</b>, 8 designed, 8 partial, 2 out of scope</p></div>
+</div>
 <div class="g4-matrix">
 <div class="g4-cols" aria-hidden="true"><span>Hazard</span><span>Now</span><span>Average year</span><span>Future climate</span><span>Latest test of the average-year model</span></div>
 <h4 class="g4-group">Floods, coasts and water</h4>
@@ -1467,10 +1477,15 @@ GET  /api/resolve/receipt/{id}   open any receipt, no sign-in</div>
 <div class="g4-more"><div><b>Now</b><p>Forecast precipitation type through the same ice model</p></div><div><b>Average year</b><p>ERA5 precipitation type with the Jones ice-accretion model</p></div><div><b>Future climate</b><p>Regional climate model runs</p></div><div><b>Tested against</b><p>Five storms, 63 airports</p></div><div><b>Result</b><p>56 of 63 airports are within a factor of three.</p></div><div><b>Known weak spot</b><p>Too little ice in steep valleys.</p></div></div></details>
 </div>
 <ul class="g4-key"><li><i class="s-live"></i>Works, or checked on real data</li><li><i class="s-build"></i>Code written, not yet checked</li><li><i class="s-partner"></i>Designed, not built</li><li><i class="s-gap"></i>Weak data or low confidence</li><li><i class="s-na"></i>Out of scope</li></ul>
+<p class="g4-after">Storm surge, tornado and wind gust were separate hazards in the September plan. They now sit inside coastal flood, severe convective storm and non-tropical windstorm. Tornado is still weak outside the US and Europe, where few reports exist to calibrate against.</p>
 </div></div>
 <div class="g4-band" id="gr-maps"><div class="wrap">
-<header class="g4-head"><h3>Each model draws maps a planner can read</h3><div><p>These are real outputs, for discussion and not official hazard maps. A river flood map, for the hazard with the most use cases, is still to be added.</p></div></header>
+<header class="g4-head"><h3>Each model draws maps a planner can read</h3><div><p>These are real outputs from five of the models. They show where a hazard is likely and how strong it could be. They are samples for discussion, not official hazard maps. A river flood map, for the hazard with the most use cases, is still to be added.</p></div></header>
 <div class="g4-maps">
+<figure class="gx-map big">
+<img src="assets/maps/coastal-flood-bangladesh.jpg" alt="Map: Coastal flood, Bangladesh. Water depth in a 1-in-100-year storm tide on the Bengal delta around Barisal. Embankments are left out, so real flooding would often be less." width="1200" height="1380" loading="lazy">
+<figcaption><b>Coastal flood, Bangladesh</b> <span class="pill pill-resolved">Checked on real data</span><p>Water depth in a 1-in-100-year storm tide on the Bengal delta around Barisal. Embankments are left out, so real flooding would often be less.</p><small>SERVIR-GRP coastal flood model, from COAST-RP, DeltaDTM and ESA WorldCover (CC BY 4.0).</small></figcaption>
+</figure>
 <figure class="gx-map">
 <img src="assets/maps/landslide-costa-rica.jpg" alt="Map: Landslides, Costa Rica. How often landslides are expected. The central mountains stand out." width="880" height="700" loading="lazy">
 <figcaption><b>Landslides, Costa Rica</b> <span class="pill pill-resolved">Checked on real data</span><p>How often landslides are expected. The central mountains stand out.</p><small>SERVIR-GRP landslide model, from NASA landslide susceptibility and other open data. Borders: Natural Earth.</small></figcaption>
@@ -1488,9 +1503,10 @@ GET  /api/resolve/receipt/{id}   open any receipt, no sign-in</div>
 <figcaption><b>Snow avalanche, Davos, Switzerland</b> <span class="pill pill-resolved">Checked on real data</span><p>The chance that a slope is hit in any year, without dams or fences.</p><small>SERVIR-GRP avalanche model, from Copernicus terrain and open snow data.</small></figcaption>
 </figure>
 </div>
+<p class="g4-after">Every map will carry its sources, licence and class legend when it is published in the SERVIR data catalog.</p>
 </div></div>
 <div class="g4-band alt" id="gr-tests"><div class="wrap">
-<header class="g4-head"><h3>Hazards match the record closely, and losses less so</h3><div><p>Each dot is our result divided by the figure it is compared with. The centre line is a match, and the shaded band is within a factor of three. Lines run from the lowest to the highest place or event. A good middle value can hide large misses in single places, and some records were also used to set the models.</p></div></header>
+<header class="g4-head"><h3>Hazards match the record closely, and losses less so</h3><div><p>Each dot is our result divided by the figure it is compared with. The centre line is a match, and the shaded band is within a factor of three. Lines run from the lowest to the highest place or event. A good middle value can hide large misses in single places. Results for all 23 hazards are in the rows above.</p></div></header>
 <div class="g4-two">
 <div><h4>Against measurements and records</h4><p>Rain, wind and water sit close to the record. Losses and deaths spread wider, because buildings, defences and loss records are less well known.</p><div class="gx-plot">
 <div class="gx-axis" aria-hidden="true"><span></span><div><i style="left:0.0%">0.1</i><i style="left:26.1%">⅓</i><i style="left:50.0%">Match</i><i style="left:73.9%">3</i><i style="left:100.0%">10</i></div><span></span></div>
@@ -1519,10 +1535,10 @@ GET  /api/resolve/receipt/{id}   open any receipt, no sign-in</div>
 </div>
 </div>
 </div>
-<p class="g4-after">Heat, cold and rain were tested on years the models had not seen. The global earthquake route uses no local data, and it runs high. Published models also disagree with each other: two earthquake models differ four times over for the United Kingdom and eight times for Poland.</p>
+<p class="g4-after">Some records were also used to set the models, for example eruption rates, homes lost to landslides and Swiss avalanche damage. Results marked in review are not final. Heat, cold and rain were tested on years the models had not seen. The global earthquake route uses no local data, and it runs high. Published models also disagree with each other: two earthquake models differ four times over for the United Kingdom and eight times for Poland.</p>
 </div></div>
 <div class="g4-band" id="gr-compare"><div class="wrap">
-<header class="g4-head"><h3>Broader than the industry, but less proven</h3><div><p>We compared SERVIR-GRP with commercial risk models as a group, from their public documents. No company is named. We show no commercial loss figure, because our runs use different building values and would not compare like with like. A fair test is planned for the United States, where independent records are best.</p></div></header>
+<header class="g4-head"><h3>Broader than the industry, but less proven</h3><div><p>We compared SERVIR-GRP with commercial risk models as a group, from their public documents. No company is named. We show no commercial loss figure, because our runs use different building values and would not compare like with like. A fair test needs the same places, buildings, years and prices. It is planned for the United States, where independent records are best.</p></div></header>
 <div class="table-scroll g4-table"><table>
 <thead><tr><th>What matters</th><th>Commercial models, in general</th><th>SERVIR-GRP</th><th>Where we stand</th></tr></thead>
 <tbody>
@@ -1606,7 +1622,7 @@ GET  /api/resolve/receipt/{id}   open any receipt, no sign-in</div>
 </div>
 <div class="gr-key"><span class="live">Works today</span><span>Designed, not connected yet</span></div>
 </div>
-<p class="g4-after">The two halves are not joined yet. The live server answers from maps it already holds, and no SERVIR-GRP result has travelled the whole route. <a href="#gr-engineering">See the calls and the connection steps</a></p>
+<p class="g4-after">The two halves are not joined yet. The live server answers risk questions from maps it already holds, and SERVIR-GRP produces new results from open data. The shared parts between them are proposals under review, and no SERVIR-GRP result has travelled the whole route yet. <a href="#gr-engineering">See the calls and the connection steps</a></p>
 </div></div>
 <div class="g4-band" id="gr-next-steps"><div class="wrap">
 <header class="g4-head"><h3>Forecasts first, then outside review</h3><div><p>Most of the use cases need answers while an event is unfolding, so joining the models to forecasts leads the list. The steps are in order.</p></div></header>
