@@ -302,238 +302,180 @@
 </svg>
 <p class="diagram-caption">Fig. 3 — The interaction contract. Elements E1–E6 are specified below; every peril module plugs into the same three seams.</p>
 </div>
-<h3 class="subhead">Fig. 3a — How Global Risk runs on the shared platform</h3>
+<h3 class="subhead">Fig. 3a: How Global Risk runs on the shared platform</h3>
 <p>Fig. 3 shows the logic: footprints, exposure, clocks and agents. Fig. 3a shows the software that carries it. Global Risk adds two things of its own: the hazard models and the risk pack. The rest is shared with Food Security and NRM (§07).</p>
-<div class="diagram-wrap" style="overflow-x:auto;">
-<svg aria-label="Architecture diagram: people reach the platform through AI assistants, dashboards and notebooks. A planned gateway would route them to the MCP server and the job layer. The job layer runs SERVIR-GRP hazard tasks, which read open data and write to private storage. Reviewed public maps go through the SERVIR data catalog to Source Cooperative, and the MCP server's risk pack reads them from there. Only the direct route from people to the MCP server, and the models reading open data, work today." height="auto" role="img" style="min-width:860px;" viewbox="0 0 1060 640" width="100%">
-<defs><marker id="aa" markerheight="9" markerwidth="9" orient="auto" refx="7" refy="4.5"><path d="M0,1 L7,4.5 L0,8 Z" fill="var(--ink-faint)"></path></marker></defs>
-<rect class="dg-box" height="54" rx="8" width="320" x="20" y="14"></rect>
-<text class="dg-title" x="38" y="37">AI assistants</text>
-<text class="dg-sub" x="38" y="56">Claude, ChatGPT or a hub's own agent</text>
-<rect class="dg-box" height="54" rx="8" width="320" x="370" y="14"></rect>
-<text class="dg-title" x="388" y="37">Dashboards and web apps</text>
-<text class="dg-sub" x="388" y="56">National systems, hub dashboards</text>
-<rect class="dg-box" height="54" rx="8" width="320" x="720" y="14"></rect>
-<text class="dg-title" x="738" y="37">Notebooks and QGIS</text>
-<text class="dg-sub" x="738" y="56">Scientists and analysts</text>
-<line class="dg-line-accent" marker-end="url(#aa)" x1="100" x2="100" y1="68" y2="188"></line>
-<text class="dg-label-accent" x="110" y="132">today: signs in directly</text>
-<line class="dg-dash" marker-end="url(#aa)" x1="530" x2="530" y1="68" y2="100"></line>
-<line class="dg-dash" marker-end="url(#aa)" x1="880" x2="880" y1="68" y2="100"></line>
-<rect class="dg-box-space" height="50" rx="8" width="740" x="300" y="102" stroke-dasharray="6 5"></rect>
-<text class="dg-title" x="318" y="124">Gateway: one sign-in and one address for every part (§02)</text>
-<text class="dg-sub" x="318" y="142">Routes /mcp, /processes and /stac</text>
-<text class="dg-label" text-anchor="end" x="1024" y="124">NOT BUILT</text>
-<line class="dg-dash" marker-end="url(#aa)" x1="420" x2="420" y1="152" y2="188"></line>
-<line class="dg-dash" marker-end="url(#aa)" x1="800" x2="800" y1="152" y2="188"></line>
-<rect class="dg-box-accent" height="112" rx="8" width="470" x="20" y="190"></rect>
-<text class="dg-title" x="38" y="214">MCP server: the risk pack</text>
-<text class="dg-label-accent" text-anchor="end" x="474" y="214">LIVE</text>
-<text class="dg-sub" x="38" y="236">Finds the hazard map for a place, counts the people, buildings</text>
-<text class="dg-sub" x="38" y="252">and roads in it, and numbers each piece of evidence.</text>
-<text class="dg-sub" x="38" y="274">Checks the drafted answer and issues a receipt.</text>
-<text class="dg-label" x="38" y="291">global-platform</text>
-<rect class="dg-box" height="112" rx="8" width="470" x="570" y="190"></rect>
-<text class="dg-title" x="588" y="214">Job layer: runs any packaged model</text>
-<text class="dg-label" text-anchor="end" x="1024" y="214">PARTLY BUILT</text>
-<text class="dg-sub" x="588" y="236">Takes a request, queues it, starts the model's container,</text>
-<text class="dg-sub" x="588" y="252">stores the outputs and records what produced them.</text>
-<text class="dg-sub" x="588" y="274">Open standard: OGC API – Processes.</text>
-<text class="dg-label" x="588" y="291">orbit</text>
-<line class="dg-dash" marker-end="url(#aa)" x1="490" x2="568" y1="246" y2="246"></line>
-<text class="dg-label" text-anchor="middle" x="529" y="238">later</text>
-<line class="dg-dash" marker-end="url(#aa)" x1="800" x2="800" y1="302" y2="348"></line>
-<text class="dg-label" x="812" y="329">one task per hazard and area</text>
-<rect class="dg-box-accent" height="124" rx="8" width="470" x="570" y="350"></rect>
-<text class="dg-title" x="588" y="374">SERVIR-GRP: hazard and loss models</text>
-<text class="dg-label" text-anchor="end" x="1024" y="374">IN TESTING</text>
-<rect class="dg-chip" height="26" rx="5" width="104" x="588" y="388"></rect>
-<text class="dg-chip-text" text-anchor="middle" x="640" y="405">hazard map</text>
-<rect class="dg-chip" height="26" rx="5" width="104" x="698" y="388"></rect>
-<text class="dg-chip-text" text-anchor="middle" x="750" y="405">× exposure</text>
-<rect class="dg-chip" height="26" rx="5" width="104" x="808" y="388"></rect>
-<text class="dg-chip-text" text-anchor="middle" x="860" y="405">× damage curve</text>
-<rect class="dg-chip" height="26" rx="5" width="104" x="918" y="388"></rect>
-<text class="dg-chip-text" text-anchor="middle" x="970" y="405">= year loss table</text>
-<text class="dg-sub" x="588" y="436">One container. 11 of 23 hazards have their run command so far.</text>
-<text class="dg-sub" x="588" y="453">A last task combines every hazard into one annual product.</text>
-<text class="dg-label" x="588" y="468">SERVIR-GRP</text>
-<rect class="dg-box-gold" height="72" rx="8" width="470" x="570" y="522"></rect>
-<text class="dg-title" x="588" y="546">Open data, read where it lives</text>
-<text class="dg-sub" x="588" y="566">JRC · GEM · STORM · ERA5 · CHIRPS · WorldPop</text>
-<text class="dg-sub" x="588" y="583">Earth Engine for large map calculations</text>
-<line class="dg-line-accent" marker-end="url(#aa)" x1="800" x2="800" y1="522" y2="476"></line>
-<text class="dg-label-accent" x="812" y="503">read by web address</text>
-<rect class="dg-box-gold" height="92" rx="8" width="470" x="20" y="350"></rect>
-<text class="dg-title" x="38" y="374">SERVIR data catalog → Source Cooperative</text>
-<text class="dg-label" text-anchor="end" x="474" y="374">PARTLY BUILT</text>
-<text class="dg-sub" x="38" y="396">Public maps with licence, source and legend. Anyone can read</text>
-<text class="dg-sub" x="38" y="412">them without signing in.</text>
-<text class="dg-label" x="38" y="431">servir-data-catalog</text>
-<line class="dg-dash" marker-end="url(#aa)" x1="255" x2="255" y1="350" y2="304"></line>
-<text class="dg-label" x="267" y="331">public maps become evidence</text>
-<rect class="dg-box" height="72" rx="8" width="470" x="20" y="522"></rect>
-<text class="dg-title" x="38" y="546">SERVIR private cloud storage</text>
-<text class="dg-label" text-anchor="end" x="474" y="546">PROPOSED</text>
-<text class="dg-sub" x="38" y="566">Run outputs, loss tables and anything whose licence</text>
-<text class="dg-sub" x="38" y="583">does not allow public release</text>
-<line class="dg-dash" marker-end="url(#aa)" x1="255" x2="255" y1="522" y2="444"></line>
-<text class="dg-label" x="267" y="487">after review and owner consent</text>
-<path class="dg-dash" d="M570,460 L530,460 L530,558 L492,558" marker-end="url(#aa)"></path>
-<text class="dg-label" text-anchor="end" x="522" y="515">outputs</text>
-<line class="dg-line-accent" marker-end="url(#aa)" x1="300" x2="350" y1="622" y2="622"></line>
-<text class="dg-sub" x="360" y="626">works today</text>
-<line class="dg-dash" marker-end="url(#aa)" x1="480" x2="530" y1="622" y2="622"></line>
-<text class="dg-sub" x="540" y="626">designed, not connected yet</text>
-</svg>
-<p class="diagram-caption">Fig. 3a — Where Global Risk sits in the shared platform. The answer path is on the left, the model path is on the right, and public maps join them.</p>
+<div class="gr-map">
+<div class="gr-band">
+<div><b>Notebooks and QGIS</b>Scientists and analysts</div>
+<div><b>Dashboards and web apps</b>National systems and hub dashboards</div>
+<div><b>AI assistants</b>Claude, ChatGPT or a hub's own agent</div>
+</div>
+<div class="gr-entry">
+<div class="gr-gate"><div><b>Gateway</b>One sign-in and one address for every part (§02). Until it exists, AI assistants sign in to the risk pack directly.</div><span class="pill pill-open">Not built</span></div>
+<div class="gr-down live">Today, assistants sign in directly</div>
+</div>
+<div class="gr-stages">
+<div class="gr-stage">
+<h4><span class="gr-letter">A</span>Run a model</h4>
+<p>Turn open data into a hazard map and a table of losses.</p>
+<div class="gr-part">
+<h5>Job layer</h5>
+<p>Takes a request, starts the model's container, stores the outputs and records what produced them. Uses the open OGC API Processes standard.</p>
+<span class="pill pill-build">Partly built</span>
+</div>
+<div class="gr-down">one task per hazard and area</div>
+<div class="gr-part">
+<h5>SERVIR-GRP hazard and loss models</h5>
+<p>One container. 11 of 23 hazards have their run command so far. A last task combines every hazard into one annual product.</p>
+<p class="gr-formula">Hazard map × exposure × damage curve = year loss table</p>
+<span class="pill pill-partner">In testing</span>
+</div>
+<div class="gr-down live up">read by web address</div>
+<div class="gr-part">
+<h5>Open data, read where it lives</h5>
+<p>JRC, GEM, STORM, ERA5, CHIRPS and WorldPop. Earth Engine does the large map calculations.</p>
+<span class="pill pill-partner">Used by the models</span>
+</div>
+</div>
+<div class="gr-across">run outputs</div>
+<div class="gr-stage">
+<h4><span class="gr-letter">B</span>Publish a public map</h4>
+<p>Move the results that can be shared into the open.</p>
+<div class="gr-part">
+<h5>SERVIR private cloud storage</h5>
+<p>Holds run outputs, loss tables and anything whose licence does not allow public release.</p>
+<span class="pill pill-open">Proposed</span>
+</div>
+<div class="gr-down">after review and owner consent</div>
+<div class="gr-part">
+<h5>SERVIR data catalog</h5>
+<p>Checks each public map and publishes it to Source Cooperative with its licence, source and legend. Anyone can read it without signing in.</p>
+<span class="pill pill-build">Partly built</span>
+</div>
+</div>
+<div class="gr-across">public maps</div>
+<div class="gr-stage live">
+<h4><span class="gr-letter">C</span>Answer a question</h4>
+<p>Give a cited answer about one place and one hazard.</p>
+<div class="gr-part">
+<h5>Risk pack on the MCP server</h5>
+<p>Finds the hazard map for a place, then counts the people, buildings and roads in it. Each piece of evidence gets a number.</p>
+<span class="pill pill-resolved">Live</span>
+</div>
+<div class="gr-down live">numbered evidence</div>
+<div class="gr-part">
+<h5>Checked answer with a receipt</h5>
+<p>The assistant drafts the words. The server checks the draft against the evidence, then issues a receipt that anyone can open.</p>
+<span class="pill pill-resolved">Live</span>
+</div>
+</div>
+</div>
+<div class="gr-key"><span class="live">Works today</span><span>Designed, not connected yet</span></div>
 </div>
 <div class="note open">
 <strong>Two halves, not yet joined.</strong> The live server answers risk questions from maps it already holds. SERVIR-GRP produces new results from open data. The shared parts between them are proposals under review, and no SERVIR-GRP result has travelled the whole route yet. Status as of 21 December 2026.
     </div>
-<h3 class="subhead">Fig. 3b — The calls, end to end</h3>
+<h3 class="subhead">Fig. 3b: The calls, end to end</h3>
 <p>One example runs through all three parts: river flood in one country, from starting the model to a cited answer. It shows the route, not a finished result. The river flood model has only been tested on made-up data so far.</p>
-<div class="diagram-wrap" style="overflow-x:auto;">
-<svg aria-label="Sequence diagram in three parts. A, run a model: a person posts a job, the job layer starts a SERVIR-GRP task, the task reads open data and returns a manifest and provenance record, and the job layer stores the outputs. B, publish: a reviewed map is ingested into the data catalog and the MCP server reads it. C, answer: the assistant calls start_here, assemble_pack and publish_answer on the MCP server and gets a receipt. Only part C is live today." height="auto" role="img" style="min-width:900px;" viewbox="0 0 1060 744" width="100%">
-<defs><marker id="ab" markerheight="9" markerwidth="9" orient="auto" refx="7" refy="4.5"><path d="M0,1 L7,4.5 L0,8 Z" fill="var(--ink-faint)"></path></marker></defs>
-<line stroke="var(--line)" stroke-width="1.5" x1="95" x2="95" y1="62" y2="736"></line>
-<rect class="dg-box" height="48" rx="8" width="150" x="20" y="14"></rect>
-<text class="dg-title" text-anchor="middle" x="95" y="35">Person</text>
-<text class="dg-sub" text-anchor="middle" x="95" y="52">with an assistant or app</text>
-<line stroke="var(--line)" stroke-width="1.5" x1="270" x2="270" y1="62" y2="736"></line>
-<rect class="dg-box" height="48" rx="8" width="150" x="195" y="14"></rect>
-<text class="dg-title" text-anchor="middle" x="270" y="35">MCP server</text>
-<text class="dg-sub" text-anchor="middle" x="270" y="52">risk pack</text>
-<line stroke="var(--line)" stroke-width="1.5" x1="430" x2="430" y1="62" y2="736"></line>
-<rect class="dg-box" height="48" rx="8" width="150" x="355" y="14"></rect>
-<text class="dg-title" text-anchor="middle" x="430" y="35">Data catalog</text>
-<text class="dg-sub" text-anchor="middle" x="430" y="52">public maps</text>
-<line stroke="var(--line)" stroke-width="1.5" x1="585" x2="585" y1="62" y2="736"></line>
-<rect class="dg-box" height="48" rx="8" width="150" x="510" y="14"></rect>
-<text class="dg-title" text-anchor="middle" x="585" y="35">Job layer</text>
-<text class="dg-sub" text-anchor="middle" x="585" y="52">runs models</text>
-<line stroke="var(--line)" stroke-width="1.5" x1="790" x2="790" y1="62" y2="736"></line>
-<rect class="dg-box" height="48" rx="8" width="150" x="715" y="14"></rect>
-<text class="dg-title" text-anchor="middle" x="790" y="35">SERVIR-GRP</text>
-<text class="dg-sub" text-anchor="middle" x="790" y="52">one hazard task</text>
-<line stroke="var(--line)" stroke-width="1.5" x1="965" x2="965" y1="62" y2="736"></line>
-<rect class="dg-box" height="48" rx="8" width="150" x="890" y="14"></rect>
-<text class="dg-title" text-anchor="middle" x="965" y="35">Data stores</text>
-<text class="dg-sub" text-anchor="middle" x="965" y="52">open and private</text>
-<rect fill="var(--accent-soft)" height="26" rx="5" width="1020" x="20" y="82"></rect>
-<text class="dg-title" x="32" y="99">A · Run a model</text>
-<text class="dg-label" text-anchor="end" x="1028" y="99">designed: each side is written, not yet run together</text>
-<line class="dg-dash" marker-end="url(#ab)" x1="95" x2="583" y1="136" y2="136"></line>
-<text class="dg-label" x="103" y="130">1  POST /processes/servir-grp.river_flood_annual/execution</text>
-<line class="dg-dash" marker-end="url(#ab)" x1="585" x2="97" y1="168" y2="168"></line>
-<text class="dg-label" x="109" y="162">2  201 Created, with the job's address</text>
-<line class="dg-dash" marker-end="url(#ab)" x1="585" x2="788" y1="200" y2="200"></line>
-<text class="dg-label" x="593" y="194">3  servir-grp run river-flood …</text>
-<line class="dg-dash" marker-end="url(#ab)" x1="790" x2="963" y1="232" y2="232"></line>
-<text class="dg-label" x="798" y="226">4  reads open data</text>
-<line class="dg-dash" marker-end="url(#ab)" x1="790" x2="587" y1="264" y2="264"></line>
-<text class="dg-label" x="599" y="258">5  manifest + provenance line</text>
-<line class="dg-dash" marker-end="url(#ab)" x1="585" x2="963" y1="296" y2="296"></line>
-<text class="dg-label" x="593" y="290">6  copies outputs, writes provenance.json</text>
-<line class="dg-dash" marker-end="url(#ab)" x1="95" x2="583" y1="328" y2="328"></line>
-<text class="dg-label" x="103" y="322">7  GET /jobs/{id}, then /jobs/{id}/results</text>
-<rect fill="var(--accent-soft)" height="26" rx="5" width="1020" x="20" y="368"></rect>
-<text class="dg-title" x="32" y="385">B · Publish a public map</text>
-<text class="dg-label" text-anchor="end" x="1028" y="385">designed: the catalog works for other data, no hazard map yet</text>
-<line class="dg-dash" marker-end="url(#ab)" x1="965" x2="432" y1="422" y2="422"></line>
-<text class="dg-label" x="444" y="416">8  servir-catalog ingest, build, publish (after review)</text>
-<line class="dg-dash" marker-end="url(#ab)" x1="270" x2="428" y1="454" y2="454"></line>
-<text class="dg-label" x="278" y="448">9  reads the catalog</text>
-<rect fill="var(--accent-soft)" height="26" rx="5" width="1020" x="20" y="494"></rect>
-<text class="dg-title" x="32" y="511">C · Answer a question</text>
-<text class="dg-label" text-anchor="end" x="1028" y="511">live today, with the maps the server already holds</text>
-<line class="dg-line-accent" marker-end="url(#ab)" x1="95" x2="268" y1="548" y2="548"></line>
-<text class="dg-label-accent" x="103" y="542">10  start_here(question)</text>
-<line class="dg-line-accent" marker-end="url(#ab)" x1="95" x2="268" y1="580" y2="580"></line>
-<text class="dg-label-accent" x="103" y="574">11  assemble_pack(…)</text>
-<path class="dg-line-accent" d="M270,604 h26 v14 h-20" fill="none" marker-end="url(#ab)"></path>
-<text class="dg-label-accent" x="306" y="616">12  clips the hazard map to the place, counts people, buildings and roads in each class</text>
-<line class="dg-line-accent" marker-end="url(#ab)" x1="270" x2="97" y1="644" y2="644"></line>
-<text class="dg-label-accent" x="109" y="638">13  evidence and gaps</text>
-<line class="dg-line-accent" marker-end="url(#ab)" x1="95" x2="268" y1="676" y2="676"></line>
-<text class="dg-label-accent" x="103" y="670">14  publish_answer(…)</text>
-<line class="dg-line-accent" marker-end="url(#ab)" x1="270" x2="97" y1="708" y2="708"></line>
-<text class="dg-label-accent" x="109" y="702">15  receipt, or reasons</text>
-</svg>
-<p class="diagram-caption">Fig. 3b — The calls, in order. Solid lines work today. Dashed lines are designed and not connected yet.</p>
-</div>
-<div class="elem accent">
-<h4><span class="eid">Part A</span> Run a model</h4>
-<p>Each hazard is a <b>task</b>: a program that starts, writes its results and stops. The caller names the task and its inputs. The job layer fills in the command and runs it inside the SERVIR-GRP container, so the same task can run on a laptop, a cluster or the cloud.</p>
-<div class="contract">POST /processes/servir-grp.river_flood_annual/execution
-{"inputs": {
-  "exposure":         "gs://BUCKET/exposure/COUNTRY.parquet",
+<div class="gr-call">
+<div class="gr-call-head"><h4><span class="gr-letter">A</span>Run a model</h4><span class="pill pill-build">Designed: each side is written, not yet run together</span></div>
+<div class="gr-call-body">
+<ol class="gr-steps">
+<li><span class="gr-n">1</span><span class="gr-who">You to the job layer</span><b>Ask for a river flood run</b><code>POST /processes/servir-grp.river_flood_annual/execution</code></li>
+<li><span class="gr-n">2</span><span class="gr-who">Job layer to you</span><b>Get the job's address back</b><code>201 Created</code></li>
+<li><span class="gr-n">3</span><span class="gr-who">Job layer to SERVIR-GRP</span><b>Start the task in its container</b><code>servir-grp run river-flood …</code></li>
+<li><span class="gr-n">4</span><span class="gr-who">SERVIR-GRP to the data stores</span><b>Read the open data</b></li>
+<li><span class="gr-n">5</span><span class="gr-who">SERVIR-GRP to the job layer</span><b>Return a list of outputs and a provenance record</b><code>manifest.json</code></li>
+<li><span class="gr-n">6</span><span class="gr-who">Job layer to the data stores</span><b>Copy the outputs and save the record</b><code>provenance.json</code></li>
+<li><span class="gr-n">7</span><span class="gr-who">You to the job layer</span><b>Check progress, then collect the results</b><code>GET /jobs/{id}</code><code>GET /jobs/{id}/results</code></li>
+</ol>
+<div class="gr-detail">
+<p>Each hazard is a <b>task</b>: a program that starts, writes its results and stops. The caller names the task and its inputs. The job layer runs it inside the SERVIR-GRP container, so the same task works on a laptop, a cluster or the cloud.</p>
+<pre>{"inputs": {
+  "exposure": "gs://BUCKET/exposure/COUNTRY.parquet",
   "exposure_licence": "LICENCE OF THE EXPOSURE DATA",
-  "hazard_dir":       "gs://BUCKET/jrc-flood-maps/",
-  "n_years":          10000,
-  "seed":             0,
-  "dest":             "gs://BUCKET/runs/RUN/" }}
-
-201 Created  →  GET /jobs/{id}            accepted | running | successful | failed | dismissed
-                GET /jobs/{id}/results    links to each declared output</div>
-<p>Every run leaves the same things behind: small results, a <code>manifest.json</code> that lists each output with its size, checksum and address, and one provenance record. That record names the code version, each input with its licence, the settings and the random seed. The output takes the strictest licence among its inputs, or is marked unknown if any licence is missing.</p>
-<p>When the hazards are done, <code>servir-grp.combine_annual</code> takes a list of their year loss tables and builds the combined annual product.</p>
+  "hazard_dir": "gs://BUCKET/jrc-flood-maps/",
+  "n_years": 10000,
+  "seed": 0,
+  "dest": "gs://BUCKET/runs/RUN/"
+}}</pre>
+<p>Every run leaves the same things behind: small results, a manifest that lists each output with its size, checksum and address, and one provenance record. The record names the code version, each input with its licence, the settings and the random seed.</p>
+<p>The output takes the strictest licence among its inputs, or is marked unknown if any licence is missing.</p>
+<p>When the hazards are done, <code>servir-grp.combine_annual</code> takes their year loss tables and builds the combined annual product.</p>
 </div>
-<div class="elem accent">
-<h4><span class="eid">Part B</span> Publish a public map</h4>
-<p>A person reviews the result. If its licence and owner allow release, the catalog converts the map to a cloud-ready file, checks it and publishes it to Source Cooperative. The MCP server already has the code to read a published catalog. For the risk pack to use a map, the catalog entry must carry three things:</p>
-<div class="contract">layer name   starts with hazard_        # how the risk pack finds it
-values       severity classes 1 to 5    # 0 means no hazard
-legend       a label for each class     # quoted in the evidence</div>
+</div>
+</div>
+<div class="gr-call">
+<div class="gr-call-head"><h4><span class="gr-letter">B</span>Publish a public map</h4><span class="pill pill-build">Designed: the catalog works for other data, no hazard map yet</span></div>
+<div class="gr-call-body">
+<ol class="gr-steps">
+<li><span class="gr-n">8</span><span class="gr-who">Reviewer</span><b>Check the result, its licence and the owner's consent</b></li>
+<li><span class="gr-n">9</span><span class="gr-who">Data stores to the catalog</span><b>Convert, check and publish the map</b><code>servir-catalog ingest</code><code>servir-catalog build</code><code>servir-catalog publish</code></li>
+<li><span class="gr-n">10</span><span class="gr-who">MCP server to the catalog</span><b>Read the published map as evidence</b></li>
+</ol>
+<div class="gr-detail">
+<p>The MCP server already has the code to read a published catalog. For the risk pack to use a map, its catalog entry must carry three things:</p>
+<pre>layer name  starts with hazard_
+values      classes 1 to 5 (0 = none)
+legend      a label for each class</pre>
 <p>A published map cannot replace one the server already holds. It needs its own name, so old and new maps can be compared side by side.</p>
 </div>
-<div class="elem accent">
-<h4><span class="eid">Part C</span> Answer a question</h4>
+</div>
+</div>
+<div class="gr-call live">
+<div class="gr-call-head"><h4><span class="gr-letter">C</span>Answer a question</h4><span class="pill pill-resolved">Live today, with the maps the server already holds</span></div>
+<div class="gr-call-body">
+<ol class="gr-steps">
+<li><span class="gr-n">11</span><span class="gr-who">Assistant to the MCP server</span><b>Find the right pack and its inputs</b><code>start_here(question)</code></li>
+<li><span class="gr-n">12</span><span class="gr-who">Assistant to the MCP server</span><b>Gather the evidence</b><code>assemble_pack(pack="risk", place, hazard)</code></li>
+<li><span class="gr-n">13</span><span class="gr-who">Inside the MCP server</span><b>Clip the hazard map to the place and count what is in each class</b></li>
+<li><span class="gr-n">14</span><span class="gr-who">MCP server to the assistant</span><b>Return numbered evidence, and say what is missing</b><code>pack_id, evidence [1]…[n], gaps</code></li>
+<li><span class="gr-n">15</span><span class="gr-who">Assistant to the MCP server</span><b>Submit the drafted answer for checking</b><code>publish_answer(pack_id, draft, question)</code></li>
+<li><span class="gr-n">16</span><span class="gr-who">MCP server to the assistant</span><b>Issue a receipt, or the reasons it was blocked</b></li>
+</ol>
+<div class="gr-detail">
 <p>The assistant writes the words. The server supplies the evidence and checks the result, using fixed code and no language model.</p>
-<div class="contract">start_here(question)                              → which pack to use, and its inputs
-assemble_pack(pack="risk", place, hazard)         → pack_id, evidence [1]…[n], gaps
-publish_answer(pack_id, draft, question)          → receipt, or the reasons it was blocked
-
-GET /api/resolve/receipt/{id}                     → anyone can open the receipt, no sign-in</div>
+<p>Anyone can open the receipt, with no sign-in:</p>
+<pre>GET /api/resolve/receipt/{id}</pre>
 <p>Once SERVIR-GRP maps are in the catalog, these calls stay the same. Only the evidence behind them changes. That is why the models and the server can be built separately.</p>
+</div>
+</div>
 </div>
 <h4 class="minor">Which hazards can be called today</h4>
 <p>All 23 hazards have model code. To run on the platform, a hazard also needs its own command and an entry on the task card that the job layer reads. To reach the risk pack, it needs a 1 to 5 class map.</p>
-<div class="table-scroll">
-<table>
-<thead><tr><th>Readiness</th><th>Hazards</th><th>What comes next</th></tr></thead>
-<tbody>
-<tr><td><b>Command and task card</b><br/>9 hazards</td><td>River flood · tropical cyclone wind · earthquake · wildfire · drought · extreme heat · cold and frost · extreme precipitation · water stress</td><td>A first run through the job layer</td></tr>
-<tr><td><b>Command only</b><br/>2 hazards</td><td>Sea level rise · dust and sand storm</td><td>Add to the task card</td></tr>
-<tr><td><b>Model code only</b><br/>12 hazards</td><td>Pluvial and flash flood · coastal flood and storm surge · hail and severe convective storm · non-tropical windstorm · air quality and smoke · tsunami · volcano · landslide · land subsidence · glacial lake outburst flood · snow avalanche · ice storm</td><td>Add a command, then the task card</td></tr>
-</tbody>
-</table>
+<div class="gr-ready" aria-hidden="true"><div class="full"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="half"><i></i><i></i></div><div class="none"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="gr-groups">
+<div>
+<h5><span class="gr-swatch full"></span>9 hazards: command and task card</h5>
+<p>Next: a first run through the job layer.</p>
+<ul><li>River flood</li><li>Tropical cyclone wind</li><li>Earthquake</li><li>Wildfire</li><li>Drought</li><li>Extreme heat</li><li>Cold and frost</li><li>Extreme precipitation</li><li>Water stress</li></ul>
 </div>
-<p>Six hazards can already write a 1 to 5 class map: extreme heat, cold and frost, extreme precipitation, drought, water stress and dust. Wildfire and sea level rise write the classes as a table. River flood, tropical cyclone wind and earthquake write losses but no class map yet. The class breaks are provisional.</p>
+<div>
+<h5><span class="gr-swatch half"></span>2 hazards: command only</h5>
+<p>Next: add them to the task card.</p>
+<ul><li>Sea level rise</li><li>Dust and sand storm</li></ul>
+</div>
+<div>
+<h5><span class="gr-swatch none"></span>12 hazards: model code only</h5>
+<p>Next: add a command, then the task card.</p>
+<ul><li>Pluvial and flash flood</li><li>Coastal flood and storm surge</li><li>Hail and severe convective storm</li><li>Non-tropical windstorm</li><li>Air quality and smoke</li><li>Tsunami</li><li>Volcano</li><li>Landslide</li><li>Land subsidence</li><li>Glacial lake outburst flood</li><li>Snow avalanche</li><li>Ice storm</li></ul>
+</div>
+</div>
+<p style="margin-top:22px;">Six hazards can already write a 1 to 5 class map: extreme heat, cold and frost, extreme precipitation, drought, water stress and dust. Wildfire and sea level rise write the classes as a table. River flood, tropical cyclone wind and earthquake write losses but no class map yet. The class breaks are provisional.</p>
 <h4 class="minor">What has to be connected, in order</h4>
-<div class="table-scroll">
-<table>
-<thead><tr><th>Step</th><th>Missing today</th><th>Status</th></tr></thead>
-<tbody>
-<tr><td><b>1. Release the container</b></td><td>The build is automated, but no version of the SERVIR-GRP container has been released.</td><td><span class="pill pill-build">Ready to do</span></td></tr>
-<tr><td><b>2. Run a task on the job layer</b></td><td>The job layer runs jobs on a developer's machine. It has no public interface yet, and tasks cannot be given storage credentials or more than a small amount of memory.</td><td><span class="pill pill-build">Partly built</span></td></tr>
-<tr><td><b>3. Publish the first hazard map</b></td><td>The catalog needs a hazard collection and one top-level index that the MCP server can read. Its entries do not carry the layer name yet.</td><td><span class="pill pill-open">Not started</span></td></tr>
-<tr><td><b>4. Point the risk pack at the catalog</b></td><td>A setting on the live server, agreed with its maintainers first (Decision #12).</td><td><span class="pill pill-open">Not started</span></td></tr>
-<tr><td><b>5. Give loss figures a route</b></td><td>The risk pack reads class maps, not loss tables. How annual losses reach an answer is still an open question.</td><td><span class="pill pill-open">To decide</span></td></tr>
-<tr><td><b>6. Put the gateway in front</b></td><td>Until then, the MCP server checks its own sign-ins.</td><td><span class="pill pill-open">Not built</span></td></tr>
-</tbody>
-</table>
-</div>
+<ol class="gr-next">
+<li><span>1</span><div><h5>Release the container</h5><p>The build is automated, but no version of the SERVIR-GRP container has been released.</p></div><span class="pill pill-build">Ready to do</span></li>
+<li><span>2</span><div><h5>Run a task on the job layer</h5><p>The job layer runs jobs on a developer's machine. It has no public interface yet, and tasks cannot be given storage credentials or more than a small amount of memory.</p></div><span class="pill pill-build">Partly built</span></li>
+<li><span>3</span><div><h5>Publish the first hazard map</h5><p>The catalog needs a hazard collection and one top-level index that the MCP server can read. Its entries do not carry the layer name yet.</p></div><span class="pill pill-open">Not started</span></li>
+<li><span>4</span><div><h5>Point the risk pack at the catalog</h5><p>This is a setting on the live server, to be agreed with its maintainers first (Decision #12).</p></div><span class="pill pill-open">Not started</span></li>
+<li><span>5</span><div><h5>Give loss figures a route</h5><p>The risk pack reads class maps, not loss tables. How annual losses reach an answer is still an open question.</p></div><span class="pill pill-open">To decide</span></li>
+<li><span>6</span><div><h5>Put the gateway in front</h5><p>Until then, the MCP server checks its own sign-ins.</p></div><span class="pill pill-open">Not built</span></li>
+</ol>
 <h4 class="minor">How the three clocks use the same route</h4>
-<div class="table-scroll">
-<table>
-<thead><tr><th>Clock</th><th>How it would run</th></tr></thead>
-<tbody>
-<tr><td><b>1 · Near-real-time</b></td><td>Someone is waiting for the answer, so this becomes an always-on service or a short task started by an event. Not designed in detail yet.</td></tr>
-<tr><td><b>2 · Annualized</b></td><td>The tasks above, run by country or map tile and then combined.</td></tr>
-<tr><td><b>3 · Climate-adjusted</b></td><td>The same tasks with future climate inputs and a scenario label. The combined product can already compare a future scenario with today.</td></tr>
-</tbody>
-</table>
+<div class="gr-clocks">
+<div><h5>1. Near-real-time</h5><p>Someone is waiting for the answer, so this becomes an always-on service or a short task started by an event. Not designed in detail yet.</p></div>
+<div><h5>2. Annualized</h5><p>The tasks above, run by country or map tile and then combined.</p></div>
+<div><h5>3. Climate-adjusted</h5><p>The same tasks with future climate inputs and a scenario label. The combined product can already compare a future scenario with today.</p></div>
 </div>
 <p>The six seams below still hold. E1 becomes the class map and its catalog entry. E3 is the counting step inside <code>assemble_pack</code>. E5 is the provenance record on each run and the receipt on each answer. The agents in E4 would call these same tools.</p>
 <h3 class="subhead">The companion exposure layer</h3>
