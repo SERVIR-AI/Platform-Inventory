@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>04 Global Risk: engineering detail — SERVIR Platform Inventory</title>
+<meta name="description" content="SERVIR Platform Ecosystem — engineering plan, hub service inventory and capability register.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+</head>
+<body>
+<header class="servir-header">
+  <img class="servir-header__logo" src="assets/servir-logo.png" alt="SERVIR — Global Collaborative">
+  <div class="servir-header__rule" aria-hidden="true"></div>
+  <div>
+    <div class="servir-header__domain">Platform Ecosystem &mdash; Engineering Plan</div>
+    <div class="servir-header__scope">Global Risk &middot; Food Security &middot; Natural Resource Management</div>
+  </div>
+</header>
+<nav class="topnav"><div class="topnav-inner">
+<span class="topnav-brand">Platform Inventory</span>
+<a href="index.html">Overview</a>
+<a href="01-architecture.html">Build</a>
+<a href="02-gateway.html">Gateway</a>
+<a href="03-geoai.html">GeoAI</a>
+<a href="04-global-risk.html" class="active">Global Risk</a>
+<a href="05-food-security.html">Food Security</a>
+<a href="06-nrm.html">NRM</a>
+<a href="07-shared-infra.html">Shared</a>
+<a href="08-decisions.html">Decisions</a>
+<a href="09-services.html">Services</a>
+<a href="10-nasa.html">NASA</a>
+<a href="11-appendix.html">Sources</a>
+<a href="full-plan.html">One page</a>
+</div></nav>
+<main><section class="plan-section" id="global-risk-engineering">
+<div class="wrap">
+<div class="section-head"><span class="section-num">04</span><h2>Global Risk: use cases and engineering detail</h2></div>
+<p class="section-dek">The background to the <a href="04-global-risk.html">Global Risk page</a>: the twelve use cases in full, and how the models run, connect and share data.</p>
+<h3 class="gx-part" id="gr-cases">Use cases from the SERVIR archive, in full</h3>
+<p>These are documented services with a named institution and a named decision — the demand evidence this platform is being built against. They are also the acceptance tests: if the hazard table on the Global Risk page is built correctly, every one of these becomes a query the orchestrator can answer rather than a bespoke tool someone has to maintain.</p>
+<div class="uc-grid">
+<div class="uc">
+<span class="uc-hub">Mekong / Southeast Asia</span>
+<h4>Flood emergency preparedness — Myanmar</h4>
+<dl>
+<dt>User</dt><dd><b>Department of Disaster Management (DDM)</b>, Ministry of Social Welfare, Relief &amp; Resettlement</dd>
+<dt>Tool</dt><dd>Historical Flood Analysis Tool — Landsat 5/7/8 + JRC flood frequency + population</dd>
+<dt>Decision</dt><dd>Where to pre-position emergency supplies, shelters and personnel, by ranking flood-prone areas instead of relying on manually collected local knowledge</dd>
+<dt>Matrix</dt><dd>River flood × Clock 2 · People + Assets</dd>
+<dt>Models</dt><dd>No Myanmar run yet. The river flood maps can be made for any country, but losses there are untested.</dd>
+</dl>
+<span class="src"><a href="https://servirglobal.net/services/supporting-flood-emergency-preparedness-myanmar">servirglobal.net/services/supporting-flood-emergency-preparedness-myanmar</a></span>
+</div>
+<div class="uc">
+<span class="uc-hub">Hindu Kush Himalaya · ICIMOD</span>
+<h4>HIWAT severe-weather forecasting — Bangladesh</h4>
+<dl>
+<dt>User</dt><dd><b>Bangladesh Meteorological Department (BMD)</b> — "has adopted the toolkit to enhance its operational forecasting"</dd>
+<dt>Tool</dt><dd>HIWAT — 54-hour probabilistic rainfall, lightning, hail and supercell forecast</dd>
+<dt>Decision</dt><dd>Whether and when BMD issues severe-weather warnings during the pre-monsoon and monsoon season</dd>
+<dt>Matrix</dt><dd>Severe convective storm × Clock 1 · People</dd>
+<dt>Models</dt><dd>Hail, wind and tornado maps, tested in Texas only. No Bangladesh run yet.</dd>
+</dl>
+<span class="src"><a href="https://servir.icimod.org/science-applications/high-impact-weather-assessment-toolkit-hiwat-bangladesh/">servir.icimod.org/science-applications/high-impact-weather-assessment-toolkit-hiwat-bangladesh</a></span>
+</div>
+<div class="uc">
+<span class="uc-hub">Hindu Kush Himalaya · ICIMOD</span>
+<h4>Streamflow + Flash Flood Prediction — Nepal</h4>
+<dl>
+<dt>User</dt><dd><b>Department of Hydrology and Meteorology (DHM)</b>, Ministry of Energy, Water Resources and Irrigation</dd>
+<dt>Tool</dt><dd>Streamflow Prediction Tool (10-day, 519 reaches) + HIWAT-driven Flash Flood Tool (48-hour, 12,428 reaches)</dd>
+<dt>Decision</dt><dd>What goes into DHM's daily monsoon flood bulletin, and the forecast-based-financing actions triggered off it</dd>
+<dt>Matrix</dt><dd>River flood × Clock 1 · People</dd>
+<dt>Models</dt><dd>Flash flood sizes tested on 1,033 gauges, only 14 of them in Asia, where the results are weak. River maps miss the small rivers.</dd>
+</dl>
+<span class="src"><a href="https://servir.icimod.org/science-applications/streamflow-prediction-tool-nepal/">servir.icimod.org/science-applications/streamflow-prediction-tool-nepal</a></span>
+</div>
+<div class="uc">
+<span class="uc-hub">South Asia</span>
+<h4>Satellite flood forecasting — Bangladesh</h4>
+<dl>
+<dt>User</dt><dd><b>Bangladesh Water Development Board</b> — Flood Forecasting and Warning Centre (FFWC)</dd>
+<dt>Tool</dt><dd>Jason-2 altimetry over the Ganges and Brahmaputra basins</dd>
+<dt>Decision</dt><dd>How far ahead FFWC issues warnings — lead time extended from 3–5 days to 8 days, for an audience of ~80 million people</dd>
+<dt>Matrix</dt><dd>River flood × Clock 1 · People</dd>
+<dt>Models</dt><dd>River flood maps checked against satellites in Bangladesh. No forecast link yet.</dd>
+</dl>
+<span class="src"><a href="https://science.nasa.gov/earth/water-on-earth/bangladesh-to-use-servir-satellite-based-flood-forecasting-warning-system/">science.nasa.gov — Bangladesh flood forecasting</a></span>
+</div>
+<div class="uc">
+<span class="uc-hub">Eastern &amp; Southern Africa · RCMRD</span>
+<h4>Community flood early warning — Malawi</h4>
+<dl>
+<dt>Users</dt><dd><b>DoDMA</b>, <b>Department of Water Resources</b>, <b>DCCMS</b>, <b>Malawi Red Cross Society</b></dd>
+<dt>Tool</dt><dd>GEOGloWS–ECMWF streamflow + telemetric water-level sensors, 21 rivers across 8 districts</dd>
+<dt>Decision</dt><dd>When to activate community warnings and evacuation — during Cyclone Ana (Jan 2022) lead time went "from hours to days"</dd>
+<dt>Matrix</dt><dd>River flood × Clock 1 · People</dd>
+<dt>Status</dt><dd><span class="pill pill-resolved">Listed active</span> — App Center entry <code>/detail/57</code>, read directly from the live page 9 Sep 2026: one of 79 services, and not among the 5 marked inactive. Corroborated independently by WMO (Apr 2026) for the <i>national</i> EWS and the same institutions — DCCMS, DoDMA, Malawi Red Cross — though that source does not name the GEOGloWS/21-river component. The RCMRD confirmation is still worth having; it is no longer blocking.</dd>
+<dt>Models</dt><dd>River flood losses run for Malawi: crop loss close to a published figure, people affected about a third of it.</dd>
+</dl>
+<span class="src"><a href="https://old.earthobservations.org/uploads/gwp/31709/malawi_cbfews_geoglows_ecmwf_integration.pdf">earthobservations.org — Malawi CBFEWS/GEOGloWS integration</a></span>
+</div>
+<div class="uc">
+<span class="uc-hub">Southeast Asia · ADPC</span>
+<h4>Air Quality Explorer — Thailand, Laos, regional</h4>
+<dl>
+<dt>Users</dt><dd><b>Thai Pollution Control Department</b>, <b>GISTDA</b>, <b>Laos MONRE</b>, <b>UN ESCAP</b></dd>
+<dt>Tool</dt><dd>SE Asia AQ Explorer / AQ Tracker — fire hotspots plus PM2.5, CO, CO₂, methane</dd>
+<dt>Decision</dt><dd>How authorities regulate and time agricultural burning, and what advisories they issue during haze episodes</dd>
+<dt>Matrix</dt><dd>Air quality × Clock 1 · People</dd>
+<dt>Models</dt><dd>Smoke passes in seven of nine test regions. Full PM2.5 runs wait for data.</dd>
+</dl>
+<span class="src"><a href="https://servir.adpc.net/tools/aq_detail.html">servir.adpc.net/tools/aq_detail.html</a></span>
+</div>
+<div class="uc">
+<span class="uc-hub">Mesoamerica</span>
+<h4>Air quality forecasting — El Salvador, Costa Rica</h4>
+<dl>
+<dt>Users</dt><dd><b>MARN</b> (El Salvador); <b>IMN</b> (Costa Rica)</dd>
+<dt>Tool</dt><dd>MODIS aerosol optical depth visualisation plus a nationally customised CMAQ forecast system</dd>
+<dt>Decision</dt><dd>When MARN issues public air-quality alerts and which emissions-control and public-health measures to trigger</dd>
+<dt>Matrix</dt><dd>Air quality × Clocks 1–2 · People</dd>
+<dt>Models</dt><dd>Built, but no Central American run yet. Full PM2.5 runs wait for data.</dd>
+</dl>
+<span class="src"><a href="https://servirglobal.net/news/nasa-data-helps-mesoamerican-officials-address-air-quality">servirglobal.net/news — Mesoamerica air quality</a></span>
+</div>
+<div class="uc">
+<span class="uc-hub">Hindu Kush Himalaya · ICIMOD</span>
+<h4>Forest Fire Detection and Monitoring — Nepal</h4>
+<dl>
+<dt>User</dt><dd><b>Department of Forests and Soil Conservation (DoFSC)</b>, Ministry of Forests and Environment</dd>
+<dt>Tool</dt><dd>Forest Fire Detection and Monitoring System, including a fire-danger outlook module</dd>
+<dt>Decision</dt><dd>Where forest managers allocate suppression resources and when to schedule controlled burns</dd>
+<dt>Matrix</dt><dd>Wildfire × Clocks 1–2 · Nature + People</dd>
+<dt>Models</dt><dd>Burn probability run in 14 regions, in review. Nepal is not one of them yet.</dd>
+</dl>
+<span class="src"><a href="https://servir.icimod.org/science-applications/forest-fire-detection-and-monitoring-in-nepal/">servir.icimod.org — Nepal forest fire monitoring</a></span>
+</div>
+<div class="uc">
+<span class="uc-hub">Southeast Asia</span>
+<h4>Anticipatory action for disaster and climate resilience</h4>
+<dl>
+<dt>Users</dt><dd><b>Mekong River Commission</b>; <b>ASEAN AHA Centre</b></dd>
+<dt>Tool</dt><dd>Satellite and geospatial early-warning products feeding impact-oriented warnings</dd>
+<dt>Decision</dt><dd>What anticipatory, pre-impact actions member countries take ahead of floods and droughts</dd>
+<dt>Matrix</dt><dd>River flood + Drought × Clock 1 · all three exposure stacks</dd>
+<dt>Models</dt><dd>River flood maps checked against satellites on the Cambodian Mekong. No Mekong drought test yet.</dd>
+</dl>
+<span class="src"><a href="https://servirglobal.net/services/enhancing-anticipatory-actions-disaster-and-climate-resilience">servirglobal.net/services/enhancing-anticipatory-actions-disaster-and-climate-resilience</a></span>
+</div>
+<div class="uc">
+<span class="uc-hub">Southeast Asia</span>
+<h4>Reservoir Assessment Tool — Lower Mekong</h4>
+<dl>
+<dt>User</dt><dd><b>Mekong River Commission</b> and its member countries</dd>
+<dt>Tool</dt><dd>RAT-Mekong — reservoir storage and outflow assessment and forecasting</dd>
+<dt>Decision</dt><dd>Reservoir operation and basin planning for flood and drought management</dd>
+<dt>Matrix</dt><dd>River flood + Drought × Clocks 1–2 · Assets</dd>
+<dt>Models</dt><dd>Flood maps leave out how reservoirs are operated. Water stress has no Mekong test yet.</dd>
+</dl>
+<span class="src"><a href="https://servir.adpc.net/tools/rat_detail.html">servir.adpc.net/tools/rat_detail.html</a></span>
+</div>
+<div class="uc">
+<span class="uc-hub">Amazonia</span>
+<h4>Hydrometeorological monitoring — Colombia</h4>
+<dl>
+<dt>Users</dt><dd><b>IDEAM</b>; <b>UNGRD</b> (National Disaster Risk Management Unit) as designated end-user</dd>
+<dt>Tool</dt><dd>IDEAM GEOGloWS portal, under the IDEAM–CIAT agreement for SERVIR Amazonia</dd>
+<dt>Decision</dt><dd>National hydrological forecasting and disaster-risk-management action by UNGRD</dd>
+<dt>Matrix</dt><dd>River flood × Clock 1 · People</dd>
+<dt>Models</dt><dd>River flood maps checked against satellites on the Magdalena. No forecast link yet.</dd>
+</dl>
+<span class="src"><a href="https://appcenter.servirglobal.net/detail/59">appcenter.servirglobal.net/detail/59</a></span>
+</div>
+<div class="uc">
+<span class="uc-hub">Amazonia</span>
+<h4>National hydromet portals — Peru, Ecuador, Brazil</h4>
+<dl>
+<dt>Users</dt><dd><b>SENAMHI</b> (Peru); <b>INAMHI</b> (Ecuador); <b>CEMADEN</b> (Brazil)</dd>
+<dt>Tool</dt><dd>GEOGloWS ECMWF Streamflow Service delivered through national Tethys portals</dd>
+<dt>Decision</dt><dd>Water-resource management and flood forecasting by the national hydromet agencies themselves — explicitly built so they operate and maintain the tools independently</dd>
+<dt>Matrix</dt><dd>River flood × Clock 1 · People + Assets</dd>
+<dt>Models</dt><dd>River flood maps checked against satellites in Ecuador's Guayas basin. No forecast link yet.</dd>
+</dl>
+<span class="src"><a href="https://appliedsciences.nasa.gov/our-impact/story/servir-boosts-forecasting-power-south-america">appliedsciences.nasa.gov — SERVIR boosts forecasting power in South America</a></span>
+</div>
+</div>
+<p style="font-size:0.9rem;color:var(--ink-soft);">Four further Global Risk services are documented as tools without a named downstream government user on their public pages, and are carried here as capability evidence rather than demand evidence: <b>HYDRAFloods</b> (Lower Mekong flood mapping), <b>LHASA-Mekong</b> (landslide situational awareness), <b>Mekong X-Ray</b> (multidimensional flood vulnerability) and <b>West Africa Flash Flood Vulnerability Mapping</b> (ICRISAT-led consortium).</p>
+<div class="note open">
+<strong>Governance question (Decision #18).</strong> Regional hubs should be co-producers: a hub's locally-calibrated hazard model plugs into the matrix as a first-class override of the global default for its own region — which the E1 contract makes technically trivial. Who is accountable for an override, and how quality disputes are handled, is unresolved.
+    </div>
+<h3 class="gx-part" id="gr-engineering">Engineering detail</h3>
+<h3 class="subhead">How the annual models work</h3>
+<p>Every SERVIR-GRP model follows the same chain. A hazard meets the shared exposure layer through a damage curve, and the result is a loss. Methods come from peer-reviewed papers and data are open wherever possible. Some inputs are free for non-commercial use only, so each output carries the strictest licence among its inputs.</p>
+<div class="card-grid">
+<div class="card"><span class="tag">Shared table</span><h4>One year loss table</h4><p>Every hazard writes its losses into the same simulated timeline, 10,000 years by default. Each row is one event in one year. Expected annual loss and 1-in-100-year losses are both read from it.</p></div>
+<div class="card"><span class="tag">Linked hazards</span><h4>Events counted once</h4><p>Cyclone wind and surge share one set of storms. Earthquake shaking, tsunami and triggered landslides share one set of earthquakes. Their losses fall in the same year, as they would in reality.</p></div>
+<div class="card"><span class="tag">Combined product</span><h4>All hazards together</h4><p>The tables stack into one annual product: losses by country, admin unit and grid cell (about 1 km by default), in total and by hazard. A present-day and a future scenario can be compared.</p></div>
+<div class="card"><span class="tag">Finest data wins</span><h4>Global floor, regional detail</h4><p>Every model runs anywhere on global data. Where a region, country or city has something better, the model can use it for those cells and record which source it used.</p></div>
+</div>
+<h4 class="minor">Rules that prevent double counting</h4>
+<div class="table-scroll">
+<table>
+<thead><tr><th>Overlap</th><th>Rule</th></tr></thead>
+<tbody>
+<tr><td>Coastal flood and cyclone surge</td><td>Global coastal water levels already include cyclone surge. Where the surge model runs, coastal flood uses only the non-cyclone part.</td></tr>
+<tr><td>River, flash and pluvial flood</td><td>Every map cell belongs to one flood type only.</td></tr>
+<tr><td>Sea level rise and coastal flood</td><td>Extra storm flooding from higher seas counts as coastal flood. Sea level rise counts only tidal flooding and permanent loss of land.</td></tr>
+<tr><td>Windstorm, cyclone and thunderstorm</td><td>Each gust is assigned to one hazard, by distance to a cyclone and by season.</td></tr>
+<tr><td>Cyclone wind and surge; earthquake and tsunami</td><td>The loss records behind the damage rates partly mix the two, so the combined figure is an upper estimate until recalibrated.</td></tr>
+</tbody>
+</table>
+</div>
+<h4 class="minor">Better sources by region</h4>
+<p>For each hazard, SERVIR-GRP has picked one global method and the regional source that should replace it where one exists. North America and Europe have better sources for almost every hazard. Africa and the Middle East mostly rely on the global methods, which is where open global models matter most. Examples for SERVIR regions, not all of them connected yet:</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th>Region</th><th>Regional sources chosen</th></tr></thead>
+<tbody>
+<tr><td><b>Africa</b></td><td>Africa RiskView crop water balance (drought) · GEM Sub-Saharan and North Africa models (earthquake) · Southern Africa flash flood guidance · ENACTS climate grids (heat, cold)</td></tr>
+<tr><td><b>Asia</b></td><td>LHASA High Mountain Asia variant (landslide) · Hi-MAG and ICIMOD lake inventories (glacial lake floods) · Mekong and South Asia flash flood guidance · measured delta subsidence in the Mekong and Bengal (sea level rise)</td></tr>
+<tr><td><b>South and Central America</b></td><td>Central America flash flood guidance · IH Cantabria regional surge hindcast (coastal flood) · GEM South America and Caribbean–Central America models (earthquake) · national hazard maps in Chile, Colombia, Ecuador and Guatemala (volcano)</td></tr>
+</tbody>
+</table>
+</div>
+<h3 class="subhead">Fig. 3a: How the elements interact</h3>
+<div class="diagram-wrap">
+<svg aria-label="Interaction diagram: sources feed ingestion and a STAC catalog, 23 hazard modules emit one hazard footprint schema, a shared exposure join adds people, nature and assets, two risk clocks compute from the same data model, peril agents register with Agent2Agent, and an orchestrator routes everything through a human approval checkpoint to the access layer." height="auto" role="img" viewbox="0 0 1060 730" width="100%">
+<defs>
+<marker id="ar" markerheight="9" markerwidth="9" orient="auto" refx="7" refy="4.5">
+<path class="dg-arrow" d="M0,1 L7,4.5 L0,8 Z" fill="currentColor"></path>
+</marker>
+</defs>
+<style>.dg-arrow{fill:var(--ink-faint);}</style>
+<!-- sources -->
+<g>
+<rect class="dg-chip" height="32" rx="6" width="160" x="20" y="14"></rect>
+<text class="dg-chip-text" text-anchor="middle" x="100" y="34">Copernicus CDS / GloFAS</text>
+<rect class="dg-chip" height="32" rx="6" width="160" x="192" y="14"></rect>
+<text class="dg-chip-text" text-anchor="middle" x="272" y="34">NASA FIRMS</text>
+<rect class="dg-chip" height="32" rx="6" width="160" x="364" y="14"></rect>
+<text class="dg-chip-text" text-anchor="middle" x="444" y="34">NOAA NHC / SPC / STOFS</text>
+<rect class="dg-chip" height="32" rx="6" width="160" x="536" y="14"></rect>
+<text class="dg-chip-text" text-anchor="middle" x="616" y="34">ECMWF / GFS</text>
+<rect class="dg-chip" height="32" rx="6" width="160" x="708" y="14"></rect>
+<text class="dg-chip-text" text-anchor="middle" x="788" y="34">USGS ShakeMap</text>
+<rect class="dg-chip" height="32" rx="6" width="160" x="880" y="14"></rect>
+<text class="dg-chip-text" text-anchor="middle" x="960" y="34">IBTrACS / ERA5</text>
+</g>
+<line class="dg-line" marker-end="url(#ar)" x1="530" x2="530" y1="46" y2="74"></line>
+<!-- ingestion -->
+<rect class="dg-box-space" height="42" rx="8" width="1020" x="20" y="76"></rect>
+<text class="dg-title" x="40" y="102">Ingestion → common staging, every product cataloged as a STAC item</text>
+<text class="dg-label" text-anchor="end" x="1020" y="102">§07 SHARED LAYER</text>
+<line class="dg-line" marker-end="url(#ar)" x1="530" x2="530" y1="118" y2="140"></line>
+<!-- hazard modules -->
+<rect class="dg-box-accent" height="108" rx="8" width="1020" x="20" y="142"></rect>
+<text class="dg-title" x="40" y="166">Hazard modeling — SERVIR-GRP, 23 hazard modules, three clocks each</text>
+<g>
+<rect class="dg-chip" height="24" rx="5" width="74" x="40" y="180"></rect><text class="dg-chip-text" text-anchor="middle" x="77" y="196">RIVER</text>
+<rect class="dg-chip" height="24" rx="5" width="74" x="122" y="180"></rect><text class="dg-chip-text" text-anchor="middle" x="159" y="196">FLASH</text>
+<rect class="dg-chip" height="24" rx="5" width="74" x="204" y="180"></rect><text class="dg-chip-text" text-anchor="middle" x="241" y="196">COAST</text>
+<rect class="dg-chip" height="24" rx="5" width="74" x="286" y="180"></rect><text class="dg-chip-text" text-anchor="middle" x="323" y="196">RAIN</text>
+<rect class="dg-chip" height="24" rx="5" width="74" x="368" y="180"></rect><text class="dg-chip-text" text-anchor="middle" x="405" y="196">SEA LEVEL</text>
+<rect class="dg-chip" height="24" rx="5" width="74" x="450" y="180"></rect><text class="dg-chip-text" text-anchor="middle" x="487" y="196">WATER</text>
+<rect class="dg-chip" height="24" rx="5" width="74" x="532" y="180"></rect><text class="dg-chip-text" text-anchor="middle" x="569" y="196">CYCLONE</text>
+<rect class="dg-chip" height="24" rx="5" width="74" x="614" y="180"></rect><text class="dg-chip-text" text-anchor="middle" x="651" y="196">HAIL</text>
+<rect class="dg-chip" height="24" rx="5" width="74" x="696" y="180"></rect><text class="dg-chip-text" text-anchor="middle" x="733" y="196">WIND</text>
+<rect class="dg-chip" height="24" rx="5" width="74" x="778" y="180"></rect><text class="dg-chip-text" text-anchor="middle" x="815" y="196">HEAT</text>
+<rect class="dg-chip" height="24" rx="5" width="74" x="860" y="180"></rect><text class="dg-chip-text" text-anchor="middle" x="897" y="196">COLD</text>
+<rect class="dg-chip" height="24" rx="5" width="74" x="942" y="180"></rect><text class="dg-chip-text" text-anchor="middle" x="979" y="196">DROUGHT</text>
+<rect class="dg-chip" height="24" rx="5" width="74" x="40" y="210"></rect><text class="dg-chip-text" text-anchor="middle" x="77" y="226">FIRE</text>
+<rect class="dg-chip" height="24" rx="5" width="74" x="122" y="210"></rect><text class="dg-chip-text" text-anchor="middle" x="159" y="226">AIR</text>
+<rect class="dg-chip" height="24" rx="5" width="74" x="204" y="210"></rect><text class="dg-chip-text" text-anchor="middle" x="241" y="226">DUST</text>
+<rect class="dg-chip" height="24" rx="5" width="74" x="286" y="210"></rect><text class="dg-chip-text" text-anchor="middle" x="323" y="226">QUAKE</text>
+<rect class="dg-chip" height="24" rx="5" width="74" x="368" y="210"></rect><text class="dg-chip-text" text-anchor="middle" x="405" y="226">TSUNAMI</text>
+<rect class="dg-chip" height="24" rx="5" width="74" x="450" y="210"></rect><text class="dg-chip-text" text-anchor="middle" x="487" y="226">VOLCANO</text>
+<rect class="dg-chip" height="24" rx="5" width="74" x="532" y="210"></rect><text class="dg-chip-text" text-anchor="middle" x="569" y="226">SLIDE</text>
+<rect class="dg-chip" height="24" rx="5" width="74" x="614" y="210"></rect><text class="dg-chip-text" text-anchor="middle" x="651" y="226">SUBSIDE</text>
+<rect class="dg-chip" height="24" rx="5" width="74" x="696" y="210"></rect><text class="dg-chip-text" text-anchor="middle" x="733" y="226">GLOF</text>
+<rect class="dg-chip" height="24" rx="5" width="74" x="778" y="210"></rect><text class="dg-chip-text" text-anchor="middle" x="815" y="226">SNOW</text>
+<rect class="dg-chip" height="24" rx="5" width="74" x="860" y="210"></rect><text class="dg-chip-text" text-anchor="middle" x="897" y="226">ICE</text>
+</g>
+<g transform="translate(0,30)">
+<text class="dg-label-accent" text-anchor="middle" x="530" y="240">target: every module emits the same object — HazardFootprint (E1)</text>
+<line class="dg-line" marker-end="url(#ar)" x1="530" x2="530" y1="246" y2="268"></line>
+<!-- exposure -->
+<rect class="dg-box" height="76" rx="8" width="1020" x="20" y="270"></rect>
+<text class="dg-title" x="40" y="294">Shared exposure join (E3) — resolved once, consumed by every peril and every clock</text>
+<g>
+<rect class="dg-chip" height="26" rx="5" width="318" x="40" y="306"></rect><text class="dg-chip-text" text-anchor="middle" x="199" y="323">PEOPLE — WorldPop · age/sex · Relative Wealth Index</text>
+<rect class="dg-chip" height="26" rx="5" width="318" x="371" y="306"></rect><text class="dg-chip-text" text-anchor="middle" x="530" y="323">NATURE — WDPA/IBAT · RLCMS land cover (§06)</text>
+<rect class="dg-chip" height="26" rx="5" width="318" x="702" y="306"></rect><text class="dg-chip-text" text-anchor="middle" x="861" y="323">ASSETS — Open Buildings · LitPop · OSM lifelines</text>
+</g>
+<line class="dg-line" marker-end="url(#ar)" x1="280" x2="280" y1="346" y2="376"></line>
+<line class="dg-line" marker-end="url(#ar)" x1="780" x2="780" y1="346" y2="376"></line>
+<!-- two clocks -->
+<rect class="dg-box-gold" height="74" rx="8" width="500" x="20" y="378"></rect>
+<text class="dg-title" x="40" y="402">Clock 1 — near-real-time engine</text>
+<text class="dg-sub" x="40" y="422">Event-triggered. CLIMADA <tspan font-family="var(--font-mono)">Forecast</tspan> pattern.</text>
+<text class="dg-sub" x="40" y="440">Answers: who is affected, right now.</text>
+<rect class="dg-box-gold" height="74" rx="8" width="500" x="540" y="378"></rect>
+<text class="dg-title" x="560" y="402">Clocks 2 &amp; 3 — annualized + climate-adjusted engine</text>
+<text class="dg-sub" x="560" y="422">SERVIR-GRP year loss table → annual loss, exceedance curves.</text>
+<text class="dg-sub" x="560" y="440">Answers: what to plan and finance against.</text>
+<text class="dg-label-accent" text-anchor="middle" x="530" y="470">one H-E-V data model, two computations — never two data models (E2)</text>
+<line class="dg-line" marker-end="url(#ar)" x1="530" x2="530" y1="476" y2="498"></line>
+<!-- agents -->
+<rect class="dg-box-accent" height="76" rx="8" width="1020" x="20" y="500"></rect>
+<text class="dg-title" x="40" y="524">Peril agents, MCP-wrapped (E4) — registered in the Agent2Agent registry (§02)</text>
+<g>
+<rect class="dg-chip" height="26" rx="5" width="238" x="40" y="536"></rect><text class="dg-chip-text" text-anchor="middle" x="159" y="553">Flood Risk Agent</text>
+<rect class="dg-chip" height="26" rx="5" width="238" x="291" y="536"></rect><text class="dg-chip-text" text-anchor="middle" x="410" y="553">Wildfire Risk Agent</text>
+<rect class="dg-chip" height="26" rx="5" width="238" x="542" y="536"></rect><text class="dg-chip-text" text-anchor="middle" x="661" y="553">Probabilistic Loss Agent</text>
+<rect class="dg-chip" height="26" rx="5" width="227" x="793" y="536"></rect><text class="dg-chip-text" text-anchor="middle" x="906" y="553">Global Alert Watch Agent</text>
+</g>
+<line class="dg-line" marker-end="url(#ar)" x1="530" x2="530" y1="576" y2="598"></line>
+<!-- orchestrator -->
+<rect class="dg-box-space" height="52" rx="8" width="600" x="230" y="600"></rect>
+<text class="dg-title" text-anchor="middle" x="530" y="622">Global Risk Orchestrator Agent — RiskMap's NL interface</text>
+<text class="dg-label" text-anchor="middle" x="530" y="641">HUMAN-APPROVAL CHECKPOINT · NEVER AUTONOMOUS PUBLICATION</text>
+<line class="dg-line" marker-end="url(#ar)" x1="530" x2="530" y1="652" y2="670"></line>
+<!-- access -->
+<rect class="dg-box" height="26" rx="6" width="1020" x="20" y="672"></rect>
+<text class="dg-label-accent" text-anchor="middle" x="530" y="689">ACCESS — OGC API · STAC catalog · CAP alert feeds · HXL/HDX humanitarian exports (E6)</text>
+</g>
+</svg>
+<p class="diagram-caption">Fig. 3a: The interaction contract. Elements E1–E6 are specified below; every peril module plugs into the same three seams.</p>
+</div>
+<h3 class="subhead">Fig. 3b: The calls, end to end</h3>
+<p>One example runs through all three parts: river flood in one country, from starting the model to a cited answer. It shows the route, not a finished result. The river flood model has been checked on real data, but no run has gone through the job layer yet.</p>
+<div class="gr-call">
+<div class="gr-call-head"><h4><span class="gr-letter">A</span>Run a model</h4><span class="pill pill-build">Designed: each side is written, not yet run together</span></div>
+<div class="gr-call-body">
+<ol class="gr-steps">
+<li><span class="gr-n">1</span><span class="gr-who">You to the job layer</span><b>Ask for a river flood run</b><code>POST /processes/servir-grp.river_flood_annual/execution</code></li>
+<li><span class="gr-n">2</span><span class="gr-who">Job layer to you</span><b>Get the job's address back</b><code>201 Created</code></li>
+<li><span class="gr-n">3</span><span class="gr-who">Job layer to SERVIR-GRP</span><b>Start the task in its container</b><code>servir-grp run river-flood …</code></li>
+<li><span class="gr-n">4</span><span class="gr-who">SERVIR-GRP to the data stores</span><b>Read the open data</b></li>
+<li><span class="gr-n">5</span><span class="gr-who">SERVIR-GRP to the job layer</span><b>Return a list of outputs and a provenance record</b><code>manifest.json</code></li>
+<li><span class="gr-n">6</span><span class="gr-who">Job layer to the data stores</span><b>Copy the outputs and save the record</b><code>provenance.json</code></li>
+<li><span class="gr-n">7</span><span class="gr-who">You to the job layer</span><b>Check progress, then collect the results</b><code>GET /jobs/{id}</code><code>GET /jobs/{id}/results</code></li>
+</ol>
+<div class="gr-detail">
+<p>Each hazard is a <b>task</b>: a program that starts, writes its results and stops. The caller names the task and its inputs. The job layer runs it inside the SERVIR-GRP container, so the same task works on a laptop, a cluster or the cloud.</p>
+<pre>{"inputs": {
+  "exposure": "gs://BUCKET/exposure/COUNTRY.parquet",
+  "exposure_licence": "LICENCE OF THE EXPOSURE DATA",
+  "hazard_dir": "gs://BUCKET/jrc-flood-maps/",
+  "n_years": 10000,
+  "seed": 0,
+  "dest": "gs://BUCKET/runs/RUN/"
+}}</pre>
+<p>Every run leaves the same things behind: small results, a manifest that lists each output with its size, checksum and address, and one provenance record. The record names the code version, each input with its licence, the settings and the random seed.</p>
+<p>The output takes the strictest licence among its inputs, or is marked unknown if any licence is missing.</p>
+<p>When the hazards are done, <code>servir-grp.combine_annual</code> takes their year loss tables and builds the combined annual product.</p>
+</div>
+</div>
+</div>
+<div class="gr-call">
+<div class="gr-call-head"><h4><span class="gr-letter">B</span>Publish a public map</h4><span class="pill pill-build">Designed: the catalog works for other data, no hazard map yet</span></div>
+<div class="gr-call-body">
+<ol class="gr-steps">
+<li><span class="gr-n">8</span><span class="gr-who">Reviewer</span><b>Check the result, its licence and the owner's consent</b></li>
+<li><span class="gr-n">9</span><span class="gr-who">Data stores to the catalog</span><b>Convert, check and publish the map</b><code>servir-catalog ingest</code><code>servir-catalog build</code><code>servir-catalog publish</code></li>
+<li><span class="gr-n">10</span><span class="gr-who">MCP server to the catalog</span><b>Read the published map as evidence</b></li>
+</ol>
+<div class="gr-detail">
+<p>The MCP server already has the code to read a published catalog. For the risk pack to use a map, its catalog entry must carry three things:</p>
+<pre>layer name  starts with hazard_
+values      classes 1 to 5 (0 = none)
+legend      a label for each class</pre>
+<p>A published map cannot replace one the server already holds. It needs its own name, so old and new maps can be compared side by side.</p>
+</div>
+</div>
+</div>
+<div class="gr-call live">
+<div class="gr-call-head"><h4><span class="gr-letter">C</span>Answer a question</h4><span class="pill pill-resolved">Live today, with the maps the server already holds</span></div>
+<div class="gr-call-body">
+<ol class="gr-steps">
+<li><span class="gr-n">11</span><span class="gr-who">Assistant to the MCP server</span><b>Find the right pack and its inputs</b><code>start_here(question)</code></li>
+<li><span class="gr-n">12</span><span class="gr-who">Assistant to the MCP server</span><b>Gather the evidence</b><code>assemble_pack(pack="risk", place, hazard)</code></li>
+<li><span class="gr-n">13</span><span class="gr-who">Inside the MCP server</span><b>Clip the hazard map to the place and count what is in each class</b></li>
+<li><span class="gr-n">14</span><span class="gr-who">MCP server to the assistant</span><b>Return numbered evidence, and say what is missing</b><code>pack_id, evidence [1]…[n], gaps</code></li>
+<li><span class="gr-n">15</span><span class="gr-who">Assistant to the MCP server</span><b>Submit the drafted answer for checking</b><code>publish_answer(pack_id, draft, question)</code></li>
+<li><span class="gr-n">16</span><span class="gr-who">MCP server to the assistant</span><b>Issue a receipt, or the reasons it was blocked</b></li>
+</ol>
+<div class="gr-detail">
+<p>The assistant writes the words. The server supplies the evidence and checks the result, using fixed code and no language model.</p>
+<p>Anyone can open the receipt, with no sign-in:</p>
+<pre>GET /api/resolve/receipt/{id}</pre>
+<p>Once SERVIR-GRP maps are in the catalog, these calls stay the same. Only the evidence behind them changes. That is why the models and the server can be built separately.</p>
+</div>
+</div>
+</div>
+<h4 class="minor">Which hazards can be called today</h4>
+<p>All 23 hazards have model code. To run on the platform, a hazard also needs its own command and an entry on the task card that the job layer reads. To reach the risk pack, it needs a 1 to 5 class map.</p>
+<div class="gr-ready" aria-hidden="true"><div class="full" style="grid-column:span 19"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="half" style="grid-column:span 3"><i></i><i></i><i></i></div><div class="none" style="grid-column:span 1"><i></i></div></div>
+<div class="gr-groups gx-wide">
+<div>
+<h5><span class="gr-swatch full"></span>19 hazards: command and task card</h5>
+<p>Next: a first run through the job layer.</p>
+<ul><li>River flood</li><li>Pluvial and flash flood</li><li>Coastal flood and storm surge</li><li>Extreme precipitation</li><li>Sea level rise</li><li>Water stress</li><li>Tropical cyclone wind</li><li>Hail and severe convective storm</li><li>Non-tropical windstorm</li><li>Extreme heat</li><li>Cold and frost</li><li>Drought</li><li>Wildfire</li><li>Earthquake</li><li>Tsunami</li><li>Volcano</li><li>Landslide</li><li>Glacial lake outburst flood</li><li>Snow avalanche</li></ul>
+</div>
+<div>
+<h5><span class="gr-swatch half"></span>3 hazards: command only</h5>
+<p>Next: add them to the task card. This is in review.</p>
+<ul><li>Air quality and smoke</li><li>Dust and sand storm</li><li>Ice storm and freezing rain</li></ul>
+</div>
+<div>
+<h5><span class="gr-swatch none"></span>1 hazard: model code only</h5>
+<p>Next: add a command. This is in review.</p>
+<ul><li>Land subsidence</li></ul>
+</div>
+</div>
+<p style="margin-top:22px;">Nineteen hazards can now write 1 to 5 class maps from their command. The ones for cyclone wind, earthquake and wildfire are in review. Severe storm maps work in the United States only. Air quality and dust maps have not been made from real data yet. The class breaks are provisional.</p>
+<h4 class="minor">What has to be connected, in order</h4>
+<ol class="gr-next">
+<li><span>1</span><div><h5>Release the container</h5><p>The build is automated, but no version of the SERVIR-GRP container has been released.</p></div><span class="pill pill-build">Ready to do</span></li>
+<li><span>2</span><div><h5>Run a task on the job layer</h5><p>The job layer runs jobs on a developer's machine. It has no public interface yet, and tasks cannot be given storage credentials or more than a small amount of memory.</p></div><span class="pill pill-build">Partly built</span></li>
+<li><span>3</span><div><h5>Publish the first hazard map</h5><p>The catalog needs a hazard collection and one top-level index that the MCP server can read. Its entries do not carry the layer name yet.</p></div><span class="pill pill-open">Not started</span></li>
+<li><span>4</span><div><h5>Point the risk pack at the catalog</h5><p>This is a setting on the live server, to be agreed with its maintainers first (Decision #12).</p></div><span class="pill pill-open">Not started</span></li>
+<li><span>5</span><div><h5>Give loss figures a route</h5><p>The risk pack reads class maps, not loss tables. How annual losses reach an answer is still an open question.</p></div><span class="pill pill-open">To decide</span></li>
+<li><span>6</span><div><h5>Put the gateway in front</h5><p>Until then, the MCP server checks its own sign-ins.</p></div><span class="pill pill-open">Not built</span></li>
+</ol>
+<h4 class="minor">How the three clocks use the same route</h4>
+<div class="gr-clocks">
+<div><h5>1. Near-real-time</h5><p>Someone is waiting for the answer, so this becomes an always-on service or a short task started by an event. Not designed in detail yet.</p></div>
+<div><h5>2. Annualized</h5><p>The tasks above, run by country or map tile and then combined.</p></div>
+<div><h5>3. Climate-adjusted</h5><p>The same tasks with future climate inputs and a scenario label. The combined product can already compare a future scenario with today.</p></div>
+</div>
+<p>The six seams below still hold. E1 becomes the class map and its catalog entry. E3 is the counting step inside <code>assemble_pack</code>. E5 is the provenance record on each run and the receipt on each answer. The agents in E4 would call these same tools.</p>
+<h3 class="subhead">The companion exposure layer</h3>
+<p>The matrix above answers <em>what hazard, on what clock</em>. It deliberately does not carry exposure, because exposure is not a per-peril question — the same population grid, the same protected-area layer and the same building footprints are joined against all 23 hazards on all three clocks. Building it once, as a service rather than a per-peril lookup, is what keeps 69 cells from becoming 69 data pipelines. SERVIR-GRP already has a shared exposure layer in code: buildings, floor area, people and replacement value per grid cell, from Open Buildings, GHSL, WorldPop and GEM. It has been used on real data for several hazards, but not yet for all of them.</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th>Stack</th><th>Layer</th><th>Source &amp; licence</th><th>Resolution / currency</th><th>Open question</th></tr></thead>
+<tbody>
+<tr><td rowspan="2"><b>People</b><br/><span style="font-size:0.85em;color:var(--ink-faint);">who is exposed</span></td><td>Population count &amp; density</td><td><b>WorldPop</b> — CC BY 4.0</td><td>100 m gridded, annual</td><td>Refresh cadence not agreed (Decision #17)</td></tr>
+<tr><td>Social vulnerability</td><td><b>WorldPop age/sex structures</b> + <b>Meta Relative Wealth Index</b></td><td>100 m – 2.4 km, static-ish</td><td>Which vulnerability index is authoritative — unresolved</td></tr>
+<tr><td rowspan="2"><b>Nature</b><br/><span style="font-size:0.85em;color:var(--ink-faint);">what ecosystems are exposed</span></td><td>Protected areas &amp; species range</td><td><b>WDPA / IUCN via IBAT</b> (paid) <em>or</em> open <b>GBIF + Planetary Computer</b></td><td>Vector, quarterly (WDPA)</td><td>Genuine licence-vs-build decision (Decision #17)</td></tr>
+<tr><td>Ecosystem extent</td><td><b>RLCMS</b> + ESA CCI land cover — <em>shared straight from §06</em></td><td>10–30 m, annual</td><td>None — NRM already owns this pipeline</td></tr>
+<tr><td rowspan="3"><b>Assets</b><br/><span style="font-size:0.85em;color:var(--ink-faint);">what physical stock is exposed</span></td><td>Building footprints</td><td><b>Google Open Buildings</b> + <b>Microsoft GlobalMLBuildingFootprints</b></td><td>Footprint-level; Global South coverage strongest</td><td>Deduplication where both cover the same area</td></tr>
+<tr><td>Economic value proxy</td><td><b>LitPop</b> — nightlights × population, CLIMADA-native</td><td>~1 km, periodic</td><td>None — CLIMADA-native, comes free with Clock 2</td></tr>
+<tr><td>Critical infrastructure</td><td><b>OpenStreetMap</b> — roads, health facilities, schools, power</td><td>Vector, continuous</td><td>Completeness varies by country; needs a coverage flag</td></tr>
+</tbody>
+</table>
+</div>
+<div class="note gold">
+<strong>The exposure layer is the reuse point, not the hazard layer.</strong> <code>SERVIR-AI/global-platform</code> already overlays OpenStreetMap exposure assets against hazard rasters, under the stated guarantee that "every number is computed from real data, never generated by the model." That is this element, already running in Southeast Asia, Taiwan and Ecuador. The build here is generalising it — not inventing it (Decision #12).
+    </div>
+<h3 class="subhead">Build detail — the six seams that make the elements interoperate</h3>
+<p>Sixty-nine hazard cells, three exposure stacks and five agents only add up to a platform if they meet at defined seams. These six are the whole of the interoperability story; everything else is a peril specialist's business.</p>
+<div class="elem accent">
+<h4><span class="eid">E1</span> The HazardFootprint contract</h4>
+<p>Every cell in the matrix — a Sentinel-1 flood extent, an OpenQuake shaking grid, a CMIP6 heat projection — should emit the same object. This is the single most load-bearing decision in the platform: it is what lets the exposure join, the risk engine, and the agents be written once instead of 23 times. SERVIR-GRP already shares one <em>loss</em> format, the year loss table, across all its models. A shared <em>map</em> format like this one is the matching piece still to agree.</p>
+<div class="contract">HazardFootprint
+  peril          enum(23)          # the matrix row
+  clock          enum(nrt|annual|climate)   # the matrix column
+  geometry       raster | vector   # COG or GeoParquet, STAC-catalogued
+  intensity      float + unit      # m depth, m/s wind, PGA g, °C WBGT …
+  time           instant | period | return_period | scenario+horizon
+  provenance     source, model, version, run_time
+  confidence     enum(observed|modeled|proxy) + note   # E5
+</div>
+<p><b>Why the enum matters.</b> <code>confidence</code> is not decoration. It is what lets a hazard with thin data, such as tornado, ship at all: a CAPE-shear proxy enters the system as <code>proxy</code>, is rendered differently, and can never be silently averaged into a number labelled <code>observed</code>.</p>
+</div>
+<div class="elem accent">
+<h4><span class="eid">E2</span> The two-clock risk engine, one data model</h4>
+<p>Near-real-time monitoring and annualized baseline risk are genuinely different computations, and the temptation is to build them as two systems with two data models. Do not. CLIMADA already demonstrates the correct shape: <code>Hazard</code>, <code>Exposure</code> and <code>Impact</code> classes shared across both, with a separate <code>Forecast</code> class for the event-triggered path. Clock 3 is not a third engine — it is Clock 2 with a different forcing dataset and a scenario label attached.</p>
+<div class="contract">impact = f(HazardFootprint, ExposureBundle, VulnerabilityCurve)
+
+  clock 1  →  one footprint, now          →  affected counts, per exposure stack
+  clock 2  →  event set + frequencies     →  AAL, PML, exceedance curve
+  clock 3  →  clock 2, forced by CMIP6/ISIMIP, tagged scenario + horizon
+</div>
+<p>SERVIR-GRP follows this for Clocks 2 and 3: a present-day and a future run use the same model and the same table, tagged with a scenario. The practical test: adding storm surge to Clock 3 should be a configuration and a dataset, not a new codebase. If it is not, E1 has been violated somewhere upstream.</p>
+</div>
+<div class="elem accent">
+<h4><span class="eid">E3</span> The exposure join service</h4>
+<p>A service, not a table. It takes a footprint and a requested exposure stack and returns the intersection with its own provenance and currency attached — so a downstream agent can state <em>"1.2 M people, WorldPop 2024, 100 m"</em> rather than an unsourced number. It resolves the People / Nature / Assets stacks specified above, and it is the same service the Food Security and NRM platforms call for their own exposure questions (§07).</p>
+<div class="contract">join(footprint, stacks[], threshold) → ExposureBundle
+  per stack: count | area | value
+             source, licence, vintage, resolution
+             coverage_flag   # OSM completeness, WorldPop age
+</div>
+</div>
+<div class="elem accent">
+<h4><span class="eid">E4</span> The peril-agent contract</h4>
+<p>Each agent MCP-wraps its peril's tools and encodes the workflow a specialist actually follows — not a thin model wrapper. The Flood Risk Agent reconciles a GEOGloWS forecast against an observed HydraFloods extent and <em>flags the divergence</em> rather than picking a winner; that reconciliation logic is the domain expertise, and it is what makes the agent worth building. Registration with the gateway (§02) is what makes it callable by the other platforms' agents.</p>
+<div class="contract">agent.tools    MCP tools — run, query, explain
+agent.resources  the context it can offer another agent
+agent.card     peril, clocks served, data currency, known limitations
+agent.gate     groundedness check before any number is published</div>
+</div>
+<div class="elem accent">
+<h4><span class="eid">E5</span> The confidence and provenance envelope</h4>
+<p>Fourteen of the 69 cells are only partly possible, and most annual models have yet to meet real data. The platform's credibility depends on those being visibly different from the rest, all the way through to the UI and the API — not just in a footnote. <code>SERVIR-AI/global-platform</code>'s replayable, litestream-backed <em>receipt</em>, gated by a groundedness check before publishing, is the working precedent to generalise rather than reinvent.</p>
+</div>
+<div class="elem accent">
+<h4><span class="eid">E6</span> The access layer</h4>
+<p>Two consumption modes off one capability: LLM and agent applications reach it via MCP; dashboards, national warning systems and backend services reach the same computation via curated APIs. The standards below are not aspirational — CAP in particular is the format that carries an alert into a national warning channel, which is the difference between a risk platform and a warning system.</p>
+</div>
+<h3 class="subhead">Interoperability standards</h3>
+<div class="table-scroll">
+<table>
+<thead><tr><th>Standard</th><th>Solves</th><th>Adoption</th></tr></thead>
+<tbody>
+<tr><td class="mono">STAC</td><td>Discovering time/space-indexed hazard and EO data across sources</td><td>Near-default for cloud-native EO</td></tr>
+<tr><td class="mono">OGC API</td><td>Web-native access to vector/raster risk layers</td><td>Strong and growing</td></tr>
+<tr><td class="mono">CAP</td><td>One alert format into many national warning channels</td><td>Backbone of WMO/UNDRR Early Warnings for All</td></tr>
+<tr><td class="mono">CF Conventions</td><td>Self-describing climate/forecast NetCDF output</td><td>De facto standard for climate/NWP output</td></tr>
+<tr><td class="mono">HXL / HDX</td><td>Machine-readable humanitarian tabular exchange</td><td>Widely used across OCHA/cluster system</td></tr>
+</tbody>
+</table>
+</div>
+<h3 class="subhead">Already built, not to be re-built</h3>
+<div class="card-grid">
+<div class="card"><span class="tag">Flagship</span><h4>RiskMap</h4><p>With ADPC, SE Asia hub — satellite + street-level imagery + grey literature behind an NL interface.</p></div>
+<div class="card"><span class="tag">Flood</span><h4>HydraFloods + GEOGloWS</h4><p>SAR/optical surface-water extent, and discharge forecasting — complementary, not competing. Repo: <code class="mono" style="font-size:0.85em;">Servir-Mekong/hydra-floods</code>, active July 2025.</p></div>
+<div class="card"><span class="tag">Fire</span><h4>Pyregence / <code class="mono" style="font-size:0.9em;">pyretechnics</code></h4><p>Built by SIG-GIS — wildfire behavior forecasting, HRRR/NAM/RTMA-driven. Repo: <code class="mono" style="font-size:0.85em;">github.com/pyregence</code>, 8 repos, active Sept 2026. <b>Reviewed §04.</b> The library is genuinely reusable — pip-installable, EPL-2.0, in-house authorship. Pyrecast the <i>service</i> is California/US grid-safety scoped; what transfers to SERVIR regions is the library, not the service.</p></div>
+<div class="card"><span class="tag">Annual models</span><h4>SERVIR-GRP</h4><p>23 open hazard and loss models, a shared exposure layer, loss calibration checks and the combined annual product. Private repository while the models are tested. Packaged to run as jobs on the shared job layer (§07).</p></div>
+<div class="card"><span class="tag">Live</span><h4>SERVIR-AI/global-platform</h4><p>Live MCP server with food security, risk and land cover packs. The risk pack answers questions for Southeast Asia, Taiwan and Ecuador. It does not read SERVIR-GRP results yet; connecting the two is the next integration step.</p></div>
+</div>
+<p style="font-size:0.9rem;color:var(--ink-soft);">Plus <b>ClimateSERV</b> (precipitation, active since 2015 — <code class="mono" style="font-size:0.9em;">SERVIR/ClimateSERV2</code>, updated June 2026), and a deep bench of hazard code in the hub orgs: <code class="mono" style="font-size:0.9em;">flood_mapping_intercomparison</code>, <code class="mono" style="font-size:0.9em;">fierpy</code>, <code class="mono" style="font-size:0.9em;">RHEAS</code>, <code class="mono" style="font-size:0.9em;">lhasa</code>, <code class="mono" style="font-size:0.9em;">mrc_ffgs</code>, <code class="mono" style="font-size:0.9em;">hiwat_model_viewer</code> — inventoried repo by repo in §02.</p>
+<h3 class="subhead">Where to partner, what to build</h3>
+<div class="table-scroll">
+<table>
+<thead><tr><th>Gap</th><th>Status</th><th>Partner</th></tr></thead>
+<tbody>
+<tr><td>Probabilistic / annualized loss (AAL, PML)</td><td><span class="pill pill-build">In build</span></td><td><b>SERVIR-GRP</b> — SERVIR's own open hazard and loss models, built from published methods and open data. All 23 hazards are coded and 19 have been checked on real data; outside review and tuning to loss records come next.</td></tr>
+<tr><td>Open-source fallback / benchmark</td><td><span class="pill pill-partner">Partner</span></td><td><b>CLIMADA</b> (ETH Zurich) — free, GPLv3, covers most perils via <code>climada_petals</code>.</td></tr>
+<tr><td>Global multi-hazard alerting</td><td><span class="pill pill-partner">Partner</span></td><td><b>GDACS</b> — free, global, not yet integrated anywhere internally.</td></tr>
+<tr><td>Storm surge, sea level rise</td><td><span class="pill pill-build">Partner + Build</span></td><td>Annual models built in SERVIR-GRP. <b>NOAA STOFS-2D</b> is the open forecast source for the near-real-time clock.</td></tr>
+<tr><td>Tornado / wind gust</td><td><span class="pill pill-build">Partner + Build</span></td><td>Annual models built in SERVIR-GRP on ERA5, <b>NOAA SPC</b> and <b>ESWD</b> reports. Regions with few reports remain a genuine gap.</td></tr>
+<tr><td>Heat and cold index (all three clocks)</td><td><span class="pill pill-build">In build</span></td><td>Annual indices and the CMIP6 route are coded in SERVIR-GRP. The near-real-time feed is still to build.</td></tr>
+<tr><td>H-E-V fusion engine</td><td><span class="pill pill-build">Partner + Build</span></td><td><b>SERVIR-GRP</b> (annual losses, all hazards) + <b>IBF-system</b> (trigger/alert layer), with <b>OpenQuake</b> and <b>CLIMADA</b> as open engines to draw on and check against.</td></tr>
+<tr><td>Shared feature-extraction / eval harness</td><td><span class="pill pill-new">New build</span></td><td><b>TorchGeo</b> + <b>TerraTorch</b> (IBM/NASA) + <b>PANGAEA-bench</b>.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 class="subhead">Domain agents</h3>
+<p>These five agents are the design. None is registered with a gateway yet, because the gateway is not built (§02).</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th>Agent</th><th>MCP-wrapped tools</th><th>Workflow it encodes</th></tr></thead>
+<tbody>
+<tr><td><b>Flood Risk Agent</b></td><td>HydraFloods (extent) + GEOGloWS (discharge)</td><td>Forecast → observed extent → reconcile → overlay exposure → flag divergence for review.</td></tr>
+<tr><td><b>Wildfire Risk Agent</b></td><td>Pyregence / Pyrecast</td><td>Fuel/weather inputs → spread forecast → overlay exposure → escalate past threshold.</td></tr>
+<tr><td><b>Probabilistic Loss Agent</b></td><td>SERVIR-GRP models + CLIMADA (same interface contract)</td><td>Take H-E-V bundle → run SERVIR-GRP models → cross-check CLIMADA → surface material disagreement.</td></tr>
+<tr><td><b>Global Alert Watch Agent</b></td><td>GDACS feed</td><td>Poll → dedupe against native hazard agents → surface only new signals.</td></tr>
+<tr><td><b>Global Risk Orchestrator Agent</b></td><td>SERVIR-GRP + CLIMADA + IBF-system (RiskMap's NL interface)</td><td>Parse query → call peril agents via A2A → fuse → route through IBF-system triggers → cite sources and limitations → human-approval checkpoint, never autonomous.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section></main><div class="wrap"><div class="pager">
+<a href="04-global-risk.html"><span class="lbl">← Back</span>04 · Global Risk Platform</a>
+<a href="05-food-security.html" style="text-align:right;"><span class="lbl">Next →</span>05 · Food Security Platform — Engineering Detail</a>
+</div></div>
+<footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
+</body>
+</html>
