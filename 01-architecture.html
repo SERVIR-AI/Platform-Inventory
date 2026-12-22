@@ -61,9 +61,9 @@
 </div>
 <h3 class="subhead">The shared system, top to bottom</h3>
 <div class="diagram-wrap">
-<svg aria-label="Diagram of the one-system, three-domain architecture: users at top, three platform domains, an orchestrator agent layer, the SERVIR-AI gateway, MCP-wrapped capabilities, and the shared data layer at bottom, with the GeoAI Strategy wrapping the whole stack." role="img" viewbox="0 0 1080 640" width="100%">
+<svg aria-label="Diagram of the one-system, three-domain architecture: users at top, three platform domains, an orchestrator agent layer, the SERVIR-AI gateway, MCP-wrapped capabilities, a compute layer, and the shared data layer at bottom, with provenance recorded at every layer, with the GeoAI Strategy wrapping the whole stack." role="img" viewbox="0 0 1080 742" width="100%">
 <!-- GeoAI strategy envelope -->
-<rect class="dg-dash" height="600" rx="16" width="1040" x="20" y="18"></rect>
+<rect class="dg-dash" height="706" rx="16" width="1040" x="20" y="18"></rect>
 <text class="dg-label-accent" x="44" y="42">GEOAI STRATEGY — BOTTOM-UP · OPEN · HUMAN-CENTERED · FAIR · TRANSFERABLE (§04)</text>
 <!-- users -->
 <text class="dg-title" text-anchor="middle" x="540" y="76">Government analysts · hub scientists · development-partner engineers</text>
@@ -71,7 +71,7 @@
 <!-- three platform domains -->
 <rect class="dg-box-space" height="94" rx="10" width="300" x="60" y="108"></rect>
 <text class="dg-title" text-anchor="middle" x="210" y="136">Global Risk</text>
-<text class="dg-sub" text-anchor="middle" x="210" y="154">RiskMap · 12 perils</text>
+<text class="dg-sub" text-anchor="middle" x="210" y="154">RiskMap · 23 hazards</text>
 <text class="dg-label" text-anchor="middle" x="210" y="172">§ 04 — Flood, Wildfire, Loss Agents</text>
 <rect class="dg-box-space" height="94" rx="10" width="300" x="390" y="108"></rect>
 <text class="dg-title" text-anchor="middle" x="540" y="136">Food Security</text>
@@ -97,6 +97,12 @@
 <text class="dg-title" x="80" y="392">MCP-Wrapped Capabilities</text>
 <text class="dg-sub" x="80" y="410">Every hazard model, classifier, and alert feed exposed once — resources for context, tools for action</text>
 <line class="dg-line" x1="540" x2="540" y1="438" y2="460"></line>
+<!-- compute layer -->
+<rect class="dg-box" height="70" rx="10" width="960" x="60" y="462"></rect>
+<text class="dg-title" x="80" y="486">Compute — one job layer for every model run (partly built)</text>
+<text class="dg-sub" x="80" y="504">Hazard models, training, evaluation and large-area mapping run as packaged tasks through one job service</text>
+<line class="dg-line" x1="540" x2="540" y1="532" y2="554"></line>
+<g transform="translate(0,94)">
 <!-- shared data layer -->
 <rect class="dg-box-gold" height="120" rx="10" width="960" x="60" y="462"></rect>
 <text class="dg-title" x="80" y="486">Shared Data &amp; Capability Layer — §07</text>
@@ -115,18 +121,20 @@
 <text class="dg-chip-text" text-anchor="middle" x="909" y="517">HUB-LEVEL TOOLS (§07)</text>
 </g>
 <text class="dg-sub" x="80" y="552">Built once per signal, consumed by every domain that needs it — never re-ingested per platform.</text>
-<text class="dg-label" x="80" y="570">SOURCE COOPERATIVE (source.coop/737847) — SHARED DERIVED-DATA REGISTRY</text>
+<text class="dg-label" x="80" y="570">SERVIR DATA CATALOG — PUBLIC DATA ON SOURCE COOPERATIVE (EARLY BUILD)</text>
+</g>
+<text class="dg-label-accent" text-anchor="middle" x="540" y="704">PROVENANCE AT EVERY LAYER — THE DATA, CODE AND SETTINGS BEHIND EACH RESULT</text>
 </svg>
-<p class="diagram-caption">Fig. 1 — One shared stack, three domains on top. Section numbers point to where each layer is specified below.</p>
+<p class="diagram-caption">Fig. 1 — One shared stack, three domains on top. Section numbers point to where each layer is specified below. This is the target picture. The MCP server runs today, the job layer and data catalog are partly built, and the gateway is not built (§02, §07).</p>
 </div>
 <div class="note">
-<strong>What this plan is, precisely.</strong> A build order for the shared gateway and capability layer, the per-platform agents that sit on top of it, and the sequencing that gets from today's scattered hub repos to the SERVIR-AI-consolidated system — grounded entirely in Master Architecture v1.7 and the GeoAI Strategy document, with nothing invented that wasn't already decided or already researched this project.
+<strong>What this plan is, precisely.</strong> A build order for the shared gateway and capability layer, the per-platform agents that sit on top of it, and the sequencing that gets from today's scattered hub repos to the SERVIR-AI-consolidated system — grounded in Master Architecture v1.7 and the GeoAI Strategy document. The December 2026 update adds what the SERVIR-AI repositories show has been built since.
     </div>
 </div>
 </section></main><div class="wrap"><div class="pager">
 <a href="index.html"><span class="lbl">← Back</span>Overview</a>
 <a href="02-gateway.html" style="text-align:right;"><span class="lbl">Next →</span>02 · Gateway &amp; Integration Architecture</a>
 </div></div>
-<footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026; both are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
+<footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
 </body>
 </html>

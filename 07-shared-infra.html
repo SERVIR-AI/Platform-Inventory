@@ -51,6 +51,25 @@
 </table>
 </div>
 <p style="font-size:0.9rem;color:var(--ink-soft);">Every future build decision defaults to <b>“build this once, in the shared system, tagged with which domain scoped it”</b> — not “build this for platform X, then figure out sharing later.”</p>
+<h3 class="subhead">The shared technical parts</h3>
+<p>Each shared piece is meant to be built once and used by all three platforms. The architecture is written down in SERVIR-AI, and most of it is still a proposal under review. The table separates the proposal from what exists.</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th>Part</th><th>What it is for</th><th>Today</th></tr></thead>
+<tbody>
+<tr><td><b>Job layer</b></td><td>Runs hazard models, model training, evaluation and large-area mapping as packaged tasks, on whichever computer fits. It follows the open OGC API – Processes standard.</td><td><span class="pill pill-build">Partly built</span> Runs on a developer's machine. No public interface or cloud runs yet.</td></tr>
+<tr><td><b>Data catalog</b></td><td>Lists SERVIR data whose owners agree to public release, with licence and source, in the open STAC format.</td><td><span class="pill pill-build">Partly built</span> First collections loaded: land cover for the Mekong and the Hindu Kush Himalaya, and a Southeast Asia PM2.5 forecast. Not yet announced.</td></tr>
+<tr><td><b>Public and private data</b></td><td>Public data goes to Source Cooperative, where anyone can read it without signing in. Private data stays in SERVIR's own cloud storage.</td><td><span class="pill pill-build">Proposed</span></td></tr>
+<tr><td><b>Provenance</b></td><td>Every answer, map and model run records the data, code and settings behind it.</td><td><span class="pill pill-build">Partly live</span> Receipts on the MCP server. SERVIR-GRP runs print the same kind of record.</td></tr>
+<tr><td><b>Registry of tools</b></td><td>One list of what the team provides, who maintains it and how to call it.</td><td><span class="pill pill-build">Started</span> First entries registered.</td></tr>
+<tr><td><b>Personal workspaces</b></td><td>A private place to try your own data before offering it to the catalog.</td><td><span class="pill pill-open">Not built</span></td></tr>
+<tr><td><b>Gateway</b></td><td>One front door that checks sign-in once and routes each request (§02).</td><td><span class="pill pill-open">Not built</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="note gold">
+<strong>Global Risk is the first large test of these parts.</strong> SERVIR-GRP is packaged so each hazard model can run as a task on the job layer. The plan is for its public maps to go through the data catalog and then into the risk pack on the live platform. None of those three connections runs end to end yet.
+    </div>
 <h3 class="subhead">Common audience model</h3>
 <p>The Global Risk PDD's five user groups are adopted as the confirmed, shared audience model for all three platforms, rather than each platform inventing its own list:</p>
 <div class="card-grid">
@@ -80,6 +99,6 @@
 <a href="06-nrm.html"><span class="lbl">← Previous</span>06 · Natural Resource Management Platform — Engineering Detail</a>
 <a href="08-decisions.html" style="text-align:right;"><span class="lbl">Next →</span>08 · Decisions Status Board &amp; Phased Roadmap</a>
 </div></div>
-<footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026; both are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
+<footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
 </body>
 </html>

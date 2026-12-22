@@ -36,13 +36,13 @@
 <main><section class="plan-section" id="decisions">
 <div class="wrap">
 <div class="section-head"><span class="section-num">08</span><h2>Decisions Status Board &amp; Phased Roadmap</h2></div>
-<p class="section-dek">22 tracked decisions as of Master Architecture v1.7. All 14 original items have a direction; 8 more surfaced when the three standalone platform documents were folded in. <b>18 of 22 still have real, unstarted next actions</b> — none of the 8 newest have an owner yet.</p>
+<p class="section-dek">23 tracked decisions: 22 as of Master Architecture v1.7, plus #23 raised since. The December 2026 update changes #1, #2 and #15 only; the rest stand as recorded in September. All 14 original items have a direction; 8 more surfaced when the three standalone platform documents were folded in. In September, <b>18 of the 22 still had real, unstarted next actions</b>, and none of the 8 newest had an owner.</p>
 <h3 class="subhead">Decisions 1–14 — the September 1–2 resolution round</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>#</th><th>Decision</th><th>Status</th><th>Residual</th></tr></thead>
 <tbody>
-<tr><td>1</td><td>Global Risk peril list</td><td><span class="pill pill-resolved">Resolved</span></td><td>Communicate to PDD owner for ratification; 3 of 12 perils carry accepted near-term data-coverage risk.</td></tr>
+<tr><td>1</td><td>Global Risk peril list</td><td><span class="pill pill-resolved">Resolved</span></td><td>SERVIR-GRP now covers 23 hazards (§04), and the original twelve all sit inside that list. Communicate to PDD owner for ratification. Tornado and wind gust still carry data-coverage risk.</td></tr>
 <tr><td>2</td><td>Annual loss engine: built openly by SERVIR</td><td><span class="pill pill-resolved">Resolved</span></td><td>Calibrate and validate the SERVIR-GRP models against recorded losses; CLIMADA stays as the open benchmark.</td></tr>
 <tr><td>3</td><td>Food Security's EUDR scope</td><td><span class="pill pill-resolved">Resolved</span></td><td>Communicate adoption to Food Security PDD owner.</td></tr>
 <tr><td>4</td><td>NRM's Protect Nature scope</td><td><span class="pill pill-resolved">Resolved</span></td><td>Resourcing for two simultaneous mining tracks needs confirming.</td></tr>
@@ -59,12 +59,12 @@
 </tbody>
 </table>
 </div>
-<h3 class="subhead">Decisions 15–22 — surfaced by the v1.7 document consolidation</h3>
+<h3 class="subhead">Decisions 15–23 — surfaced by the v1.7 document consolidation and since</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>#</th><th>Decision</th><th>Status</th><th>Residual</th></tr></thead>
 <tbody>
-<tr><td>15</td><td>Compute cost/ownership for Global Risk's annualized engine</td><td><span class="pill pill-open">Open</span></td><td>No owner, no scoping started.</td></tr>
+<tr><td>15</td><td>Compute cost/ownership for Global Risk's annualized engine</td><td><span class="pill pill-open">Open</span></td><td>A first sizing of global runs has been drafted in SERVIR-GRP. Cost and ownership are still open.</td></tr>
 <tr><td>16</td><td>Direct integration talks — Pyregence/Pyrecast, HydraFloods teams</td><td><span class="pill pill-build">Part-resolved</span></td><td><b>Pyregence side reviewed</b> (§04): <code class="mono" style="font-size:0.85em;">pyretechnics</code> is on PyPI under EPL-2.0 and co-authored inside SIG, so this is an internal adoption decision, not an external negotiation. The open question moved: not "can we use it" but <b>who builds the non-US fuel-model layer</b>. HydraFloods side still unreviewed, conversation not initiated.</td></tr>
 <tr><td>17</td><td>Exposure-data refresh cadence &amp; licensing (WorldPop, Open Buildings, IBAT)</td><td><span class="pill pill-open">Open</span></td><td>Not yet reviewed.</td></tr>
 <tr><td>18</td><td>Regional hub governance model for locally-calibrated overrides</td><td><span class="pill pill-open">Open</span></td><td>No governance model drafted.</td></tr>
@@ -79,7 +79,7 @@
 <div class="note gold">
 <strong>Two decisions gate everything else.</strong> Decision #12 (contact SERVIR-AI/global-platform's maintainers) and Decision #14's residual (map which hub-org repos migrate into SERVIR-AI) are both upstream blockers — no domain agent in §04–06 should start building against the gateway until both move.
     </div>
-<h3 class="subhead">Four-phase roadmap</h3>
+<h3 class="subhead" id="roadmap">Four-phase roadmap</h3>
 <p style="font-size:0.9rem;color:var(--ink-soft);">Per the GeoAI Strategy document — carried here in full rather than referenced, since it's the sequencing this entire engineering plan builds toward.</p>
 <div class="table-scroll">
 <table>
@@ -97,6 +97,6 @@
 <a href="07-shared-infra.html"><span class="lbl">← Previous</span>07 · Cross-Platform Shared Infrastructure</a>
 <a href="09-services.html" style="text-align:right;"><span class="lbl">Next →</span>09 · Service Inventory Across the Hubs</a>
 </div></div>
-<footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026; both are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
+<footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
 </body>
 </html>
