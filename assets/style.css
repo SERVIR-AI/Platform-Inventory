@@ -249,7 +249,7 @@
     box-shadow:var(--shadow); overflow-x:auto; margin:28px 0;
   }
   .diagram-wrap svg{display:block; margin:0 auto; min-width:560px;}
-  .diagram-caption{font-family:var(--font-mono); font-size:11.5px; color:var(--ink-faint); text-align:center; margin-top:14px;}
+  .diagram-caption{font-family:var(--font-mono); font-size:11.5px; color:var(--ink-faint); text-align:center; margin:14px auto 0; max-width:none;}
 
   /* roadmap */
   .phase-row{display:grid; grid-template-columns:140px 1fr; gap:20px; padding:22px 0; border-top:1px solid var(--line-soft);}
