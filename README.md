@@ -17,6 +17,7 @@ on a specific claude.ai conversation.
 | [`02-gateway.html`](02-gateway.html) | Gateway & integration architecture · 262-repo triage, and what runs today |
 | [`03-geoai.html`](03-geoai.html) | GeoAI strategy alignment |
 | [`04-global-risk.html`](04-global-risk.html) | Global Risk (RiskMap) — 23 hazards × 3 clocks |
+| [`04-global-risk-engineering.html`](04-global-risk-engineering.html) | Global Risk engineering detail, and notes on the use cases |
 | [`05-food-security.html`](05-food-security.html) | Food Security (AgriNexus) |
 | [`06-nrm.html`](06-nrm.html) | Natural Resource Management (LCEM) |
 | [`07-shared-infra.html`](07-shared-infra.html) | Cross-platform shared infrastructure |
@@ -49,7 +50,7 @@ running the files through Jekyll.
 
 ### Other formats
 
-- [`SERVIR-Engineering-Plan.pptx`](SERVIR-Engineering-Plan.pptx) — the plan as a 50-slide deck, generated
+- [`SERVIR-Engineering-Plan.pptx`](SERVIR-Engineering-Plan.pptx) — the plan as a 54-slide deck, generated
   from the same corrected content as the site (v5.0). Headings use Roboto Condensed where available,
   substituting on machines without it.
 - [`SERVIR-Engineering-Plan-doc.html`](SERVIR-Engineering-Plan-doc.html) — a Google Docs–importable export
