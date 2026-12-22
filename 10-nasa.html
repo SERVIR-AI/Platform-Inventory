@@ -52,7 +52,7 @@
 <tr><td><b>GRACE-FO drought products</b></td><td>GRACE-FO (JPL) + NDMC</td><td>Weekly global soil-moisture and groundwater wetness percentiles at ~13.7 km. An <b>independent sub-surface drought signal</b> alongside the NOAA VHI/ESI + IMERG-SPI stack.</td><td><span class="pill pill-partner">Clock 1</span></td><td>Open — nasagrace.unl.edu, GES DISC</td><td>Operational</td></tr>
 <tr><td><b>OPERA DSWx</b></td><td>OPERA, JPL</td><td>Global 30 m surface-water inundation, several observations a week, from both optical (HLS) and SAR (S1). Cross-validation for HydraFloods rather than a replacement.</td><td><span class="pill pill-partner">Clock 1</span></td><td>Open — PO.DAAC</td><td>Operational; DSWx-NI pending</td></tr>
 <tr><td><b>GPM / IMERG</b></td><td>Global Precipitation Measurement</td><td>Half-hourly 0.1° global precipitation, NRT and a 27-year research-grade record — the same product serves Clock 1 and the Clock 2 baseline.</td><td><span class="pill pill-partner">Clocks 1–2</span></td><td>Open — GES DISC</td><td>Operational</td></tr>
-<tr><td><b>NASA POWER</b></td><td>Applied Sciences / Langley</td><td>Free REST API for meteorology, solar and agroclimatology, hourly to climatology. An alternative or complement to ERA5 for the heat and cold indices §04 marks as new build.</td><td><span class="pill pill-partner">Clocks 1–2</span></td><td>Open REST API</td><td>Operational</td></tr>
+<tr><td><b>NASA POWER</b></td><td>Applied Sciences / Langley</td><td>Free REST API for meteorology, solar and agroclimatology, hourly to climatology. An alternative or complement to ERA5 for the heat and cold models in §04.</td><td><span class="pill pill-partner">Clocks 1–2</span></td><td>Open REST API</td><td>Operational</td></tr>
 <tr><td><b>NRT Global Flood Product</b></td><td>LANCE + U. Maryland</td><td>NRT optical flood detection plus a <b>23-year historical flood archive</b> — the archive is the interesting half, since Clock 2 needs an event set.</td><td><span class="pill pill-partner">Clocks 1–2</span></td><td>Open — LANCE</td><td>Operational</td></tr>
 <tr><td><b>Disasters Mapping Portal</b></td><td>NASA Disasters Program</td><td>Event-activation hazard layers combined with exposure and vulnerability, free GIS downloads. A coordination surface rather than a data source.</td><td><span class="pill pill-partner">Clock 1</span></td><td>Open portal</td><td>Operational</td></tr>
 <tr><td><b>FIRMS</b> (LANCE)</td><td>LANCE / Earthdata</td><td>Already the platform's NRT wildfire backbone. Listed for completeness — no action beyond keeping the direct API integration.</td><td><span class="pill pill-strong">Already used</span></td><td>Open API</td><td>Operational</td></tr>
@@ -99,10 +99,10 @@
 <table>
 <thead><tr><th>Matrix cell</th><th>Was</th><th>Now</th></tr></thead>
 <tbody>
-<tr><td>Earthquake × Clock 1 (§04)</td><td><span class="pill pill-partner">Partner — USGS ShakeMap</span></td><td>Add <b>ARIA Damage Proxy Maps</b> — InSAR deformation, operational, purpose-built for this window</td></tr>
+<tr><td>Earthquake × Clock 1 (§04)</td><td><span class="pill pill-partner">Designed for — USGS ShakeMap</span></td><td>Add <b>ARIA Damage Proxy Maps</b> — InSAR deformation, operational, purpose-built for this window</td></tr>
 <tr><td>All Clock 3 cells (§04–06)</td><td>Generic "CMIP6 / ISIMIP"</td><td><b>NEX-GDDP-CMIP6</b> — named, downscaled, daily, open. One substitution fixes the whole column</td></tr>
 <tr><td>Sea level rise × Clocks 2–3 (§04)</td><td>Generic "IPCC AR6 projections"</td><td><b>NASA Sea Level Change Portal</b> — the actual operational tool</td></tr>
-<tr><td>Heat / cold index (§04)</td><td><span class="pill pill-new">New build</span> — nine cells depend on it</td><td>Still a build, but <b>NASA POWER</b> and NEX-GDDP-CMIP6 supply the inputs, shrinking it</td></tr>
+<tr><td>Heat / cold index (§04)</td><td><span class="pill pill-build">Annual models coded</span> on ERA5</td><td>Compare with <b>NASA POWER</b>, and use NEX-GDDP-CMIP6 for the climate clock</td></tr>
 <tr><td>Assets exposure stack (§04)</td><td>LitPop, nightlights generically</td><td><b>Black Marble VNP46</b> — the named nightlight product</td></tr>
 <tr><td>Forest carbon stock × Clock 2 (§06)</td><td><span class="pill pill-partner">CCI Biomass + GEDI</span></td><td>Add <b>MAAP</b> as the processing platform and <b>ICESat-2</b> for the GEDI gap</td></tr>
 <tr><td>Mangroves × Clock 2 (§06)</td><td><span class="pill pill-strong">Built — regional</span> (Ecuador, Guyana)</td><td><b>ORNL DAAC global mangrove products</b> give a global baseline under the two regional tools</td></tr>
@@ -118,6 +118,6 @@
 <a href="09-services.html"><span class="lbl">← Previous</span>09 · Service Inventory Across the Hubs</a>
 <a href="11-appendix.html" style="text-align:right;"><span class="lbl">Next →</span>11 · Appendix</a>
 </div></div>
-<footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026; both are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
+<footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
 </body>
 </html>

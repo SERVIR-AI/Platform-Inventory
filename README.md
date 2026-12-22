@@ -14,13 +14,13 @@ on a specific claude.ai conversation.
 |---|---|
 | [`index.html`](index.html) | Overview and contents |
 | [`01-architecture.html`](01-architecture.html) | How to build this — the shared build order |
-| [`02-gateway.html`](02-gateway.html) | Gateway & integration architecture · 259-repo triage |
+| [`02-gateway.html`](02-gateway.html) | Gateway & integration architecture · 262-repo triage, and what runs today |
 | [`03-geoai.html`](03-geoai.html) | GeoAI strategy alignment |
-| [`04-global-risk.html`](04-global-risk.html) | Global Risk (RiskMap) — 12 perils × 3 clocks |
+| [`04-global-risk.html`](04-global-risk.html) | Global Risk (RiskMap) — 23 hazards × 3 clocks |
 | [`05-food-security.html`](05-food-security.html) | Food Security (AgriNexus) |
 | [`06-nrm.html`](06-nrm.html) | Natural Resource Management (LCEM) |
 | [`07-shared-infra.html`](07-shared-infra.html) | Cross-platform shared infrastructure |
-| [`08-decisions.html`](08-decisions.html) | 22 tracked decisions · phased roadmap |
+| [`08-decisions.html`](08-decisions.html) | 23 tracked decisions · phased roadmap |
 | [`09-services.html`](09-services.html) | 123 hub services, with status and user institution |
 | [`10-nasa.html`](10-nasa.html) | 34 NASA programme assets beyond SERVIR |
 | [`11-appendix.html`](11-appendix.html) | Terminology and the source record |

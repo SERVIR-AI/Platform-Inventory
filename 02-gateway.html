@@ -49,63 +49,96 @@
 <table>
 <thead><tr><th>Component</th><th>Function</th><th>Status</th></tr></thead>
 <tbody>
-<tr><td><b>Identity</b></td><td>Authenticates callers — hub staff, partner engineers, agents acting on their behalf — before any capability is reachable.</td><td><span class="pill pill-open">To spec</span></td></tr>
+<tr><td><b>Identity</b></td><td>Authenticates callers — hub staff, partner engineers, agents acting on their behalf — before any capability is reachable.</td><td><span class="pill pill-build">Partly live</span> Invited sign-in on the MCP server only</td></tr>
 <tr><td><b>Policy</b></td><td>Per-capability access rules; the EUDR compliance module and wildlife-trafficking case data need stricter control than open monitoring feeds.</td><td><span class="pill pill-open">To spec</span></td></tr>
-<tr><td><b>Routing</b></td><td>Directs an MCP or API call to the correct capability instance, including regionally-calibrated hub overrides of a global default.</td><td><span class="pill pill-open">To spec</span></td></tr>
-<tr><td><b>Audit</b></td><td>Records what was called, by whom, against which data version — the human-approval-checkpoint trail the GeoAI Strategy requires.</td><td><span class="pill pill-open">To spec</span></td></tr>
-<tr><td><b>Agent2Agent registry</b></td><td>Where every domain agent (Flood Risk, Field &amp; Crop-Type, Land Cover &amp; Change, …) is discoverable by every other agent.</td><td><span class="pill pill-open">To spec</span></td></tr>
+<tr><td><b>Routing</b></td><td>Directs an MCP or API call to the correct capability instance, including regionally-calibrated hub overrides of a global default.</td><td><span class="pill pill-open">Not built</span></td></tr>
+<tr><td><b>Audit</b></td><td>Records what was called, by whom, against which data version — the human-approval-checkpoint trail the GeoAI Strategy requires.</td><td><span class="pill pill-build">Partly live</span> Receipts and run traces on the MCP server only</td></tr>
+<tr><td><b>Agent2Agent registry</b></td><td>Where every domain agent (Flood Risk, Field &amp; Crop-Type, Land Cover &amp; Change, …) is discoverable by every other agent.</td><td><span class="pill pill-open">Not built</span></td></tr>
 </tbody>
 </table>
 </div>
-<h3 class="subhead">What already exists at the consolidation point</h3>
-<p><code>github.com/SERVIR-AI/global-platform</code> is not a scaffold — it's a live, actively-developed MCP server (LangGraph + FastMCP, 183 commits, 3 contributors, EPL-2.0) already answering natural-language disaster-risk questions for Southeast Asia across flood, flash flood, drought, fire, landslide, cyclone, storm, tsunami, and earthquake, and already pulling in Food Security data (GEOGLAM, ENSO/IOD). It mints every answer as a replayable, litestream-backed <em>receipt</em>, gated by a groundedness check before publishing — real precedent for the human-approval checkpoint this whole gateway needs, not a pattern to invent from scratch.</p>
-<p>What it does <b>not</b> have yet: the gateway itself (identity/policy/routing/audit) or Agent2Agent federation — one LangGraph pipeline inside one FastAPI service, not a hub for every platform's agents. Positioning: this plan's gateway <em>wraps and federates</em> what's already running there, rather than competing with it.</p>
+<h3 class="subhead">What runs today, and what does not</h3>
+<p><code>github.com/SERVIR-AI/global-platform</code> is a live MCP server, open to invited SERVIR accounts. A person connects the AI assistant they already use. The platform gathers the evidence, the assistant writes the answer, and a fixed check compares the answer with the evidence before it gets a <em>receipt</em> anyone can open. The check shows that an answer matches its sources. It does not show that the sources are right.</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th>Domain pack</th><th>You ask about</th><th>Evidence it holds</th><th>Coverage today</th></tr></thead>
+<tbody>
+<tr><td><b>Food security</b></td><td>A country and a crop</td><td>El Niño and Indian Ocean indices, GEOGLAM crop conditions, crop calendars, a document library</td><td>Built around Kenya, Zambia and Ecuador</td></tr>
+<tr><td><b>Risk</b></td><td>A place and a hazard</td><td>Hazard maps in five classes, exposed people, buildings, roads, schools and hospitals, vulnerability weights</td><td>Southeast Asia, Taiwan and Ecuador</td></tr>
+<tr><td><b>Land cover</b></td><td>A place and a year</td><td>Yearly land cover maps, area by class, change between years</td><td>Hindu Kush Himalaya, plus parts of Latin America, Africa and Southeast Asia</td></tr>
+</tbody>
+</table>
+</div>
+<p>The server offers 21 tools in four groups: answer a question, look something up, build an interface, and contribute data. Hub teams can add their own documents, tables, feeds, maps and methods through one contribution form. Submissions that pass the automatic checks currently go live without a person reviewing them, and answers that use one say so. The <a href="https://servirplatform.sig-gis.com/runbook/" rel="noopener" target="_blank">platform runbook</a> explains how to connect and contribute.</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th>Part of the platform</th><th>Today</th></tr></thead>
+<tbody>
+<tr><td><b>MCP server, answer check and receipts</b></td><td><span class="pill pill-resolved">Live</span> Three domain packs, by invitation</td></tr>
+<tr><td><b>Data contributions</b></td><td><span class="pill pill-resolved">Live</span> Private workspaces and reviewed nominations are proposed to replace the current form</td></tr>
+<tr><td><b>Job layer</b></td><td><span class="pill pill-build">Partly built</span> Runs jobs on a developer's machine; no public interface yet (§07)</td></tr>
+<tr><td><b>SERVIR data catalog</b></td><td><span class="pill pill-build">Partly built</span> First collections loaded; not yet announced for public use (§07)</td></tr>
+<tr><td><b>Shared document search</b></td><td><span class="pill pill-build">Design only</span> Interfaces agreed in code; no search yet</td></tr>
+<tr><td><b>Gateway</b></td><td><span class="pill pill-open">Not built</span> The MCP server checks sign-ins itself for now</td></tr>
+<tr><td><b>Agent2Agent registry and domain agents</b></td><td><span class="pill pill-open">Not built</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="note">
+<strong>Proposed, not settled.</strong> The platform team now keeps the shared architecture as written decisions in SERVIR-AI. Most are still marked as proposals under review, including the job layer, where data is stored and how each tool is registered. This page describes them as direction, not as final choices.
+    </div>
 <div class="note gold">
-<strong>Blocking dependency (Decision #12).</strong> David is reaching out to <code>SERVIR-AI/global-platform</code>'s three active maintainers directly — not yet done as of this plan. No agent build in §04–06 should start before that conversation happens, to avoid duplicating a Global Risk / Food Security MCP server that already exists.
+<strong>Coordination (Decision #12).</strong> The September plan held every agent build in §04–06 until the maintainers of <code>SERVIR-AI/global-platform</code> had been contacted, to avoid building the same server twice. The decision stays on the board until that is confirmed. The practical rule is the same: extend what runs there, do not compete with it.
     </div>
 <h3 class="subhead">Migrating the scattered state into SERVIR-AI</h3>
-<p>David named the org's actual GitHub footprint directly: <code>github.com/SERVIR-AI</code> is confirmed as “the master one that everything will end up in and where people are building things” (Decision #14). Four hub-level orgs hold the current, more scattered build activity — that inventory is now complete and carried in full below — <b>259</b> public repositories, each with a triage call (Decision #14's residual, closed). The count moved from 230 to 231 on 9 September 2026 when <code class="mono">Platform-Inventory</code> itself was made public, taking SERVIR-AI from one repo to two — caught by the automated sweep, which is the intended behaviour — and to 259 on 16 September 2026 when <code class="mono">github.com/geoglows</code> was inventoried for the first time. GEOGloWS is named as the riverine-flood forecasting backbone throughout this plan; its 28 repositories had never been read, and until <code class="mono">geoglows</code> was added to <code class="mono">scripts/sweep.py</code> the authoritative record disagreed with the plan by exactly that many. <b>The authoritative count is <code class="mono">data/servir-repos.json</code> in that repo, refreshed weekly; the figure quoted in this prose is a reading, not the record, and will drift between sweeps.</b></p>
+<p>David named the org's actual GitHub footprint directly: <code>github.com/SERVIR-AI</code> is confirmed as “the master one that everything will end up in and where people are building things” (Decision #14). Four hub-level orgs hold the current, more scattered build activity — that inventory is now complete and carried in full below — <b>262</b> public repositories, each with a triage call (Decision #14's residual, closed). The count moved from 230 to 231 on 9 September 2026 when <code class="mono">Platform-Inventory</code> itself was made public, taking SERVIR-AI from one repo to two — caught by the automated sweep, which is the intended behaviour — and to 259 on 16 September 2026 when <code class="mono">github.com/geoglows</code> was inventoried for the first time. GEOGloWS is named as the riverine-flood forecasting backbone throughout this plan; its 28 repositories had never been read, and until <code class="mono">geoglows</code> was added to <code class="mono">scripts/sweep.py</code> the authoritative record disagreed with the plan by exactly that many. The 21 December 2026 sweep reads 262: four repositories are new and one, <code class="mono">SERVIRSEA/airquality_backend</code>, is no longer public. <b>The authoritative count is <code class="mono">data/servir-repos.json</code> in that repo, refreshed weekly; the figure quoted in this prose is a reading, not the record, and will drift between sweeps.</b></p>
 <div class="table-scroll">
 <table>
 <thead><tr><th>Org</th><th>Read as</th><th>Migration action</th></tr></thead>
 <tbody>
-<tr><td class="mono">github.com/SERVIR-AI</td><td>Confirmed consolidation target</td><td><span class="pill pill-resolved">Destination</span> Gateway and agent registry live here.</td></tr>
-<tr><td class="mono">github.com/SERVIR-AI/global-platform</td><td>Existing MCP server, SE Asia-scoped</td><td><span class="pill pill-partner">Wrap &amp; federate</span> Extend with gateway + A2A rather than replace.</td></tr>
-<tr><td class="mono">github.com/SERVIR-Amazonia</td><td>Hub-level repos (Amazon-region tools — CoMiMo/RAMI-adjacent, TerraOnTrack, VegMapper, TerraBio)</td><td><span class="pill pill-resolved">Inventoried</span> 38 repos — 6 wrap, 14 Tethys duplicates to consolidate.</td></tr>
+<tr><td class="mono">github.com/SERVIR-AI</td><td>Confirmed consolidation target</td><td><span class="pill pill-resolved">Destination</span> The gateway and agent registry will live here.</td></tr>
+<tr><td class="mono">github.com/SERVIR-AI/global-platform</td><td>Live MCP server with three domain packs</td><td><span class="pill pill-partner">Wrap &amp; federate</span> Extend with gateway + A2A rather than replace.</td></tr>
+<tr><td class="mono">github.com/SERVIR-Amazonia</td><td>Hub-level repos (Amazon-region tools — CoMiMo/RAMI-adjacent, TerraOnTrack, VegMapper, TerraBio)</td><td><span class="pill pill-resolved">Inventoried</span> 38 repos — 4 wrap, 14 Tethys duplicates to consolidate.</td></tr>
 <tr><td class="mono">github.com/Servir-Mekong</td><td>Hub-level repos (HydraFloods and Mekong regional tools)</td><td><span class="pill pill-resolved">Inventoried</span> 44 repos — deepest hydrology bench.</td></tr>
 <tr><td class="mono">github.com/SERVIRSEA</td><td>Hub-level repos (Southeast Asia — RiskMap-adjacent)</td><td><span class="pill pill-resolved">Inventoried</span> 7 repos — two foundation-model experiments.</td></tr>
 <tr><td class="mono">github.com/SERVIR</td><td>General/legacy org</td><td><span class="pill pill-resolved">Inventoried</span> 132 repos — the bulk of the archaeology.</td></tr>
-<tr><td class="mono">github.com/geoglows</td><td>Partner-tool org — GEOGloWS River Forecast System, the riverine-flood backbone named in §04, §05 and §07</td><td><span class="pill pill-partner">Partner — wrap, do not migrate</span> 28 repos, BSD/MIT, live software. Reach an integration agreement; the code stays where it is.</td></tr>
+<tr><td class="mono">github.com/geoglows</td><td>Partner-tool org — GEOGloWS River Forecast System, the riverine-flood backbone named in §04, §05 and §07</td><td><span class="pill pill-partner">Partner — wrap, do not migrate</span> 29 repos, BSD/MIT, live software. Reach an integration agreement; the code stays where it is.</td></tr>
 </tbody>
 </table>
 </div>
 <h3 class="subhead">Vendor-agnostic by design (Decision #10)</h3>
 <p>MCP and Agent2Agent are open protocols, not one vendor's product. Every domain agent built under this plan must stay callable by whichever LLM backend a given hub or partner actually has access to — Claude, GPT-class models, Gemini, or an open-weight model run on SIG's own <b>SOCRATES</b> cluster. Google.org's funding of AgriNexus does not imply a Google-only model stack; this is settled policy, confirmed, not an assumption to revisit per platform.</p>
 <h3 class="subhead">What is being built right now in SERVIR-AI</h3>
-<p>Three repositories in the consolidation org are where the current build is actually being organised. They are named here by David; two are private and could not be read from outside, so this plan records what they are for and flags what it needs.</p>
+<p>The build has spread across the consolidation org since September. These are the repositories this plan depends on. Private ones are described here but not linked.</p>
 <div class="table-scroll">
 <table>
-<thead><tr><th>Repository</th><th>Role</th><th>State</th><th>What this plan needs from it</th></tr></thead>
+<thead><tr><th>Repository</th><th>Role</th><th>State</th><th>How it fits this plan</th></tr></thead>
 <tbody>
-<tr><td class="mono"><b>SERVIR-AI/global-platform</b></td><td>The working prototype of the gateway pattern — a live disaster-risk agent for Southeast Asia</td><td><span class="pill pill-resolved">Public · active</span> EPL-2.0, 228 commits, updated Sept 2026</td><td>Read directly. Detailed below — it is the closest thing to a reference implementation this plan has.</td></tr>
-<tr><td class="mono"><b>SERVIR-AI/geoai-hub</b></td><td>"Where we are organizing things" — the organising hub for the GeoAI build</td><td><span class="pill pill-open">Private</span> — 404 to unauthenticated access</td><td>Its structure should define how §04–06's agents are organised. Needs access, or a README paste, before this plan can align to it rather than guess.</td></tr>
-<tr><td class="mono"><b>SERVIR-AI/impact-tracker</b></td><td>Where impact reporting is being organised</td><td><span class="pill pill-open">Private</span> — 404 to unauthenticated access</td><td>The natural home for the use-case evidence in §04–06 and the service inventory in §09. Also overlaps the retired <b>AgriSERV</b> impact-comparison service — worth checking before either is rebuilt.</td></tr>
+<tr><td class="mono"><b>global-platform</b></td><td>The live MCP server and its three domain packs</td><td><span class="pill pill-resolved">Public · live</span> EPL-2.0</td><td>The way in for AI assistants. Detailed below.</td></tr>
+<tr><td class="mono"><b>SERVIR-GRP</b></td><td>Open hazard and loss models for 23 hazards</td><td><span class="pill pill-build">Private · testing</span></td><td>The annual clock of Global Risk (§04).</td></tr>
+<tr><td class="mono"><b>platform-architecture</b></td><td>Shared architecture, decision records and the list of capabilities and tools</td><td><span class="pill pill-build">Private · proposals</span></td><td>The technical source for how the parts connect (§07).</td></tr>
+<tr><td class="mono"><b>orbit</b></td><td>The job layer that runs models and tools</td><td><span class="pill pill-build">Private · partly built</span></td><td>Runs SERVIR-GRP and other batch work (§07).</td></tr>
+<tr><td class="mono"><b>servir-data-catalog</b></td><td>Catalog of public SERVIR data on Source Cooperative</td><td><span class="pill pill-build">Private · partly built</span></td><td>Where public hazard and land cover maps get published (§07).</td></tr>
+<tr><td class="mono"><b>geo-cloudify</b></td><td>Converts data to cloud-ready formats and checks the result</td><td><span class="pill pill-resolved">Public</span></td><td>Prepares maps for the catalog.</td></tr>
+<tr><td class="mono"><b>rover</b></td><td>Shared document search</td><td><span class="pill pill-build">Private · design only</span></td><td>Would replace each project's own document search.</td></tr>
+<tr><td class="mono"><b>impact-tracker</b></td><td>Impact reporting</td><td><span class="pill pill-build">Private · prototype</span></td><td>The natural home for the use-case evidence in §04–06 and the service inventory in §09.</td></tr>
+<tr><td class="mono"><b>geoai-hub</b></td><td>Earlier design for organising the GeoAI build</td><td><span class="pill pill-open">Private · superseded</span></td><td>Background only. platform-architecture has taken over this role.</td></tr>
 </tbody>
 </table>
 </div>
 <h3 class="subhead">global-platform, in detail — the reference implementation</h3>
-<p>This is not a scaffold. It is an active build with tests, checked-in end-to-end example payloads, a Dockerfile and GCP deploy config, and near-daily commits. Read closely, it already implements four of the six seams §04 specifies — which makes it the thing to extend rather than the thing to compete with.</p>
+<p>This is not a scaffold. It is an active build with tests, checked-in end-to-end example payloads, a Dockerfile and GCP deploy config, and near-daily commits. Read closely, it already covers much of what §04's six seams ask for — which makes it the thing to extend rather than the thing to compete with.</p>
 <div class="elem accent">
-<h4><span class="eid">Pipeline</span> question → route → resolve → fetch → operate → finalize</h4>
-<p>A LangGraph pipeline inside one FastAPI service. The <b>resolve</b> step is the interesting one: when a question is ambiguous between exposure, precomputed risk and recomputed risk, <b>it asks the user to choose rather than guessing</b>, and resumes via a <code>thread_id</code>. That is the human-approval checkpoint from §04's E4 already built, not a design note.</p>
+<h4><span class="eid">Pipeline</span> question → evidence pack → draft → check → receipt</h4>
+<p>The platform picks the right pack and computes the evidence without a language model. The person's own assistant drafts from that evidence and cites it. A fixed check then blocks a draft that has uncited paragraphs or figures of 10 or more that do not trace back to the evidence. The web app's chat route goes one step further: when a question is ambiguous, <b>it asks the user to choose rather than guessing</b>.</p>
 </div>
 <div class="elem accent">
-<h4><span class="eid">Data model</span> Four layers, two of them built</h4>
+<h4><span class="eid">Risk data</span> Four layers, two of them built</h4>
 <div class="contract">L1  precomputed risk                    IMPLEMENTED
 L2  recomputed from reclassed layers    IMPLEMENTED
 L3  on-the-fly reclassification         PLANNED
 L4  upstream-provider fetch             PLANNED</div>
-<p>This maps almost exactly onto §04's two-clock engine (E2). L1 and L2 are the near-real-time and recomputed paths; L4 — fetching from an upstream provider on demand — is what federating other hubs' capabilities through the gateway would need. <b>The roadmap gap in this repo and the build order in this plan are the same gap.</b></p>
+<p>These layers describe how the risk pack finds or computes a risk map. L4 — fetching from an upstream provider on demand — is what federating other hubs' capabilities through the gateway would need. <b>The roadmap gap in this repo and the build order in this plan are the same gap.</b></p>
 </div>
 <div class="elem accent">
 <h4><span class="eid">Surface</span> One service, three mounts</h4>
@@ -113,46 +146,47 @@ L4  upstream-provider fetch             PLANNED</div>
 /api    REST              → dashboards and services
 /       React + OpenLayers web app
 
-POST /api/chat            9 hazards x 4 OSM asset types x severity 1-5
-                          Nominatim place resolution or drawn AOI
-                          verbose trace; human-in-the-loop choices
-GET  /api/raster/{place}/{hazard}.tif
-POST /api/tiffs           bring-your-own hazard GeoTIFF, verification gate
-auth: GRP_API_TOKEN bearer; LLM keys optional</div>
-<p>Two things stand out. <b>The dual mount is §04's E6 access layer already implemented</b> — MCP for agents, REST for dashboards, off one capability. And <code>POST /api/tiffs</code> with a verification gate is a working version of the hub-override mechanism Decision #18 is still trying to govern: a partner can bring their own hazard layer, and the system checks it before use.</p>
+POST /api/chat            questions in the web app
+POST /api/contribute      add data or methods, checked before use
+GET  /api/resolve/receipt/{id}   open any receipt, no sign-in</div>
+<p>Two things stand out. <b>The dual mount is §04's E6 access layer already implemented</b> — MCP for agents, REST for dashboards, off one capability. And the contribution form is a working version of the hub-override mechanism Decision #18 is still trying to govern: a hub can bring its own hazard layer, and the system checks the file before use.</p>
 </div>
 <div class="elem accent">
 <h4><span class="eid">Grounding</span> "Every number is computed from real data, never generated by the model"</h4>
 <p>The repo's own framing, and the discipline §04's E5 asks for. It also ships <code>.claude/skills/</code> containing trace-emit and trace-visualize skills — execution tracing for debugging agent decisions, which is the audit trail the gateway needs in §02.</p>
-<p><b>One hint worth following:</b> LLM keys are optional and unlock a <em>food-security corpus</em> alongside the disaster-risk path. This repo may already straddle two of the three platforms, which would make it a cross-platform prototype rather than a Global Risk one.</p>
+<p>The platform now spans all three domains: disaster risk, food security and land cover.</p>
 </div>
 <div class="note gold">
-<strong>What this changes about Decision #12.</strong> The blocker was framed as "contact the maintainers before building, to avoid duplicating an MCP server that already exists." Having read the repo, the risk is sharper than duplication: <b>this build has already made design decisions that §04's seams describe abstractly</b> — the resolve-and-ask pattern, the L1–L4 layering, the dual MCP/REST mount, the verification gate on uploaded layers. The conversation should be about adopting those decisions, not just avoiding overlap.
+<strong>What this means for the plan.</strong> The live server has already made design choices that §04's seams describe in the abstract: the evidence check, the receipts, the MCP and REST access and the checks on contributed layers. New work should adopt those choices. The next joint step for Global Risk is to let the risk pack read SERVIR-GRP results once they are tested.
     </div>
 <h3 class="subhead">The GitHub migration inventory</h3>
-<p>Decision #14 confirmed <code>github.com/SERVIR-AI</code> as the consolidation target and left the migration mapping as its residual — the first engineering task in the roadmap. That inventory is below: every public repository across the seven organizations, with a triage call on each. It was compiled from the public GitHub organization listings on 2 September 2026; the REST API is unavailable from this environment, so the listings are the source, and private repositories do not appear.</p>
+<p>Decision #14 confirmed <code>github.com/SERVIR-AI</code> as the consolidation target and left the migration mapping as its residual — the first engineering task in the roadmap. That inventory is below: every public repository across the seven organizations, with a triage call on each. It was compiled from the public GitHub organization listings on 2 September 2026 and updated from the 21 December sweep; the REST API is unavailable from this environment, so the listings are the source, and private repositories do not appear.</p>
 <div class="stat-row">
-<div class="stat"><div class="n">259</div><span class="k">public repos across 7 orgs <br/><span style="text-transform:none;letter-spacing:0;">16 Sep 2026 sweep</span></span></div>
-<div class="stat"><div class="n">53</div><span class="k">Wrap as MCP</span></div>
+<div class="stat"><div class="n">262</div><span class="k">public repos across 7 orgs <br/><span style="text-transform:none;letter-spacing:0;">21 Dec 2026 sweep</span></span></div>
+<div class="stat"><div class="n">52</div><span class="k">Wrap as MCP</span></div>
 <div class="stat"><div class="n">18</div><span class="k">Migrate</span></div>
-<div class="stat"><div class="n">75</div><span class="k">Review</span></div>
+<div class="stat"><div class="n">78</div><span class="k">Review</span></div>
 <div class="stat"><div class="n">22</div><span class="k">Capacity material</span></div>
 <div class="stat"><div class="n">90</div><span class="k">Archive</span></div>
+<div class="stat"><div class="n">2</div><span class="k">In place</span></div>
 </div>
 <div class="note gold">
-<strong>The headline finding.</strong> Of 259 repositories, only <b>53 carry a platform capability worth wrapping as an MCP server</b>. The rest split into recent work that should move to SERVIR-AI as-is, capacity-building material that belongs in a training archive rather than a platform gateway, and a long tail of dormant single-purpose code. The migration is therefore much smaller than the repo count suggests — but the triage has to happen before Decision #9's first three agents start, because two of those three (Flood Risk, Land Cover &amp; Change) are wrapping code that lives in a hub org today.
+<strong>The headline finding.</strong> Of 262 repositories, only <b>52 carry a platform capability worth wrapping as an MCP server</b>. The rest split into recent work that should move to SERVIR-AI as-is, capacity-building material that belongs in a training archive rather than a platform gateway, and a long tail of dormant single-purpose code. The migration is therefore much smaller than the repo count suggests — but the triage has to happen before Decision #9's first three agents start, because two of those three (Flood Risk, Land Cover &amp; Change) are wrapping code that lives in a hub org today.
     </div>
-<h4 style="font-family:var(--font-display);font-size:17px;margin:34px 0 6px;"><code class="mono">github.com/SERVIR-AI</code> <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);font-weight:400;">— 1 repos</span></h4>
-<p style="font-size:0.9rem;color:var(--ink-soft);max-width:78ch;">The confirmed consolidation target (Decision #14). One repo today — and it is the only repo of all 259 with an MCP endpoint.</p>
+<h4 style="font-family:var(--font-display);font-size:17px;margin:34px 0 6px;"><code class="mono">github.com/SERVIR-AI</code> <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);font-weight:400;">— 4 public repos</span></h4>
+<p style="font-size:0.9rem;color:var(--ink-soft);max-width:78ch;">The confirmed consolidation target (Decision #14). Four public repositories today. Most of the current build is in private ones, described above and not counted here. <code>global-platform</code> is the only public repository in this register known to run an MCP server.</p>
 <div class="table-scroll" style="max-height:520px;overflow-y:auto;">
 <table>
 <thead><tr><th>Repository</th><th>What it is</th><th>Language</th><th>Last updated</th><th>Triage call</th></tr></thead>
 <tbody>
-<tr><td class="mono">global-platform</td><td>AI-assisted geospatial platform for environmental decision support (source-available, non-commercial)</td><td>Python</td><td class="mono">Sep 2, 2026</td><td><span class="pill pill-resolved">Wrap as MCP</span></td></tr>
+<tr><td class="mono">global-platform</td><td>MCP server for food security, disaster risk and land cover (EPL-2.0)</td><td>Python</td><td class="mono">Dec 15, 2026</td><td><span class="pill pill-resolved">Wrap as MCP</span></td></tr>
+<tr><td class="mono">Platform-Inventory</td><td>This register and engineering plan</td><td>HTML</td><td class="mono">Dec 21, 2026</td><td><span class="pill pill-partner">In place</span></td></tr>
+<tr><td class="mono">geo-cloudify</td><td>Convert geospatial data to cloud-native formats and check that the results are valid</td><td>Python</td><td class="mono">Nov 30, 2026</td><td><span class="pill pill-partner">In place</span></td></tr>
+<tr><td class="mono">stac-lite</td><td>Lightweight STAC API and browser for static catalogs (fork)</td><td><span style="color:var(--ink-faint);">—</span></td><td class="mono">Mar 13, 2026</td><td><span class="pill pill-build">Review</span></td></tr>
 </tbody>
 </table>
 </div>
-<p style="font-size:0.85rem;color:var(--ink-faint);font-family:var(--font-mono);margin-top:8px;">1 wrap as mcp</p>
+<p style="font-size:0.85rem;color:var(--ink-faint);font-family:var(--font-mono);margin-top:8px;">1 wrap as mcp · 1 review · 2 in place</p>
 <h4 style="font-family:var(--font-display);font-size:17px;margin:34px 0 6px;"><code class="mono">github.com/SERVIR</code> <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);font-weight:400;">— 132 repos</span></h4>
 <p style="font-size:0.9rem;color:var(--ink-soft);max-width:78ch;">The general / legacy org and by far the largest. Fifteen years of service code, six repos already archived upstream, and the great majority dormant.</p>
 <div class="table-scroll" style="max-height:520px;overflow-y:auto;">
@@ -403,7 +437,7 @@ auth: GRP_API_TOKEN bearer; LLM keys optional</div>
 <table>
 <thead><tr><th>Repository</th><th>What it is</th><th>Language</th><th>Last updated</th><th>Triage call</th></tr></thead>
 <tbody>
-<tr><td class="mono">airquality_backend</td><td><span style="color:var(--ink-faint);">—</span></td><td>JavaScript</td><td class="mono">Feb 24, 2025</td><td><span class="pill pill-resolved">Wrap as MCP</span></td></tr>
+<tr><td class="mono">mangrove-sprint-lab</td><td><span style="color:var(--ink-faint);">—</span></td><td>Python</td><td class="mono">Oct 2, 2026</td><td><span class="pill pill-build">Review</span></td></tr>
 <tr><td class="mono">Claynge</td><td>CLAY for change detection</td><td>Jupyter Notebook</td><td class="mono">Nov 5, 2024</td><td><span class="pill pill-resolved">Wrap as MCP</span></td></tr>
 <tr><td class="mono">mrc_ffgs</td><td><span style="color:var(--ink-faint);">—</span></td><td>HTML</td><td class="mono">Sep 2, 2024</td><td><span class="pill pill-resolved">Wrap as MCP</span></td></tr>
 <tr><td class="mono">cambodia_supporting_scripts</td><td><span style="color:var(--ink-faint);">—</span></td><td>Jupyter Notebook</td><td class="mono">Jul 2, 2024</td><td><span class="pill pill-build">Review</span></td></tr>
@@ -413,7 +447,7 @@ auth: GRP_API_TOKEN bearer; LLM keys optional</div>
 </tbody>
 </table>
 </div>
-<p style="font-size:0.85rem;color:var(--ink-faint);font-family:var(--font-mono);margin-top:8px;">5 wrap as mcp · 2 review</p>
+<p style="font-size:0.85rem;color:var(--ink-faint);font-family:var(--font-mono);margin-top:8px;">4 wrap as mcp · 3 review</p>
 <h4 style="font-family:var(--font-display);font-size:17px;margin:34px 0 6px;"><code class="mono">github.com/pyregence</code> <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);font-weight:400;">— 8 repos</span></h4>
 <p style="font-size:0.9rem;color:var(--ink-soft);max-width:78ch;">Partner-tool org, named by David (Decision #16). Actively developed in Clojure through September 2026 — the wildfire capability in §04 is real, current software.</p>
 <div class="table-scroll" style="max-height:520px;overflow-y:auto;">
@@ -432,12 +466,13 @@ auth: GRP_API_TOKEN bearer; LLM keys optional</div>
 </table>
 </div>
 <p style="font-size:0.85rem;color:var(--ink-faint);font-family:var(--font-mono);margin-top:8px;">4 wrap as mcp · 3 migrate · 1 archive</p>
-<h4 style="font-family:var(--font-display);font-size:17px;margin:34px 0 6px;"><code class="mono">github.com/geoglows</code> <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);font-weight:400;">&mdash; 28 repos</span></h4>
+<h4 style="font-family:var(--font-display);font-size:17px;margin:34px 0 6px;"><code class="mono">github.com/geoglows</code> <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);font-weight:400;">&mdash; 29 repos</span></h4>
 <p style="font-size:0.9rem;color:var(--ink-soft);max-width:78ch;">Partner-tool org. GEOGloWS is named as the riverine-flood forecasting backbone throughout this plan &mdash; §04's flood row, §05's irrigation-water-availability signal, §07's shared streamflow row, and the Malawi and IDEAM use cases &mdash; but its code had never been inventoried, so the plan was depending on software it had not read. It is the most actively developed org in this register: eleven repos pushed in the last month, against roughly six across the two largest hub orgs all year. Licensing is permissive throughout, verified by cloning: <code>geoglows</code> is on PyPI and conda-forge at 2.2.0 (BSD-3-Clause-Clear), <code>geoglows-rest-api</code> is MIT and already a running Flask service, <code>river-route</code> is BSD and on PyPI. That lowers the technical barrier to wrapping &mdash; <b>it does not define the institutional relationship</b>. GEOGloWS is a partner with its own governance (confirmed by David, 14 September 2026), and §04's flood row stays <span class="pill pill-partner" style="font-size:0.8em;">Partner</span>. What the inventory changes is that the partnership turns out to be better provisioned than the label implied: <b>integration here is an agreement to reach, not a capability to build</b>.</p>
 <div class="table-scroll" style="max-height:520px;overflow-y:auto;">
 <table>
 <thead><tr><th>Repository</th><th>What it is</th><th>Language</th><th>Last updated</th><th>Triage call</th></tr></thead>
 <tbody>
+<tr><td class="mono">data-store-app</td><td><span style="color:var(--ink-faint);">—</span></td><td>JavaScript</td><td class="mono">Sep 23, 2026</td><td><span class="pill pill-build">Review</span></td></tr>
 <tr><td class="mono">tdxhydro-postprocessing</td><td><span style="color:var(--ink-faint);">&mdash;</span></td><td>Python</td><td class="mono">Sep 12, 2026</td><td><span class="pill pill-resolved">Wrap as MCP</span></td></tr>
 <tr><td class="mono">webapp-fews4all</td><td>Multi-Model Global Flood Early Warning System</td><td>JavaScript</td><td class="mono">Sep 10, 2026</td><td><span class="pill pill-build">Review</span></td></tr>
 <tr><td class="mono">webapp-rfs-v3</td><td><span style="color:var(--ink-faint);">&mdash;</span></td><td>JavaScript</td><td class="mono">Sep 8, 2026</td><td><span class="pill pill-build">Review</span></td></tr>
@@ -469,7 +504,7 @@ auth: GRP_API_TOKEN bearer; LLM keys optional</div>
 </tbody>
 </table>
 </div>
-<p style="font-size:0.85rem;color:var(--ink-faint);font-family:var(--font-mono);margin-top:8px;">12 wrap as mcp · 3 migrate · 9 review · 3 capacity material · 1 archive</p>
+<p style="font-size:0.85rem;color:var(--ink-faint);font-family:var(--font-mono);margin-top:8px;">12 wrap as mcp · 3 migrate · 10 review · 3 capacity material · 1 archive</p>
 <div class="note open">
 <strong>GRACE groundwater is claimed three times over.</strong>
       <code>geoglows/ggst_backend</code> and <code>geoglows/webapp-grace-groundwater</code> are the backend and front-end of the GRACE Groundwater Subsetting Tool. The same capability is already claimed by <b>DRIP — Drought Resilience Impact Platform</b> in §09 ("satellite-linked groundwater sensors plus drought forecasting", Kenya/Ethiopia, in development), by the <b>GRACE-FO drought products</b> row in §10, and by the archived <code>SERVIR/GRACE</code> ("GRACE Tethys App Master Repository") in the inventory above &mdash; four groundwater efforts against one NASA mission. <code>aquiferx</code> is a fifth, adjacent. This needs one owner before any of it is wrapped: the §07 sharing table currently carries GEOGloWS only as a <em>streamflow</em> signal, and groundwater does not appear in §05 or §07 at all, which is how the duplication stayed invisible.
@@ -485,6 +520,6 @@ auth: GRP_API_TOKEN bearer; LLM keys optional</div>
 <a href="01-architecture.html"><span class="lbl">← Previous</span>01 · How to Build This</a>
 <a href="03-geoai.html" style="text-align:right;"><span class="lbl">Next →</span>03 · GeoAI Strategy Alignment</a>
 </div></div>
-<footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026; both are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
+<footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
 </body>
 </html>
