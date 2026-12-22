@@ -1390,7 +1390,7 @@ agent.gate     groundedness check before any number is published</div>
       <table>
         <thead><tr><th>Gap</th><th>Status</th><th>Partner</th></tr></thead>
         <tbody>
-          <tr><td>Probabilistic / annualized loss (AAL, PML)</td><td><span class="pill pill-partner">Partner</span></td><td><b>RiskLayer</b> — already the named in-development partnership.</td></tr>
+          <tr><td>Probabilistic / annualized loss (AAL, PML)</td><td><span class="pill pill-build">In build</span></td><td><b>SERVIR-GRP</b> — SERVIR's own open hazard and loss models, built from published methods and open data.</td></tr>
           <tr><td>Open-source fallback / benchmark</td><td><span class="pill pill-partner">Partner</span></td><td><b>CLIMADA</b> (ETH Zurich) — free, GPLv3, covers most perils via <code>climada_petals</code>.</td></tr>
           <tr><td>Global multi-hazard alerting</td><td><span class="pill pill-partner">Partner</span></td><td><b>GDACS</b> — free, global, not yet integrated anywhere internally.</td></tr>
           <tr><td>Storm surge, sea level rise</td><td><span class="pill pill-partner">Partner</span></td><td><b>NOAA STOFS-2D</b> / <b>Copernicus Marine</b> — open data, near-term risk accepted per Decision #1.</td></tr>
@@ -1409,7 +1409,7 @@ agent.gate     groundedness check before any number is published</div>
         <tbody>
           <tr><td><b>Flood Risk Agent</b></td><td>HydraFloods (extent) + GEOGloWS (discharge)</td><td>Forecast → observed extent → reconcile → overlay exposure → flag divergence for review.</td></tr>
           <tr><td><b>Wildfire Risk Agent</b></td><td>Pyregence / Pyrecast</td><td>Fuel/weather inputs → spread forecast → overlay exposure → escalate past threshold.</td></tr>
-          <tr><td><b>Probabilistic Loss Agent</b></td><td>RiskLayer + CLIMADA (same interface contract)</td><td>Take H-E-V bundle → run RiskLayer → cross-check CLIMADA → surface material disagreement.</td></tr>
+          <tr><td><b>Probabilistic Loss Agent</b></td><td>SERVIR-GRP models + CLIMADA (same interface contract)</td><td>Take H-E-V bundle → run SERVIR-GRP models → cross-check CLIMADA → surface material disagreement.</td></tr>
           <tr><td><b>Global Alert Watch Agent</b></td><td>GDACS feed</td><td>Poll → dedupe against native hazard agents → surface only new signals.</td></tr>
           <tr><td><b>Global Risk Orchestrator Agent</b></td><td>OpenQuake + CLIMADA + IBF-system (RiskMap's NL interface)</td><td>Parse query → call peril agents via A2A → fuse → route through IBF-system triggers → cite sources and limitations → human-approval checkpoint, never autonomous.</td></tr>
         </tbody>
@@ -2576,7 +2576,7 @@ on outage or country exclusion
         <thead><tr><th>#</th><th>Decision</th><th>Status</th><th>Residual</th></tr></thead>
         <tbody>
           <tr><td>1</td><td>Global Risk peril list</td><td><span class="pill pill-resolved">Resolved</span></td><td>Communicate to PDD owner for ratification; 3 of 12 perils carry accepted near-term data-coverage risk.</td></tr>
-          <tr><td>2</td><td>RiskLayer partnership terms</td><td><span class="pill pill-resolved">Resolved</span></td><td>None — revisit only if negotiation status changes.</td></tr>
+          <tr><td>2</td><td>Annual loss engine: built openly by SERVIR</td><td><span class="pill pill-resolved">Resolved</span></td><td>Calibrate and validate the SERVIR-GRP models against recorded losses; CLIMADA stays as the open benchmark.</td></tr>
           <tr><td>3</td><td>Food Security's EUDR scope</td><td><span class="pill pill-resolved">Resolved</span></td><td>Communicate adoption to Food Security PDD owner.</td></tr>
           <tr><td>4</td><td>NRM's Protect Nature scope</td><td><span class="pill pill-resolved">Resolved</span></td><td>Resourcing for two simultaneous mining tracks needs confirming.</td></tr>
           <tr><td>5</td><td>Climate-adjusted crop calendars</td><td><span class="pill pill-resolved">Resolved</span></td><td>See Decision #13 for the specific engine choice.</td></tr>
@@ -2968,7 +2968,7 @@ on outage or country exclusion
         <thead><tr><th>Topic</th><th>Use going forward</th></tr></thead>
         <tbody>
           <tr><td>Global Risk hazard list</td><td>All 12 perils as one unified MVP scope (Decision #1)</td></tr>
-          <tr><td>Global Risk risk engine</td><td>RiskLayer (primary); CLIMADA (open-source benchmark/fallback)</td></tr>
+          <tr><td>Global Risk risk engine</td><td>SERVIR-GRP, SERVIR's own open models (primary); CLIMADA (open-source benchmark/fallback)</td></tr>
           <tr><td>Global Risk exposure model</td><td>Hazard-Exposure-Vulnerability (H-E-V) — nature folded into Exposure, not a fourth dimension</td></tr>
           <tr><td>Audiences (all three platforms)</td><td>Governments; development partners; NGOs/civil society; private sector; SERVIR hubs</td></tr>
           <tr><td>Food Security EUDR scope</td><td>Confirmed platform scope (Decision #3)</td></tr>
