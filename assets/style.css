@@ -597,6 +597,16 @@ section.plan-section:first-of-type{border-top:none;}
 .gx-axis{font-size:12px; color:var(--ink-soft);}
 .gx-axis div{position:relative; height:24px;}
 .gx-axis i{position:absolute; font-style:normal; transform:translateX(-50%); white-space:nowrap;}
+.gx-maps{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin:20px 0 24px;}
+.gx-map{margin:0; background:#fff; border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); overflow:hidden; display:flex; flex-direction:column;}
+.gx-map.big{grid-column:span 2; grid-row:span 2;}
+.gx-map img{display:block; width:100%; height:auto;}
+.gx-map figcaption{flex:1; background:var(--paper-raised); border-top:1px solid var(--line); padding:12px 16px 14px; font-size:14px; line-height:1.45; color:var(--ink-soft);}
+.gx-map figcaption b{color:var(--ink); margin-right:6px;}
+.gx-map figcaption p{margin:6px 0; font-size:inherit;}
+.gx-map small{display:block; font-size:12px; line-height:1.4;}
+@media (max-width:1000px){.gx-maps{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:560px){.gx-maps{grid-template-columns:minmax(0,1fr);} .gx-map.big{grid-column:auto; grid-row:auto;}}
 .gx-table table{min-width:880px;}
 .gx-more{margin:18px 0 20px;}
 .gx-more summary{cursor:pointer; font-family:var(--font-display); font-weight:600; font-size:18px; color:var(--accent-strong); padding:12px 0;}

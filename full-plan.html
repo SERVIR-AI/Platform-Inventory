@@ -563,6 +563,16 @@
 .gx-axis{font-size:12px; color:var(--ink-soft);}
 .gx-axis div{position:relative; height:24px;}
 .gx-axis i{position:absolute; font-style:normal; transform:translateX(-50%); white-space:nowrap;}
+.gx-maps{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin:20px 0 24px;}
+.gx-map{margin:0; background:#fff; border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); overflow:hidden; display:flex; flex-direction:column;}
+.gx-map.big{grid-column:span 2; grid-row:span 2;}
+.gx-map img{display:block; width:100%; height:auto;}
+.gx-map figcaption{flex:1; background:var(--paper-raised); border-top:1px solid var(--line); padding:12px 16px 14px; font-size:14px; line-height:1.45; color:var(--ink-soft);}
+.gx-map figcaption b{color:var(--ink); margin-right:6px;}
+.gx-map figcaption p{margin:6px 0; font-size:inherit;}
+.gx-map small{display:block; font-size:12px; line-height:1.4;}
+@media (max-width:1000px){.gx-maps{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:560px){.gx-maps{grid-template-columns:minmax(0,1fr);} .gx-map.big{grid-column:auto; grid-row:auto;}}
 .gx-table table{min-width:880px;}
 .gx-more{margin:18px 0 20px;}
 .gx-more summary{cursor:pointer; font-family:var(--font-display); font-weight:600; font-size:18px; color:var(--accent-strong); padding:12px 0;}
@@ -1293,11 +1303,11 @@ GET  /api/resolve/receipt/{id}   open any receipt, no sign-in</div>
 <div class="wrap">
 <div class="section-head"><span class="section-num">04</span><h2>Global Risk Platform</h2></div>
 <p class="section-dek"><b>RiskMap.</b> One open platform for <b>23 natural hazards</b>, built around decisions that disaster, weather and water agencies already make. Each hazard is answered on <b>three clocks</b>: what is happening now, what an average year costs, and how that changes with the climate. The average-year models, <b>SERVIR-GRP</b>, now exist for all 23 hazards and most have been checked against real data.</p>
-<div class="gx-tiles"><div><b>23</b>hazards with an open annual model</div><div><b>18</b>checked against real data</div><div><b>12</b>documented use cases to serve</div><div><b>0</b>reviewed by outside experts so far</div></div>
+<div class="gx-tiles"><div><b>23</b>hazards with an open annual model</div><div><b>19</b>checked against real data</div><div><b>12</b>documented use cases to serve</div><div><b>0</b>reviewed by outside experts so far</div></div>
 <div class="note open">
-<strong>Status on 22 December 2026: tested, not yet approved for decisions.</strong> 18 of 23 hazards have been checked against real records. The checks were run by the team that built the models, many pass marks were set after the first scores, and no outside review has happened yet. Use the maps to compare places. Do not use the loss figures for decisions.
+<strong>Status on 22 December 2026: tested, not yet approved for decisions.</strong> 19 of 23 hazards have been checked against real records. The checks were run by the team that built the models, many pass marks were set after the first scores, and no outside review has happened yet. Use the maps to compare places. Do not use the loss figures for decisions.
     </div>
-<div class="gx-nav" role="navigation" aria-label="On this page"><a href="#gr-matrix"><span>1</span>All 23 hazards, on three clocks</a><a href="#gr-architecture"><span>2</span>Where it fits in the SERVIR platform</a><a href="#gr-decisions"><span>3</span>The decisions it serves</a><a href="#gr-tests"><span>4</span>How well the models do today</a><a href="#gr-compare"><span>5</span>How it compares with the industry</a><a href="#gr-next-steps"><span>6</span>What comes next</a><a href="#gr-cases"><span>7</span>Use cases from the SERVIR archive, in full</a><a href="#gr-engineering"><span>8</span>Engineering detail</a></div>
+<div class="gx-nav" role="navigation" aria-label="On this page"><a href="#gr-matrix"><span>1</span>All 23 hazards, on three clocks</a><a href="#gr-architecture"><span>2</span>Where it fits in the SERVIR platform</a><a href="#gr-maps"><span>3</span>What the maps look like</a><a href="#gr-decisions"><span>4</span>The decisions it serves</a><a href="#gr-tests"><span>5</span>How well the models do today</a><a href="#gr-compare"><span>6</span>How it compares with the industry</a><a href="#gr-next-steps"><span>7</span>What comes next</a><a href="#gr-cases"><span>8</span>Use cases from the SERVIR archive, in full</a><a href="#gr-engineering"><span>9</span>Engineering detail</a></div>
 <h3 class="gx-part" id="gr-matrix"><span>1</span>All 23 hazards, on three clocks</h3>
 <p>The matrix is the plan and the progress report in one. Each row is a hazard and each column is one of the three clocks. The colour shows how far each piece has come. Each average-year box ends with the latest test result.</p>
 <h3 class="subhead">Fig. 2: The build matrix</h3>
@@ -1305,7 +1315,7 @@ GET  /api/resolve/receipt/{id}   open any receipt, no sign-in</div>
 <div class="mx">
 <div class="mx-corner"></div>
 <div class="mx-colhead"><b>Clock 1 · Near-real-time</b>What is happening now — event-triggered, minutes to days<em>4 in use · 12 designed · 6 partial · 1 out of scope</em></div>
-<div class="mx-colhead"><b>Clock 2 · Annualized baseline</b>What it costs in an average year — expected annual loss, return-period losses<em>18 checked · 3 in review · 2 waiting for data</em></div>
+<div class="mx-colhead"><b>Clock 2 · Annualized baseline</b>What it costs in an average year — expected annual loss, return-period losses<em>19 checked · 2 in review · 2 waiting for data</em></div>
 <div class="mx-colhead"><b>Clock 3 · Climate-adjusted</b>How the baseline moves — CMIP6 / ISIMIP forced<em>5 with code · 8 designed · 8 partial · 2 out of scope</em></div>
 <div class="mx-group">Floods, coasts and water</div>
 <div class="mx-rowhead">River flood<span>RF</span></div>
@@ -1326,7 +1336,7 @@ GET  /api/resolve/receipt/{id}   open any receipt, no sign-in</div>
 <div class="mx-cell s-partner"><span class="lab">Designed for</span>Temperature scaling of return levels</div>
 <div class="mx-rowhead">Sea level rise<span>SL</span></div>
 <div class="mx-cell s-na"><span class="lab">Out of scope</span>A trend has no event to track</div>
-<div class="mx-cell s-build"><span class="lab">Model built · in review</span>AR6 sea level minus land motion: tidal flood days and permanent loss of land<span class="res">Tests on real tide gauges done, now in review</span></div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>AR6 sea level minus land motion: tidal flood days and permanent loss of land<span class="res">At 1 to 2 ft above high tide, flooded land at one Florida site is within about 10% of NOAA's map</span></div>
 <div class="mx-cell s-partner"><span class="lab">Designed for</span>AR6 projections by scenario and year; this hazard is itself the climate layer</div>
 <div class="mx-rowhead">Water stress<span>WS</span></div>
 <div class="mx-cell s-gap"><span class="lab">Partial</span>Monthly groundwater and reservoir status only</div>
@@ -1415,7 +1425,7 @@ GET  /api/resolve/receipt/{id}   open any receipt, no sign-in</div>
 <span><i class="lg-na"></i>Deliberately out of scope for this clock</span>
 </div>
 <div class="note">
-<strong>What the matrix says at a glance.</strong> The annual column is full: 23 models, 18 of them checked on real data. Three more are in review and two wait for data. <b>Sixteen of 23 hazards can extend to near real time</b>, and four of those already have a SERVIR tool or open feed to reuse; six more can do so only partly. <b>Thirteen of 23 can extend to climate-adjusted runs</b>, and five of those have the code written; eight more are partial. The September plan listed storm surge, tornado and wind gust as separate perils. They now sit inside coastal flood, severe convective storm and non-tropical windstorm. Tornado is still weak outside the US and Europe, where few reports exist to calibrate against.
+<strong>What the matrix says at a glance.</strong> The annual column is full: 23 models, 19 of them checked on real data. Two more are in review and two wait for data. <b>Sixteen of 23 hazards can extend to near real time</b>, and four of those already have a SERVIR tool or open feed to reuse; six more can do so only partly. <b>Thirteen of 23 can extend to climate-adjusted runs</b>, and five of those have the code written; eight more are partial. The September plan listed storm surge, tornado and wind gust as separate perils. They now sit inside coastal flood, severe convective storm and non-tropical windstorm. Tornado is still weak outside the US and Europe, where few reports exist to calibrate against.
     </div>
 <h3 class="gx-part" id="gr-architecture"><span>2</span>Where it fits in the SERVIR platform</h3>
 <h3 class="subhead">Fig. 3: How Global Risk runs on the shared platform</h3>
@@ -1492,7 +1502,32 @@ GET  /api/resolve/receipt/{id}   open any receipt, no sign-in</div>
 <strong>Two halves, not yet joined.</strong> The live server answers risk questions from maps it already holds. SERVIR-GRP produces new results from open data. The shared parts between them are proposals under review, and no SERVIR-GRP result has travelled the whole route yet. Status as of 22 December 2026.
     </div>
 <p>Fig. 3a, in the engineering detail, shows how the hazard, exposure and agent parts fit together. Fig. 3b follows one example call from start to finish. <a href="#gr-engineering">Go to the engineering detail.</a></p>
-<h3 class="gx-part" id="gr-decisions"><span>3</span>The decisions it serves</h3>
+<h3 class="gx-part" id="gr-maps"><span>3</span>What the maps look like</h3>
+<p>These are real outputs from five of the models. The maps show where a hazard is likely and how strong it could be. They are samples for discussion, not official hazard maps.</p>
+<div class="gx-maps">
+<figure class="gx-map big">
+<img src="assets/maps/coastal-flood-bangladesh.jpg" alt="Map: Coastal flood, Bangladesh. Water depth in a 1-in-100-year storm tide on the Bengal delta around Barisal. Embankments are left out, so real flooding would often be less." width="1200" height="1380" loading="lazy">
+<figcaption><b>Coastal flood, Bangladesh</b> <span class="pill pill-resolved">Checked on real data</span><p>Water depth in a 1-in-100-year storm tide on the Bengal delta around Barisal. Embankments are left out, so real flooding would often be less.</p><small>SERVIR-GRP coastal flood model, from COAST-RP, DeltaDTM and ESA WorldCover (CC BY 4.0).</small></figcaption>
+</figure>
+<figure class="gx-map">
+<img src="assets/maps/landslide-costa-rica.jpg" alt="Map: Landslides, Costa Rica. How often landslides are expected. The central mountains stand out." width="880" height="700" loading="lazy">
+<figcaption><b>Landslides, Costa Rica</b> <span class="pill pill-resolved">Checked on real data</span><p>How often landslides are expected. The central mountains stand out.</p><small>SERVIR-GRP landslide model, from NASA landslide susceptibility and other open data. Borders: Natural Earth.</small></figcaption>
+</figure>
+<figure class="gx-map">
+<img src="assets/maps/ice-storm-china-2008.jpg" alt="Map: Ice storm, southern China. Ice built up in the winter storm of January and February 2008, replayed by the model from weather records." width="880" height="700" loading="lazy">
+<figcaption><b>Ice storm, southern China</b> <span class="pill pill-resolved">Checked on real data</span><p>Ice built up in the winter storm of January and February 2008, replayed by the model from weather records.</p><small>SERVIR-GRP ice storm model, from Copernicus ERA5 weather data. Coastlines: Natural Earth.</small></figcaption>
+</figure>
+<figure class="gx-map">
+<img src="assets/maps/water-stress-kenya.jpg" alt="Map: Water stress, Kenya. Pressure on water in an average year and in a dry year. Grey squares have no data." width="880" height="700" loading="lazy">
+<figcaption><b>Water stress, Kenya</b> <span class="pill pill-partner">In review</span><p>Pressure on water in an average year and in a dry year. Grey squares have no data.</p><small>SERVIR-GRP water stress model, middle value of three water models.</small></figcaption>
+</figure>
+<figure class="gx-map">
+<img src="assets/maps/avalanche-davos.jpg" alt="Map: Snow avalanche, Davos, Switzerland. The chance that a slope is hit in any year, without dams or fences." width="880" height="700" loading="lazy">
+<figcaption><b>Snow avalanche, Davos, Switzerland</b> <span class="pill pill-resolved">Checked on real data</span><p>The chance that a slope is hit in any year, without dams or fences.</p><small>SERVIR-GRP avalanche model, from Copernicus terrain and open snow data.</small></figcaption>
+</figure>
+</div>
+<p>A river flood map, for the hazard with the most use cases, is still to be added. Every map will carry its sources, licence and class legend when it is published in the SERVIR data catalog.</p>
+<h3 class="gx-part" id="gr-decisions"><span>4</span>The decisions it serves</h3>
 <p>The SERVIR archive holds twelve documented services for hazards, each with a named agency and a named decision. They are the demand this platform is built for, and its acceptance tests. This table sets them beside what the models can do today.</p>
 <div class="table-scroll gx-table">
 <table>
@@ -1506,7 +1541,7 @@ GET  /api/resolve/receipt/{id}   open any receipt, no sign-in</div>
 </tbody>
 </table>
 </div>
-<p style="font-size:0.9rem;color:var(--ink-soft);">Two cases cover both floods and drought, so the counts add up to more than twelve. The full cases are in <a href="#gr-cases">part 7</a>.</p>
+<p style="font-size:0.9rem;color:var(--ink-soft);">Two cases cover both floods and drought, so the counts add up to more than twelve. The full cases are in <a href="#gr-cases">part 8</a>.</p>
 <div class="note">
 <strong>What the archive tells us.</strong> Eleven of the twelve use cases need near-real-time answers, and river flood appears in eight. The models built so far answer the average-year question. Connecting them to forecasts, starting with floods, is the step that would serve the most users.
     </div>
@@ -1523,7 +1558,7 @@ GET  /api/resolve/receipt/{id}   open any receipt, no sign-in</div>
 </tbody>
 </table>
 </div>
-<h3 class="gx-part" id="gr-tests"><span>4</span>How well the models do today</h3>
+<h3 class="gx-part" id="gr-tests"><span>5</span>How well the models do today</h3>
 <p>Each dot is the model divided by the record. A dot on the centre line is a match. The shaded band is within a factor of three, the yardstick we use for most losses. Lines show the spread from the lowest to the highest place or event.</p>
 <h4 class="minor">Against measurements and records</h4>
 <div class="gx-plot">
@@ -1547,9 +1582,9 @@ GET  /api/resolve/receipt/{id}   open any receipt, no sign-in</div>
 <tbody>
 <tr><td><b>River flood</b></td><td>15 regions against satellites; 18 published figures</td><td>Satellites saw floods 6.5 times more often inside the 100-year map than outside. 13 of 18 loss and people figures are within a factor of three.</td><td>Rivers draining under about 500 km² are not mapped, so mountain countries read far too low.</td><td><span class="pill pill-resolved">Checked on real data</span></td></tr>
 <tr><td><b>Pluvial and flash flood</b></td><td>3,559 rain gauges, 1,033 river gauges, 12 cities</td><td>Typical 100-year flash flood is 1.04 times the measured one; 48% of gauges are within a factor of two.</td><td>Right by district, not by street. Weak in deserts. Flash flood losses are untested.</td><td><span class="pill pill-resolved">Checked on real data</span></td></tr>
-<tr><td><b>Coastal flood and storm surge</b></td><td>979 tide gauges, five storms, 20 US hurricanes</td><td>The 10-year water level is off by 9 cm. All 15 scored coastal flood checks pass.</td><td>Global ground height is the largest error. Storm counts are off in the Bay of Bengal.</td><td><span class="pill pill-resolved">Checked on real data</span></td></tr>
+<tr><td><b>Coastal flood and storm surge</b></td><td>979 tide gauges, five storms, 20 US hurricanes</td><td>The 10-year water level is off by 9 cm. All 16 scored coastal flood checks pass.</td><td>Half a metre of error in ground height changes losses by a factor of about two. Storm counts are off in the Bay of Bengal.</td><td><span class="pill pill-resolved">Checked on real data</span></td></tr>
 <tr><td><b>Extreme precipitation</b></td><td>222 stations in 59 countries</td><td>Tested on 2011 to 2025, years the fit had not seen. A 1-in-10 level was passed in 11% of years.</td><td>Hourly rain is not mapped yet.</td><td><span class="pill pill-resolved">Checked on real data</span></td></tr>
-<tr><td><b>Sea level rise</b></td><td>Tide gauges</td><td>Tests on real gauges are done and in review.</td><td>Ground height, and measured sinking on deltas.</td><td><span class="pill pill-partner">Real-data run in review</span></td></tr>
+<tr><td><b>Sea level rise</b></td><td>NOAA's flood map at Fort Myers, Florida; 124 tide gauges for the sea level zero</td><td>With detailed ground heights, 8.3% of land floods at 1 ft above high tide, against 9.0% on NOAA's map.</td><td>One site so far. Global ground heights miss a quarter of the wet cells. Deltas are next.</td><td><span class="pill pill-resolved">Checked on real data</span></td></tr>
 <tr><td><b>Water stress</b></td><td>13 regions against a published global atlas</td><td>Agrees well in Central America and coastal Peru.</td><td>Weak in dry, heavily irrigated basins. Shortfalls are overstated where storage is missing.</td><td><span class="pill pill-resolved">Checked on real data</span></td></tr>
 <tr><td><b>Tropical cyclone wind</b></td><td>35 places with loss records, 735 storm losses</td><td>Median loss is 0.70 times the record in well-recorded places.</td><td>Losses are not usable yet for Guadeloupe, Martinique and Réunion. Low in the North Indian Ocean.</td><td><span class="pill pill-resolved">Checked on real data</span></td></tr>
 <tr><td><b>Hail and severe convective storm</b></td><td>Texas radar and 274 weather stations</td><td>100-year hail was passed 0.9 to 1.4 times as often as it should be.</td><td>No test outside the United States yet.</td><td><span class="pill pill-resolved">Checked on real data</span></td></tr>
@@ -1575,7 +1610,7 @@ GET  /api/resolve/receipt/{id}   open any receipt, no sign-in</div>
 <div class="note">
 <strong>How to read these results.</strong> Some records were also used to set the models, for example eruption rates, homes lost to landslides and Swiss avalanche damage. Heat, cold and rain were tested on years the models had not seen. Results marked in review are not final.
     </div>
-<h3 class="gx-part" id="gr-compare"><span>5</span>How it compares with the industry</h3>
+<h3 class="gx-part" id="gr-compare"><span>6</span>How it compares with the industry</h3>
 <p>We compared SERVIR-GRP with commercial risk models as a group, from their public documents, and with published scientific and government estimates. No company is named.</p>
 <div class="table-scroll gx-table">
 <table>
@@ -1609,18 +1644,18 @@ GET  /api/resolve/receipt/{id}   open any receipt, no sign-in</div>
 <div class="note">
 <strong>The gap this fills.</strong> We know of no open platform that joins near-real-time monitoring with average-year and climate-adjusted risk for this many hazards. Alert services have no yearly baseline, global risk indexes do not follow events, and emergency mapping starts only on request. Today an analyst joins them by hand.
     </div>
-<h3 class="gx-part" id="gr-next-steps"><span>6</span>What comes next</h3>
-<p>In this order. The steps that connect the models to the live server are in <a href="#gr-engineering">part 8</a>.</p>
+<h3 class="gx-part" id="gr-next-steps"><span>7</span>What comes next</h3>
+<p>In this order. The steps that connect the models to the live server are in <a href="#gr-engineering">part 9</a>.</p>
 <ol>
 <li><b>Join the average-year models to forecasts:</b> starting with floods, the need behind most of the use cases.</li>
-<li><b>Finish the last five hazards:</b> wildfire, sea level rise and land subsidence are in review. Air quality and dust wait for data.</li>
+<li><b>Finish the last four hazards:</b> wildfire and land subsidence are in review. Air quality and dust wait for data.</li>
 <li><b>Bring in outside reviewers:</b> so that hub scientists and independent experts test the results.</li>
 <li><b>Tune to recorded losses:</b> in international and national disaster databases, and test on records that were held back.</li>
 <li><b>Run the places users asked for:</b> Myanmar, Nepal and the Lower Mekong first.</li>
 <li><b>Give all hazards one shared climate state for each simulated year:</b> so that hazards driven by the same climate pattern line up.</li>
 <li><b>Build the climate-adjusted clock:</b> along the routes in the matrix above.</li>
 </ol>
-<h3 class="gx-part" id="gr-cases"><span>7</span>Use cases from the SERVIR archive, in full</h3>
+<h3 class="gx-part" id="gr-cases"><span>8</span>Use cases from the SERVIR archive, in full</h3>
 <p>These are documented services with a named institution and a named decision — the demand evidence this platform is being built against. They are also the acceptance tests: if the matrix above is built correctly, every one of these becomes a query the orchestrator can answer rather than a bespoke tool someone has to maintain.</p>
 <div class="uc-grid">
 <div class="uc">
@@ -1773,7 +1808,7 @@ GET  /api/resolve/receipt/{id}   open any receipt, no sign-in</div>
 <div class="note open">
 <strong>Governance question (Decision #18).</strong> Regional hubs should be co-producers: a hub's locally-calibrated hazard model plugs into the matrix as a first-class override of the global default for its own region — which the E1 contract makes technically trivial. Who is accountable for an override, and how quality disputes are handled, is unresolved.
     </div>
-<h3 class="gx-part" id="gr-engineering"><span>8</span>Engineering detail</h3>
+<h3 class="gx-part" id="gr-engineering"><span>9</span>Engineering detail</h3>
 <p>The rest of this page is for the people building and connecting the platform.</p>
 <h3 class="subhead">How the annual models work</h3>
 <p>Every SERVIR-GRP model follows the same chain. A hazard meets the shared exposure layer through a damage curve, and the result is a loss. Methods come from peer-reviewed papers and data are open wherever possible. Some inputs are free for non-commercial use only, so each output carries the strictest licence among its inputs.</p>
@@ -1913,7 +1948,7 @@ GET  /api/resolve/receipt/{id}   open any receipt, no sign-in</div>
 <p class="diagram-caption">Fig. 3a: The interaction contract. Elements E1–E6 are specified below; every peril module plugs into the same three seams.</p>
 </div>
 <h3 class="subhead">Fig. 3b: The calls, end to end</h3>
-<p>One example runs through all three parts: river flood in one country, from starting the model to a cited answer. It shows the route, not a finished result. The river flood model has been checked on real data (part 4), but no run has gone through the job layer yet.</p>
+<p>One example runs through all three parts: river flood in one country, from starting the model to a cited answer. It shows the route, not a finished result. The river flood model has been checked on real data (part 5), but no run has gone through the job layer yet.</p>
 <div class="gr-call">
 <div class="gr-call-head"><h4><span class="gr-letter">A</span>Run a model</h4><span class="pill pill-build">Designed: each side is written, not yet run together</span></div>
 <div class="gr-call-body">
@@ -2113,7 +2148,7 @@ agent.gate     groundedness check before any number is published</div>
 <table>
 <thead><tr><th>Gap</th><th>Status</th><th>Partner</th></tr></thead>
 <tbody>
-<tr><td>Probabilistic / annualized loss (AAL, PML)</td><td><span class="pill pill-build">In build</span></td><td><b>SERVIR-GRP</b> — SERVIR's own open hazard and loss models, built from published methods and open data. All 23 hazards are coded and 18 have been checked on real data; outside review and tuning to loss records come next.</td></tr>
+<tr><td>Probabilistic / annualized loss (AAL, PML)</td><td><span class="pill pill-build">In build</span></td><td><b>SERVIR-GRP</b> — SERVIR's own open hazard and loss models, built from published methods and open data. All 23 hazards are coded and 19 have been checked on real data; outside review and tuning to loss records come next.</td></tr>
 <tr><td>Open-source fallback / benchmark</td><td><span class="pill pill-partner">Partner</span></td><td><b>CLIMADA</b> (ETH Zurich) — free, GPLv3, covers most perils via <code>climada_petals</code>.</td></tr>
 <tr><td>Global multi-hazard alerting</td><td><span class="pill pill-partner">Partner</span></td><td><b>GDACS</b> — free, global, not yet integrated anywhere internally.</td></tr>
 <tr><td>Storm surge, sea level rise</td><td><span class="pill pill-build">Partner + Build</span></td><td>Annual models built in SERVIR-GRP. <b>NOAA STOFS-2D</b> is the open forecast source for the near-real-time clock.</td></tr>
