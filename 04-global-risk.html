@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>04 Global Risk Platform — Engineering Detail — SERVIR Platform Inventory</title>
+<title>04 Global Risk Platform — SERVIR Platform Inventory</title>
 <meta name="description" content="SERVIR Platform Ecosystem — engineering plan, hub service inventory and capability register.">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -35,12 +35,132 @@
 </div></nav>
 <main><section class="plan-section" id="global-risk">
 <div class="wrap">
-<div class="section-head"><span class="section-num">04</span><h2>Global Risk Platform — Engineering Detail</h2></div>
-<p class="section-dek"><b>RiskMap.</b> The platform now covers <b>23 hazards</b>, up from the twelve in the September plan. Each is answered on <b>three different clocks</b>: what is happening now, what an average year costs, and how that baseline shifts under climate change. The annual clock is where the building has happened: <b>SERVIR-GRP</b>, SERVIR's own set of open hazard and loss models, has code for all 23. The other two clocks are designed for and mostly still to be built.</p>
+<div class="section-head"><span class="section-num">04</span><h2>Global Risk Platform</h2></div>
+<p class="section-dek"><b>RiskMap.</b> One open platform for <b>23 natural hazards</b>, built around decisions that disaster, weather and water agencies already make. Each hazard is answered on <b>three clocks</b>: what is happening now, what an average year costs, and how that changes with the climate. The average-year models, <b>SERVIR-GRP</b>, now exist for all 23 hazards and most have been checked against real data.</p>
+<div class="gx-tiles"><div><b>23</b>hazards with an open annual model</div><div><b>18</b>checked against real data</div><div><b>12</b>documented use cases to serve</div><div><b>0</b>reviewed by outside experts so far</div></div>
 <div class="note open">
-<strong>Read the status before the numbers.</strong> No SERVIR-GRP model is calibrated or validated yet. Three have pilot work on real data: tropical cyclone wind, earthquake and landslide. The other twenty have only been tested on made-up data where the right answer is known. No loss figures from these models should be used for decisions yet. Status as of 21 December 2026.
+<strong>Status on 22 December 2026: tested, not yet approved for decisions.</strong> 18 of 23 hazards have been checked against real records. The checks were run by the team that built the models, many pass marks were set after the first scores, and no outside review has happened yet. Use the maps to compare places. Do not use the loss figures for decisions.
     </div>
-<h3 class="subhead">Fig. 2 — The build matrix</h3>
+<div class="gx-nav" role="navigation" aria-label="On this page"><a href="#gr-decisions"><span>1</span>The decisions it serves</a><a href="#gr-tests"><span>2</span>How well the models do today</a><a href="#gr-compare"><span>3</span>How it compares with the industry</a><a href="#gr-matrix"><span>4</span>All 23 hazards, on three clocks</a><a href="#gr-next-steps"><span>5</span>What comes next</a><a href="#gr-cases"><span>6</span>Use cases from the SERVIR archive, in full</a><a href="#gr-engineering"><span>7</span>Engineering detail</a></div>
+<h3 class="gx-part" id="gr-decisions"><span>1</span>The decisions it serves</h3>
+<p>The SERVIR archive holds twelve documented services for hazards, each with a named agency and a named decision. They are the demand this platform is built for, and its acceptance tests. This table sets them beside what the models can do today.</p>
+<div class="table-scroll gx-table">
+<table>
+<thead><tr><th>Hazard</th><th>Use cases</th><th>Who decides</th><th>Clock they need</th><th>Models today</th><th>Still missing</th></tr></thead>
+<tbody>
+<tr><td><b>River and flash flood</b></td><td>8 of 12</td><td>DDM (Myanmar), DHM (Nepal), FFWC (Bangladesh), four agencies in Malawi, IDEAM and UNGRD (Colombia), SENAMHI, INAMHI and CEMADEN, the Mekong River Commission (two)</td><td>Mostly now</td><td>Annual flood maps checked against satellites in 15 regions, among them Bangladesh, the Cambodian Mekong, Colombia and Ecuador.</td><td>Forecast maps. Small mountain rivers, which matter most in Nepal. Runs for Myanmar and Nepal.</td></tr>
+<tr><td><b>Drought</b></td><td>2 of 12</td><td>Mekong River Commission, ASEAN AHA Centre</td><td>Now and average year</td><td>Crop loss passes in six of seven test regions.</td><td>A Lower Mekong test region.</td></tr>
+<tr><td><b>Air quality and smoke</b></td><td>2 of 12</td><td>Thai PCD, GISTDA, Laos MONRE and UN ESCAP; MARN (El Salvador) and IMN (Costa Rica)</td><td>Now and average year</td><td>Smoke passes in seven of nine test regions.</td><td>The full PM2.5 and ozone runs, which wait for data.</td></tr>
+<tr><td><b>Hail and severe storm</b></td><td>1 of 12</td><td>BMD (Bangladesh)</td><td>Now</td><td>Hail, wind and tornado maps tested in Texas only.</td><td>A South Asian test, and a link to HIWAT forecasts.</td></tr>
+<tr><td><b>Wildfire</b></td><td>1 of 12</td><td>DoFSC (Nepal)</td><td>Now and average year</td><td>Burn probability run in 14 regions, in review.</td><td>A run for Nepal's forests.</td></tr>
+</tbody>
+</table>
+</div>
+<p style="font-size:0.9rem;color:var(--ink-soft);">Two cases cover both floods and drought, so the counts add up to more than twelve. The full cases are in <a href="#gr-cases">part 6</a>.</p>
+<div class="note">
+<strong>What the archive tells us.</strong> Eleven of the twelve use cases need near-real-time answers, and river flood appears in eight. The models built so far answer the average-year question. Connecting them to forecasts, starting with floods, is the step that would serve the most users.
+    </div>
+<h4 class="minor">More from the archive</h4>
+<p>The wider list of hub services (§09) points to four more hazards. For the other twelve hazards we found no archive use case, so their demand still has to be shown.</p>
+<div class="table-scroll gx-table">
+<table>
+<thead><tr><th>Hazard</th><th>Service in the archive</th><th>Models today</th></tr></thead>
+<tbody>
+<tr><td><b>Glacial lake flood</b></td><td>Glacial lake databases for Afghanistan and the Hindu Kush Himalaya</td><td>Checked on past Himalayan floods. Bhutan and eastern Nepal are done; Afghanistan is not.</td></tr>
+<tr><td><b>Landslide and earthquake</b></td><td>Nepal 2015 earthquake recovery platform; LHASA-Mekong</td><td>Landslide deaths match Nepal's national record. Earthquake losses for Nepal look too high.</td></tr>
+<tr><td><b>Extreme rain</b></td><td>Rainstorm Tracker for the Mekong River Commission; HIWAT in Nepal and El Salvador</td><td>Rain levels checked at 222 stations. Hourly maps are missing.</td></tr>
+<tr><td><b>Water stress</b></td><td>SWARM water allocation in the Lower Mekong (no longer active)</td><td>Checked in 13 regions, none in the Mekong.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 class="gx-part" id="gr-tests"><span>2</span>How well the models do today</h3>
+<p>Each dot is the model divided by the record. A dot on the centre line is a match. The shaded band is within a factor of three, the yardstick we use for most losses. Lines show the spread from the lowest to the highest place or event.</p>
+<h4 class="minor">Against measurements and records</h4>
+<div class="gx-plot">
+<div class="gx-axis" aria-hidden="true"><span></span><div><i style="left:0.0%">0.1</i><i style="left:26.1%">⅓</i><i style="left:50.0%">Match</i><i style="left:73.9%">3</i><i style="left:100.0%">10</i></div><span></span></div>
+<div class="gx-row" title="Cyclone surge: 1.04 times"><div class="gx-lab"><b>Cyclone surge</b>20 past US hurricanes</div><div class="gx-track"><i class="gx-dot" style="left:50.9%"></i></div><div class="gx-val"><b>1.04×</b></div></div>
+<div class="gx-row" title="Flash flood size: 1.04 times"><div class="gx-lab"><b>Flash flood size</b>100-year flood at 1,033 river gauges</div><div class="gx-track"><i class="gx-dot" style="left:50.9%"></i></div><div class="gx-val"><b>1.04×</b></div></div>
+<div class="gx-row" title="Short, heavy rain: 0.94 times"><div class="gx-lab"><b>Short, heavy rain</b>100-year, 3-hour rain at 3,559 gauges</div><div class="gx-track"><i class="gx-dot" style="left:48.7%"></i></div><div class="gx-val"><b>0.94×</b></div></div>
+<div class="gx-row" title="Strong wind gusts: 0.97 times, from 0.90 to 0.99"><div class="gx-lab"><b>Strong wind gusts</b>365 weather stations in six regions</div><div class="gx-track"><i class="gx-range" style="left:47.7%;width:2.1%"></i><i class="gx-dot" style="left:49.3%"></i></div><div class="gx-val"><b>0.97×</b><span>0.90 to 0.99</span></div></div>
+<div class="gx-row" title="Large tsunami waves: 0.86 times"><div class="gx-lab"><b>Large tsunami waves</b>heights of 8 m or more since 1900</div><div class="gx-track"><i class="gx-dot" style="left:46.7%"></i></div><div class="gx-val"><b>0.86×</b></div></div>
+<div class="gx-row" title="Glacial lake flood: 0.87 times"><div class="gx-lab"><b>Glacial lake flood</b>peak flow of a 2023 Himalayan flood</div><div class="gx-track"><i class="gx-dot" style="left:47.0%"></i></div><div class="gx-val"><b>0.87×</b></div></div>
+<div class="gx-row" title="Large eruptions: 1.14 times"><div class="gx-lab"><b>Large eruptions</b>worldwide rate since 1900</div><div class="gx-track"><i class="gx-dot" style="left:52.8%"></i></div><div class="gx-val"><b>1.14×</b></div></div>
+<div class="gx-row" title="European windstorm losses: 1.42 times, from 0.35 to 8.60"><div class="gx-lab"><b>European windstorm losses</b>12 storms, insured losses</div><div class="gx-track"><i class="gx-range" style="left:27.2%;width:69.5%"></i><i class="gx-dot" style="left:57.6%"></i></div><div class="gx-val"><b>1.42×</b><span>0.35 to 8.60</span></div></div>
+<div class="gx-row" title="Cyclone wind losses: 0.70 times"><div class="gx-lab"><b>Cyclone wind losses</b>21 well-recorded places, Caribbean region</div><div class="gx-track"><i class="gx-dot" style="left:42.3%"></i></div><div class="gx-val"><b>0.70×</b></div></div>
+<div class="gx-row" title="Landslide deaths: 0.58 times, from 0.14 to 1.56"><div class="gx-lab"><b>Landslide deaths</b>national records in 11 countries</div><div class="gx-track"><i class="gx-range" style="left:7.3%;width:52.3%"></i><i class="gx-dot" style="left:38.2%"></i></div><div class="gx-val"><b>0.58×</b><span>0.14 to 1.56</span></div></div>
+</div>
+<p>Hazards such as rain, wind and water level sit close to the centre. Losses and deaths spread much wider, because buildings, defences and loss records are less well known. A good middle value can also hide large misses in single places.</p>
+<details class="gx-more"><summary>Test results for all 23 hazards</summary>
+<div class="table-scroll gx-table">
+<table>
+<thead><tr><th>Hazard</th><th>Tested against</th><th>Result</th><th>Known weak spot</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td><b>River flood</b></td><td>15 regions against satellites; 18 published figures</td><td>Satellites saw floods 6.5 times more often inside the 100-year map than outside. 13 of 18 loss and people figures are within a factor of three.</td><td>Rivers draining under about 500 km² are not mapped, so mountain countries read far too low.</td><td><span class="pill pill-resolved">Checked on real data</span></td></tr>
+<tr><td><b>Pluvial and flash flood</b></td><td>3,559 rain gauges, 1,033 river gauges, 12 cities</td><td>Typical 100-year flash flood is 1.04 times the measured one; 48% of gauges are within a factor of two.</td><td>Right by district, not by street. Weak in deserts. Flash flood losses are untested.</td><td><span class="pill pill-resolved">Checked on real data</span></td></tr>
+<tr><td><b>Coastal flood and storm surge</b></td><td>979 tide gauges, five storms, 20 US hurricanes</td><td>The 10-year water level is off by 9 cm. All 15 scored coastal flood checks pass.</td><td>Global ground height is the largest error. Storm counts are off in the Bay of Bengal.</td><td><span class="pill pill-resolved">Checked on real data</span></td></tr>
+<tr><td><b>Extreme precipitation</b></td><td>222 stations in 59 countries</td><td>Tested on 2011 to 2025, years the fit had not seen. A 1-in-10 level was passed in 11% of years.</td><td>Hourly rain is not mapped yet.</td><td><span class="pill pill-resolved">Checked on real data</span></td></tr>
+<tr><td><b>Sea level rise</b></td><td>Tide gauges</td><td>Tests on real gauges are done and in review.</td><td>Ground height, and measured sinking on deltas.</td><td><span class="pill pill-partner">Real-data run in review</span></td></tr>
+<tr><td><b>Water stress</b></td><td>13 regions against a published global atlas</td><td>Agrees well in Central America and coastal Peru.</td><td>Weak in dry, heavily irrigated basins. Shortfalls are overstated where storage is missing.</td><td><span class="pill pill-resolved">Checked on real data</span></td></tr>
+<tr><td><b>Tropical cyclone wind</b></td><td>35 places with loss records, 735 storm losses</td><td>Median loss is 0.70 times the record in well-recorded places.</td><td>Losses are not usable yet for Guadeloupe, Martinique and Réunion. Low in the North Indian Ocean.</td><td><span class="pill pill-resolved">Checked on real data</span></td></tr>
+<tr><td><b>Hail and severe convective storm</b></td><td>Texas radar and 274 weather stations</td><td>100-year hail was passed 0.9 to 1.4 times as often as it should be.</td><td>No test outside the United States yet.</td><td><span class="pill pill-resolved">Checked on real data</span></td></tr>
+<tr><td><b>Non-tropical windstorm</b></td><td>365 stations, 12 storms, eight regions</td><td>13 of 14 scored checks pass. Gusts are within about 10%.</td><td>A single storm can be off by a factor of three or more.</td><td><span class="pill pill-resolved">Checked on real data</span></td></tr>
+<tr><td><b>Extreme heat</b></td><td>222 stations in 59 countries</td><td>A 1-in-10 hot day was passed in 13% of later years.</td><td>Health and labour losses are not tested.</td><td><span class="pill pill-resolved">Checked on real data</span></td></tr>
+<tr><td><b>Cold and frost</b></td><td>222 stations in 59 countries</td><td>A 1-in-10 cold night was passed in 9% of later years.</td><td>No loss test yet.</td><td><span class="pill pill-resolved">Checked on real data</span></td></tr>
+<tr><td><b>Drought</b></td><td>Reported crop yields in seven regions</td><td>Passes in six of seven on years the model had not seen.</td><td>Fails in Ethiopia. No Mekong test region yet.</td><td><span class="pill pill-resolved">Checked on real data</span></td></tr>
+<tr><td><b>Wildfire</b></td><td>14 regions on six continents</td><td>69 of 72 checks pass.</td><td>Homes lost in the tropics have no record to test against.</td><td><span class="pill pill-partner">Real-data run in review</span></td></tr>
+<tr><td><b>Air quality and smoke</b></td><td>Nine smoke regions</td><td>Smoke passes in seven of nine.</td><td>Fails in Delhi and in Greece and Portugal. The full runs wait for air quality data.</td><td><span class="pill pill-build">Smoke only</span></td></tr>
+<tr><td><b>Dust and sand storm</b></td><td>None yet</td><td>Tested on made-up data only.</td><td>Waiting for the dust data downloads.</td><td><span class="pill pill-build">Waiting for data</span></td></tr>
+<tr><td><b>Earthquake</b></td><td>27 European countries, 15 others, the US</td><td>Europe totals match a published model that uses the same inputs.</td><td>Outside Europe the global route runs 1.7 to 4.2 times higher than a published model. Local soil data matters most.</td><td><span class="pill pill-resolved">Checked on real data</span></td></tr>
+<tr><td><b>Tsunami</b></td><td>1,102 surveyed heights from 19 tsunamis</td><td>All eight required checks pass. Heights are typically within a factor of 1.4.</td><td>Small, frequent tsunamis are overstated. Losses are an order of magnitude.</td><td><span class="pill pill-resolved">Checked on real data</span></td></tr>
+<tr><td><b>Volcano</b></td><td>World eruption record, ten regions</td><td>World eruption rates are within 20% of the long record.</td><td>Deaths run above the record in crowded places.</td><td><span class="pill pill-resolved">Checked on real data</span></td></tr>
+<tr><td><b>Landslide</b></td><td>National records in 11 countries</td><td>Deaths are within a factor of three in 9 of 11.</td><td>Too low in Ecuador and Peru.</td><td><span class="pill pill-resolved">Checked on real data</span></td></tr>
+<tr><td><b>Land subsidence</b></td><td>Open ground motion data</td><td>All 12 checks pass.</td><td>No loss record to test settlement against.</td><td><span class="pill pill-partner">Real-data run in review</span></td></tr>
+<tr><td><b>Glacial lake outburst flood</b></td><td>Three past floods, ten regions</td><td>All eight required checks pass, most of them in the Himalaya.</td><td>Losses in small Nepal villages look low.</td><td><span class="pill pill-resolved">Checked on real data</span></td></tr>
+<tr><td><b>Snow avalanche</b></td><td>35,898 mapped Swiss avalanches</td><td>All 12 checks pass.</td><td>Untested outside Switzerland, apart from one event.</td><td><span class="pill pill-resolved">Checked on real data</span></td></tr>
+<tr><td><b>Ice storm and freezing rain</b></td><td>Five storms, 63 airports</td><td>56 of 63 airports are within a factor of three.</td><td>Too little ice in steep valleys.</td><td><span class="pill pill-resolved">Checked on real data</span></td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<div class="note">
+<strong>How to read these results.</strong> Some records were also used to set the models, for example eruption rates, homes lost to landslides and Swiss avalanche damage. Heat, cold and rain were tested on years the models had not seen. Results marked in review are not final.
+    </div>
+<h3 class="gx-part" id="gr-compare"><span>3</span>How it compares with the industry</h3>
+<p>We compared SERVIR-GRP with commercial risk models as a group, from their public documents, and with published scientific and government estimates. No company is named.</p>
+<div class="table-scroll gx-table">
+<table>
+<thead><tr><th>What matters</th><th>Commercial models, in general</th><th>SERVIR-GRP</th><th>Where we stand</th></tr></thead>
+<tbody>
+<tr><td><b>Range of hazards</b></td><td>Usually fewer, chosen for insured property</td><td>23 hazards on one shared set of simulated years</td><td><span class="pill pill-resolved">Ahead</span></td></tr>
+<tr><td><b>Openness</b></td><td>Results are sold; methods are described in part</td><td>Published methods and mostly open data, with the source of each input recorded. The code stays private while it is tested</td><td><span class="pill pill-partner">Ahead in part</span></td></tr>
+<tr><td><b>What is counted</b></td><td>Mostly buildings and insured losses</td><td>People, deaths, homes, other buildings, crops and land, each kept apart</td><td><span class="pill pill-resolved">Ahead</span></td></tr>
+<tr><td><b>Detail</b></td><td>Single buildings, where the data is licensed</td><td>Map cells from 30 m to about 10 km, depending on the hazard</td><td><span class="pill pill-open">Behind</span></td></tr>
+<tr><td><b>Tuning to losses</b></td><td>Large sets of insurance claims</td><td>Open disaster records, which are thinner</td><td><span class="pill pill-open">Behind</span></td></tr>
+<tr><td><b>Track record</b></td><td>Years of use in insurance and finance</td><td>New. No outside review yet</td><td><span class="pill pill-open">Behind</span></td></tr>
+</tbody>
+</table>
+</div>
+<h4 class="minor">Side by side with other published estimates</h4>
+<div class="gx-plot">
+<div class="gx-axis" aria-hidden="true"><span></span><div><i style="left:0.0%">0.1</i><i style="left:26.1%">⅓</i><i style="left:50.0%">Match</i><i style="left:73.9%">3</i><i style="left:100.0%">10</i></div><span></span></div>
+<div class="gx-row" title="Earthquake losses, Europe: 1.00 times"><div class="gx-lab"><b>Earthquake losses, Europe</b>27 countries, same open inputs as the other model</div><div class="gx-track"><i class="gx-dot" style="left:50.0%"></i></div><div class="gx-val"><b>1.00×</b></div></div>
+<div class="gx-row" title="Earthquake losses, elsewhere: 2.34 times, from 1.65 to 4.15"><div class="gx-lab"><b>Earthquake losses, elsewhere</b>15 countries, global inputs only</div><div class="gx-track"><i class="gx-range" style="left:60.9%;width:20.0%"></i><i class="gx-dot" style="left:68.5%"></i></div><div class="gx-val"><b>2.34×</b><span>1.65 to 4.15</span></div></div>
+<div class="gx-row" title="Surface water flooding: 0.93 times"><div class="gx-lab"><b>Surface water flooding</b>flooded area on a national map</div><div class="gx-track"><i class="gx-dot" style="left:48.4%"></i></div><div class="gx-val"><b>0.93×</b></div></div>
+<div class="gx-row" title="River flood losses: 0.68 times, from 0.15 to 2.31"><div class="gx-lab"><b>River flood losses</b>11 national and county figures</div><div class="gx-track"><i class="gx-range" style="left:8.8%;width:59.4%"></i><i class="gx-dot" style="left:41.6%"></i></div><div class="gx-val"><b>0.68×</b><span>0.15 to 2.31</span></div></div>
+<div class="gx-row" title="People flooded by rivers: 1.52 times, from 0.28 to 2.19"><div class="gx-lab"><b>People flooded by rivers</b>7 national figures</div><div class="gx-track"><i class="gx-range" style="left:22.4%;width:44.7%"></i><i class="gx-dot" style="left:59.1%"></i></div><div class="gx-val"><b>1.52×</b><span>0.28 to 2.19</span></div></div>
+<div class="gx-row" title="Coastal flood losses: 2.12 times"><div class="gx-lab"><b>Coastal flood losses</b>buildings on one US coast</div><div class="gx-track"><i class="gx-dot" style="left:66.3%"></i></div><div class="gx-val"><b>2.12×</b></div></div>
+<div class="gx-row" title="Tsunami losses: 1.90 times, from 0.10 to 2.50"><div class="gx-lab"><b>Tsunami losses</b>three US coasts and islands</div><div class="gx-track"><i class="gx-range" style="left:0.0%;width:69.9%"></i><i class="gx-dot" style="left:63.9%"></i></div><div class="gx-val"><b>1.90×</b><span>0.10 to 2.50</span></div></div>
+<div class="gx-row" title="Volcano losses: 2.22 times"><div class="gx-lab"><b>Volcano losses</b>one Indonesian volcano</div><div class="gx-track"><i class="gx-dot" style="left:67.3%"></i></div><div class="gx-val"><b>2.22×</b></div></div>
+</div>
+<p>The other estimates are models too, so a match is not proof. The European earthquake result shows that our calculation is sound, because both sides use the same inputs. The global earthquake route uses no local data, and it runs high. Published models also disagree with each other: two earthquake models differ four times over for the United Kingdom and eight times for Poland.</p>
+<div class="note open">
+<strong>What we left out.</strong> We do not show a side-by-side loss figure for any commercial model. Our runs so far use different building values, so the numbers would not compare like with like. A fair test needs the same places, buildings, years and prices, and it is planned for the United States, where independent records are best.
+    </div>
+<div class="note">
+<strong>The gap this fills.</strong> We know of no open platform that joins near-real-time monitoring with average-year and climate-adjusted risk for this many hazards. Alert services have no yearly baseline, global risk indexes do not follow events, and emergency mapping starts only on request. Today an analyst joins them by hand.
+    </div>
+<h3 class="gx-part" id="gr-matrix"><span>4</span>All 23 hazards, on three clocks</h3>
+<h3 class="subhead">Fig. 2: The build matrix</h3>
 <div class="mx-wrap">
 <div class="mx">
 <div class="mx-corner"></div>
@@ -50,57 +170,57 @@
 <div class="mx-group">Floods, coasts and water</div>
 <div class="mx-rowhead">River flood<span>RF</span></div>
 <div class="mx-cell s-live"><span class="lab">Built — reuse</span>GEOGloWS and GloFAS forecast flows + HydraFloods satellite extent</div>
-<div class="mx-cell s-build"><span class="lab">Model built · tests only</span>JRC return-period depth maps with FLOPROS flood protection and JRC depth-damage curves</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>JRC return-period depth maps with FLOPROS flood protection and JRC depth-damage curves</div>
 <div class="mx-cell s-partner"><span class="lab">Designed for</span>Shift flow return periods with CMIP6 or ISIMIP change factors</div>
 <div class="mx-rowhead">Pluvial and flash flood<span>PF</span></div>
 <div class="mx-cell s-partner"><span class="lab">Designed for</span>Satellite or radar rain against design-storm return periods; flash flood guidance where shared</div>
-<div class="mx-cell s-build"><span class="lab">Model built · tests only</span>Design storms on a rain-on-grid solver, with a height-above-drainage screening route for flash floods</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>Design storms on a rain-on-grid solver, with a height-above-drainage screening route for flash floods</div>
 <div class="mx-cell s-partner"><span class="lab">Designed for</span>Scale design rainfall with temperature</div>
 <div class="mx-rowhead">Coastal flood and storm surge<span>CF</span></div>
 <div class="mx-cell s-partner"><span class="lab">Designed for</span>Surge from advisory cyclone tracks; operational global surge forecasts such as NOAA STOFS-2D</div>
-<div class="mx-cell s-build"><span class="lab">Model built · tests only</span>COAST-RP water levels, plus surge from the same STORM cyclone tracks used for wind</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>COAST-RP water levels, plus surge from the same STORM cyclone tracks used for wind</div>
 <div class="mx-cell s-build"><span class="lab">Designed for · code written</span>IPCC AR6 sea level rise added to water levels</div>
 <div class="mx-rowhead">Extreme precipitation<span>XP</span></div>
 <div class="mx-cell s-partner"><span class="lab">Designed for</span>Observed rain compared with return levels</div>
-<div class="mx-cell s-build"><span class="lab">Model built · tests only</span>Rainfall indices with fitted return levels; a hazard layer that also feeds the flood models</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>Rainfall indices with fitted return levels; a hazard layer that also feeds the flood models</div>
 <div class="mx-cell s-partner"><span class="lab">Designed for</span>Temperature scaling of return levels</div>
 <div class="mx-rowhead">Sea level rise<span>SL</span></div>
 <div class="mx-cell s-na"><span class="lab">Out of scope</span>A trend has no event to track</div>
-<div class="mx-cell s-build"><span class="lab">Model built · tests only</span>AR6 sea level minus land motion: tidal flood days and permanent loss of land</div>
+<div class="mx-cell s-build"><span class="lab">Model built · in review</span>AR6 sea level minus land motion: tidal flood days and permanent loss of land</div>
 <div class="mx-cell s-partner"><span class="lab">Designed for</span>AR6 projections by scenario and year; this hazard is itself the climate layer</div>
 <div class="mx-rowhead">Water stress<span>WS</span></div>
 <div class="mx-cell s-gap"><span class="lab">Partial</span>Monthly groundwater and reservoir status only</div>
-<div class="mx-cell s-build"><span class="lab">Model built · tests only</span>Aqueduct-style demand against supply, monthly shortfall with storage, crop and municipal loss links</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>Aqueduct-style demand against supply, monthly shortfall with storage, crop and municipal loss links</div>
 <div class="mx-cell s-partner"><span class="lab">Designed for</span>Aqueduct 2030, 2050 and 2080 scenarios</div>
 <div class="mx-group">Storms and wind</div>
 <div class="mx-rowhead">Tropical cyclone wind<span>TC</span></div>
 <div class="mx-cell s-partner"><span class="lab">Designed for</span>NOAA NHC and JTWC advisory tracks through the same wind field and damage curves</div>
-<div class="mx-cell s-live"><span class="lab">Model built · pilot</span>STORM synthetic tracks, Holland wind field and regional damage curves. Pilot: Caribbean and Central America</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>STORM synthetic tracks, Holland wind field and regional damage curves</div>
 <div class="mx-cell s-build"><span class="lab">Designed for · code written</span>STORM future-climate track sets</div>
 <div class="mx-rowhead">Hail and severe convective storm<span>HL · includes tornado</span></div>
 <div class="mx-cell s-gap"><span class="lab">Partial</span>HIWAT where hubs run it; radar and storm reports where they exist; forecast environments elsewhere</div>
-<div class="mx-cell s-build"><span class="lab">Model built · tests only</span>ERA5 storm environments calibrated on SPC and ESWD reports: hail, convective wind and tornado</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>ERA5 storm environments calibrated on SPC and ESWD reports: hail, convective wind and tornado</div>
 <div class="mx-cell s-gap"><span class="lab">Partial</span>CAPE and shear from CMIP6; low confidence</div>
 <div class="mx-rowhead">Non-tropical windstorm<span>WT · includes wind gust</span></div>
 <div class="mx-cell s-partner"><span class="lab">Designed for</span>Forecast gust footprints through the same loss index</div>
-<div class="mx-cell s-build"><span class="lab">Model built · tests only</span>C3S storm footprints in Europe; ERA5 gusts scaled by Global Wind Atlas elsewhere</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>C3S storm footprints in Europe; ERA5 gusts scaled by Global Wind Atlas elsewhere</div>
 <div class="mx-cell s-gap"><span class="lab">Partial</span>Regional climate model change; the signal is uncertain</div>
 <div class="mx-group">Heat, cold, drought and fire</div>
 <div class="mx-rowhead">Extreme heat<span>HT</span></div>
 <div class="mx-cell s-partner"><span class="lab">Designed for</span>Weather forecasts through the same indices</div>
-<div class="mx-cell s-build"><span class="lab">Model built · tests only</span>ERA5 heat and humid-heat indices with return levels, linked to mortality and lost labour</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>ERA5 heat and humid-heat indices with return levels, linked to mortality and lost labour</div>
 <div class="mx-cell s-build"><span class="lab">Designed for · code written</span>Bias-adjusted CMIP6</div>
 <div class="mx-rowhead">Cold and frost<span>CD</span></div>
 <div class="mx-cell s-partner"><span class="lab">Designed for</span>Weather forecasts through the same indices</div>
-<div class="mx-cell s-build"><span class="lab">Model built · tests only</span>ERA5 cold indices with return levels</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>ERA5 cold indices with return levels</div>
 <div class="mx-cell s-build"><span class="lab">Designed for · code written</span>Bias-adjusted CMIP6</div>
 <div class="mx-rowhead">Drought<span>DR</span></div>
 <div class="mx-cell s-live"><span class="lab">Built — reuse</span>ClimateSERV rainfall from CHIRPS and IMERG; monthly SPI and SPEI updates</div>
-<div class="mx-cell s-build"><span class="lab">Model built · tests only</span>SPI and SPEI with FAO-56 evapotranspiration, D0–D4 probabilities and a crop-loss link</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>SPI and SPEI with FAO-56 evapotranspiration, D0–D4 probabilities and a crop-loss link</div>
 <div class="mx-cell s-partner"><span class="lab">Designed for</span>CMIP6 change factors on rain and evapotranspiration</div>
 <div class="mx-rowhead">Wildfire<span>WF</span></div>
 <div class="mx-cell s-live"><span class="lab">Reuse + build</span>FIRMS active fire + <code>pyretechnics</code> spread engine. The engine is portable; its fuel input is US-only, so a fuels layer per SERVIR region is still needed</div>
-<div class="mx-cell s-build"><span class="lab">Model built · tests only</span>Burn probability from 20+ years of satellite burned area, with fire-weather years and damage at the wildland edge</div>
+<div class="mx-cell s-build"><span class="lab">Model built · in review</span>Burn probability from 20+ years of satellite burned area, with fire-weather years and damage at the wildland edge</div>
 <div class="mx-cell s-build"><span class="lab">Designed for · code written</span>Fire-weather years shifted by scenario</div>
 <div class="mx-group">Air and dust</div>
 <div class="mx-rowhead">Air quality and smoke<span>AQ</span></div>
@@ -114,49 +234,215 @@
 <div class="mx-group">Earth hazards</div>
 <div class="mx-rowhead">Earthquake<span>EQ</span></div>
 <div class="mx-cell s-partner"><span class="lab">Designed for</span>USGS ShakeMap through the same loss rates</div>
-<div class="mx-cell s-live"><span class="lab">Model built · pilot</span>GEM hazard maps, Vs30 site conditions and USGS PAGER loss rates. Pilot: Nepal</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>GEM hazard maps, Vs30 site conditions and USGS PAGER loss rates</div>
 <div class="mx-cell s-na"><span class="lab">Out of scope</span>Not climate-driven</div>
 <div class="mx-rowhead">Tsunami<span>TS</span></div>
 <div class="mx-cell s-partner"><span class="lab">Designed for</span>Scenario lookup after an earthquake</div>
-<div class="mx-cell s-build"><span class="lab">Model built · tests only</span>PTHA18 offshore curves or earthquake-catalogue events, amplified to the coast</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>PTHA18 offshore curves or earthquake-catalogue events, amplified to the coast</div>
 <div class="mx-cell s-gap"><span class="lab">Partial</span>Only through sea level rise at the coast</div>
 <div class="mx-rowhead">Volcano<span>VO</span></div>
 <div class="mx-cell s-gap"><span class="lab">Partial</span>Ash dispersion forecasts once an eruption starts</div>
-<div class="mx-cell s-build"><span class="lab">Model built · tests only</span>Smithsonian GVP eruption rates: ash fall, pyroclastic flows, lahars and lava</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>Smithsonian GVP eruption rates: ash fall, pyroclastic flows, lahars and lava</div>
 <div class="mx-cell s-na"><span class="lab">Out of scope</span>Not climate-driven</div>
 <div class="mx-rowhead">Landslide<span>LS</span></div>
 <div class="mx-cell s-partner"><span class="lab">Designed for</span>NASA LHASA daily nowcast, the same base as the annual model; LHASA-Mekong in the Lower Mekong</div>
-<div class="mx-cell s-live"><span class="lab">Model built · pilot</span>LHASA-style susceptibility calibrated to annual rates, plus an earthquake trigger. Pilot: Caribbean and Central America</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>LHASA-style susceptibility calibrated to annual rates, plus an earthquake trigger</div>
 <div class="mx-cell s-gap"><span class="lab">Partial</span>Rainfall change on triggers; low confidence</div>
 <div class="mx-rowhead">Land subsidence<span>SD</span></div>
 <div class="mx-cell s-gap"><span class="lab">Partial</span>Satellite radar updates every few months</div>
-<div class="mx-cell s-build"><span class="lab">Model built · tests only</span>InSAR ground motion, drought-driven clay shrink-swell and sinkholes</div>
+<div class="mx-cell s-build"><span class="lab">Model built · in review</span>InSAR ground motion, drought-driven clay shrink-swell and sinkholes</div>
 <div class="mx-cell s-gap"><span class="lab">Partial</span>Clay shrink-swell under drought scenarios only</div>
 <div class="mx-group">Snow, ice and glaciers</div>
 <div class="mx-rowhead">Glacial lake outburst flood<span>GL</span></div>
 <div class="mx-cell s-gap"><span class="lab">Partial</span>Satellite lake monitoring; no forecasting</div>
-<div class="mx-cell s-build"><span class="lab">Model built · tests only</span>Glacial lake inventories, regional outburst rates and routed floods</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>Glacial lake inventories, regional outburst rates and routed floods</div>
 <div class="mx-cell s-partner"><span class="lab">Designed for</span>Future lake growth inventories</div>
 <div class="mx-rowhead">Snow avalanche<span>AV</span></div>
 <div class="mx-cell s-gap"><span class="lab">Partial</span>Danger bulletins where they exist</div>
-<div class="mx-cell s-build"><span class="lab">Model built · tests only</span>Release areas from terrain, snowfall depths by return period, Flow-Py runout</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>Release areas from terrain, snowfall depths by return period, Flow-Py runout</div>
 <div class="mx-cell s-gap"><span class="lab">Partial</span>Snowfall change; local</div>
 <div class="mx-rowhead">Ice storm and freezing rain<span>IS</span></div>
 <div class="mx-cell s-partner"><span class="lab">Designed for</span>Forecast precipitation type through the same ice model</div>
-<div class="mx-cell s-build"><span class="lab">Model built · tests only</span>ERA5 precipitation type with the Jones ice-accretion model</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>ERA5 precipitation type with the Jones ice-accretion model</div>
 <div class="mx-cell s-partner"><span class="lab">Designed for</span>Regional climate model runs</div>
 </div>
 </div>
 <div class="legend">
-<span><i class="lg-live"></i>In use, or model built with pilot work on real data</span>
-<span><i class="lg-build"></i>Code written, tested on synthetic data only or not yet run</span>
+<span><i class="lg-live"></i>In use, or model built and checked on real data</span>
+<span><i class="lg-build"></i>Code written: real-data run in review, tested on made-up data only, or not yet run</span>
 <span><i class="lg-partner"></i>Designed for: the model can extend here, not yet built</span>
 <span><i class="lg-gap"></i>Partial: weak data or low confidence, ship with a flag</span>
 <span><i class="lg-na"></i>Deliberately out of scope for this clock</span>
 </div>
 <div class="note">
-<strong>What the matrix says at a glance.</strong> The annual column is full: 23 models, three with pilot work. <b>Sixteen of 23 hazards can extend to near real time</b>, and four of those already have a SERVIR tool or open feed to reuse; six more can do so only partly. <b>Thirteen of 23 can extend to climate-adjusted runs</b>, and five of those have the code written; eight more are partial. The September plan listed storm surge, tornado and wind gust as separate perils. They now sit inside coastal flood, severe convective storm and non-tropical windstorm. Tornado is still weak outside the US and Europe, where few reports exist to calibrate against.
+<strong>What the matrix says at a glance.</strong> The annual column is full: 23 models, 18 of them checked on real data. <b>Sixteen of 23 hazards can extend to near real time</b>, and four of those already have a SERVIR tool or open feed to reuse; six more can do so only partly. <b>Thirteen of 23 can extend to climate-adjusted runs</b>, and five of those have the code written; eight more are partial. The September plan listed storm surge, tornado and wind gust as separate perils. They now sit inside coastal flood, severe convective storm and non-tropical windstorm. Tornado is still weak outside the US and Europe, where few reports exist to calibrate against.
     </div>
+<h3 class="gx-part" id="gr-next-steps"><span>5</span>What comes next</h3>
+<p>In this order. The steps that connect the models to the live server are in <a href="#gr-engineering">part 7</a>.</p>
+<ol>
+<li><b>Join the average-year models to forecasts:</b> starting with floods, the need behind most of the use cases.</li>
+<li><b>Finish the last five hazards:</b> wildfire, sea level rise and land subsidence are in review. Air quality and dust wait for data.</li>
+<li><b>Bring in outside reviewers:</b> so that hub scientists and independent experts test the results.</li>
+<li><b>Tune to recorded losses:</b> in international and national disaster databases, and test on records that were held back.</li>
+<li><b>Run the places users asked for:</b> Myanmar, Nepal and the Lower Mekong first.</li>
+<li><b>Give all hazards one shared climate state for each simulated year:</b> so that hazards driven by the same climate pattern line up.</li>
+<li><b>Build the climate-adjusted clock:</b> along the routes in the matrix above.</li>
+</ol>
+<h3 class="gx-part" id="gr-cases"><span>6</span>Use cases from the SERVIR archive, in full</h3>
+<p>These are documented services with a named institution and a named decision — the demand evidence this platform is being built against. They are also the acceptance tests: if the matrix above is built correctly, every one of these becomes a query the orchestrator can answer rather than a bespoke tool someone has to maintain.</p>
+<div class="uc-grid">
+<div class="uc">
+<span class="uc-hub">Mekong / Southeast Asia</span>
+<h4>Flood emergency preparedness — Myanmar</h4>
+<dl>
+<dt>User</dt><dd><b>Department of Disaster Management (DDM)</b>, Ministry of Social Welfare, Relief &amp; Resettlement</dd>
+<dt>Tool</dt><dd>Historical Flood Analysis Tool — Landsat 5/7/8 + JRC flood frequency + population</dd>
+<dt>Decision</dt><dd>Where to pre-position emergency supplies, shelters and personnel, by ranking flood-prone areas instead of relying on manually collected local knowledge</dd>
+<dt>Matrix</dt><dd>River flood × Clock 2 · People + Assets</dd>
+<dt>Models</dt><dd>No Myanmar run yet. The river flood maps can be made for any country, but losses there are untested.</dd>
+</dl>
+<span class="src"><a href="https://servirglobal.net/services/supporting-flood-emergency-preparedness-myanmar">servirglobal.net/services/supporting-flood-emergency-preparedness-myanmar</a></span>
+</div>
+<div class="uc">
+<span class="uc-hub">Hindu Kush Himalaya · ICIMOD</span>
+<h4>HIWAT severe-weather forecasting — Bangladesh</h4>
+<dl>
+<dt>User</dt><dd><b>Bangladesh Meteorological Department (BMD)</b> — "has adopted the toolkit to enhance its operational forecasting"</dd>
+<dt>Tool</dt><dd>HIWAT — 54-hour probabilistic rainfall, lightning, hail and supercell forecast</dd>
+<dt>Decision</dt><dd>Whether and when BMD issues severe-weather warnings during the pre-monsoon and monsoon season</dd>
+<dt>Matrix</dt><dd>Severe convective storm × Clock 1 · People</dd>
+<dt>Models</dt><dd>Hail, wind and tornado maps, tested in Texas only. No Bangladesh run yet.</dd>
+</dl>
+<span class="src"><a href="https://servir.icimod.org/science-applications/high-impact-weather-assessment-toolkit-hiwat-bangladesh/">servir.icimod.org/science-applications/high-impact-weather-assessment-toolkit-hiwat-bangladesh</a></span>
+</div>
+<div class="uc">
+<span class="uc-hub">Hindu Kush Himalaya · ICIMOD</span>
+<h4>Streamflow + Flash Flood Prediction — Nepal</h4>
+<dl>
+<dt>User</dt><dd><b>Department of Hydrology and Meteorology (DHM)</b>, Ministry of Energy, Water Resources and Irrigation</dd>
+<dt>Tool</dt><dd>Streamflow Prediction Tool (10-day, 519 reaches) + HIWAT-driven Flash Flood Tool (48-hour, 12,428 reaches)</dd>
+<dt>Decision</dt><dd>What goes into DHM's daily monsoon flood bulletin, and the forecast-based-financing actions triggered off it</dd>
+<dt>Matrix</dt><dd>River flood × Clock 1 · People</dd>
+<dt>Models</dt><dd>Flash flood sizes tested on 1,033 gauges, only 14 of them in Asia, where the results are weak. River maps miss the small rivers.</dd>
+</dl>
+<span class="src"><a href="https://servir.icimod.org/science-applications/streamflow-prediction-tool-nepal/">servir.icimod.org/science-applications/streamflow-prediction-tool-nepal</a></span>
+</div>
+<div class="uc">
+<span class="uc-hub">South Asia</span>
+<h4>Satellite flood forecasting — Bangladesh</h4>
+<dl>
+<dt>User</dt><dd><b>Bangladesh Water Development Board</b> — Flood Forecasting and Warning Centre (FFWC)</dd>
+<dt>Tool</dt><dd>Jason-2 altimetry over the Ganges and Brahmaputra basins</dd>
+<dt>Decision</dt><dd>How far ahead FFWC issues warnings — lead time extended from 3–5 days to 8 days, for an audience of ~80 million people</dd>
+<dt>Matrix</dt><dd>River flood × Clock 1 · People</dd>
+<dt>Models</dt><dd>River flood maps checked against satellites in Bangladesh. No forecast link yet.</dd>
+</dl>
+<span class="src"><a href="https://science.nasa.gov/earth/water-on-earth/bangladesh-to-use-servir-satellite-based-flood-forecasting-warning-system/">science.nasa.gov — Bangladesh flood forecasting</a></span>
+</div>
+<div class="uc">
+<span class="uc-hub">Eastern &amp; Southern Africa · RCMRD</span>
+<h4>Community flood early warning — Malawi</h4>
+<dl>
+<dt>Users</dt><dd><b>DoDMA</b>, <b>Department of Water Resources</b>, <b>DCCMS</b>, <b>Malawi Red Cross Society</b></dd>
+<dt>Tool</dt><dd>GEOGloWS–ECMWF streamflow + telemetric water-level sensors, 21 rivers across 8 districts</dd>
+<dt>Decision</dt><dd>When to activate community warnings and evacuation — during Cyclone Ana (Jan 2022) lead time went "from hours to days"</dd>
+<dt>Matrix</dt><dd>River flood × Clock 1 · People</dd>
+<dt>Status</dt><dd><span class="pill pill-resolved">Listed active</span> — App Center entry <code>/detail/57</code>, read directly from the live page 9 Sep 2026: one of 79 services, and not among the 5 marked inactive. Corroborated independently by WMO (Apr 2026) for the <i>national</i> EWS and the same institutions — DCCMS, DoDMA, Malawi Red Cross — though that source does not name the GEOGloWS/21-river component. The RCMRD confirmation is still worth having; it is no longer blocking.</dd>
+<dt>Models</dt><dd>River flood losses run for Malawi: crop loss close to a published figure, people affected about a third of it.</dd>
+</dl>
+<span class="src"><a href="https://old.earthobservations.org/uploads/gwp/31709/malawi_cbfews_geoglows_ecmwf_integration.pdf">earthobservations.org — Malawi CBFEWS/GEOGloWS integration</a></span>
+</div>
+<div class="uc">
+<span class="uc-hub">Southeast Asia · ADPC</span>
+<h4>Air Quality Explorer — Thailand, Laos, regional</h4>
+<dl>
+<dt>Users</dt><dd><b>Thai Pollution Control Department</b>, <b>GISTDA</b>, <b>Laos MONRE</b>, <b>UN ESCAP</b></dd>
+<dt>Tool</dt><dd>SE Asia AQ Explorer / AQ Tracker — fire hotspots plus PM2.5, CO, CO₂, methane</dd>
+<dt>Decision</dt><dd>How authorities regulate and time agricultural burning, and what advisories they issue during haze episodes</dd>
+<dt>Matrix</dt><dd>Air quality × Clock 1 · People</dd>
+<dt>Models</dt><dd>Smoke passes in seven of nine test regions. Full PM2.5 runs wait for data.</dd>
+</dl>
+<span class="src"><a href="https://servir.adpc.net/tools/aq_detail.html">servir.adpc.net/tools/aq_detail.html</a></span>
+</div>
+<div class="uc">
+<span class="uc-hub">Mesoamerica</span>
+<h4>Air quality forecasting — El Salvador, Costa Rica</h4>
+<dl>
+<dt>Users</dt><dd><b>MARN</b> (El Salvador); <b>IMN</b> (Costa Rica)</dd>
+<dt>Tool</dt><dd>MODIS aerosol optical depth visualisation plus a nationally customised CMAQ forecast system</dd>
+<dt>Decision</dt><dd>When MARN issues public air-quality alerts and which emissions-control and public-health measures to trigger</dd>
+<dt>Matrix</dt><dd>Air quality × Clocks 1–2 · People</dd>
+<dt>Models</dt><dd>Built, but no Central American run yet. Full PM2.5 runs wait for data.</dd>
+</dl>
+<span class="src"><a href="https://servirglobal.net/news/nasa-data-helps-mesoamerican-officials-address-air-quality">servirglobal.net/news — Mesoamerica air quality</a></span>
+</div>
+<div class="uc">
+<span class="uc-hub">Hindu Kush Himalaya · ICIMOD</span>
+<h4>Forest Fire Detection and Monitoring — Nepal</h4>
+<dl>
+<dt>User</dt><dd><b>Department of Forests and Soil Conservation (DoFSC)</b>, Ministry of Forests and Environment</dd>
+<dt>Tool</dt><dd>Forest Fire Detection and Monitoring System, including a fire-danger outlook module</dd>
+<dt>Decision</dt><dd>Where forest managers allocate suppression resources and when to schedule controlled burns</dd>
+<dt>Matrix</dt><dd>Wildfire × Clocks 1–2 · Nature + People</dd>
+<dt>Models</dt><dd>Burn probability run in 14 regions, in review. Nepal is not one of them yet.</dd>
+</dl>
+<span class="src"><a href="https://servir.icimod.org/science-applications/forest-fire-detection-and-monitoring-in-nepal/">servir.icimod.org — Nepal forest fire monitoring</a></span>
+</div>
+<div class="uc">
+<span class="uc-hub">Southeast Asia</span>
+<h4>Anticipatory action for disaster and climate resilience</h4>
+<dl>
+<dt>Users</dt><dd><b>Mekong River Commission</b>; <b>ASEAN AHA Centre</b></dd>
+<dt>Tool</dt><dd>Satellite and geospatial early-warning products feeding impact-oriented warnings</dd>
+<dt>Decision</dt><dd>What anticipatory, pre-impact actions member countries take ahead of floods and droughts</dd>
+<dt>Matrix</dt><dd>River flood + Drought × Clock 1 · all three exposure stacks</dd>
+<dt>Models</dt><dd>River flood maps checked against satellites on the Cambodian Mekong. No Mekong drought test yet.</dd>
+</dl>
+<span class="src"><a href="https://servirglobal.net/services/enhancing-anticipatory-actions-disaster-and-climate-resilience">servirglobal.net/services/enhancing-anticipatory-actions-disaster-and-climate-resilience</a></span>
+</div>
+<div class="uc">
+<span class="uc-hub">Southeast Asia</span>
+<h4>Reservoir Assessment Tool — Lower Mekong</h4>
+<dl>
+<dt>User</dt><dd><b>Mekong River Commission</b> and its member countries</dd>
+<dt>Tool</dt><dd>RAT-Mekong — reservoir storage and outflow assessment and forecasting</dd>
+<dt>Decision</dt><dd>Reservoir operation and basin planning for flood and drought management</dd>
+<dt>Matrix</dt><dd>River flood + Drought × Clocks 1–2 · Assets</dd>
+<dt>Models</dt><dd>Flood maps leave out how reservoirs are operated. Water stress has no Mekong test yet.</dd>
+</dl>
+<span class="src"><a href="https://servir.adpc.net/tools/rat_detail.html">servir.adpc.net/tools/rat_detail.html</a></span>
+</div>
+<div class="uc">
+<span class="uc-hub">Amazonia</span>
+<h4>Hydrometeorological monitoring — Colombia</h4>
+<dl>
+<dt>Users</dt><dd><b>IDEAM</b>; <b>UNGRD</b> (National Disaster Risk Management Unit) as designated end-user</dd>
+<dt>Tool</dt><dd>IDEAM GEOGloWS portal, under the IDEAM–CIAT agreement for SERVIR Amazonia</dd>
+<dt>Decision</dt><dd>National hydrological forecasting and disaster-risk-management action by UNGRD</dd>
+<dt>Matrix</dt><dd>River flood × Clock 1 · People</dd>
+<dt>Models</dt><dd>River flood maps checked against satellites on the Magdalena. No forecast link yet.</dd>
+</dl>
+<span class="src"><a href="https://appcenter.servirglobal.net/detail/59">appcenter.servirglobal.net/detail/59</a></span>
+</div>
+<div class="uc">
+<span class="uc-hub">Amazonia</span>
+<h4>National hydromet portals — Peru, Ecuador, Brazil</h4>
+<dl>
+<dt>Users</dt><dd><b>SENAMHI</b> (Peru); <b>INAMHI</b> (Ecuador); <b>CEMADEN</b> (Brazil)</dd>
+<dt>Tool</dt><dd>GEOGloWS ECMWF Streamflow Service delivered through national Tethys portals</dd>
+<dt>Decision</dt><dd>Water-resource management and flood forecasting by the national hydromet agencies themselves — explicitly built so they operate and maintain the tools independently</dd>
+<dt>Matrix</dt><dd>River flood × Clock 1 · People + Assets</dd>
+<dt>Models</dt><dd>River flood maps checked against satellites in Ecuador's Guayas basin. No forecast link yet.</dd>
+</dl>
+<span class="src"><a href="https://appliedsciences.nasa.gov/our-impact/story/servir-boosts-forecasting-power-south-america">appliedsciences.nasa.gov — SERVIR boosts forecasting power in South America</a></span>
+</div>
+</div>
+<p style="font-size:0.9rem;color:var(--ink-soft);">Four further Global Risk services are documented as tools without a named downstream government user on their public pages, and are carried here as capability evidence rather than demand evidence: <b>HYDRAFloods</b> (Lower Mekong flood mapping), <b>LHASA-Mekong</b> (landslide situational awareness), <b>Mekong X-Ray</b> (multidimensional flood vulnerability) and <b>West Africa Flash Flood Vulnerability Mapping</b> (ICRISAT-led consortium).</p>
+<div class="note open">
+<strong>Governance question (Decision #18).</strong> Regional hubs should be co-producers: a hub's locally-calibrated hazard model plugs into the matrix as a first-class override of the global default for its own region — which the E1 contract makes technically trivial. Who is accountable for an override, and how quality disputes are handled, is unresolved.
+    </div>
+<h3 class="gx-part" id="gr-engineering"><span>7</span>Engineering detail</h3>
+<p>The rest of this page is for the people building and connecting the platform.</p>
 <h3 class="subhead">How the annual models work</h3>
 <p>Every SERVIR-GRP model follows the same chain. A hazard meets the shared exposure layer through a damage curve, and the result is a loss. Methods come from peer-reviewed papers and data are open wherever possible. Some inputs are free for non-commercial use only, so each output carries the strictest licence among its inputs.</p>
 <div class="card-grid">
@@ -190,14 +476,6 @@
 </tbody>
 </table>
 </div>
-<h4 class="minor">What has to happen before anyone relies on the results</h4>
-<ol>
-<li><b>Real-data pilots</b> for every hazard, starting with the Caribbean and Central America.</li>
-<li><b>Calibration and validation</b> against recorded losses in EM-DAT, DesInventar and national databases.</li>
-<li><b>Real exposure runs</b>, replacing test inputs with real buildings and populations for the pilot regions.</li>
-<li><b>A shared climate state for each simulated year</b>, so hazards driven by the same climate pattern line up.</li>
-<li><b>The near-real-time and climate-adjusted clocks</b>, using the routes in the matrix above.</li>
-</ol>
 <h3 class="subhead">Fig. 3 — How the elements interact</h3>
 <div class="diagram-wrap">
 <svg aria-label="Interaction diagram: sources feed ingestion and a STAC catalog, 23 hazard modules emit one hazard footprint schema, a shared exposure join adds people, nature and assets, two risk clocks compute from the same data model, peril agents register with Agent2Agent, and an orchestrator routes everything through a human approval checkpoint to the access layer." height="auto" role="img" viewbox="0 0 1060 730" width="100%">
@@ -326,7 +604,7 @@
 <div class="gr-down">one task per hazard and area</div>
 <div class="gr-part">
 <h5>SERVIR-GRP hazard and loss models</h5>
-<p>One container. 11 of 23 hazards have their run command so far. A last task combines every hazard into one annual product.</p>
+<p>One container. 22 of 23 hazards have their run command so far. A last task combines every hazard into one annual product.</p>
 <p class="gr-formula">Hazard map × exposure × damage curve = year loss table</p>
 <span class="pill pill-partner">In testing</span>
 </div>
@@ -373,10 +651,10 @@
 <div class="gr-key"><span class="live">Works today</span><span>Designed, not connected yet</span></div>
 </div>
 <div class="note open">
-<strong>Two halves, not yet joined.</strong> The live server answers risk questions from maps it already holds. SERVIR-GRP produces new results from open data. The shared parts between them are proposals under review, and no SERVIR-GRP result has travelled the whole route yet. Status as of 21 December 2026.
+<strong>Two halves, not yet joined.</strong> The live server answers risk questions from maps it already holds. SERVIR-GRP produces new results from open data. The shared parts between them are proposals under review, and no SERVIR-GRP result has travelled the whole route yet. Status as of 22 December 2026.
     </div>
 <h3 class="subhead">Fig. 3b: The calls, end to end</h3>
-<p>One example runs through all three parts: river flood in one country, from starting the model to a cited answer. It shows the route, not a finished result. The river flood model has only been tested on made-up data so far.</p>
+<p>One example runs through all three parts: river flood in one country, from starting the model to a cited answer. It shows the route, not a finished result. The river flood model has been checked on real data (part 2), but no run has gone through the job layer yet.</p>
 <div class="gr-call">
 <div class="gr-call-head"><h4><span class="gr-letter">A</span>Run a model</h4><span class="pill pill-build">Designed: each side is written, not yet run together</span></div>
 <div class="gr-call-body">
@@ -443,25 +721,25 @@ legend      a label for each class</pre>
 </div>
 <h4 class="minor">Which hazards can be called today</h4>
 <p>All 23 hazards have model code. To run on the platform, a hazard also needs its own command and an entry on the task card that the job layer reads. To reach the risk pack, it needs a 1 to 5 class map.</p>
-<div class="gr-ready" aria-hidden="true"><div class="full"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="half"><i></i><i></i></div><div class="none"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-<div class="gr-groups">
+<div class="gr-ready" aria-hidden="true"><div class="full" style="grid-column:span 19"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="half" style="grid-column:span 3"><i></i><i></i><i></i></div><div class="none" style="grid-column:span 1"><i></i></div></div>
+<div class="gr-groups gx-wide">
 <div>
-<h5><span class="gr-swatch full"></span>9 hazards: command and task card</h5>
+<h5><span class="gr-swatch full"></span>19 hazards: command and task card</h5>
 <p>Next: a first run through the job layer.</p>
-<ul><li>River flood</li><li>Tropical cyclone wind</li><li>Earthquake</li><li>Wildfire</li><li>Drought</li><li>Extreme heat</li><li>Cold and frost</li><li>Extreme precipitation</li><li>Water stress</li></ul>
+<ul><li>River flood</li><li>Pluvial and flash flood</li><li>Coastal flood and storm surge</li><li>Extreme precipitation</li><li>Sea level rise</li><li>Water stress</li><li>Tropical cyclone wind</li><li>Hail and severe convective storm</li><li>Non-tropical windstorm</li><li>Extreme heat</li><li>Cold and frost</li><li>Drought</li><li>Wildfire</li><li>Earthquake</li><li>Tsunami</li><li>Volcano</li><li>Landslide</li><li>Glacial lake outburst flood</li><li>Snow avalanche</li></ul>
 </div>
 <div>
-<h5><span class="gr-swatch half"></span>2 hazards: command only</h5>
-<p>Next: add them to the task card.</p>
-<ul><li>Sea level rise</li><li>Dust and sand storm</li></ul>
+<h5><span class="gr-swatch half"></span>3 hazards: command only</h5>
+<p>Next: add them to the task card. This is in review.</p>
+<ul><li>Air quality and smoke</li><li>Dust and sand storm</li><li>Ice storm and freezing rain</li></ul>
 </div>
 <div>
-<h5><span class="gr-swatch none"></span>12 hazards: model code only</h5>
-<p>Next: add a command, then the task card.</p>
-<ul><li>Pluvial and flash flood</li><li>Coastal flood and storm surge</li><li>Hail and severe convective storm</li><li>Non-tropical windstorm</li><li>Air quality and smoke</li><li>Tsunami</li><li>Volcano</li><li>Landslide</li><li>Land subsidence</li><li>Glacial lake outburst flood</li><li>Snow avalanche</li><li>Ice storm</li></ul>
+<h5><span class="gr-swatch none"></span>1 hazard: model code only</h5>
+<p>Next: add a command. This is in review.</p>
+<ul><li>Land subsidence</li></ul>
 </div>
 </div>
-<p style="margin-top:22px;">Six hazards can already write a 1 to 5 class map: extreme heat, cold and frost, extreme precipitation, drought, water stress and dust. Wildfire and sea level rise write the classes as a table. River flood, tropical cyclone wind and earthquake write losses but no class map yet. The class breaks are provisional.</p>
+<p style="margin-top:22px;">Nineteen hazards can now write 1 to 5 class maps from their command. The ones for cyclone wind, earthquake and wildfire are in review. Severe storm maps work in the United States only. Air quality and dust maps have not been made from real data yet. The class breaks are provisional.</p>
 <h4 class="minor">What has to be connected, in order</h4>
 <ol class="gr-next">
 <li><span>1</span><div><h5>Release the container</h5><p>The build is automated, but no version of the SERVIR-GRP container has been released.</p></div><span class="pill pill-build">Ready to do</span></li>
@@ -479,7 +757,7 @@ legend      a label for each class</pre>
 </div>
 <p>The six seams below still hold. E1 becomes the class map and its catalog entry. E3 is the counting step inside <code>assemble_pack</code>. E5 is the provenance record on each run and the receipt on each answer. The agents in E4 would call these same tools.</p>
 <h3 class="subhead">The companion exposure layer</h3>
-<p>The matrix above answers <em>what hazard, on what clock</em>. It deliberately does not carry exposure, because exposure is not a per-peril question — the same population grid, the same protected-area layer and the same building footprints are joined against all 23 hazards on all three clocks. Building it once, as a service rather than a per-peril lookup, is what keeps 69 cells from becoming 69 data pipelines. SERVIR-GRP already has a shared exposure layer in code: buildings, floor area, people and replacement value per grid cell, from Open Buildings, GHSL, WorldPop and GEM. It still has to be run on real data for the pilot regions.</p>
+<p>The matrix above answers <em>what hazard, on what clock</em>. It deliberately does not carry exposure, because exposure is not a per-peril question — the same population grid, the same protected-area layer and the same building footprints are joined against all 23 hazards on all three clocks. Building it once, as a service rather than a per-peril lookup, is what keeps 69 cells from becoming 69 data pipelines. SERVIR-GRP already has a shared exposure layer in code: buildings, floor area, people and replacement value per grid cell, from Open Buildings, GHSL, WorldPop and GEM. It has been used on real data for several hazards, but not yet for all of them.</p>
 <div class="table-scroll">
 <table>
 <thead><tr><th>Stack</th><th>Layer</th><th>Source &amp; licence</th><th>Resolution / currency</th><th>Open question</th></tr></thead>
@@ -576,7 +854,7 @@ agent.gate     groundedness check before any number is published</div>
 <table>
 <thead><tr><th>Gap</th><th>Status</th><th>Partner</th></tr></thead>
 <tbody>
-<tr><td>Probabilistic / annualized loss (AAL, PML)</td><td><span class="pill pill-build">In build</span></td><td><b>SERVIR-GRP</b> — SERVIR's own open hazard and loss models, built from published methods and open data. All 23 hazards are coded; calibration and validation come next.</td></tr>
+<tr><td>Probabilistic / annualized loss (AAL, PML)</td><td><span class="pill pill-build">In build</span></td><td><b>SERVIR-GRP</b> — SERVIR's own open hazard and loss models, built from published methods and open data. All 23 hazards are coded and 18 have been checked on real data; outside review and tuning to loss records come next.</td></tr>
 <tr><td>Open-source fallback / benchmark</td><td><span class="pill pill-partner">Partner</span></td><td><b>CLIMADA</b> (ETH Zurich) — free, GPLv3, covers most perils via <code>climada_petals</code>.</td></tr>
 <tr><td>Global multi-hazard alerting</td><td><span class="pill pill-partner">Partner</span></td><td><b>GDACS</b> — free, global, not yet integrated anywhere internally.</td></tr>
 <tr><td>Storm surge, sea level rise</td><td><span class="pill pill-build">Partner + Build</span></td><td>Annual models built in SERVIR-GRP. <b>NOAA STOFS-2D</b> is the open forecast source for the near-real-time clock.</td></tr>
@@ -601,150 +879,6 @@ agent.gate     groundedness check before any number is published</div>
 </tbody>
 </table>
 </div>
-<h3 class="subhead">Use cases from the SERVIR archive</h3>
-<p>These are documented services with a named institution and a named decision — the demand evidence this platform is being built against. They are also the acceptance tests: if the matrix above is built correctly, every one of these becomes a query the orchestrator can answer rather than a bespoke tool someone has to maintain.</p>
-<div class="uc-grid">
-<div class="uc">
-<span class="uc-hub">Mekong / Southeast Asia</span>
-<h4>Flood emergency preparedness — Myanmar</h4>
-<dl>
-<dt>User</dt><dd><b>Department of Disaster Management (DDM)</b>, Ministry of Social Welfare, Relief &amp; Resettlement</dd>
-<dt>Tool</dt><dd>Historical Flood Analysis Tool — Landsat 5/7/8 + JRC flood frequency + population</dd>
-<dt>Decision</dt><dd>Where to pre-position emergency supplies, shelters and personnel, by ranking flood-prone areas instead of relying on manually collected local knowledge</dd>
-<dt>Matrix</dt><dd>River flood × Clock 2 · People + Assets</dd>
-</dl>
-<span class="src"><a href="https://servirglobal.net/services/supporting-flood-emergency-preparedness-myanmar">servirglobal.net/services/supporting-flood-emergency-preparedness-myanmar</a></span>
-</div>
-<div class="uc">
-<span class="uc-hub">Hindu Kush Himalaya · ICIMOD</span>
-<h4>HIWAT severe-weather forecasting — Bangladesh</h4>
-<dl>
-<dt>User</dt><dd><b>Bangladesh Meteorological Department (BMD)</b> — "has adopted the toolkit to enhance its operational forecasting"</dd>
-<dt>Tool</dt><dd>HIWAT — 54-hour probabilistic rainfall, lightning, hail and supercell forecast</dd>
-<dt>Decision</dt><dd>Whether and when BMD issues severe-weather warnings during the pre-monsoon and monsoon season</dd>
-<dt>Matrix</dt><dd>Severe convective storm × Clock 1 · People</dd>
-</dl>
-<span class="src"><a href="https://servir.icimod.org/science-applications/high-impact-weather-assessment-toolkit-hiwat-bangladesh/">servir.icimod.org/science-applications/high-impact-weather-assessment-toolkit-hiwat-bangladesh</a></span>
-</div>
-<div class="uc">
-<span class="uc-hub">Hindu Kush Himalaya · ICIMOD</span>
-<h4>Streamflow + Flash Flood Prediction — Nepal</h4>
-<dl>
-<dt>User</dt><dd><b>Department of Hydrology and Meteorology (DHM)</b>, Ministry of Energy, Water Resources and Irrigation</dd>
-<dt>Tool</dt><dd>Streamflow Prediction Tool (10-day, 519 reaches) + HIWAT-driven Flash Flood Tool (48-hour, 12,428 reaches)</dd>
-<dt>Decision</dt><dd>What goes into DHM's daily monsoon flood bulletin, and the forecast-based-financing actions triggered off it</dd>
-<dt>Matrix</dt><dd>River flood × Clock 1 · People</dd>
-</dl>
-<span class="src"><a href="https://servir.icimod.org/science-applications/streamflow-prediction-tool-nepal/">servir.icimod.org/science-applications/streamflow-prediction-tool-nepal</a></span>
-</div>
-<div class="uc">
-<span class="uc-hub">South Asia</span>
-<h4>Satellite flood forecasting — Bangladesh</h4>
-<dl>
-<dt>User</dt><dd><b>Bangladesh Water Development Board</b> — Flood Forecasting and Warning Centre (FFWC)</dd>
-<dt>Tool</dt><dd>Jason-2 altimetry over the Ganges and Brahmaputra basins</dd>
-<dt>Decision</dt><dd>How far ahead FFWC issues warnings — lead time extended from 3–5 days to 8 days, for an audience of ~80 million people</dd>
-<dt>Matrix</dt><dd>River flood × Clock 1 · People</dd>
-</dl>
-<span class="src"><a href="https://science.nasa.gov/earth/water-on-earth/bangladesh-to-use-servir-satellite-based-flood-forecasting-warning-system/">science.nasa.gov — Bangladesh flood forecasting</a></span>
-</div>
-<div class="uc">
-<span class="uc-hub">Eastern &amp; Southern Africa · RCMRD</span>
-<h4>Community flood early warning — Malawi</h4>
-<dl>
-<dt>Users</dt><dd><b>DoDMA</b>, <b>Department of Water Resources</b>, <b>DCCMS</b>, <b>Malawi Red Cross Society</b></dd>
-<dt>Tool</dt><dd>GEOGloWS–ECMWF streamflow + telemetric water-level sensors, 21 rivers across 8 districts</dd>
-<dt>Decision</dt><dd>When to activate community warnings and evacuation — during Cyclone Ana (Jan 2022) lead time went "from hours to days"</dd>
-<dt>Matrix</dt><dd>River flood × Clock 1 · People</dd>
-<dt>Status</dt><dd><span class="pill pill-resolved">Listed active</span> — App Center entry <code>/detail/57</code>, read directly from the live page 9 Sep 2026: one of 79 services, and not among the 5 marked inactive. Corroborated independently by WMO (Apr 2026) for the <i>national</i> EWS and the same institutions — DCCMS, DoDMA, Malawi Red Cross — though that source does not name the GEOGloWS/21-river component. The RCMRD confirmation is still worth having; it is no longer blocking.</dd>
-</dl>
-<span class="src"><a href="https://old.earthobservations.org/uploads/gwp/31709/malawi_cbfews_geoglows_ecmwf_integration.pdf">earthobservations.org — Malawi CBFEWS/GEOGloWS integration</a></span>
-</div>
-<div class="uc">
-<span class="uc-hub">Southeast Asia · ADPC</span>
-<h4>Air Quality Explorer — Thailand, Laos, regional</h4>
-<dl>
-<dt>Users</dt><dd><b>Thai Pollution Control Department</b>, <b>GISTDA</b>, <b>Laos MONRE</b>, <b>UN ESCAP</b></dd>
-<dt>Tool</dt><dd>SE Asia AQ Explorer / AQ Tracker — fire hotspots plus PM2.5, CO, CO₂, methane</dd>
-<dt>Decision</dt><dd>How authorities regulate and time agricultural burning, and what advisories they issue during haze episodes</dd>
-<dt>Matrix</dt><dd>Air quality × Clock 1 · People</dd>
-</dl>
-<span class="src"><a href="https://servir.adpc.net/tools/aq_detail.html">servir.adpc.net/tools/aq_detail.html</a></span>
-</div>
-<div class="uc">
-<span class="uc-hub">Mesoamerica</span>
-<h4>Air quality forecasting — El Salvador, Costa Rica</h4>
-<dl>
-<dt>Users</dt><dd><b>MARN</b> (El Salvador); <b>IMN</b> (Costa Rica)</dd>
-<dt>Tool</dt><dd>MODIS aerosol optical depth visualisation plus a nationally customised CMAQ forecast system</dd>
-<dt>Decision</dt><dd>When MARN issues public air-quality alerts and which emissions-control and public-health measures to trigger</dd>
-<dt>Matrix</dt><dd>Air quality × Clocks 1–2 · People</dd>
-</dl>
-<span class="src"><a href="https://servirglobal.net/news/nasa-data-helps-mesoamerican-officials-address-air-quality">servirglobal.net/news — Mesoamerica air quality</a></span>
-</div>
-<div class="uc">
-<span class="uc-hub">Hindu Kush Himalaya · ICIMOD</span>
-<h4>Forest Fire Detection and Monitoring — Nepal</h4>
-<dl>
-<dt>User</dt><dd><b>Department of Forests and Soil Conservation (DoFSC)</b>, Ministry of Forests and Environment</dd>
-<dt>Tool</dt><dd>Forest Fire Detection and Monitoring System, including a fire-danger outlook module</dd>
-<dt>Decision</dt><dd>Where forest managers allocate suppression resources and when to schedule controlled burns</dd>
-<dt>Matrix</dt><dd>Wildfire × Clocks 1–2 · Nature + People</dd>
-</dl>
-<span class="src"><a href="https://servir.icimod.org/science-applications/forest-fire-detection-and-monitoring-in-nepal/">servir.icimod.org — Nepal forest fire monitoring</a></span>
-</div>
-<div class="uc">
-<span class="uc-hub">Southeast Asia</span>
-<h4>Anticipatory action for disaster and climate resilience</h4>
-<dl>
-<dt>Users</dt><dd><b>Mekong River Commission</b>; <b>ASEAN AHA Centre</b></dd>
-<dt>Tool</dt><dd>Satellite and geospatial early-warning products feeding impact-oriented warnings</dd>
-<dt>Decision</dt><dd>What anticipatory, pre-impact actions member countries take ahead of floods and droughts</dd>
-<dt>Matrix</dt><dd>River flood + Drought × Clock 1 · all three exposure stacks</dd>
-</dl>
-<span class="src"><a href="https://servirglobal.net/services/enhancing-anticipatory-actions-disaster-and-climate-resilience">servirglobal.net/services/enhancing-anticipatory-actions-disaster-and-climate-resilience</a></span>
-</div>
-<div class="uc">
-<span class="uc-hub">Southeast Asia</span>
-<h4>Reservoir Assessment Tool — Lower Mekong</h4>
-<dl>
-<dt>User</dt><dd><b>Mekong River Commission</b> and its member countries</dd>
-<dt>Tool</dt><dd>RAT-Mekong — reservoir storage and outflow assessment and forecasting</dd>
-<dt>Decision</dt><dd>Reservoir operation and basin planning for flood and drought management</dd>
-<dt>Matrix</dt><dd>River flood + Drought × Clocks 1–2 · Assets</dd>
-</dl>
-<span class="src"><a href="https://servir.adpc.net/tools/rat_detail.html">servir.adpc.net/tools/rat_detail.html</a></span>
-</div>
-<div class="uc">
-<span class="uc-hub">Amazonia</span>
-<h4>Hydrometeorological monitoring — Colombia</h4>
-<dl>
-<dt>Users</dt><dd><b>IDEAM</b>; <b>UNGRD</b> (National Disaster Risk Management Unit) as designated end-user</dd>
-<dt>Tool</dt><dd>IDEAM GEOGloWS portal, under the IDEAM–CIAT agreement for SERVIR Amazonia</dd>
-<dt>Decision</dt><dd>National hydrological forecasting and disaster-risk-management action by UNGRD</dd>
-<dt>Matrix</dt><dd>River flood × Clock 1 · People</dd>
-</dl>
-<span class="src"><a href="https://appcenter.servirglobal.net/detail/59">appcenter.servirglobal.net/detail/59</a></span>
-</div>
-<div class="uc">
-<span class="uc-hub">Amazonia</span>
-<h4>National hydromet portals — Peru, Ecuador, Brazil</h4>
-<dl>
-<dt>Users</dt><dd><b>SENAMHI</b> (Peru); <b>INAMHI</b> (Ecuador); <b>CEMADEN</b> (Brazil)</dd>
-<dt>Tool</dt><dd>GEOGloWS ECMWF Streamflow Service delivered through national Tethys portals</dd>
-<dt>Decision</dt><dd>Water-resource management and flood forecasting by the national hydromet agencies themselves — explicitly built so they operate and maintain the tools independently</dd>
-<dt>Matrix</dt><dd>River flood × Clock 1 · People + Assets</dd>
-</dl>
-<span class="src"><a href="https://appliedsciences.nasa.gov/our-impact/story/servir-boosts-forecasting-power-south-america">appliedsciences.nasa.gov — SERVIR boosts forecasting power in South America</a></span>
-</div>
-</div>
-<p style="font-size:0.9rem;color:var(--ink-soft);">Four further Global Risk services are documented as tools without a named downstream government user on their public pages, and are carried here as capability evidence rather than demand evidence: <b>HYDRAFloods</b> (Lower Mekong flood mapping), <b>LHASA-Mekong</b> (landslide situational awareness), <b>Mekong X-Ray</b> (multidimensional flood vulnerability) and <b>West Africa Flash Flood Vulnerability Mapping</b> (ICRISAT-led consortium).</p>
-<div class="note">
-<strong>Landscape differentiation.</strong> We know of no open platform that combines near-real-time multi-hazard monitoring with annualized, climate-adjusted risk across 23 hazards in one system — which is what the three columns of the matrix aim for. GDACS alerts but has no annualized baseline; ThinkHazard/RDLS and INFORM are static or index-level; Copernicus EMS is activation-based, not continuous. Today an analyst manually stitches these together.
-    </div>
-<div class="note open">
-<strong>Governance question (Decision #18).</strong> Regional hubs should be co-producers: a hub's locally-calibrated hazard model plugs into the matrix as a first-class override of the global default for its own region — which the E1 contract makes technically trivial. Who is accountable for an override, and how quality disputes are handled, is unresolved.
-    </div>
 </div>
 </section></main><div class="wrap"><div class="pager">
 <a href="03-geoai.html"><span class="lbl">← Previous</span>03 · GeoAI Strategy Alignment</a>
