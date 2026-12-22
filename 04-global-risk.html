@@ -41,8 +41,202 @@
 <div class="note open">
 <strong>Status on 22 December 2026: tested, not yet approved for decisions.</strong> 18 of 23 hazards have been checked against real records. The checks were run by the team that built the models, many pass marks were set after the first scores, and no outside review has happened yet. Use the maps to compare places. Do not use the loss figures for decisions.
     </div>
-<div class="gx-nav" role="navigation" aria-label="On this page"><a href="#gr-decisions"><span>1</span>The decisions it serves</a><a href="#gr-tests"><span>2</span>How well the models do today</a><a href="#gr-compare"><span>3</span>How it compares with the industry</a><a href="#gr-matrix"><span>4</span>All 23 hazards, on three clocks</a><a href="#gr-next-steps"><span>5</span>What comes next</a><a href="#gr-cases"><span>6</span>Use cases from the SERVIR archive, in full</a><a href="#gr-engineering"><span>7</span>Engineering detail</a></div>
-<h3 class="gx-part" id="gr-decisions"><span>1</span>The decisions it serves</h3>
+<div class="gx-nav" role="navigation" aria-label="On this page"><a href="#gr-matrix"><span>1</span>All 23 hazards, on three clocks</a><a href="#gr-architecture"><span>2</span>Where it fits in the SERVIR platform</a><a href="#gr-decisions"><span>3</span>The decisions it serves</a><a href="#gr-tests"><span>4</span>How well the models do today</a><a href="#gr-compare"><span>5</span>How it compares with the industry</a><a href="#gr-next-steps"><span>6</span>What comes next</a><a href="#gr-cases"><span>7</span>Use cases from the SERVIR archive, in full</a><a href="#gr-engineering"><span>8</span>Engineering detail</a></div>
+<h3 class="gx-part" id="gr-matrix"><span>1</span>All 23 hazards, on three clocks</h3>
+<p>The matrix is the plan and the progress report in one. Each row is a hazard and each column is one of the three clocks. The colour shows how far each piece has come. Each average-year box ends with the latest test result.</p>
+<h3 class="subhead">Fig. 2: The build matrix</h3>
+<div class="mx-wrap">
+<div class="mx">
+<div class="mx-corner"></div>
+<div class="mx-colhead"><b>Clock 1 · Near-real-time</b>What is happening now — event-triggered, minutes to days<em>4 in use · 12 designed · 6 partial · 1 out of scope</em></div>
+<div class="mx-colhead"><b>Clock 2 · Annualized baseline</b>What it costs in an average year — expected annual loss, return-period losses<em>18 checked · 3 in review · 2 waiting for data</em></div>
+<div class="mx-colhead"><b>Clock 3 · Climate-adjusted</b>How the baseline moves — CMIP6 / ISIMIP forced<em>5 with code · 8 designed · 8 partial · 2 out of scope</em></div>
+<div class="mx-group">Floods, coasts and water</div>
+<div class="mx-rowhead">River flood<span>RF</span></div>
+<div class="mx-cell s-live"><span class="lab">Built — reuse</span>GEOGloWS and GloFAS forecast flows + HydraFloods satellite extent</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>JRC return-period depth maps with FLOPROS flood protection and JRC depth-damage curves<span class="res">Satellites saw floods 6.5 times more often inside the 100-year map than outside</span></div>
+<div class="mx-cell s-partner"><span class="lab">Designed for</span>Shift flow return periods with CMIP6 or ISIMIP change factors</div>
+<div class="mx-rowhead">Pluvial and flash flood<span>PF</span></div>
+<div class="mx-cell s-partner"><span class="lab">Designed for</span>Satellite or radar rain against design-storm return periods; flash flood guidance where shared</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>Design storms on a rain-on-grid solver, with a height-above-drainage screening route for flash floods<span class="res">100-year flash floods 1.04 times the record at 1,033 river gauges</span></div>
+<div class="mx-cell s-partner"><span class="lab">Designed for</span>Scale design rainfall with temperature</div>
+<div class="mx-rowhead">Coastal flood and storm surge<span>CF</span></div>
+<div class="mx-cell s-partner"><span class="lab">Designed for</span>Surge from advisory cyclone tracks; operational global surge forecasts such as NOAA STOFS-2D</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>COAST-RP water levels, plus surge from the same STORM cyclone tracks used for wind<span class="res">10-year water level off by 9 cm</span></div>
+<div class="mx-cell s-build"><span class="lab">Designed for · code written</span>IPCC AR6 sea level rise added to water levels</div>
+<div class="mx-rowhead">Extreme precipitation<span>XP</span></div>
+<div class="mx-cell s-partner"><span class="lab">Designed for</span>Observed rain compared with return levels</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>Rainfall indices with fitted return levels; a hazard layer that also feeds the flood models<span class="res">1-in-10 level passed in 11% of later years</span></div>
+<div class="mx-cell s-partner"><span class="lab">Designed for</span>Temperature scaling of return levels</div>
+<div class="mx-rowhead">Sea level rise<span>SL</span></div>
+<div class="mx-cell s-na"><span class="lab">Out of scope</span>A trend has no event to track</div>
+<div class="mx-cell s-build"><span class="lab">Model built · in review</span>AR6 sea level minus land motion: tidal flood days and permanent loss of land<span class="res">Tests on real tide gauges done, now in review</span></div>
+<div class="mx-cell s-partner"><span class="lab">Designed for</span>AR6 projections by scenario and year; this hazard is itself the climate layer</div>
+<div class="mx-rowhead">Water stress<span>WS</span></div>
+<div class="mx-cell s-gap"><span class="lab">Partial</span>Monthly groundwater and reservoir status only</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>Aqueduct-style demand against supply, monthly shortfall with storage, crop and municipal loss links<span class="res">Agrees with a global atlas in Central America and coastal Peru; weak in dry, irrigated basins</span></div>
+<div class="mx-cell s-partner"><span class="lab">Designed for</span>Aqueduct 2030, 2050 and 2080 scenarios</div>
+<div class="mx-group">Storms and wind</div>
+<div class="mx-rowhead">Tropical cyclone wind<span>TC</span></div>
+<div class="mx-cell s-partner"><span class="lab">Designed for</span>NOAA NHC and JTWC advisory tracks through the same wind field and damage curves</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>STORM synthetic tracks, Holland wind field and regional damage curves<span class="res">Losses 0.70 times the record in well-recorded places</span></div>
+<div class="mx-cell s-build"><span class="lab">Designed for · code written</span>STORM future-climate track sets</div>
+<div class="mx-rowhead">Hail and severe convective storm<span>HL · includes tornado</span></div>
+<div class="mx-cell s-gap"><span class="lab">Partial</span>HIWAT where hubs run it; radar and storm reports where they exist; forecast environments elsewhere</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>ERA5 storm environments calibrated on SPC and ESWD reports: hail, convective wind and tornado<span class="res">Texas only: 100-year hail passed 0.9 to 1.4 times as often as it should be</span></div>
+<div class="mx-cell s-gap"><span class="lab">Partial</span>CAPE and shear from CMIP6; low confidence</div>
+<div class="mx-rowhead">Non-tropical windstorm<span>WT · includes wind gust</span></div>
+<div class="mx-cell s-partner"><span class="lab">Designed for</span>Forecast gust footprints through the same loss index</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>C3S storm footprints in Europe; ERA5 gusts scaled by Global Wind Atlas elsewhere<span class="res">13 of 14 checks pass; gusts within about 10%</span></div>
+<div class="mx-cell s-gap"><span class="lab">Partial</span>Regional climate model change; the signal is uncertain</div>
+<div class="mx-group">Heat, cold, drought and fire</div>
+<div class="mx-rowhead">Extreme heat<span>HT</span></div>
+<div class="mx-cell s-partner"><span class="lab">Designed for</span>Weather forecasts through the same indices</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>ERA5 heat and humid-heat indices with return levels, linked to mortality and lost labour<span class="res">1-in-10 hot day passed in 13% of later years</span></div>
+<div class="mx-cell s-build"><span class="lab">Designed for · code written</span>Bias-adjusted CMIP6</div>
+<div class="mx-rowhead">Cold and frost<span>CD</span></div>
+<div class="mx-cell s-partner"><span class="lab">Designed for</span>Weather forecasts through the same indices</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>ERA5 cold indices with return levels<span class="res">1-in-10 cold night passed in 9% of later years</span></div>
+<div class="mx-cell s-build"><span class="lab">Designed for · code written</span>Bias-adjusted CMIP6</div>
+<div class="mx-rowhead">Drought<span>DR</span></div>
+<div class="mx-cell s-live"><span class="lab">Built — reuse</span>ClimateSERV rainfall from CHIRPS and IMERG; monthly SPI and SPEI updates</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>SPI and SPEI with FAO-56 evapotranspiration, D0–D4 probabilities and a crop-loss link<span class="res">Crop yields pass in six of seven regions</span></div>
+<div class="mx-cell s-partner"><span class="lab">Designed for</span>CMIP6 change factors on rain and evapotranspiration</div>
+<div class="mx-rowhead">Wildfire<span>WF</span></div>
+<div class="mx-cell s-live"><span class="lab">Reuse + build</span>FIRMS active fire + <code>pyretechnics</code> spread engine. The engine is portable; its fuel input is US-only, so a fuels layer per SERVIR region is still needed</div>
+<div class="mx-cell s-build"><span class="lab">Model built · in review</span>Burn probability from 20+ years of satellite burned area, with fire-weather years and damage at the wildland edge<span class="res">69 of 72 checks pass in 14 regions, now in review</span></div>
+<div class="mx-cell s-build"><span class="lab">Designed for · code written</span>Fire-weather years shifted by scenario</div>
+<div class="mx-group">Air and dust</div>
+<div class="mx-rowhead">Air quality and smoke<span>AQ</span></div>
+<div class="mx-cell s-live"><span class="lab">Built — reuse</span>SE Asia AQ Explorer + FIRMS hotspots + Sentinel-5P; CAMS forecasts</div>
+<div class="mx-cell s-build"><span class="lab">Model built · smoke checked</span>1 km PM2.5 split into smoke, dust and other, plus ozone, with acute and chronic health losses<span class="res">Smoke passes in seven of nine regions; full runs wait for data</span></div>
+<div class="mx-cell s-gap"><span class="lab">Partial</span>Depends on fire and emission scenarios</div>
+<div class="mx-rowhead">Dust and sand storm<span>DS</span></div>
+<div class="mx-cell s-partner"><span class="lab">Designed for</span>CAMS and WMO dust forecasts</div>
+<div class="mx-cell s-build"><span class="lab">Model built · waiting for data</span>MERRA-2 and CAMS dust, refined with the MONARCH reanalysis where it exists: dust days, health and disruption<span class="res">No real-data test yet</span></div>
+<div class="mx-cell s-gap"><span class="lab">Partial</span>Climate models simulate dust poorly</div>
+<div class="mx-group">Earth hazards</div>
+<div class="mx-rowhead">Earthquake<span>EQ</span></div>
+<div class="mx-cell s-partner"><span class="lab">Designed for</span>USGS ShakeMap through the same loss rates</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>GEM hazard maps, Vs30 site conditions and USGS PAGER loss rates<span class="res">Matches a published model in Europe; 1.7 to 4.2 times higher elsewhere</span></div>
+<div class="mx-cell s-na"><span class="lab">Out of scope</span>Not climate-driven</div>
+<div class="mx-rowhead">Tsunami<span>TS</span></div>
+<div class="mx-cell s-partner"><span class="lab">Designed for</span>Scenario lookup after an earthquake</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>PTHA18 offshore curves or earthquake-catalogue events, amplified to the coast<span class="res">Wave heights typically within a factor of 1.4</span></div>
+<div class="mx-cell s-gap"><span class="lab">Partial</span>Only through sea level rise at the coast</div>
+<div class="mx-rowhead">Volcano<span>VO</span></div>
+<div class="mx-cell s-gap"><span class="lab">Partial</span>Ash dispersion forecasts once an eruption starts</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>Smithsonian GVP eruption rates: ash fall, pyroclastic flows, lahars and lava<span class="res">World eruption rates within 20% of the record</span></div>
+<div class="mx-cell s-na"><span class="lab">Out of scope</span>Not climate-driven</div>
+<div class="mx-rowhead">Landslide<span>LS</span></div>
+<div class="mx-cell s-partner"><span class="lab">Designed for</span>NASA LHASA daily nowcast, the same base as the annual model; LHASA-Mekong in the Lower Mekong</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>LHASA-style susceptibility calibrated to annual rates, plus an earthquake trigger<span class="res">Deaths within a factor of three in 9 of 11 countries</span></div>
+<div class="mx-cell s-gap"><span class="lab">Partial</span>Rainfall change on triggers; low confidence</div>
+<div class="mx-rowhead">Land subsidence<span>SD</span></div>
+<div class="mx-cell s-gap"><span class="lab">Partial</span>Satellite radar updates every few months</div>
+<div class="mx-cell s-build"><span class="lab">Model built · in review</span>InSAR ground motion, drought-driven clay shrink-swell and sinkholes<span class="res">All 12 checks pass, now in review</span></div>
+<div class="mx-cell s-gap"><span class="lab">Partial</span>Clay shrink-swell under drought scenarios only</div>
+<div class="mx-group">Snow, ice and glaciers</div>
+<div class="mx-rowhead">Glacial lake outburst flood<span>GL</span></div>
+<div class="mx-cell s-gap"><span class="lab">Partial</span>Satellite lake monitoring; no forecasting</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>Glacial lake inventories, regional outburst rates and routed floods<span class="res">All eight required checks pass, most in the Himalaya</span></div>
+<div class="mx-cell s-partner"><span class="lab">Designed for</span>Future lake growth inventories</div>
+<div class="mx-rowhead">Snow avalanche<span>AV</span></div>
+<div class="mx-cell s-gap"><span class="lab">Partial</span>Danger bulletins where they exist</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>Release areas from terrain, snowfall depths by return period, Flow-Py runout<span class="res">All 12 checks pass, almost all in Switzerland</span></div>
+<div class="mx-cell s-gap"><span class="lab">Partial</span>Snowfall change; local</div>
+<div class="mx-rowhead">Ice storm and freezing rain<span>IS</span></div>
+<div class="mx-cell s-partner"><span class="lab">Designed for</span>Forecast precipitation type through the same ice model</div>
+<div class="mx-cell s-live"><span class="lab">Model built · checked</span>ERA5 precipitation type with the Jones ice-accretion model<span class="res">56 of 63 airports within a factor of three</span></div>
+<div class="mx-cell s-partner"><span class="lab">Designed for</span>Regional climate model runs</div>
+</div>
+</div>
+<div class="legend">
+<span><i class="lg-live"></i>In use, or model built and checked on real data</span>
+<span><i class="lg-build"></i>Code written: in review, waiting for data, or not yet run</span>
+<span><i class="lg-partner"></i>Designed for: the model can extend here, not yet built</span>
+<span><i class="lg-gap"></i>Partial: weak data or low confidence, ship with a flag</span>
+<span><i class="lg-na"></i>Deliberately out of scope for this clock</span>
+</div>
+<div class="note">
+<strong>What the matrix says at a glance.</strong> The annual column is full: 23 models, 18 of them checked on real data. Three more are in review and two wait for data. <b>Sixteen of 23 hazards can extend to near real time</b>, and four of those already have a SERVIR tool or open feed to reuse; six more can do so only partly. <b>Thirteen of 23 can extend to climate-adjusted runs</b>, and five of those have the code written; eight more are partial. The September plan listed storm surge, tornado and wind gust as separate perils. They now sit inside coastal flood, severe convective storm and non-tropical windstorm. Tornado is still weak outside the US and Europe, where few reports exist to calibrate against.
+    </div>
+<h3 class="gx-part" id="gr-architecture"><span>2</span>Where it fits in the SERVIR platform</h3>
+<h3 class="subhead">Fig. 3: How Global Risk runs on the shared platform</h3>
+<p>Global Risk is one of three services on the SERVIR platform, beside Food Security and Natural Resource Management. It adds two things of its own: the hazard models in the matrix above and the risk pack that answers questions. The gateway (§02), the job layer, the data catalog and the server are shared by all three (§07).</p>
+<div class="gr-map">
+<div class="gr-band">
+<div><b>Notebooks and QGIS</b>Scientists and analysts</div>
+<div><b>Dashboards and web apps</b>National systems and hub dashboards</div>
+<div><b>AI assistants</b>Claude, ChatGPT or a hub's own agent</div>
+</div>
+<div class="gr-entry">
+<div class="gr-gate"><div><b>Gateway</b>One sign-in and one address for every part (§02). Until it exists, AI assistants sign in to the risk pack directly.</div><span class="pill pill-open">Not built</span></div>
+<div class="gr-down live">Today, assistants sign in directly</div>
+</div>
+<div class="gr-stages">
+<div class="gr-stage">
+<h4><span class="gr-letter">A</span>Run a model</h4>
+<p>Turn open data into a hazard map and a table of losses.</p>
+<div class="gr-part">
+<h5>Job layer</h5>
+<p>Takes a request, starts the model's container, stores the outputs and records what produced them. Uses the open OGC API Processes standard.</p>
+<span class="pill pill-build">Partly built</span>
+</div>
+<div class="gr-down">one task per hazard and area</div>
+<div class="gr-part">
+<h5>SERVIR-GRP hazard and loss models</h5>
+<p>One container. 22 of 23 hazards have their run command so far. A last task combines every hazard into one annual product.</p>
+<p class="gr-formula">Hazard map × exposure × damage curve = year loss table</p>
+<span class="pill pill-partner">In testing</span>
+</div>
+<div class="gr-down live up">read by web address</div>
+<div class="gr-part">
+<h5>Open data, read where it lives</h5>
+<p>JRC, GEM, STORM, ERA5, CHIRPS and WorldPop. Earth Engine does the large map calculations.</p>
+<span class="pill pill-partner">Used by the models</span>
+</div>
+</div>
+<div class="gr-across">run outputs</div>
+<div class="gr-stage">
+<h4><span class="gr-letter">B</span>Publish a public map</h4>
+<p>Move the results that can be shared into the open.</p>
+<div class="gr-part">
+<h5>SERVIR private cloud storage</h5>
+<p>Holds run outputs, loss tables and anything whose licence does not allow public release.</p>
+<span class="pill pill-open">Proposed</span>
+</div>
+<div class="gr-down">after review and owner consent</div>
+<div class="gr-part">
+<h5>SERVIR data catalog</h5>
+<p>Checks each public map and publishes it to Source Cooperative with its licence, source and legend. Anyone can read it without signing in.</p>
+<span class="pill pill-build">Partly built</span>
+</div>
+</div>
+<div class="gr-across">public maps</div>
+<div class="gr-stage live">
+<h4><span class="gr-letter">C</span>Answer a question</h4>
+<p>Give a cited answer about one place and one hazard.</p>
+<div class="gr-part">
+<h5>Risk pack on the MCP server</h5>
+<p>Finds the hazard map for a place, then counts the people, buildings and roads in it. Each piece of evidence gets a number.</p>
+<span class="pill pill-resolved">Live</span>
+</div>
+<div class="gr-down live">numbered evidence</div>
+<div class="gr-part">
+<h5>Checked answer with a receipt</h5>
+<p>The assistant drafts the words. The server checks the draft against the evidence, then issues a receipt that anyone can open.</p>
+<span class="pill pill-resolved">Live</span>
+</div>
+</div>
+</div>
+<div class="gr-key"><span class="live">Works today</span><span>Designed, not connected yet</span></div>
+</div>
+<div class="note open">
+<strong>Two halves, not yet joined.</strong> The live server answers risk questions from maps it already holds. SERVIR-GRP produces new results from open data. The shared parts between them are proposals under review, and no SERVIR-GRP result has travelled the whole route yet. Status as of 22 December 2026.
+    </div>
+<p>Fig. 3a, in the engineering detail, shows how the hazard, exposure and agent parts fit together. Fig. 3b follows one example call from start to finish. <a href="#gr-engineering">Go to the engineering detail.</a></p>
+<h3 class="gx-part" id="gr-decisions"><span>3</span>The decisions it serves</h3>
 <p>The SERVIR archive holds twelve documented services for hazards, each with a named agency and a named decision. They are the demand this platform is built for, and its acceptance tests. This table sets them beside what the models can do today.</p>
 <div class="table-scroll gx-table">
 <table>
@@ -56,7 +250,7 @@
 </tbody>
 </table>
 </div>
-<p style="font-size:0.9rem;color:var(--ink-soft);">Two cases cover both floods and drought, so the counts add up to more than twelve. The full cases are in <a href="#gr-cases">part 6</a>.</p>
+<p style="font-size:0.9rem;color:var(--ink-soft);">Two cases cover both floods and drought, so the counts add up to more than twelve. The full cases are in <a href="#gr-cases">part 7</a>.</p>
 <div class="note">
 <strong>What the archive tells us.</strong> Eleven of the twelve use cases need near-real-time answers, and river flood appears in eight. The models built so far answer the average-year question. Connecting them to forecasts, starting with floods, is the step that would serve the most users.
     </div>
@@ -73,7 +267,7 @@
 </tbody>
 </table>
 </div>
-<h3 class="gx-part" id="gr-tests"><span>2</span>How well the models do today</h3>
+<h3 class="gx-part" id="gr-tests"><span>4</span>How well the models do today</h3>
 <p>Each dot is the model divided by the record. A dot on the centre line is a match. The shaded band is within a factor of three, the yardstick we use for most losses. Lines show the spread from the lowest to the highest place or event.</p>
 <h4 class="minor">Against measurements and records</h4>
 <div class="gx-plot">
@@ -125,7 +319,7 @@
 <div class="note">
 <strong>How to read these results.</strong> Some records were also used to set the models, for example eruption rates, homes lost to landslides and Swiss avalanche damage. Heat, cold and rain were tested on years the models had not seen. Results marked in review are not final.
     </div>
-<h3 class="gx-part" id="gr-compare"><span>3</span>How it compares with the industry</h3>
+<h3 class="gx-part" id="gr-compare"><span>5</span>How it compares with the industry</h3>
 <p>We compared SERVIR-GRP with commercial risk models as a group, from their public documents, and with published scientific and government estimates. No company is named.</p>
 <div class="table-scroll gx-table">
 <table>
@@ -159,126 +353,8 @@
 <div class="note">
 <strong>The gap this fills.</strong> We know of no open platform that joins near-real-time monitoring with average-year and climate-adjusted risk for this many hazards. Alert services have no yearly baseline, global risk indexes do not follow events, and emergency mapping starts only on request. Today an analyst joins them by hand.
     </div>
-<h3 class="gx-part" id="gr-matrix"><span>4</span>All 23 hazards, on three clocks</h3>
-<h3 class="subhead">Fig. 2: The build matrix</h3>
-<div class="mx-wrap">
-<div class="mx">
-<div class="mx-corner"></div>
-<div class="mx-colhead"><b>Clock 1 · Near-real-time</b>What is happening now — event-triggered, minutes to days</div>
-<div class="mx-colhead"><b>Clock 2 · Annualized baseline</b>What it costs in an average year — expected annual loss, return-period losses</div>
-<div class="mx-colhead"><b>Clock 3 · Climate-adjusted</b>How the baseline moves — CMIP6 / ISIMIP forced</div>
-<div class="mx-group">Floods, coasts and water</div>
-<div class="mx-rowhead">River flood<span>RF</span></div>
-<div class="mx-cell s-live"><span class="lab">Built — reuse</span>GEOGloWS and GloFAS forecast flows + HydraFloods satellite extent</div>
-<div class="mx-cell s-live"><span class="lab">Model built · checked</span>JRC return-period depth maps with FLOPROS flood protection and JRC depth-damage curves</div>
-<div class="mx-cell s-partner"><span class="lab">Designed for</span>Shift flow return periods with CMIP6 or ISIMIP change factors</div>
-<div class="mx-rowhead">Pluvial and flash flood<span>PF</span></div>
-<div class="mx-cell s-partner"><span class="lab">Designed for</span>Satellite or radar rain against design-storm return periods; flash flood guidance where shared</div>
-<div class="mx-cell s-live"><span class="lab">Model built · checked</span>Design storms on a rain-on-grid solver, with a height-above-drainage screening route for flash floods</div>
-<div class="mx-cell s-partner"><span class="lab">Designed for</span>Scale design rainfall with temperature</div>
-<div class="mx-rowhead">Coastal flood and storm surge<span>CF</span></div>
-<div class="mx-cell s-partner"><span class="lab">Designed for</span>Surge from advisory cyclone tracks; operational global surge forecasts such as NOAA STOFS-2D</div>
-<div class="mx-cell s-live"><span class="lab">Model built · checked</span>COAST-RP water levels, plus surge from the same STORM cyclone tracks used for wind</div>
-<div class="mx-cell s-build"><span class="lab">Designed for · code written</span>IPCC AR6 sea level rise added to water levels</div>
-<div class="mx-rowhead">Extreme precipitation<span>XP</span></div>
-<div class="mx-cell s-partner"><span class="lab">Designed for</span>Observed rain compared with return levels</div>
-<div class="mx-cell s-live"><span class="lab">Model built · checked</span>Rainfall indices with fitted return levels; a hazard layer that also feeds the flood models</div>
-<div class="mx-cell s-partner"><span class="lab">Designed for</span>Temperature scaling of return levels</div>
-<div class="mx-rowhead">Sea level rise<span>SL</span></div>
-<div class="mx-cell s-na"><span class="lab">Out of scope</span>A trend has no event to track</div>
-<div class="mx-cell s-build"><span class="lab">Model built · in review</span>AR6 sea level minus land motion: tidal flood days and permanent loss of land</div>
-<div class="mx-cell s-partner"><span class="lab">Designed for</span>AR6 projections by scenario and year; this hazard is itself the climate layer</div>
-<div class="mx-rowhead">Water stress<span>WS</span></div>
-<div class="mx-cell s-gap"><span class="lab">Partial</span>Monthly groundwater and reservoir status only</div>
-<div class="mx-cell s-live"><span class="lab">Model built · checked</span>Aqueduct-style demand against supply, monthly shortfall with storage, crop and municipal loss links</div>
-<div class="mx-cell s-partner"><span class="lab">Designed for</span>Aqueduct 2030, 2050 and 2080 scenarios</div>
-<div class="mx-group">Storms and wind</div>
-<div class="mx-rowhead">Tropical cyclone wind<span>TC</span></div>
-<div class="mx-cell s-partner"><span class="lab">Designed for</span>NOAA NHC and JTWC advisory tracks through the same wind field and damage curves</div>
-<div class="mx-cell s-live"><span class="lab">Model built · checked</span>STORM synthetic tracks, Holland wind field and regional damage curves</div>
-<div class="mx-cell s-build"><span class="lab">Designed for · code written</span>STORM future-climate track sets</div>
-<div class="mx-rowhead">Hail and severe convective storm<span>HL · includes tornado</span></div>
-<div class="mx-cell s-gap"><span class="lab">Partial</span>HIWAT where hubs run it; radar and storm reports where they exist; forecast environments elsewhere</div>
-<div class="mx-cell s-live"><span class="lab">Model built · checked</span>ERA5 storm environments calibrated on SPC and ESWD reports: hail, convective wind and tornado</div>
-<div class="mx-cell s-gap"><span class="lab">Partial</span>CAPE and shear from CMIP6; low confidence</div>
-<div class="mx-rowhead">Non-tropical windstorm<span>WT · includes wind gust</span></div>
-<div class="mx-cell s-partner"><span class="lab">Designed for</span>Forecast gust footprints through the same loss index</div>
-<div class="mx-cell s-live"><span class="lab">Model built · checked</span>C3S storm footprints in Europe; ERA5 gusts scaled by Global Wind Atlas elsewhere</div>
-<div class="mx-cell s-gap"><span class="lab">Partial</span>Regional climate model change; the signal is uncertain</div>
-<div class="mx-group">Heat, cold, drought and fire</div>
-<div class="mx-rowhead">Extreme heat<span>HT</span></div>
-<div class="mx-cell s-partner"><span class="lab">Designed for</span>Weather forecasts through the same indices</div>
-<div class="mx-cell s-live"><span class="lab">Model built · checked</span>ERA5 heat and humid-heat indices with return levels, linked to mortality and lost labour</div>
-<div class="mx-cell s-build"><span class="lab">Designed for · code written</span>Bias-adjusted CMIP6</div>
-<div class="mx-rowhead">Cold and frost<span>CD</span></div>
-<div class="mx-cell s-partner"><span class="lab">Designed for</span>Weather forecasts through the same indices</div>
-<div class="mx-cell s-live"><span class="lab">Model built · checked</span>ERA5 cold indices with return levels</div>
-<div class="mx-cell s-build"><span class="lab">Designed for · code written</span>Bias-adjusted CMIP6</div>
-<div class="mx-rowhead">Drought<span>DR</span></div>
-<div class="mx-cell s-live"><span class="lab">Built — reuse</span>ClimateSERV rainfall from CHIRPS and IMERG; monthly SPI and SPEI updates</div>
-<div class="mx-cell s-live"><span class="lab">Model built · checked</span>SPI and SPEI with FAO-56 evapotranspiration, D0–D4 probabilities and a crop-loss link</div>
-<div class="mx-cell s-partner"><span class="lab">Designed for</span>CMIP6 change factors on rain and evapotranspiration</div>
-<div class="mx-rowhead">Wildfire<span>WF</span></div>
-<div class="mx-cell s-live"><span class="lab">Reuse + build</span>FIRMS active fire + <code>pyretechnics</code> spread engine. The engine is portable; its fuel input is US-only, so a fuels layer per SERVIR region is still needed</div>
-<div class="mx-cell s-build"><span class="lab">Model built · in review</span>Burn probability from 20+ years of satellite burned area, with fire-weather years and damage at the wildland edge</div>
-<div class="mx-cell s-build"><span class="lab">Designed for · code written</span>Fire-weather years shifted by scenario</div>
-<div class="mx-group">Air and dust</div>
-<div class="mx-rowhead">Air quality and smoke<span>AQ</span></div>
-<div class="mx-cell s-live"><span class="lab">Built — reuse</span>SE Asia AQ Explorer + FIRMS hotspots + Sentinel-5P; CAMS forecasts</div>
-<div class="mx-cell s-build"><span class="lab">Model built · tests only</span>1 km PM2.5 split into smoke, dust and other, plus ozone, with acute and chronic health losses</div>
-<div class="mx-cell s-gap"><span class="lab">Partial</span>Depends on fire and emission scenarios</div>
-<div class="mx-rowhead">Dust and sand storm<span>DS</span></div>
-<div class="mx-cell s-partner"><span class="lab">Designed for</span>CAMS and WMO dust forecasts</div>
-<div class="mx-cell s-build"><span class="lab">Model built · tests only</span>MERRA-2 and CAMS dust, refined with the MONARCH reanalysis where it exists: dust days, health and disruption</div>
-<div class="mx-cell s-gap"><span class="lab">Partial</span>Climate models simulate dust poorly</div>
-<div class="mx-group">Earth hazards</div>
-<div class="mx-rowhead">Earthquake<span>EQ</span></div>
-<div class="mx-cell s-partner"><span class="lab">Designed for</span>USGS ShakeMap through the same loss rates</div>
-<div class="mx-cell s-live"><span class="lab">Model built · checked</span>GEM hazard maps, Vs30 site conditions and USGS PAGER loss rates</div>
-<div class="mx-cell s-na"><span class="lab">Out of scope</span>Not climate-driven</div>
-<div class="mx-rowhead">Tsunami<span>TS</span></div>
-<div class="mx-cell s-partner"><span class="lab">Designed for</span>Scenario lookup after an earthquake</div>
-<div class="mx-cell s-live"><span class="lab">Model built · checked</span>PTHA18 offshore curves or earthquake-catalogue events, amplified to the coast</div>
-<div class="mx-cell s-gap"><span class="lab">Partial</span>Only through sea level rise at the coast</div>
-<div class="mx-rowhead">Volcano<span>VO</span></div>
-<div class="mx-cell s-gap"><span class="lab">Partial</span>Ash dispersion forecasts once an eruption starts</div>
-<div class="mx-cell s-live"><span class="lab">Model built · checked</span>Smithsonian GVP eruption rates: ash fall, pyroclastic flows, lahars and lava</div>
-<div class="mx-cell s-na"><span class="lab">Out of scope</span>Not climate-driven</div>
-<div class="mx-rowhead">Landslide<span>LS</span></div>
-<div class="mx-cell s-partner"><span class="lab">Designed for</span>NASA LHASA daily nowcast, the same base as the annual model; LHASA-Mekong in the Lower Mekong</div>
-<div class="mx-cell s-live"><span class="lab">Model built · checked</span>LHASA-style susceptibility calibrated to annual rates, plus an earthquake trigger</div>
-<div class="mx-cell s-gap"><span class="lab">Partial</span>Rainfall change on triggers; low confidence</div>
-<div class="mx-rowhead">Land subsidence<span>SD</span></div>
-<div class="mx-cell s-gap"><span class="lab">Partial</span>Satellite radar updates every few months</div>
-<div class="mx-cell s-build"><span class="lab">Model built · in review</span>InSAR ground motion, drought-driven clay shrink-swell and sinkholes</div>
-<div class="mx-cell s-gap"><span class="lab">Partial</span>Clay shrink-swell under drought scenarios only</div>
-<div class="mx-group">Snow, ice and glaciers</div>
-<div class="mx-rowhead">Glacial lake outburst flood<span>GL</span></div>
-<div class="mx-cell s-gap"><span class="lab">Partial</span>Satellite lake monitoring; no forecasting</div>
-<div class="mx-cell s-live"><span class="lab">Model built · checked</span>Glacial lake inventories, regional outburst rates and routed floods</div>
-<div class="mx-cell s-partner"><span class="lab">Designed for</span>Future lake growth inventories</div>
-<div class="mx-rowhead">Snow avalanche<span>AV</span></div>
-<div class="mx-cell s-gap"><span class="lab">Partial</span>Danger bulletins where they exist</div>
-<div class="mx-cell s-live"><span class="lab">Model built · checked</span>Release areas from terrain, snowfall depths by return period, Flow-Py runout</div>
-<div class="mx-cell s-gap"><span class="lab">Partial</span>Snowfall change; local</div>
-<div class="mx-rowhead">Ice storm and freezing rain<span>IS</span></div>
-<div class="mx-cell s-partner"><span class="lab">Designed for</span>Forecast precipitation type through the same ice model</div>
-<div class="mx-cell s-live"><span class="lab">Model built · checked</span>ERA5 precipitation type with the Jones ice-accretion model</div>
-<div class="mx-cell s-partner"><span class="lab">Designed for</span>Regional climate model runs</div>
-</div>
-</div>
-<div class="legend">
-<span><i class="lg-live"></i>In use, or model built and checked on real data</span>
-<span><i class="lg-build"></i>Code written: real-data run in review, tested on made-up data only, or not yet run</span>
-<span><i class="lg-partner"></i>Designed for: the model can extend here, not yet built</span>
-<span><i class="lg-gap"></i>Partial: weak data or low confidence, ship with a flag</span>
-<span><i class="lg-na"></i>Deliberately out of scope for this clock</span>
-</div>
-<div class="note">
-<strong>What the matrix says at a glance.</strong> The annual column is full: 23 models, 18 of them checked on real data. <b>Sixteen of 23 hazards can extend to near real time</b>, and four of those already have a SERVIR tool or open feed to reuse; six more can do so only partly. <b>Thirteen of 23 can extend to climate-adjusted runs</b>, and five of those have the code written; eight more are partial. The September plan listed storm surge, tornado and wind gust as separate perils. They now sit inside coastal flood, severe convective storm and non-tropical windstorm. Tornado is still weak outside the US and Europe, where few reports exist to calibrate against.
-    </div>
-<h3 class="gx-part" id="gr-next-steps"><span>5</span>What comes next</h3>
-<p>In this order. The steps that connect the models to the live server are in <a href="#gr-engineering">part 7</a>.</p>
+<h3 class="gx-part" id="gr-next-steps"><span>6</span>What comes next</h3>
+<p>In this order. The steps that connect the models to the live server are in <a href="#gr-engineering">part 8</a>.</p>
 <ol>
 <li><b>Join the average-year models to forecasts:</b> starting with floods, the need behind most of the use cases.</li>
 <li><b>Finish the last five hazards:</b> wildfire, sea level rise and land subsidence are in review. Air quality and dust wait for data.</li>
@@ -288,7 +364,7 @@
 <li><b>Give all hazards one shared climate state for each simulated year:</b> so that hazards driven by the same climate pattern line up.</li>
 <li><b>Build the climate-adjusted clock:</b> along the routes in the matrix above.</li>
 </ol>
-<h3 class="gx-part" id="gr-cases"><span>6</span>Use cases from the SERVIR archive, in full</h3>
+<h3 class="gx-part" id="gr-cases"><span>7</span>Use cases from the SERVIR archive, in full</h3>
 <p>These are documented services with a named institution and a named decision — the demand evidence this platform is being built against. They are also the acceptance tests: if the matrix above is built correctly, every one of these becomes a query the orchestrator can answer rather than a bespoke tool someone has to maintain.</p>
 <div class="uc-grid">
 <div class="uc">
@@ -441,7 +517,7 @@
 <div class="note open">
 <strong>Governance question (Decision #18).</strong> Regional hubs should be co-producers: a hub's locally-calibrated hazard model plugs into the matrix as a first-class override of the global default for its own region — which the E1 contract makes technically trivial. Who is accountable for an override, and how quality disputes are handled, is unresolved.
     </div>
-<h3 class="gx-part" id="gr-engineering"><span>7</span>Engineering detail</h3>
+<h3 class="gx-part" id="gr-engineering"><span>8</span>Engineering detail</h3>
 <p>The rest of this page is for the people building and connecting the platform.</p>
 <h3 class="subhead">How the annual models work</h3>
 <p>Every SERVIR-GRP model follows the same chain. A hazard meets the shared exposure layer through a damage curve, and the result is a loss. Methods come from peer-reviewed papers and data are open wherever possible. Some inputs are free for non-commercial use only, so each output carries the strictest licence among its inputs.</p>
@@ -476,7 +552,7 @@
 </tbody>
 </table>
 </div>
-<h3 class="subhead">Fig. 3 — How the elements interact</h3>
+<h3 class="subhead">Fig. 3a: How the elements interact</h3>
 <div class="diagram-wrap">
 <svg aria-label="Interaction diagram: sources feed ingestion and a STAC catalog, 23 hazard modules emit one hazard footprint schema, a shared exposure join adds people, nature and assets, two risk clocks compute from the same data model, peril agents register with Agent2Agent, and an orchestrator routes everything through a human approval checkpoint to the access layer." height="auto" role="img" viewbox="0 0 1060 730" width="100%">
 <defs>
@@ -578,83 +654,10 @@
 <text class="dg-label-accent" text-anchor="middle" x="530" y="689">ACCESS — OGC API · STAC catalog · CAP alert feeds · HXL/HDX humanitarian exports (E6)</text>
 </g>
 </svg>
-<p class="diagram-caption">Fig. 3 — The interaction contract. Elements E1–E6 are specified below; every peril module plugs into the same three seams.</p>
+<p class="diagram-caption">Fig. 3a: The interaction contract. Elements E1–E6 are specified below; every peril module plugs into the same three seams.</p>
 </div>
-<h3 class="subhead">Fig. 3a: How Global Risk runs on the shared platform</h3>
-<p>Fig. 3 shows the logic: footprints, exposure, clocks and agents. Fig. 3a shows the software that carries it. Global Risk adds two things of its own: the hazard models and the risk pack. The rest is shared with Food Security and NRM (§07).</p>
-<div class="gr-map">
-<div class="gr-band">
-<div><b>Notebooks and QGIS</b>Scientists and analysts</div>
-<div><b>Dashboards and web apps</b>National systems and hub dashboards</div>
-<div><b>AI assistants</b>Claude, ChatGPT or a hub's own agent</div>
-</div>
-<div class="gr-entry">
-<div class="gr-gate"><div><b>Gateway</b>One sign-in and one address for every part (§02). Until it exists, AI assistants sign in to the risk pack directly.</div><span class="pill pill-open">Not built</span></div>
-<div class="gr-down live">Today, assistants sign in directly</div>
-</div>
-<div class="gr-stages">
-<div class="gr-stage">
-<h4><span class="gr-letter">A</span>Run a model</h4>
-<p>Turn open data into a hazard map and a table of losses.</p>
-<div class="gr-part">
-<h5>Job layer</h5>
-<p>Takes a request, starts the model's container, stores the outputs and records what produced them. Uses the open OGC API Processes standard.</p>
-<span class="pill pill-build">Partly built</span>
-</div>
-<div class="gr-down">one task per hazard and area</div>
-<div class="gr-part">
-<h5>SERVIR-GRP hazard and loss models</h5>
-<p>One container. 22 of 23 hazards have their run command so far. A last task combines every hazard into one annual product.</p>
-<p class="gr-formula">Hazard map × exposure × damage curve = year loss table</p>
-<span class="pill pill-partner">In testing</span>
-</div>
-<div class="gr-down live up">read by web address</div>
-<div class="gr-part">
-<h5>Open data, read where it lives</h5>
-<p>JRC, GEM, STORM, ERA5, CHIRPS and WorldPop. Earth Engine does the large map calculations.</p>
-<span class="pill pill-partner">Used by the models</span>
-</div>
-</div>
-<div class="gr-across">run outputs</div>
-<div class="gr-stage">
-<h4><span class="gr-letter">B</span>Publish a public map</h4>
-<p>Move the results that can be shared into the open.</p>
-<div class="gr-part">
-<h5>SERVIR private cloud storage</h5>
-<p>Holds run outputs, loss tables and anything whose licence does not allow public release.</p>
-<span class="pill pill-open">Proposed</span>
-</div>
-<div class="gr-down">after review and owner consent</div>
-<div class="gr-part">
-<h5>SERVIR data catalog</h5>
-<p>Checks each public map and publishes it to Source Cooperative with its licence, source and legend. Anyone can read it without signing in.</p>
-<span class="pill pill-build">Partly built</span>
-</div>
-</div>
-<div class="gr-across">public maps</div>
-<div class="gr-stage live">
-<h4><span class="gr-letter">C</span>Answer a question</h4>
-<p>Give a cited answer about one place and one hazard.</p>
-<div class="gr-part">
-<h5>Risk pack on the MCP server</h5>
-<p>Finds the hazard map for a place, then counts the people, buildings and roads in it. Each piece of evidence gets a number.</p>
-<span class="pill pill-resolved">Live</span>
-</div>
-<div class="gr-down live">numbered evidence</div>
-<div class="gr-part">
-<h5>Checked answer with a receipt</h5>
-<p>The assistant drafts the words. The server checks the draft against the evidence, then issues a receipt that anyone can open.</p>
-<span class="pill pill-resolved">Live</span>
-</div>
-</div>
-</div>
-<div class="gr-key"><span class="live">Works today</span><span>Designed, not connected yet</span></div>
-</div>
-<div class="note open">
-<strong>Two halves, not yet joined.</strong> The live server answers risk questions from maps it already holds. SERVIR-GRP produces new results from open data. The shared parts between them are proposals under review, and no SERVIR-GRP result has travelled the whole route yet. Status as of 22 December 2026.
-    </div>
 <h3 class="subhead">Fig. 3b: The calls, end to end</h3>
-<p>One example runs through all three parts: river flood in one country, from starting the model to a cited answer. It shows the route, not a finished result. The river flood model has been checked on real data (part 2), but no run has gone through the job layer yet.</p>
+<p>One example runs through all three parts: river flood in one country, from starting the model to a cited answer. It shows the route, not a finished result. The river flood model has been checked on real data (part 4), but no run has gone through the job layer yet.</p>
 <div class="gr-call">
 <div class="gr-call-head"><h4><span class="gr-letter">A</span>Run a model</h4><span class="pill pill-build">Designed: each side is written, not yet run together</span></div>
 <div class="gr-call-body">

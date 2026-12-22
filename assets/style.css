@@ -327,6 +327,19 @@
     font-family:var(--font-mono); font-size:9px; letter-spacing:.07em; text-transform:uppercase;
     display:block; margin-bottom:3px; opacity:.85;
   }
+  .mx-colhead em{display:block; font-style:normal; text-transform:none; letter-spacing:0; font-family:var(--font-body); font-size:12px; font-weight:600; color:var(--ink); margin-top:6px;}
+  .mx-cell .res{display:block; margin-top:6px; padding-top:5px; border-top:1px solid var(--line); font-weight:600;}
+  @media (max-width:720px){
+    #global-risk .mx-wrap{padding:16px;}
+    #global-risk .mx{grid-template-columns:minmax(0,1fr); min-width:0;}
+    #global-risk .mx-corner{display:none;}
+    #global-risk .mx-rowhead{border-right:0; padding:16px 0 2px; font-size:15px;}
+    #global-risk .mx-cell{min-height:0;}
+    #global-risk .mx-cell::before{display:block; font-weight:600; margin-bottom:2px;}
+    #global-risk .mx-rowhead + .mx-cell::before{content:"Now";}
+    #global-risk .mx-rowhead + .mx-cell + .mx-cell::before{content:"Average year";}
+    #global-risk .mx-rowhead + .mx-cell + .mx-cell + .mx-cell::before{content:"Future climate";}
+  }
   .s-live{background:var(--resolved-soft); border-color:var(--resolved); color:var(--ink);}
   .s-live .lab{color:var(--resolved);}
   .s-partner{background:var(--status-partner-soft); border-color:var(--status-partner); color:var(--ink);}
