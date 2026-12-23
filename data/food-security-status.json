@@ -446,7 +446,10 @@
           "parts": [
             "Field boundaries"
           ],
-          "scale": ""
+          "scale": "",
+          "others": [
+            "Fields of The World: about 3 billion fields on one open map"
+          ]
         },
         {
           "title": "Crop type",
@@ -504,7 +507,17 @@
               "note": "The Forest Data Partnership map is open. Our reader is built, and still needs access to load it"
             }
           ],
-          "scale": "One country or smaller"
+          "scale": "One country or smaller",
+          "cases": [
+            "senegal",
+            "afghanistan",
+            "nepal-rice",
+            "lamp"
+          ],
+          "others": [
+            "ESA WorldCereal: open maps of maize and of winter and spring cereals",
+            "Forest Data Partnership: open maps of cocoa, coffee, palm and rubber"
+          ]
         },
         {
           "title": "Crop calendars",
@@ -513,7 +526,10 @@
           "parts": [
             "Crop calendars"
           ],
-          "scale": "Several countries"
+          "scale": "Several countries",
+          "others": [
+            "GEOGLAM Crop Monitor and FAO GIEWS: calendars by country and region"
+          ]
         }
       ],
       "climate": {
@@ -538,7 +554,11 @@
           "parts": [
             "Irrigation"
           ],
-          "scale": "One country or smaller"
+          "scale": "One country or smaller",
+          "others": [
+            "OpenET: water use by field in the United States",
+            "USGS LANID: yearly irrigation maps of the United States"
+          ]
         },
         {
           "title": "Fertilizer",
@@ -547,7 +567,10 @@
           "parts": [
             "Fertilizer"
           ],
-          "scale": "Several countries"
+          "scale": "Several countries",
+          "cases": [
+            "ecuador-soil"
+          ]
         },
         {
           "title": "Till or no till",
@@ -558,7 +581,10 @@
             "Crop residue"
           ],
           "scale": "",
-          "lead": "Tillage"
+          "lead": "Tillage",
+          "others": [
+            "NASA Acres: tillage and cover crops, for the United States"
+          ]
         },
         {
           "title": "Pests and disease",
@@ -568,7 +594,10 @@
             "Disease weather",
             "Pest weather"
           ],
-          "scale": "One country or smaller"
+          "scale": "One country or smaller",
+          "cases": [
+            "plocust"
+          ]
         }
       ],
       "climate": {
@@ -596,7 +625,15 @@
             "Land productivity",
             "Soil moisture watch"
           ],
-          "scale": "Every country, down to one"
+          "scale": "Every country, down to one",
+          "cases": [
+            "kenya-monitor",
+            "senegal",
+            "afghanistan",
+            "insurance-checks",
+            "insurance-payouts",
+            "drought-analysts"
+          ]
         },
         {
           "title": "Yield and production",
@@ -605,7 +642,16 @@
           "parts": [
             "season:all"
           ],
-          "scale": "Several countries"
+          "scale": "Several countries",
+          "cases": [
+            "nepal-atlas",
+            "senegal",
+            "afghanistan",
+            "nepal-rice"
+          ],
+          "others": [
+            "NASA Harvest: yield methods used by national offices"
+          ]
         },
         {
           "title": "Rangeland",
@@ -615,7 +661,13 @@
             "now:Pasture",
             "season:Pasture"
           ],
-          "scale": "One country or smaller"
+          "scale": "One country or smaller",
+          "cases": [
+            "wendou"
+          ],
+          "others": [
+            "Rangelands Decision Support Tool: in use in Zambia"
+          ]
         }
       ],
       "climate": {
@@ -680,7 +732,13 @@
             "Hunger ratings",
             "Food aid and hunger surveys"
           ],
-          "scale": ""
+          "scale": "",
+          "cases": [
+            "drought-analysts"
+          ],
+          "others": [
+            "FEWS NET, with WFP and FAO as backup"
+          ]
         },
         {
           "title": "Food shocks",
@@ -703,7 +761,13 @@
               "note": "No result from this work reaches farmers or insurers yet. Ministries, SERVIR hubs and analysts come first"
             }
           ],
-          "scale": ""
+          "scale": "",
+          "cases": [
+            "insurance-payouts",
+            "insurance-checks",
+            "kenya-monitor",
+            "wendou"
+          ]
         }
       ],
       "climate": {
@@ -715,6 +779,123 @@
         ],
         "scale": ""
       }
+    }
+  ],
+  "cases": [
+    {
+      "id": "senegal",
+      "name": "Senegal crop mapping",
+      "decision": "National crop area and yield figures",
+      "covers": [
+        "field",
+        "harvest"
+      ],
+      "url": "https://servirglobal.net/services/crop-type-mapping-and-condition-assessment-senegal"
+    },
+    {
+      "id": "afghanistan",
+      "name": "Afghanistan wheat",
+      "decision": "Yearly wheat production estimates",
+      "covers": [
+        "field",
+        "harvest"
+      ],
+      "url": "https://servirglobal.net/news/servir-develops-new-method-afghanistan-wheat-mapping-enhance-food-security"
+    },
+    {
+      "id": "nepal-rice",
+      "name": "Nepal rice, phone and satellite",
+      "decision": "Rice area and health in the Terai",
+      "covers": [
+        "field",
+        "harvest"
+      ],
+      "url": "https://appliedsciences.nasa.gov/our-impact/story/phone-food-mapping-rice-nepal"
+    },
+    {
+      "id": "kenya-monitor",
+      "name": "Kenya National Crop Monitor",
+      "decision": "Early warning of crop failure",
+      "covers": [
+        "harvest",
+        "people"
+      ],
+      "url": "https://geospatialworld.net/news/kenyas-first-national-crop-monitor-set-to-strengthen-food-security/"
+    },
+    {
+      "id": "insurance-checks",
+      "name": "Horn of Africa insurance checks",
+      "decision": "Which fields to sample",
+      "covers": [
+        "harvest",
+        "people"
+      ],
+      "url": "https://www.servirglobal.net/ServiceCatalogue/details/5c19008a935208d9a25c1275"
+    },
+    {
+      "id": "insurance-payouts",
+      "name": "Kenya insurance payouts",
+      "decision": "Which farms are paid, reaching 425,000 farmers in 2019",
+      "covers": [
+        "harvest",
+        "people"
+      ],
+      "url": "https://appliedsciences.nasa.gov/our-impact/story/nasa-earth-observations-help-kenya-aid-program-reach-more-farmers"
+    },
+    {
+      "id": "plocust",
+      "name": "P-LOCUST, West Africa",
+      "decision": "Where to look for desert locusts first",
+      "covers": [
+        "pests"
+      ],
+      "url": "https://servir.icrisat.org/desert-locust-risk-mapping-p-locust/"
+    },
+    {
+      "id": "lamp",
+      "name": "Myanmar land monitoring (LAMP)",
+      "decision": "How rice growing and land are changing",
+      "covers": [
+        "field"
+      ],
+      "url": "https://servir.adpc.net/tools/lamp_detail.html"
+    },
+    {
+      "id": "nepal-atlas",
+      "name": "Agriculture Atlas of Nepal",
+      "decision": "Farm planning by district",
+      "covers": [
+        "harvest"
+      ],
+      "url": "https://servir.icimod.org/science-applications/agriculture-atlas-of-nepal/"
+    },
+    {
+      "id": "ecuador-soil",
+      "name": "Ecuador soil fertility",
+      "decision": "Where to act on worn-out soil",
+      "covers": [
+        "farm"
+      ],
+      "url": "https://servirglobal.net/services/mapping-soil-fertility-ecuador"
+    },
+    {
+      "id": "wendou",
+      "name": "WENDOU water for herders, Senegal",
+      "decision": "Where herders move their animals",
+      "covers": [
+        "people"
+      ],
+      "url": "https://servir.icrisat.org/monitoring-ephemeral-water-bodies-wendou/"
+    },
+    {
+      "id": "drought-analysts",
+      "name": "East and Southern Africa drought analysts",
+      "decision": "Drought watch and season outlooks",
+      "covers": [
+        "harvest",
+        "people"
+      ],
+      "url": "https://agrilinks.org/post/climate-hazards-center-rcmrd-and-servir-facilitate-climate-informed-decision-making-eastern-and"
     }
   ]
 }

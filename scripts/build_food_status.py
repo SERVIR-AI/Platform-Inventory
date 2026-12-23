@@ -31,6 +31,8 @@ STATES = {
 }
 NOT_PLANNED = ("Not planned", "s-na")
 CLOCKS = {"now": "This season", "season": "Harvest forecast", "climate": "Warmer climate"}
+COVERS = {"field": "Field, crop", "farm": "Farm care", "pests": "Pests", "harvest": "Harvest", "chain": "Mills, roads",
+          "people": "People", "climate": "Warmer climate"}
 SHORT = {"passed": "Passed", "runs": "Runs", "held": "Held back"}
 VERBS = {"live": "live", "passed": "passed", "runs": "run on real data", "held": "held back", "started": "started",
          "none": "not built", "na": "not planned"}
@@ -112,6 +114,26 @@ def block_state(block: dict, parts: list[dict]) -> tuple[str, str]:
     return state, f'{tally["runs"]} of {len(parts)} run on real data'
 
 
+def examples(data: dict, block: dict) -> str:
+    """SERVIR services that already do what a block does, then other tools."""
+    cases = {c["id"]: c for c in data["cases"]}
+    rows = [f'<li><a href="{escape(cases[i]["url"])}">{escape(cases[i]["name"])}</a>: {escape(cases[i]["decision"])}</li>'
+            for i in block.get("cases", [])] + [f"<li>{escape(o)}</li>" for o in block.get("others", [])]
+    return f'<ul class="fs-ex-list">{"".join(rows)}</ul>' if rows else f'<p>{escape(block["example"])}.</p>'
+
+
+def coverage(data: dict) -> str:
+    """Which steps of the chain each SERVIR service covers."""
+    head = "".join(f'<th scope="col">{t}</th>' for t in COVERS.values())
+    rows = "".join(f'<tr><th scope="row">{escape(c["name"])}<span>{escape(c["decision"])}</span></th>' + "".join(
+        f'<td class="on"><i></i><span>{t}</span></td>' if k in c["covers"] else "<td></td>" for k, t in COVERS.items())
+        + "</tr>" for c in data["cases"])
+    tally = Counter(k for c in data["cases"] for k in c["covers"])
+    foot = "".join(f'<td{"" if tally[k] else " class=zero"}><b>{tally[k]}</b><span>{t}</span></td>' for k, t in COVERS.items())
+    return (f'<table class="fs-cover"><thead><tr><th scope="col">Service, and what it helps decide</th>{head}</tr></thead>'
+            f'<tbody>{rows}</tbody><tfoot><tr><th scope="row">Services that cover it</th>{foot}</tr></tfoot></table>')
+
+
 def picture(data: dict) -> str:
     rows, panels = [], []
 
@@ -126,7 +148,7 @@ def picture(data: dict) -> str:
                          f'<span>{escape(p["note"].rstrip("."))}.</span></li>' for p in parts)
         extra = f'<h5>The question for 2050</h5><p>{escape(block["question"])}</p>' if "question" in block else ""
         if climate:
-            extra = (f'<h5>Examples</h5><p>{escape(block["example"])}.</p>'
+            extra = (f'<h5>Examples</h5>{examples(data, block)}'
                      f'<h5>As the climate changes</h5><p>{escape(climate["question"])}</p>')
         panels.append(f'<div class="fs-panel" id="{slug}" popover><button type="button" popovertarget="{slug}" '
                       f'popovertargetaction="hide">Close</button><h4>{escape(block["title"])}</h4><p>{escape(block["does"])}</p>'
@@ -143,6 +165,8 @@ def picture(data: dict) -> str:
 
 
 def matrix(data: dict) -> str:
+    maps = next(b for r in data["picture"] for b in r["blocks"] if b["title"] == "Crop type")["parts"]
+    grows = {m["name"]: f'{STATES[m["state"]][0]}. {m["note"]}.' for m in maps}
     out = ['<div class="g4-matrix fs-matrix">', '<div class="g4-cols" aria-hidden="true"><span>Crop</span>'
            + "".join(f"<span>{t}</span>" for t in CLOCKS.values()) + "<span>Main result so far</span></div>"]
     for kind, title in (("staple", "Food crops, soy and pasture"), ("tree", "Tree crops")):
@@ -150,7 +174,8 @@ def matrix(data: dict) -> str:
         for c in (c for c in data["crops"] if c["kind"] == kind):
             chips = "".join(f'<span class="g4-chip {label(c[k]["state"])[1]}"><i>{t}</i>'
                             f'{SHORT.get(c[k]["state"], label(c[k]["state"])[0])}</span>' for k, t in CLOCKS.items())
-            more = [(t, c[k]["text"]) for k, t in CLOCKS.items()]
+            more = [("Where it grows", grows[c["name"]])] if c["name"] in grows else []
+            more += [(t, c[k]["text"]) for k, t in CLOCKS.items()]
             more += [("Main result", c["result"] + "."), ("Known weak spot", c["weak"]), ("Next step", c["next"])]
             out.append(f'<details class="g4-haz"><summary><span class="g4-name">{escape(c["name"])}</span>{chips}'
                        f'<span class="g4-res">{escape(c["result"])}</span></summary>\n<div class="g4-more">'
@@ -178,7 +203,7 @@ def section(path: Path) -> str:
 def main() -> None:
     data = json.loads((ROOT / "data/food-security-status.json").read_text())
     html = PAGE.read_text()
-    for name, body in (("numbers", numbers(data)), ("picture", picture(data)), ("board", board(data)), ("matrix", matrix(data)),
+    for name, body in (("numbers", numbers(data)), ("picture", picture(data)), ("board", board(data)), ("coverage", coverage(data)), ("matrix", matrix(data)),
                        ("date", f'Status on {data["as_of"]}.')):
         html = fill(html, name, body)
     PAGE.write_text(html)
