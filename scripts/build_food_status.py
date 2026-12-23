@@ -3,8 +3,8 @@
 
     python scripts/build_food_status.py
 
-Edit the JSON when a status changes, then run this. The picture takes its
-statuses from the same items as the board. It fills the parts of
+Edit the JSON when a status changes, then run this. The build stops if
+the picture leaves out an item. It fills the parts of
 05-food-security.html between "food-status" comments, and copies both Food
 Security sections into full-plan.html with links that stay on that page.
 """
@@ -57,62 +57,50 @@ def numbers(data: dict) -> str:
     return '<dl class="g4-nums">' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in cells) + "</dl>"
 
 
-def crop_tile(data: dict, clock: str) -> str:
-    squares = "".join(f'<i class="{label(c[clock]["state"])[1]}" data-s="{c[clock]["state"]}" '
-                      f'title="{escape(c["name"])}: {label(c[clock]["state"])[0]}"></i>' for c in data["crops"])
-    tally = Counter(c[clock]["state"] for c in data["crops"])
-    words = ", ".join(f"{tally[s]} {word}" for s, word in VERBS.items() if tally[s])
-    return (f'<a class="fs-tile fs-crops" href="#fs-crops"><b>Eleven crops, {CLOCKS[clock].lower()}</b>'
-            f'<span class="fs-squares">{squares}</span><span>{words}</span></a>')
-
-
-def board(data: dict) -> str:
+def status_bar(data: dict) -> str:
     n = count(data)
     total = sum(n[s] for s in STATES)
     bar = "".join(f'<span class="{STATES[s][1]}" style="flex-grow:{n[s]}">{n[s]}</span>' for s in STATES if n[s])
     key = "".join(f'<li><button type="button" data-f="{s}" aria-pressed="false"><i class="{cls}"></i><b>{n[s]}</b> {name}</button>'
                   f"<span>{meaning}</span></li>" for s, (name, cls, meaning) in STATES.items())
-    rows = []
-    for link in data["links"]:
-        tiles = [crop_tile(data, clock) for clock in link["crops"]]
-        for i in link["items"]:
-            name, cls = label(i["state"])
-            tiles.append(f'<div class="fs-tile {cls}" data-s="{i["state"]}"><b>{escape(i["name"])}</b>'
-                         f'<em>{name}</em><span>{escape(i["note"])}</span></div>')
-        rows.append(f'<div class="fs-row"><div class="fs-link"><h4>{escape(link["name"])}</h4><p>{escape(link["question"])}</p></div>'
-                    f'<div class="fs-tiles">{"".join(tiles)}</div></div>')
-    return (f'<div class="fs-bar" role="img" aria-label="Status of {total} parts">{bar}</div>\n<ul class="fs-key">{key}</ul>\n'
-            f'<details class="fs-all" id="fs-all"><summary>See all {total} parts, step by step</summary>\n'
-            f'<div class="fs-board" id="fs-board">\n' + "\n".join(rows) + "\n</div></details>")
+    return f'<div class="fs-bar" role="img" aria-label="Status of {total} parts">{bar}</div>\n<ul class="fs-key">{key}</ul>'
 
 
-def block_parts(data: dict, block: dict) -> list[dict]:
-    """The parts behind one block: board items by name, crops as "clock:which", or parts written in the block."""
+def block_groups(data: dict, block: dict) -> list[tuple[str, list[dict]]]:
+    """What a block holds. Each group has a name and its parts: one part, or one per crop.
+
+    Parts are named items, crops as "clock:which", or written in the block.
+    """
     items = {i["name"]: i for link in data["links"] for i in link["items"]}
-    parts = []
-    for ref in block["parts"]:
-        if isinstance(ref, dict):
-            parts.append(ref)
-        elif ":" in ref:
-            clock, which = ref.split(":")
-            crops = [c for c in data["crops"] if which in ("all", c["kind"], c["name"]) and c[clock]["state"] != "na"]
-            parts += [{"name": CLOCKS[clock] if which == c["name"] else c["name"], "state": c[clock]["state"],
-                       "note": c[clock]["text"]} for c in crops]
+    groups, own = [], [p for p in block["parts"] if isinstance(p, dict)]
+    if own:
+        groups.append((block.get("crops", own[0]["name"]), own))
+    for ref in (p for p in block["parts"] if isinstance(p, str)):
+        if ":" not in ref:
+            groups.append((ref, [items[ref]]))
+            continue
+        clock, which = ref.split(":")
+        parts = [{"name": c["name"], "state": c[clock]["state"], "note": c[clock].get("short", c[clock]["text"])}
+                 for c in data["crops"] if which in ("all", c["name"])]
+        if len(parts) == 1:
+            parts[0]["name"] = f"{which}, {CLOCKS[clock].lower()}"
+            groups.append((parts[0]["name"], parts))
         else:
-            parts.append(items[ref])
-    return parts
+            groups.append((f"Eleven crops, {CLOCKS[clock].lower()}", parts))
+    return groups
 
 
-def block_state(block: dict, parts: list[dict]) -> tuple[str, str]:
-    """State and wording of a block: its lead part, or what most parts share, with a tie going to the less advanced."""
-    lead = next((p["state"] for p in parts if p["name"] == block.get("lead")), None)
-    tally, order = Counter(p["state"] for p in parts), list(STATES)
-    state = lead or max(tally, key=lambda s: (tally[s], order.index(s)))
-    if lead or len(tally) == 1:
-        return state, STATES[state][0]
-    if tally["passed"]:
-        return state, f'{tally["passed"]} of {len(parts)} passed'
-    return state, f'{tally["runs"]} of {len(parts)} run on real data'
+def group_tile(name: str, parts: list[dict]) -> str:
+    """One colored tile for a part, or a row of squares for a set of crops."""
+    if len(parts) == 1:
+        text, cls = label(parts[0]["state"])
+        return (f'<span class="fs-part {cls}" data-s="{parts[0]["state"]}"><b>{escape(name)}</b><em>{text}</em>'
+                f'<span>{escape(parts[0]["note"])}</span></span>')
+    squares = "".join(f'<i class="{label(p["state"])[1]}" data-s="{p["state"]}" title="{escape(p["name"])}: {label(p["state"])[0]}"></i>'
+                      for p in parts)
+    tally = Counter(p["state"] for p in parts)
+    words = ", ".join(f"{tally[s]} {word}" for s, word in VERBS.items() if tally[s])
+    return f'<span class="fs-part fs-set"><b>{escape(name)}</b><span class="fs-squares">{squares}</span><span>{words}</span></span>'
 
 
 def examples(data: dict, block: dict) -> str:
@@ -136,16 +124,15 @@ def coverage(data: dict) -> str:
 
 
 def picture(data: dict) -> str:
-    rows, panels = [], []
+    rows, panels, shown = [], [], set()
 
     def tile(block: dict, climate: dict | None = None) -> str:
-        parts = block_parts(data, block)
-        state, words = block_state(block, parts)
-        cls, slug = STATES[state][1], "fs-b-" + re.sub(r"\W+", "-", block["title"].lower())
+        groups = block_groups(data, block)
+        parts = [p for _, group in groups for p in group]
+        shown.update(p["name"] for p in parts)
+        slug = "fs-b-" + re.sub(r"\W+", "-", block["title"].lower())
         lines = "".join(f'<span class="{c}">{escape(block[k])}</span>' for k, c in (("example", "fs-ex"), ("scale", "fs-sc")) if block.get(k))
-        squares = "" if len(parts) == 1 or block.get("lead") else '<span class="fs-pips" aria-hidden="true">' + "".join(
-            f'<i class="{STATES[p["state"]][1]}"></i>' for p in parts) + "</span>"
-        rowset = "".join(f'<li><b>{escape(p["name"])}</b><em class="{STATES[p["state"]][1]}">{STATES[p["state"]][0]}</em>'
+        rowset = "".join(f'<li><b>{escape(p["name"])}</b><em class="{label(p["state"])[1]}">{label(p["state"])[0]}</em>'
                          f'<span>{escape(p["note"].rstrip("."))}.</span></li>' for p in parts)
         extra = f'<h5>The question for 2050</h5><p>{escape(block["question"])}</p>' if "question" in block else ""
         if climate:
@@ -154,15 +141,29 @@ def picture(data: dict) -> str:
         panels.append(f'<div class="fs-panel" id="{slug}" popover><button type="button" popovertarget="{slug}" '
                       f'popovertargetaction="hide">Close</button><h4>{escape(block["title"])}</h4><p>{escape(block["does"])}</p>'
                       f'<h5>Status</h5><ul>{rowset}</ul>{extra}</div>')
-        return (f'<button type="button" class="fs-tile fs-block {cls}" popovertarget="{slug}"><b>{escape(block["title"])}</b>'
-                f"{lines}<em>{words}</em>{squares}</button>")
+        if groups[0][0] == block["title"]:  # the block is its only part, so the block itself takes the color
+            text, cls = label(parts[0]["state"])
+            return (f'<button type="button" class="fs-block fs-part {cls}" data-s="{parts[0]["state"]}" popovertarget="{slug}">'
+                    f'<b>{escape(block["title"])}</b>{lines}<em>{text}</em><span>{escape(parts[0]["note"])}</span></button>')
+        return (f'<button type="button" class="fs-block" popovertarget="{slug}"><b>{escape(block["title"])}</b>{lines}'
+                f'<span class="fs-parts">{"".join(group_tile(*g) for g in groups)}</span></button>')
 
     for step, r in enumerate(data["picture"], 1):
         rows.append(f'<div class="fs-stage"><i>{step}</i><h4>{escape(r["name"])}</h4><p>{escape(r["note"])}</p></div>'
                     f'<div class="fs-blocks">{"".join(tile(b, r["climate"]) for b in r["blocks"])}</div>'
                     f'<div class="fs-clim">{tile(r["climate"])}</div>'
                     + (f'<p class="fs-then">{escape(r["then"])}</p>' if "then" in r else ""))
-    return ('<div class="fs-flow">\n<h4 class="fs-climhead">Climate change</h4>\n' + "\n".join(rows) + "\n</div>\n" + "\n".join(panels))
+    # Items that no block names support every step, so their groups go below the picture.
+    under = []
+    for link in data["links"]:
+        left = [i for i in link["items"] if i["name"] not in shown]
+        if left and len(left) < len(link["items"]):
+            raise SystemExit(f'The picture leaves out {", ".join(i["name"] for i in left)}')
+        if left:
+            under.append(f'<div class="fs-row"><div class="fs-link"><h4>{escape(link["name"])}</h4><p>{escape(link["question"])}</p></div>'
+                         f'<div class="fs-tiles">{"".join(group_tile(i["name"], [i]) for i in left)}</div></div>')
+    return ('<div class="fs-board" id="fs-board">\n<div class="fs-flow">\n<h4 class="fs-climhead">Climate change</h4>\n' + "\n".join(rows)
+            + '\n</div>\n<div class="fs-under">\n' + "\n".join(under) + "\n</div>\n</div>\n" + "\n".join(panels))
 
 
 def matrix(data: dict) -> str:
@@ -204,7 +205,7 @@ def section(path: Path) -> str:
 def main() -> None:
     data = json.loads((ROOT / "data/food-security-status.json").read_text())
     html = PAGE.read_text()
-    for name, body in (("numbers", numbers(data)), ("picture", picture(data)), ("board", board(data)), ("coverage", coverage(data)), ("matrix", matrix(data)),
+    for name, body in (("numbers", numbers(data)), ("picture", picture(data)), ("bar", status_bar(data)), ("coverage", coverage(data)), ("matrix", matrix(data)),
                        ("date", f'Status on {data["as_of"]}.')):
         html = fill(html, name, body)
     PAGE.write_text(html)

@@ -4,7 +4,6 @@
     {
       "name": "The field",
       "question": "What grows where, and when?",
-      "crops": [],
       "items": [
         {
           "name": "Crop calendars",
@@ -21,7 +20,6 @@
     {
       "name": "Farm management and threats",
       "question": "What do farmers do, and what attacks the crop?",
-      "crops": [],
       "items": [
         {
           "name": "Irrigation",
@@ -58,10 +56,6 @@
     {
       "name": "The harvest",
       "question": "How are crops doing, and what will they give?",
-      "crops": [
-        "now",
-        "season"
-      ],
       "items": [
         {
           "name": "Global maize watch",
@@ -83,7 +77,6 @@
     {
       "name": "Infrastructure",
       "question": "Can food be stored, milled and moved?",
-      "crops": [],
       "items": [
         {
           "name": "Map of food sites",
@@ -115,7 +108,6 @@
     {
       "name": "The people",
       "question": "Who will go short, and when?",
-      "crops": [],
       "items": [
         {
           "name": "Food shock model",
@@ -147,9 +139,6 @@
     {
       "name": "Climate change",
       "question": "How will each step change by mid-century?",
-      "crops": [
-        "climate"
-      ],
       "items": [
         {
           "name": "Crop growth model",
@@ -186,7 +175,6 @@
     {
       "name": "Getting it used",
       "question": "How does a planner see the answer?",
-      "crops": [],
       "items": [
         {
           "name": "Food security answers",
@@ -213,7 +201,6 @@
     {
       "name": "Shared base",
       "question": "What does every model rely on?",
-      "crops": [],
       "items": [
         {
           "name": "One shared results table",
@@ -348,11 +335,13 @@
       "kind": "staple",
       "now": {
         "state": "runs",
-        "text": "23 dryland counties in Kenya."
+        "text": "23 dryland counties in Kenya.",
+        "short": "23 dryland counties in Kenya"
       },
       "season": {
         "state": "passed",
-        "text": "Beats the simple guesses from 22 February for the long rains and 22 November for the short rains, over 28 to 31 past seasons."
+        "text": "Beats the simple guesses from 22 February for the long rains and 22 November for the short rains, over 28 to 31 past seasons.",
+        "short": "Kenya. Beats simple guesses late in both rainy seasons"
       },
       "climate": {
         "state": "runs",
@@ -522,7 +511,8 @@
           "others": [
             "ESA WorldCereal: open maps of maize and of winter and spring cereals",
             "Forest Data Partnership: open maps of cocoa, coffee, palm and rubber"
-          ]
+          ],
+          "crops": "Crop maps"
         },
         {
           "title": "Crop calendars",
@@ -586,7 +576,6 @@
             "Crop residue"
           ],
           "scale": "",
-          "lead": "Tillage",
           "others": [
             "NASA Acres: tillage and cover crops, for the United States"
           ]
@@ -626,9 +615,9 @@
           "example": "Kenya National Crop Monitor",
           "does": "Compares how green the crop is, or how the rain has been, with the same weeks of other years.",
           "parts": [
-            "now:staple",
-            "Land productivity",
-            "Soil moisture watch"
+            "now:all",
+            "Soil moisture watch",
+            "Crop stress index"
           ],
           "scale": "Every country, down to one",
           "cases": [
@@ -645,7 +634,8 @@
           "example": "NASA Harvest, Agriculture Atlas of Nepal",
           "does": "Estimates the harvest before it comes in. An estimate is used only where it beat simple guesses on past years.",
           "parts": [
-            "season:all"
+            "season:all",
+            "Land productivity"
           ],
           "scale": "Several countries",
           "cases": [
@@ -699,8 +689,7 @@
             "Map of food sites",
             "Storage and mill capacity"
           ],
-          "scale": "Every country",
-          "lead": "Map of food sites"
+          "scale": "Every country"
         },
         {
           "title": "Roads and markets",
@@ -751,7 +740,8 @@
           "does": "Watches for shocks worldwide, then asks what happens if a harvest, mill, road or income is lost.",
           "parts": [
             "Global maize watch",
-            "Food shock model"
+            "Food shock model",
+            "Household income"
           ],
           "scale": "Every country, down to one"
         },
