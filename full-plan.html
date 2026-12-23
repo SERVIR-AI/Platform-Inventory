@@ -729,6 +729,60 @@ section.plan-section.g4{padding:0; border-top:0;}
 #mm-tip{position:fixed; z-index:60; pointer-events:none; max-width:280px; padding:8px 11px; border-radius:6px; background:var(--ink); color:var(--paper-raised); font-size:14px; line-height:1.4;}
 @media (max-width:1000px){.mm-duo{grid-template-columns:minmax(0,1fr);} .mm-tools{grid-template-columns:minmax(0,1fr) auto;}}
 @media (max-width:720px){.mm-tools, .mm-three, .mm-ver{grid-template-columns:minmax(0,1fr);} .mm-step button{flex:1;} .mm-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 14px;}}
+/* ---------- Food Security: status board ---------- */
+.fs-live{background:var(--resolved); border-color:var(--resolved); color:var(--paper-raised);}
+.fs-none{background:var(--paper-raised); border-color:var(--ink-faint); border-style:dashed; color:var(--ink);}
+.fs-bar{display:flex; gap:3px; height:46px;}
+.fs-bar span{flex:1 1 0; min-width:26px; display:flex; align-items:center; justify-content:center; border-width:1px; border-style:solid; border-radius:5px; font-family:var(--font-display); font-weight:600; font-size:20px;}
+.fs-bar .fs-none{border-style:dashed;}
+.fs-key{list-style:none; margin:18px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px 32px;}
+.fs-key button{font:inherit; font-size:15px; color:var(--ink); background:none; border:0; border-radius:4px; padding:3px 0; cursor:pointer; text-align:left;}
+.fs-key button:hover, .fs-key button[aria-pressed="true"]{text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:2px;}
+.fs-key button:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+.fs-key i{display:inline-block; width:16px; height:16px; border-width:1px; border-style:solid; border-radius:4px; margin-right:9px; vertical-align:-2px;}
+.fs-key .fs-none{border-style:dashed;}
+.fs-key li > span{display:block; font-size:13.5px; line-height:1.45; color:var(--ink-soft); padding-left:25px;}
+.fs-board{margin-top:34px;}
+.fs-row{display:grid; grid-template-columns:200px minmax(0,1fr); gap:0 32px; padding:20px 0; border-top:1px solid var(--line);}
+.fs-link h4{font-size:21px; line-height:1.2;}
+.fs-link p{margin:4px 0 0; font-size:14px; line-height:1.45; color:var(--ink-soft);}
+.fs-tiles{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px;}
+.fs-tile{border-width:1px; border-style:solid; border-radius:7px; padding:11px 13px 12px; font-size:13px; line-height:1.4; transition:opacity .15s;}
+.fs-tile b{display:block; font-size:14.5px; font-weight:600; line-height:1.3;}
+.fs-tile em{display:block; font-style:normal; font-weight:600; font-size:12.5px; margin:2px 0 3px;}
+.fs-tile.s-live em{color:var(--resolved);} .fs-tile.s-partner em{color:var(--status-partner);} .fs-tile.s-gap em{color:var(--open);} .fs-tile.s-build em{color:var(--status-build);} .fs-tile.fs-none em{color:var(--ink-soft);}
+.fs-tile.fs-none{border-style:dashed;}
+.fs-tile > span{display:block; color:var(--ink-soft);}
+.fs-tile.fs-live > span{color:inherit;}
+.fs-crops{grid-column:span 2; border-color:var(--line); background:var(--paper-raised); color:var(--ink); text-decoration:none;}
+.fs-crops:hover b{text-decoration:underline; text-underline-offset:3px;}
+.fs-tile .fs-squares{display:flex; gap:4px; margin:8px 0;}
+.fs-squares i{flex:0 1 22px; height:18px; border-width:1px; border-style:solid; border-radius:3px;}
+.fs-board[data-on] .fs-tile[data-s], .fs-board[data-on] .fs-squares i{opacity:.16;}
+.fs-board[data-on] .fs-tile.on, .fs-board[data-on] .fs-squares i.on{opacity:1;}
+.fs-matrix .g4-chip{text-align:center;}
+.fs-maps{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px;}
+.fs-maps .gx-map{box-shadow:none;}
+.fs-tests td:nth-child(2){white-space:normal;}
+.fs-bars{margin:0; padding:0; list-style:none;}
+.fs-bars li{padding:11px 0; border-top:1px solid var(--line); font-size:14px; line-height:1.4; color:var(--ink-soft);}
+.fs-bars b{color:var(--ink); font-weight:600;}
+.fs-bars li > div{display:flex; justify-content:space-between; gap:16px;}
+.fs-bars strong{font-size:16px; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap;}
+.fs-meter{display:block; height:9px; margin-top:7px; border-radius:5px; background:var(--line-soft); overflow:hidden;}
+.fs-meter i{display:block; height:100%; background:var(--accent); border-radius:5px;} .fs-meter .dim{background:var(--ink-faint);}
+.g4-ucs.five{grid-template-columns:repeat(5,minmax(0,1fr));} .g4-ucs.five .g4-uc{padding:16px 16px 12px;} .g4-ucs.five h4{font-size:17.5px;}
+@media (max-width:1000px){
+  .fs-row{grid-template-columns:minmax(0,1fr); gap:12px;}
+  .fs-tiles{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .g4-ucs.five{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (max-width:640px){
+  .fs-key{grid-template-columns:minmax(0,1fr); gap:10px;}
+  .fs-tiles{grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;}
+  .fs-tile{padding:10px 11px;}
+  .fs-maps, .g4-ucs.five{grid-template-columns:minmax(0,1fr);}
+}
 @media print{.gr-stage, .gr-call, .gr-part{break-inside:avoid;}}
 </style>
 </head>
@@ -2075,14 +2129,273 @@ agent.gate     groundedness check before any number is published</div>
 </div>
 </section>
 
-<section class="plan-section" id="food-security">
+<section class="plan-section g4" id="food-security">
+<div class="g4-hero"><div class="wrap">
+<div class="g4-intro">
+<h2>Food Security Platform</h2>
+<p class="g4-dek">Where will food run short, when, for whom, and how sure are we?</p>
+<p>SERVIR already watches crops well. This work connects the field to the mills, stores and roads that move food, to the people who depend on it, and to a changing climate.</p>
+<!-- food-status:numbers -->
+<dl class="g4-nums"><div><dt>63</dt><dd>parts in the plan</dd></div><div><dt>43</dt><dd>already run on real data</dd></div><div><dt>4</dt><dd>passed a test on past years</dd></div><div><dt>0</dt><dd>reviewed by a local expert so far</dd></div></dl>
+<!-- /food-status:numbers -->
+</div>
+<figure><img src="assets/maps/hero-africa-soil-moisture.jpg" alt="Map of soil moisture over African cropland, September to November 2026. Much of the Sahel, Nigeria, Ethiopia and Uganda is drier than usual. Central Tanzania and western Angola are wetter." width="1500" height="1140"><figcaption>Soil moisture over cropland, September to November 2026, against the 30 years before. Orange is drier and blue is wetter. This is weather, and not a map of hunger.</figcaption></figure>
+</div></div>
+<p class="g4-status"><span class="wrap"><b>Work in progress, not ready for decisions.</b> Tests were run by the team that built the models, and no local expert has reviewed a result yet. Forecasts that failed their test are shown as held back. <!-- food-status:date -->
+Status on 23 December 2026.
+<!-- /food-status:date --></span></p>
+<nav class="g4-nav" aria-label="On this page"><div class="wrap"><a href="#fs-status">Dashboard</a><a href="#fs-crops">Crops</a><a href="#fs-users">Who needs it</a><a href="#fs-maps">What you get</a><a href="#fs-tests">How good it is</a><a href="#fs-places">Six places</a><a href="#fs-compare">How it compares</a><a href="#fs-architecture">How it fits</a><a href="#fs-next">What comes next</a><a href="#food-security-engineering">Engineering detail</a></div></nav>
+<div class="g4-band" id="fs-status"><div class="wrap">
+<header class="g4-head"><h3>Every link has started, and few results are proven</h3><div><p>A drought starts in a field and ends at a family's table. The board follows it link by link and shows what is built at each step. Choose a status to pick out its parts. The weakest links today are storage, people and climate, where most of the building is still ahead.</p></div></header>
+<!-- food-status:board -->
+<div class="fs-bar" role="img" aria-label="Status of 63 parts"><span class="fs-live" style="flex-grow:1">1</span><span class="s-live" style="flex-grow:4">4</span><span class="s-partner" style="flex-grow:32">32</span><span class="s-gap" style="flex-grow:6">6</span><span class="s-build" style="flex-grow:12">12</span><span class="fs-none" style="flex-grow:8">8</span></div>
+<ul class="fs-key"><li><button type="button" data-f="live" aria-pressed="false"><i class="fs-live"></i><b>1</b> Live</button><span>in use on the public platform</span></li><li><button type="button" data-f="passed" aria-pressed="false"><i class="s-live"></i><b>4</b> Passed its test</button><span>works on real data, and beat a simple guess on past years in at least one place</span></li><li><button type="button" data-f="runs" aria-pressed="false"><i class="s-partner"></i><b>32</b> Runs on real data</button><span>gives real results that are not proven yet</span></li><li><button type="button" data-f="held" aria-pressed="false"><i class="s-gap"></i><b>6</b> Held back</button><span>tested and failed, so its results are not used</span></li><li><button type="button" data-f="started" aria-pressed="false"><i class="s-build"></i><b>12</b> Started</button><span>code exists, with no real result yet</span></li><li><button type="button" data-f="none" aria-pressed="false"><i class="fs-none"></i><b>8</b> Not built</button><span>planned, no code yet</span></li></ul>
+<div class="fs-board" id="fs-board">
+<div class="fs-row"><div class="fs-link"><h4>Field</h4><p>What is growing, and how is it doing?</p></div><div class="fs-tiles"><a class="fs-tile fs-crops" href="#fs-crops"><b>Eleven crops, this season</b><span class="fs-squares"><i class="s-partner" data-s="runs" title="Maize: Runs on real data"></i><i class="s-partner" data-s="runs" title="Rice: Runs on real data"></i><i class="s-partner" data-s="runs" title="Wheat: Runs on real data"></i><i class="s-partner" data-s="runs" title="Sorghum and millet: Runs on real data"></i><i class="s-partner" data-s="runs" title="Cassava: Runs on real data"></i><i class="s-partner" data-s="runs" title="Soy: Runs on real data"></i><i class="s-partner" data-s="runs" title="Pasture: Runs on real data"></i><i class="s-build" data-s="started" title="Cocoa: Started"></i><i class="s-build" data-s="started" title="Coffee: Started"></i><i class="s-build" data-s="started" title="Rubber: Started"></i><i class="s-build" data-s="started" title="Palm oil: Started"></i></span><span>7 run on real data, 4 started</span></a><div class="fs-tile s-partner" data-s="runs"><b>Crop calendars</b><em>Runs on real data</em><span>Maize and wheat across Africa</span></div><div class="fs-tile s-partner" data-s="runs"><b>Irrigation</b><em>Runs on real data</em><span>Six places and Kenya. No ground check yet</span></div><div class="fs-tile s-partner" data-s="runs"><b>Fertilizer</b><em>Runs on real data</em><span>National figures for 18 countries</span></div><div class="fs-tile s-partner" data-s="runs"><b>Crop residue</b><em>Runs on real data</em><span>Africa, from a stand-in measure</span></div><div class="fs-tile s-partner" data-s="runs"><b>Disease weather</b><em>Runs on real data</em><span>Five diseases of wheat, rice and soy</span></div><div class="fs-tile s-partner" data-s="runs"><b>Pest weather</b><em>Runs on real data</em><span>Fall armyworm and coffee berry borer</span></div><div class="fs-tile s-build" data-s="started"><b>Field boundaries</b><em>Started</em><span>Accuracy test is ready. No map tested yet</span></div><div class="fs-tile fs-none" data-s="none"><b>Tillage</b><em>Not built</em><span>Which fields are ploughed</span></div></div></div>
+<div class="fs-row"><div class="fs-link"><h4>Harvest</h4><p>How much will come in?</p></div><div class="fs-tiles"><a class="fs-tile fs-crops" href="#fs-crops"><b>Eleven crops, harvest forecast</b><span class="fs-squares"><i class="s-live" data-s="passed" title="Maize: Passed its test"></i><i class="s-gap" data-s="held" title="Rice: Held back"></i><i class="s-gap" data-s="held" title="Wheat: Held back"></i><i class="s-gap" data-s="held" title="Sorghum and millet: Held back"></i><i class="s-gap" data-s="held" title="Cassava: Held back"></i><i class="s-live" data-s="passed" title="Soy: Passed its test"></i><i class="s-live" data-s="passed" title="Pasture: Passed its test"></i><i class="s-na" data-s="na" title="Cocoa: Not planned"></i><i class="s-na" data-s="na" title="Coffee: Not planned"></i><i class="s-na" data-s="na" title="Rubber: Not planned"></i><i class="s-gap" data-s="held" title="Palm oil: Held back"></i></span><span>3 passed, 5 held back, 3 not planned</span></a><div class="fs-tile s-live" data-s="passed"><b>Global maize watch</b><em>Passed its test</em><span>157 countries. Beats the usual guess on past shocks</span></div><div class="fs-tile s-partner" data-s="runs"><b>Soil moisture watch</b><em>Runs on real data</em><span>4,074 countries and provinces</span></div><div class="fs-tile s-partner" data-s="runs"><b>Land productivity</b><em>Runs on real data</em><span>3,457 provinces. Agrees with records in some countries only</span></div><div class="fs-tile s-build" data-s="started"><b>Crop growth model</b><em>Started</em><span>For yields under a changed climate</span></div></div></div>
+<div class="fs-row"><div class="fs-link"><h4>Storage and mills</h4><p>Where is food kept and processed?</p></div><div class="fs-tiles"><div class="fs-tile s-partner" data-s="runs"><b>Map of food sites</b><em>Runs on real data</em><span>150,021 sites. Many mills are missing</span></div><div class="fs-tile fs-none" data-s="none"><b>Storage and mill capacity</b><em>Not built</em><span>How much each site can hold or process</span></div></div></div>
+<div class="fs-row"><div class="fs-link"><h4>Distribution</h4><p>Can food reach the places that need it?</p></div><div class="fs-tiles"><div class="fs-tile s-partner" data-s="runs"><b>Road network</b><em>Runs on real data</em><span>Half of 45 test distances within 1.3%</span></div><div class="fs-tile s-partner" data-s="runs"><b>Trade between countries</b><em>Runs on real data</em><span>Nine crops, for 2020 only</span></div><div class="fs-tile s-build" data-s="started"><b>Market prices</b><em>Started</em><span>Runs on five sample files</span></div></div></div>
+<div class="fs-row"><div class="fs-link"><h4>People</h4><p>Who will go short, and when?</p></div><div class="fs-tiles"><div class="fs-tile s-gap" data-s="held"><b>Food shock model</b><em>Held back</em><span>Tried on five past shocks. None reproduced well enough</span></div><div class="fs-tile s-build" data-s="started"><b>Hunger ratings</b><em>Started</em><span>Reader for FEWS NET and IPC phases</span></div><div class="fs-tile s-build" data-s="started"><b>Food aid and hunger surveys</b><em>Started</em><span>Reader for World Food Programme data</span></div><div class="fs-tile s-build" data-s="started"><b>Crop stress index</b><em>Started</em><span>Reader for the FAO index</span></div><div class="fs-tile fs-none" data-s="none"><b>Household income</b><em>Not built</em><span>What families can afford to buy</span></div></div></div>
+<div class="fs-row"><div class="fs-link"><h4>Changing climate</h4><p>How will each link change by mid-century?</p></div><div class="fs-tiles"><a class="fs-tile fs-crops" href="#fs-crops"><b>Eleven crops, warmer climate</b><span class="fs-squares"><i class="s-partner" data-s="runs" title="Maize: Runs on real data"></i><i class="s-partner" data-s="runs" title="Rice: Runs on real data"></i><i class="s-partner" data-s="runs" title="Wheat: Runs on real data"></i><i class="s-partner" data-s="runs" title="Sorghum and millet: Runs on real data"></i><i class="s-partner" data-s="runs" title="Cassava: Runs on real data"></i><i class="s-partner" data-s="runs" title="Soy: Runs on real data"></i><i class="s-partner" data-s="runs" title="Pasture: Runs on real data"></i><i class="s-partner" data-s="runs" title="Cocoa: Runs on real data"></i><i class="s-partner" data-s="runs" title="Coffee: Runs on real data"></i><i class="s-partner" data-s="runs" title="Rubber: Runs on real data"></i><i class="s-partner" data-s="runs" title="Palm oil: Runs on real data"></i></span><span>11 run on real data</span></a><div class="fs-tile s-partner" data-s="runs"><b>Shifted seasons</b><em>Runs on real data</em><span>661 maize and wheat place-seasons. All get shorter</span></div><div class="fs-tile fs-none" data-s="none"><b>Climate and farm care</b><em>Not built</em><span>Water, soil and fertilizer needs</span></div><div class="fs-tile fs-none" data-s="none"><b>Climate, pests and disease</b><em>Not built</em><span>Where risk moves next</span></div><div class="fs-tile fs-none" data-s="none"><b>Climate, mills and roads</b><em>Not built</em><span>Heat, floods and closed routes</span></div><div class="fs-tile fs-none" data-s="none"><b>Climate and food shocks</b><em>Not built</em><span>How often shocks return</span></div></div></div>
+<div class="fs-row"><div class="fs-link"><h4>Getting it used</h4><p>How does a planner see the answer?</p></div><div class="fs-tiles"><div class="fs-tile fs-live" data-s="live"><b>Food security answers</b><em>Live</em><span>On the SERVIR platform for maize in Kenya and Zambia, and rice in Ecuador</span></div><div class="fs-tile s-build" data-s="started"><b>New results on the platform</b><em>Started</em><span>32 country drafts prepared, none published</span></div><div class="fs-tile s-build" data-s="started"><b>Deforestation-free supply records</b><em>Started</em><span>Evidence store for EU rules. Needs legal review</span></div><div class="fs-tile fs-none" data-s="none"><b>AI agents</b><em>Not built</em><span>Seven designed</span></div></div></div>
+<div class="fs-row"><div class="fs-link"><h4>Shared base</h4><p>What does every model rely on?</p></div><div class="fs-tiles"><div class="fs-tile s-partner" data-s="runs"><b>One shared results table</b><em>Runs on real data</em><span>Every model writes the same kind of row</span></div><div class="fs-tile s-partner" data-s="runs"><b>Shared weather and harvest data</b><em>Runs on real data</em><span>Weather for 4,594 provinces, harvests for 1,128 African districts</span></div></div></div>
+</div>
+<!-- /food-status:board -->
+<p class="g4-after">Every result has to pass three checks before it goes live. It runs on real data, it passes its own test, and a local reviewer agrees that it matches what happened.</p>
+</div></div>
+<div class="g4-band alt" id="fs-crops"><div class="wrap">
+<header class="g4-head"><h3>Eleven crops, each on three clocks</h3><div><p>Condition this season runs for all seven food and pasture rows. Harvest forecasts are the hard part, and most were tested and held back. All eleven crops have a first look at a warmer climate. Open a row for the method, the weak spot and the next step.</p></div></header>
+<!-- food-status:matrix -->
+<div class="g4-matrix fs-matrix">
+<div class="g4-cols" aria-hidden="true"><span>Crop</span><span>This season</span><span>Harvest forecast</span><span>Warmer climate</span><span>Main result so far</span></div>
+<h4 class="g4-group">Food crops, soy and pasture</h4>
+<details class="g4-haz"><summary><span class="g4-name">Maize</span><span class="g4-chip s-partner"><i>This season</i>Runs</span><span class="g4-chip s-live"><i>Harvest forecast</i>Passed</span><span class="g4-chip s-partner"><i>Warmer climate</i>Runs</span><span class="g4-res">Ripens about 16 days sooner by 2050. Yield passes in Somalia only</span></summary>
+<div class="g4-more"><div><b>This season</b><p>Condition for 34 counties in Kenya and 70 districts in Zambia.</p></div><div><b>Harvest forecast</b><p>27 yield series in 21 countries were tried. Only the main season in Somalia passed, 9% better than the best simple guess. We treat it as provisional.</p></div><div><b>Warmer climate</b><p>625 districts in 27 countries.</p></div><div><b>Main result</b><p>Ripens about 16 days sooner by 2050. Yield passes in Somalia only.</p></div><div><b>Known weak spot</b><p>One pass in 27 can be luck. The Zambian map ranks provinces well in the 2024 drought (0.82), and its districts poorly.</p></div><div><b>Next step</b><p>Test the season now in the ground in Zambia.</p></div></div></details>
+<details class="g4-haz"><summary><span class="g4-name">Rice</span><span class="g4-chip s-partner"><i>This season</i>Runs</span><span class="g4-chip s-gap"><i>Harvest forecast</i>Held back</span><span class="g4-chip s-partner"><i>Warmer climate</i>Runs</span><span class="g4-res">Flooded fields mapped in Mali. No yield passes</span></summary>
+<div class="g4-more"><div><b>This season</b><p>22,291 ha of flooded rice mapped by radar at Niono, Mali, in 2024.</p></div><div><b>Harvest forecast</b><p>64 runs in 16 African countries and four in Ecuador. None passed.</p></div><div><b>Warmer climate</b><p>Niono only. Ripens about 10 days sooner.</p></div><div><b>Main result</b><p>Flooded fields mapped in Mali. No yield passes.</p></div><div><b>Known weak spot</b><p>No field check yet. The climate result changes sign with the heat rule used.</p></div><div><b>Next step</b><p>Map flooded rice in Ecuador and Nepal.</p></div></div></details>
+<details class="g4-haz"><summary><span class="g4-name">Wheat</span><span class="g4-chip s-partner"><i>This season</i>Runs</span><span class="g4-chip s-gap"><i>Harvest forecast</i>Held back</span><span class="g4-chip s-partner"><i>Warmer climate</i>Runs</span><span class="g4-res">Heat at grain fill more than doubles in South Africa</span></summary>
+<div class="g4-more"><div><b>This season</b><p>61 zones in Ethiopia, near normal this season.</p></div><div><b>Harvest forecast</b><p>Four countries and 16 settings. None passed.</p></div><div><b>Warmer climate</b><p>Ripens 7 to 18 days sooner by 2041 to 2060. Days of harmful heat at grain fill more than double in South Africa.</p></div><div><b>Main result</b><p>Heat at grain fill more than doubles in South Africa.</p></div><div><b>Known weak spot</b><p>Condition does not follow past yields in Ethiopia (correlation -0.05), because there is no wheat map to look through.</p></div><div><b>Next step</b><p>Read condition over wheat fields only.</p></div></div></details>
+<details class="g4-haz"><summary><span class="g4-name">Sorghum and millet</span><span class="g4-chip s-partner"><i>This season</i>Runs</span><span class="g4-chip s-gap"><i>Harvest forecast</i>Held back</span><span class="g4-chip s-partner"><i>Warmer climate</i>Runs</span><span class="g4-res">Runs in the Sahel. The yield test failed</span></summary>
+<div class="g4-more"><div><b>This season</b><p>25 places in southern Niger, read over all cropland.</p></div><div><b>Harvest forecast</b><p>240 settings. One passed, which is what luck would give.</p></div><div><b>Warmer climate</b><p>Niger and Burkina Faso. 3 to 11 days shorter, or 0 to 3 for varieties that follow day length.</p></div><div><b>Main result</b><p>Runs in the Sahel. The yield test failed.</p></div><div><b>Known weak spot</b><p>There is no open map that separates sorghum and millet from other crops.</p></div><div><b>Next step</b><p>Get a crop map for the Sahel.</p></div></div></details>
+<details class="g4-haz"><summary><span class="g4-name">Cassava</span><span class="g4-chip s-partner"><i>This season</i>Runs</span><span class="g4-chip s-gap"><i>Harvest forecast</i>Held back</span><span class="g4-chip s-partner"><i>Warmer climate</i>Runs</span><span class="g4-res">Half of the places checked in Angola are dry</span></summary>
+<div class="g4-more"><div><b>This season</b><p>Rain as a stand-in, in six countries. Nine of 18 places in Angola are dry.</p></div><div><b>Harvest forecast</b><p>Eight countries. None passed.</p></div><div><b>Warmer climate</b><p>Land suited to cassava, in eight countries.</p></div><div><b>Main result</b><p>Half of the places checked in Angola are dry.</p></div><div><b>Known weak spot</b><p>Land suitability and rain are stand-ins. Neither measures the crop itself.</p></div><div><b>Next step</b><p>Look for a better sign of a poor harvest than rain.</p></div></div></details>
+<details class="g4-haz"><summary><span class="g4-name">Soy</span><span class="g4-chip s-partner"><i>This season</i>Runs</span><span class="g4-chip s-live"><i>Harvest forecast</i>Passed</span><span class="g4-chip s-partner"><i>Warmer climate</i>Runs</span><span class="g4-res">Yield error 0.41 t/ha, against 0.50 for the best simple guess</span></summary>
+<div class="g4-more"><div><b>This season</b><p>One area around Sorriso, Brazil.</p></div><div><b>Harvest forecast</b><p>Four states in southern Brazil, over 27 years.</p></div><div><b>Warmer climate</b><p>One area at Selvíria, Brazil. Ripens about two days later.</p></div><div><b>Main result</b><p>Yield error 0.41 t/ha, against 0.50 for the best simple guess.</p></div><div><b>Known weak spot</b><p>The 2026 forecast looks too low. Condition is read over all cropland.</p></div><div><b>Next step</b><p>Check 2026 against the official harvest.</p></div></div></details>
+<details class="g4-haz"><summary><span class="g4-name">Pasture</span><span class="g4-chip s-partner"><i>This season</i>Runs</span><span class="g4-chip s-live"><i>Harvest forecast</i>Passed</span><span class="g4-chip s-partner"><i>Warmer climate</i>Runs</span><span class="g4-res">Same drought class as the official bulletin in 87% of counties, July 2026</span></summary>
+<div class="g4-more"><div><b>This season</b><p>23 dryland counties in Kenya.</p></div><div><b>Harvest forecast</b><p>Beats the simple guesses from 22 February for the long rains and 22 November for the short rains, over 28 to 31 past seasons.</p></div><div><b>Warmer climate</b><p>Rain only, and the direction of change in East Africa is disputed.</p></div><div><b>Main result</b><p>Same drought class as the official bulletin in 87% of counties, July 2026.</p></div><div><b>Known weak spot</b><p>Agreement was only 45% in February 2026. Within one class it was 90% or more in both months.</p></div><div><b>Next step</b><p>Try it in Senegal and Zambia.</p></div></div></details>
+<h4 class="g4-group">Tree crops</h4>
+<details class="g4-haz"><summary><span class="g4-name">Cocoa</span><span class="g4-chip s-build"><i>This season</i>Started</span><span class="g4-chip s-na"><i>Harvest forecast</i>Not planned</span><span class="g4-chip s-partner"><i>Warmer climate</i>Runs</span><span class="g4-res">Model finds today&#x27;s cocoa areas well in Côte d&#x27;Ivoire (0.94) and Ghana (0.91)</span></summary>
+<div class="g4-more"><div><b>This season</b><p>Code is ready. It needs access to the tree-crop maps.</p></div><div><b>Harvest forecast</b><p>Trees stand for decades, so this is a question about where they grow and not about one season.</p></div><div><b>Warmer climate</b><p>Six countries in West and Central Africa. Suitable land falls.</p></div><div><b>Main result</b><p>Model finds today&#x27;s cocoa areas well in Côte d&#x27;Ivoire (0.94) and Ghana (0.91).</p></div><div><b>Known weak spot</b><p>The size of the fall depends too much on the settings to quote one number.</p></div><div><b>Next step</b><p>Open the tree-crop maps.</p></div></div></details>
+<details class="g4-haz"><summary><span class="g4-name">Coffee</span><span class="g4-chip s-build"><i>This season</i>Started</span><span class="g4-chip s-na"><i>Harvest forecast</i>Not planned</span><span class="g4-chip s-partner"><i>Warmer climate</i>Runs</span><span class="g4-res">Land suited to arabica falls 35% by mid-century, and moves 170 m uphill</span></summary>
+<div class="g4-more"><div><b>This season</b><p>Code is ready. It needs access to the tree-crop maps.</p></div><div><b>Harvest forecast</b><p>Trees stand for decades, so this is a question about where they grow and not about one season.</p></div><div><b>Warmer climate</b><p>1,264 provinces in 54 countries.</p></div><div><b>Main result</b><p>Land suited to arabica falls 35% by mid-century, and moves 170 m uphill.</p></div><div><b>Known weak spot</b><p>Too strict in dry places where farmers irrigate or shade. Robusta results are not ready to quote.</p></div><div><b>Next step</b><p>Open the tree-crop maps.</p></div></div></details>
+<details class="g4-haz"><summary><span class="g4-name">Rubber</span><span class="g4-chip s-build"><i>This season</i>Started</span><span class="g4-chip s-na"><i>Harvest forecast</i>Not planned</span><span class="g4-chip s-partner"><i>Warmer climate</i>Runs</span><span class="g4-res">Slightly better than rain alone at finding rubber (0.74 against 0.69)</span></summary>
+<div class="g4-more"><div><b>This season</b><p>Code is ready. It needs access to the tree-crop maps.</p></div><div><b>Harvest forecast</b><p>Trees stand for decades, so this is a question about where they grow and not about one season.</p></div><div><b>Warmer climate</b><p>25 countries in Asia and Africa.</p></div><div><b>Main result</b><p>Slightly better than rain alone at finding rubber (0.74 against 0.69).</p></div><div><b>Known weak spot</b><p>Not for use in the Americas. It misses most of the places in Brazil where rubber is grown.</p></div><div><b>Next step</b><p>Open the tree-crop maps.</p></div></div></details>
+<details class="g4-haz"><summary><span class="g4-name">Palm oil</span><span class="g4-chip s-build"><i>This season</i>Started</span><span class="g4-chip s-gap"><i>Harvest forecast</i>Held back</span><span class="g4-chip s-partner"><i>Warmer climate</i>Runs</span><span class="g4-res">West Africa loses suitable land. Malaysia and Indonesia keep nearly all</span></summary>
+<div class="g4-more"><div><b>This season</b><p>Code is ready. It needs access to the tree-crop maps.</p></div><div><b>Harvest forecast</b><p>30 settings in Malaysia, Pará and Colombia. None passed.</p></div><div><b>Warmer climate</b><p>24 countries.</p></div><div><b>Main result</b><p>West Africa loses suitable land. Malaysia and Indonesia keep nearly all.</p></div><div><b>Known weak spot</b><p>The answer depends on how much heat palms can stand.</p></div><div><b>Next step</b><p>Open the tree-crop maps.</p></div></div></details>
+</div>
+<!-- /food-status:matrix -->
+<p class="g4-after">Numbers such as 0.82 are scores where 1 is a perfect match. The <a href="#fs-matrix-plan">original build plan for each crop</a> is on the engineering page.</p>
+</div></div>
+<div class="g4-band" id="fs-users"><div class="wrap">
+<header class="g4-head"><h3>Twelve services show what planners need</h3><div><p>Each card is a documented SERVIR service with a named institution and a named decision. Most ask about crops, the harvest and people. By our reading, none asks about mills or roads, or how a changing climate will move its answer. Those are the two links we think are missing from the wider picture, and we still have to show that users want them.</p></div></header>
+<div class="g4-ucs"><article class="g4-uc"><p class="g4-hub">West Africa · ICRISAT</p><h4>Crop mapping and condition: Senegal</h4><dl><div><dt>Who decides</dt><dd><b>Ministry of Agriculture and Rural Infrastructure</b>; <b>DAPSA</b> named as target next user</dd></div><div><dt>Decision</dt><dd>National crop area estimation and yield forecasting, replacing ground-only agricultural surveys</dd></div><div><dt>Tool today</dt><dd>Field survey + remote sensing; inter-annual NDVI / LSWI comparison in the Peanut Basin</dd></div><div><dt>Needs</dt><dd>Sorghum and millet map and condition, this season</dd></div><div><dt>Models today</dt><dd>Season dryness runs elsewhere in the Sahel, in southern Niger.</dd></div><div class="g4-miss"><dt>Still missing</dt><dd>A map of which crop grows where in the Peanut Basin.</dd></div></dl><p class="g4-src"><a href="https://servirglobal.net/services/crop-type-mapping-and-condition-assessment-senegal">Source: servirglobal.net</a></p></article><article class="g4-uc"><p class="g4-hub">Hindu Kush Himalaya · ICIMOD</p><h4>In-season wheat mapping: Afghanistan</h4><dl><div><dt>Who decides</dt><dd><b>Ministry of Agriculture, Irrigation and Livestock (MAIL)</b></dd></div><div><dt>Decision</dt><dd>Yearly national wheat production estimates used for food-security planning</dd></div><div><dt>Tool today</dt><dd>GEE wheat mapping, rough estimate at season start, &gt;85% midseason, ~90% at harvest for rainfed</dd></div><div><dt>Needs</dt><dd>Wheat area and harvest, this season</dd></div><div><dt>Models today</dt><dd>The global watch follows season dryness and heat for Afghan provinces. The wheat condition map has run in Ethiopia.</dd></div><div class="g4-miss"><dt>Still missing</dt><dd>A yield forecast that passes its test, and a run on the Afghan wheat map.</dd></div></dl><p class="g4-src"><a href="https://servirglobal.net/news/servir-develops-new-method-afghanistan-wheat-mapping-enhance-food-security">Source: servirglobal.net</a></p></article><article class="g4-uc"><p class="g4-hub">Hindu Kush Himalaya · ICIMOD</p><h4>Rice mapping from phones and satellites: Nepal</h4><dl><div><dt>Who decides</dt><dd><b>Ministry of Agriculture and Livestock Development (MoALD)</b></dd></div><div><dt>Decision</dt><dd>Rice area and health in the Terai, evidence for policymakers and resource allocation during floods</dd></div><div><dt>Tool today</dt><dd>GeoFairy (farmer smartphone reporting) + RiceMapEngine + CropScape</dd></div><div><dt>Needs</dt><dd>Rice area and health, this season</dd></div><div><dt>Models today</dt><dd>Radar maps of flooded rice work at one site in Mali. Our Nepal work covers wheat so far.</dd></div><div class="g4-miss"><dt>Still missing</dt><dd>A run in the Terai, and a way to take in farmer reports.</dd></div></dl><p class="g4-src"><a href="https://appliedsciences.nasa.gov/our-impact/story/phone-food-mapping-rice-nepal">Source: appliedsciences.nasa.gov</a></p></article><article class="g4-uc"><p class="g4-hub">Eastern &amp; Southern Africa · RCMRD</p><h4>National crop monitor: Kenya</h4><dl><div><dt>Who decides</dt><dd><b>Ministry of Agriculture, Irrigation, Livestock and Fisheries</b>, with GEOGLAM</dd></div><div><dt>Decision</dt><dd>Early warning of drought-related crop failure so government can act pre-emptively, a comparable Uganda case released $4 M for ~150,000 people</dd></div><div><dt>Tool today</dt><dd>National instance of the GEOGLAM Crop Monitor approach</dd></div><div><dt>Needs</dt><dd>Maize condition and harvest</dd></div><div><dt>Models today</dt><dd>Maize condition for 34 counties and pasture for 23, close to the official drought bulletin in July 2026.</dd></div><div class="g4-miss"><dt>Still missing</dt><dd>A Kenyan maize forecast that passes its test. None has so far.</dd></div></dl><p class="g4-src"><a href="https://geospatialworld.net/news/kenyas-first-national-crop-monitor-set-to-strengthen-food-security/">Source: geospatialworld.net</a></p></article><article class="g4-uc"><p class="g4-hub">Eastern &amp; Southern Africa</p><h4>Crop insurance sampling: Greater Horn of Africa</h4><dl><div><dt>Who decides</dt><dd><b>Kenya Government crop insurance programme</b>; <b>QUIIC</b> (Quality Agricultural Index Insurance Certification for East Africa)</dd></div><div><dt>Decision</dt><dd>Geospatially-informed sampling for insurance verification, "over 70% cost reduction and reduced sampling time"</dd></div><div><dt>Tool today</dt><dd>Regional Cropland Assessment and Monitoring Service, CHIRPS, Landsat/Sentinel crop-type, climate outlooks, market data</dd></div><div><dt>Needs</dt><dd>Maize condition, field by field</dd></div><div><dt>Models today</dt><dd>Maize condition by county in Kenya.</dd></div><div class="g4-miss"><dt>Still missing</dt><dd>Field boundaries and a crop map to draw the sample from.</dd></div></dl><p class="g4-src"><a href="https://www.servirglobal.net/ServiceCatalogue/details/5c19008a935208d9a25c1275">Source: servirglobal.net</a></p></article><article class="g4-uc"><p class="g4-hub">Eastern &amp; Southern Africa</p><h4>Crop insurance payouts: Kenya</h4><dl><div><dt>Who decides</dt><dd><b>RCMRD</b>; <b>NASA Harvest</b>; <b>Swiss Re Foundation</b>, through Kenya's agricultural insurance programme</dd></div><div><dt>Decision</dt><dd>Which farms are identified as failing and therefore receive payouts, reaching "425,000 farmers in 2019, a more than 1,300% increase since 2015"</dd></div><div><dt>Tool today</dt><dd>Satellite vegetation-index mapping of crop health and farm productivity</dd></div><div><dt>Needs</dt><dd>Maize condition for single farms</dd></div><div><dt>Models today</dt><dd>Maize condition by county, which is too coarse to decide a payout.</dd></div><div class="g4-miss"><dt>Still missing</dt><dd>Results for single farms, checked on the ground.</dd></div></dl><p class="g4-src"><a href="https://appliedsciences.nasa.gov/our-impact/story/nasa-earth-observations-help-kenya-aid-program-reach-more-farmers">Source: appliedsciences.nasa.gov</a></p></article><article class="g4-uc"><p class="g4-hub">West Africa</p><h4>Desert locust risk mapping, P-LOCUST: West Africa</h4><dl><div><dt>Who decides</dt><dd><b>AGRHYMET Regional Centre</b> (Niger), which launched the service; <b>CLCPRO</b>; <b>CIRAD</b></dd></div><div><dt>Decision</dt><dd>Where to concentrate locust monitoring and preventive control before an outbreak threatens crops</dd></div><div><dt>Tool today</dt><dd>Locust prediction model plus a real-time ecological monitoring platform</dd></div><div><dt>Needs</dt><dd>Locust risk, this season</dd></div><div><dt>Models today</dt><dd>Pest weather runs for fall armyworm and coffee berry borer.</dd></div><div class="g4-miss"><dt>Still missing</dt><dd>Desert locust. P-LOCUST already covers it, so linking to it comes first.</dd></div></dl><p class="g4-src"><a href="https://servir.icrisat.org/desert-locust-risk-mapping-p-locust/">Source: servir.icrisat.org</a></p></article><article class="g4-uc"><p class="g4-hub">Southeast Asia · ADPC</p><h4>Land and Agriculture Monitoring Project: Myanmar</h4><dl><div><dt>Who decides</dt><dd><b>USAID/Burma</b></dd></div><div><dt>Decision</dt><dd>Assessing landscape-scale programme performance and tracking rice cultivation change</dd></div><div><dt>Tool today</dt><dd>LAMP, vegetation productivity, forest dynamics, cultivation patterns and fire activity with before/after comparison</dd></div><div><dt>Needs</dt><dd>Rice area and land change</dd></div><div><dt>Models today</dt><dd>The global watch follows soil moisture and heat over the country's cropland.</dd></div><div class="g4-miss"><dt>Still missing</dt><dd>A rice map for Myanmar. Land change belongs with Natural Resource Management (§06).</dd></div></dl><p class="g4-src"><a href="https://servir.adpc.net/tools/lamp_detail.html">Source: servir.adpc.net</a></p></article><article class="g4-uc"><p class="g4-hub">Hindu Kush Himalaya · ICIMOD</p><h4>Agriculture Atlas of Nepal</h4><dl><div><dt>Who decides</dt><dd><b>Ministry of Agricultural Development</b>; <b>National Planning Commission</b>; <b>DHM</b>; <b>Central Bureau of Statistics</b>; <b>Department of Irrigation</b></dd></div><div><dt>Decision</dt><dd>Agricultural planning and resource allocation at district level</dd></div><div><dt>Tool today</dt><dd>Web-GIS with district-level production for cereals, cash crops, legumes, vegetables, fruits and livestock</dd></div><div><dt>Needs</dt><dd>District harvests, all crops</dd></div><div><dt>Models today</dt><dd>Wheat for 75 districts, with harvests to 2022.</dd></div><div class="g4-miss"><dt>Still missing</dt><dd>The other crops, and harvests since 2022.</dd></div></dl><p class="g4-src"><a href="https://servir.icimod.org/science-applications/agriculture-atlas-of-nepal/">Source: servir.icimod.org</a></p></article><article class="g4-uc"><p class="g4-hub">Amazonia</p><h4>Mapping soil fertility: Ecuador</h4><dl><div><dt>Who decides</dt><dd><b>Ministerio de Agricultura y Ganadería (MAG)</b></dd></div><div><dt>Decision</dt><dd>MAG's national plan for participatory soil conservation, where to act on fertility loss and degradation</dd></div><div><dt>Tool today</dt><dd>Digital Soil Mapping, 30 m nutrient maps plus degradation assessment (organic carbon, erosion)</dd></div><div><dt>Needs</dt><dd>Soil and farm care</dd></div><div><dt>Models today</dt><dd>Fertilizer use as national figures only. Our Ecuador work covers rice.</dd></div><div class="g4-miss"><dt>Still missing</dt><dd>Soil nutrient maps as an input to the crop models.</dd></div></dl><p class="g4-src"><a href="https://servirglobal.net/services/mapping-soil-fertility-ecuador">Source: servirglobal.net</a></p></article><article class="g4-uc"><p class="g4-hub">West Africa · ICRISAT</p><h4>Water ponds for herders, WENDOU: Senegal</h4><dl><div><dt>Who decides</dt><dd><b>AVSF</b> (Agronomes et Vétérinaires Sans Frontières) disseminates; <b>Jokalante</b> handles phone/radio delivery</dd></div><div><dt>Decision</dt><dd>Where pastoralists move livestock and how communities plan around seasonal pond availability</dd></div><div><dt>Tool today</dt><dd>WENDOU platform, pushed out via community radio, relay antennas and text/audio SMS in several languages</dd></div><div><dt>Needs</dt><dd>Pasture and water, this season</dd></div><div><dt>Models today</dt><dd>Pasture condition and outlook run in Kenya.</dd></div><div class="g4-miss"><dt>Still missing</dt><dd>A run in Senegal, joined to the pond maps.</dd></div></dl><p class="g4-src"><a href="https://servir.icrisat.org/monitoring-ephemeral-water-bodies-wendou/">Source: servir.icrisat.org</a></p></article><article class="g4-uc"><p class="g4-hub">Eastern &amp; Southern Africa</p><h4>Climate-informed decisions: a regional group of analysts</h4><dl><div><dt>Who decides</dt><dd><b>UCSB Climate Hazards Center</b>; <b>RCMRD</b>; <b>Kenya Forest Service</b>; <b>WFP</b>; <b>IGAD ICPAC</b>; analysts from Kenya, Tanzania, Zambia, Malawi</dd></div><div><dt>Decision</dt><dd>Day-to-day agricultural drought monitoring, index insurance and seasonal scenario development by national analysts</dd></div><div><dt>Tool today</dt><dd>CHIRPS, Early Warning Explorer, ClimateSERV, FEWS NET Land Data Assimilation System</dd></div><div><dt>Needs</dt><dd>Drought and season outlook, all crops</dd></div><div><dt>Models today</dt><dd>Maize, pasture and soil moisture results for Kenya and Zambia, and a watch over 157 countries.</dd></div><div class="g4-miss"><dt>Still missing</dt><dd>Results on the live platform, where analysts can reach them.</dd></div></dl><p class="g4-src"><a href="https://agrilinks.org/post/climate-hazards-center-rcmrd-and-servir-facilitate-climate-informed-decision-making-eastern-and">Source: agrilinks.org</a></p></article></div>
+<h4 class="g4-also">Also in the archive, for a type of user and not a named ministry</h4>
+<div class="g4-ucs five"><article class="g4-uc"><p class="g4-hub">South Asia</p><h4>Regional Drought Monitoring and Outlook System</h4><dl><div><dt>Models today</dt><dd>The global watch covers soil moisture and heat. No regional outlook yet.</dd></div></dl></article><article class="g4-uc"><p class="g4-hub">Nepal</p><h4>National Agricultural Drought Watch</h4><dl><div><dt>Models today</dt><dd>Wheat for 75 districts. No forecast passes its test.</dd></div></dl></article><article class="g4-uc"><p class="g4-hub">Zambia and Kenya</p><h4>Rangelands Decision Support Tool</h4><dl><div><dt>Models today</dt><dd>Working in Zambia, in development for Kenya. Our pasture models run in Kenya.</dd></div></dl></article><article class="g4-uc"><p class="g4-hub">Bhutan</p><h4>Farm Action Toolkit</h4><dl><div><dt>Models today</dt><dd>No local run yet.</dd></div></dl></article><article class="g4-uc"><p class="g4-hub">Southeast Asia</p><h4>Southeast Asia Drought Watch</h4><dl><div><dt>Models today</dt><dd>Cassava for 50 Thai provinces. No drought outlook yet.</dd></div></dl></article></div>
+<p class="g4-after">Demand is strongest in Eastern and Southern Africa and in West Africa. <a href="#fs-cases">Notes on the use cases</a></p>
+</div></div>
+<div class="g4-band alt" id="fs-maps"><div class="wrap">
+<header class="g4-head"><h3>Four maps the models can draw today</h3><div><p>These are real outputs, run for this page in December 2026 or drawn from the test files. They are samples for discussion and not official forecasts.</p></div></header>
+<div class="fs-maps">
+<figure class="gx-map">
+<img src="assets/maps/maize-shock-2026.jpg" alt="World map of the chance that the maize yield falls 10 percent or more below its recent average. Countries on alert include France, Austria, Hungary, Guatemala, El Salvador, Sierra Leone, Sudan and Uganda." width="1200" height="840" loading="lazy">
+<figcaption><b>Maize watch, latest season</b> <span class="pill pill-resolved">Passed its test</span><p>Fourteen countries are on alert, most of them in Europe after the 2026 drought. In past years, about half of such alerts were followed by a poor harvest.</p><small>SERVIR-FSP global watch, data to November 2026: ERA5, WorldCereal, SPAM and FAOSTAT.</small></figcaption>
+</figure>
+<figure class="gx-map">
+<img src="assets/maps/arabica-2050.jpg" alt="Two maps of change in land suited to arabica coffee. Most of Central America loses land, and most of Ethiopia and western Kenya gains." width="1200" height="840" loading="lazy">
+<figcaption><b>Coffee in a warmer climate</b> <span class="pill pill-partner">Runs on real data</span><p>Change in land suited to arabica by 2041 to 2060, middle emissions. Low ground loses most. Ethiopia and Kenya hold up best.</p><small>SERVIR-FSP coffee model, average of four climate models. Suitable land includes forest, towns and parks.</small></figcaption>
+</figure>
+<figure class="gx-map">
+<img src="assets/maps/zambia-luangwa-bridge.jpg" alt="Map of Zambia with the road from Lusaka to Chipata, 573 km through Luangwa Bridge, and the 889 km detour through Mpika when the bridge is closed." width="880" height="700" loading="lazy">
+<figcaption><b>One closed bridge, Zambia</b> <span class="pill pill-partner">Runs on real data</span><p>If the Luangwa Bridge closes, the drive from Lusaka to Chipata grows by 316 km inside Zambia. Roads through neighbouring countries are left out.</p><small>SERVIR-FSP road network. Roads: © OpenStreetMap contributors, Overture Maps Foundation (ODbL).</small></figcaption>
+</figure>
+<figure class="gx-map">
+<img src="assets/maps/food-sites-africa.jpg" alt="Map of Africa south of the Sahara with storage, mills, markets, processing sites and border crossings. Dots are dense in South Africa and sparse in central Africa." width="880" height="700" loading="lazy">
+<figcaption><b>Mills, stores and markets, Africa</b> <span class="pill pill-partner">Runs on real data</span><p>Dots show what volunteers and businesses have mapped so far. Empty areas mean missing records more often than missing sites.</p><small>SERVIR-FSP food sites. © OpenStreetMap contributors, Overture Maps Foundation, and other open lists.</small></figcaption>
+</figure>
+</div>
+<p class="g4-after">Borders are from Natural Earth and imply no position on status.</p>
+</div></div>
+<div class="g4-band" id="fs-tests"><div class="wrap">
+<header class="g4-head"><h3>Watching works better than forecasting</h3><div><p>A harvest forecast is only worth having if it beats a simple guess. We ask each one to beat four: the average, the last known yield, the trend, and the mean of the last three years. A forecast that fails is not published. The failures are listed here, because they show where the work is.</p></div></header>
+<div class="g4-two">
+<div><h4>Harvest forecasts against a simple guess</h4><p>Eight crops have been tested on past years. Three have a pass.</p><div class="table-scroll g4-table fs-tests"><table style="min-width:0">
+<thead><tr><th>Crop</th><th>Tried on</th><th>Result</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td data-l="Crop"><b>Soy</b></td><td data-l="Tried on">Four states in southern Brazil, 27 years</td><td data-l="Result">19% closer than the best simple guess</td><td data-l="Status"><span class="pill pill-resolved">Passed</span></td></tr>
+<tr><td data-l="Crop"><b>Pasture</b></td><td data-l="Tried on">23 dryland counties in Kenya</td><td data-l="Result">Beats every simple guess late in both rainy seasons</td><td data-l="Status"><span class="pill pill-resolved">Passed</span></td></tr>
+<tr><td data-l="Crop"><b>Maize</b></td><td data-l="Tried on">27 series in 21 countries</td><td data-l="Result">Passed in Somalia's main season only, by 9%</td><td data-l="Status"><span class="pill pill-resolved">Passed once</span></td></tr>
+<tr><td data-l="Crop"><b>Sorghum and millet</b></td><td data-l="Tried on">240 settings in the Sahel</td><td data-l="Result">One pass, as luck would give</td><td data-l="Status"><span class="pill pill-open">Held back</span></td></tr>
+<tr><td data-l="Crop"><b>Rice</b></td><td data-l="Tried on">64 runs in Africa, 4 in Ecuador</td><td data-l="Result">No pass</td><td data-l="Status"><span class="pill pill-open">Held back</span></td></tr>
+<tr><td data-l="Crop"><b>Wheat</b></td><td data-l="Tried on">16 settings in four countries</td><td data-l="Result">No pass</td><td data-l="Status"><span class="pill pill-open">Held back</span></td></tr>
+<tr><td data-l="Crop"><b>Cassava</b></td><td data-l="Tried on">Eight countries</td><td data-l="Result">No pass</td><td data-l="Status"><span class="pill pill-open">Held back</span></td></tr>
+<tr><td data-l="Crop"><b>Palm oil</b></td><td data-l="Tried on">30 settings in three areas</td><td data-l="Result">No pass</td><td data-l="Status"><span class="pill pill-open">Held back</span></td></tr>
+</tbody></table></div></div>
+<div><h4>Watching, roads and past shocks</h4><p>The maize watch was judged on every year from 2001 to 2023, using only what was known at the time.</p><ul class="fs-bars"><li><div><span><b>Maize alerts that came true</b> two thirds into the season</span><strong>48%</strong></div><span class="fs-meter"><i style="width:48%"></i></span></li><li><div><span><b>The same countries in a usual year</b> for comparison</span><strong>20%</strong></div><span class="fs-meter"><i class="dim" style="width:20%"></i></span></li><li><div><span><b>Poor maize harvests caught</b> an alert is useful, and silence is not a promise</span><strong>16%</strong></div><span class="fs-meter"><i style="width:16%"></i></span></li><li><div><span><b>Pasture in the same drought class</b> as Kenya's official bulletin, July 2026</span><strong>87%</strong></div><span class="fs-meter"><i style="width:87%"></i></span></li><li><div><span><b>The same check in February 2026</b> during the drought</span><strong>45%</strong></div><span class="fs-meter"><i style="width:45%"></i></span></li><li><div><span><b>Road distances within 10%</b> of a reference, 41 of 45 city pairs</span><strong>91%</strong></div><span class="fs-meter"><i style="width:91%"></i></span></li><li><div><span><b>Past food shocks reproduced</b> five tried</span><strong>0 of 5</strong></div><span class="fs-meter"><i style="width:0%"></i></span></li></ul></div>
+</div>
+<p class="g4-after">The maize watch had alerts in 7 of the 10 EU countries where official forecasters expected a yield at least 10% below average in October 2026. That is one drought, so it counts as one good sign. The watch fails for wheat, rice and cassava, and barely passes for soy, sorghum and millet.</p>
+</div></div>
+<div class="g4-band alt" id="fs-places"><div class="wrap">
+<header class="g4-head"><h3>Six places test the whole chain</h3><div><p>A world map can say that a harvest looks poor. Only local detail can say who will feel it. So the chain is being joined up in one place for each region, with one crop that people there depend on. All six run on real data, and each is looking for a local reviewer.</p></div></header>
+<div class="g4-ucs"><article class="g4-uc"><p class="g4-hub">Southern Africa</p><h4>Zambia: maize</h4><dl><div><dt>Question</dt><dd>How large is the gap after a drought?</dd></div><div><dt>What it shows</dt><dd>Estimated gaps for 1992, 1998 and 2024 land within 8% of the nearest official record.</dd></div><div class="g4-miss"><dt>What does not work yet</dt><dd>Other records are 40 to 60% lower. The ranking of districts by hunger fails.</dd></div></dl></article><article class="g4-uc"><p class="g4-hub">Tropical South America</p><h4>Ecuador: rice</h4><dl><div><dt>Question</dt><dd>How much rice do floods take off the market?</dd></div><div><dt>What it shows</dt><dd>Floods this month could cost 52,000 to 117,000 t of milled rice, or 0.7 to 1.8 months of use.</dd></div><div class="g4-miss"><dt>What does not work yet</dt><dd>The warning signs rest on two past events. The 2023 price rise is only partly explained.</dd></div></dl></article><article class="g4-uc"><p class="g4-hub">Mesoamerica</p><h4>Dry Corridor: maize and coffee</h4><dl><div><dt>Question</dt><dd>What happens when a dry spell meets lost coffee wages?</dd></div><div><dt>What it shows</dt><dd>In Guatemala, wages lost to coffee rust in 2012 were worth more maize than the 2014 drought destroyed.</dd></div><div class="g4-miss"><dt>What does not work yet</dt><dd>Modelled price rises run from 3 to 37%, against 14 to 20% reported. That is too wide to use.</dd></div></dl></article><article class="g4-uc"><p class="g4-hub">West Africa</p><h4>Niger and Burkina Faso: sorghum and millet</h4><dl><div><dt>Question</dt><dd>Which areas fall short after a poor harvest?</dd></div><div><dt>What it shows</dt><dd>The food balance matches the official one for 2011/12 closely (0.90).</dd></div><div class="g4-miss"><dt>What does not work yet</dt><dd>A poor harvest does not show who goes hungry.</dd></div></dl></article><article class="g4-uc"><p class="g4-hub">Hindu Kush Himalaya</p><h4>Nepal: wheat</h4><dl><div><dt>Question</dt><dd>Which mountain districts run out first?</dd></div><div><dt>What it shows</dt><dd>75 districts mapped. India's 2022 export ban is replayed at 22 to 52% dearer, against 51% reported for flour.</dd></div><div class="g4-miss"><dt>What does not work yet</dt><dd>None of 72 yield tests passed. Mountain road times are not reliable.</dd></div></dl></article><article class="g4-uc"><p class="g4-hub">Southeast Asia</p><h4>Thailand: cassava</h4><dl><div><dt>Question</dt><dd>What does a closed border do to supply?</dd></div><div><dt>What it shows</dt><dd>50 provinces and 18 harvests. The closed Cambodian border explains 15 to 49% of the roots lost.</dd></div><div class="g4-miss"><dt>What does not work yet</dt><dd>No yield forecast passes its test.</dd></div></dl></article></div>
+<div class="g4-gap"><h4>The clearest lesson so far</h4><p>A poor harvest does not by itself show who goes hungry. In Zambia and the Sahel, harvest loss alone ranked districts badly. Prices, wages, stores and roads decide the rest, which is why those links are on the board.</p></div>
+</div></div>
+<div class="g4-band" id="fs-compare"><div class="wrap">
+<header class="g4-head"><h3>Others lead on each link, and few join them up</h3><div><p>We compared this work with three groups of public programmes: crop monitoring, farm-practice science, and hunger and aid agencies. No programme is named. Each is stronger than we are on its own ground, so the plan is to build on their data and add what sits between them.</p></div></header>
+<div class="table-scroll g4-table fs-tests"><table>
+<thead><tr><th>What matters</th><th>Who leads today</th><th>SERVIR-FSP</th><th>Where we stand</th></tr></thead>
+<tbody>
+<tr><td data-l="What matters"><b>Watching crops worldwide</b></td><td data-l="Who leads today">Crop monitoring programmes, with analysts in many countries and years of use</td><td data-l="SERVIR-FSP">A maize watch for 157 countries, from weather alone</td><td data-l="Where we stand"><span class="pill pill-open">Behind</span></td></tr>
+<tr><td data-l="What matters"><b>Forecasting harvests</b></td><td data-l="Who leads today">Crop monitoring programmes, for the main producers</td><td data-l="SERVIR-FSP">Three passes out of eight crops tried, each in limited places</td><td data-l="Where we stand"><span class="pill pill-open">Behind</span></td></tr>
+<tr><td data-l="What matters"><b>Advice on farm care</b></td><td data-l="Who leads today">Farm-practice science, built on field trials</td><td data-l="SERVIR-FSP">First maps of irrigation, residue and disease weather</td><td data-l="Where we stand"><span class="pill pill-open">Behind</span></td></tr>
+<tr><td data-l="What matters"><b>Judging who is hungry</b></td><td data-l="Who leads today">Hunger and aid agencies, with household surveys and expert panels</td><td data-l="SERVIR-FSP">We read their results and do not replace them</td><td data-l="Where we stand"><span class="pill pill-partner">Relies on others</span></td></tr>
+<tr><td data-l="What matters"><b>Mills, stores and roads</b></td><td data-l="Who leads today">Aid logistics teams hold good local knowledge</td><td data-l="SERVIR-FSP">One open map of 150,021 sites and a road model for any country</td><td data-l="Where we stand"><span class="pill pill-build">New, not proven</span></td></tr>
+<tr><td data-l="What matters"><b>Following one season's shock from field to family</b></td><td data-l="Who leads today">We found no public system that does this district by district</td><td data-l="SERVIR-FSP">Links being joined in six places. No past shock is reproduced yet</td><td data-l="Where we stand"><span class="pill pill-build">New, not proven</span></td></tr>
+</tbody></table></div>
+<div class="g4-gap"><h4>The gap this fills</h4><p>None of the systems we reviewed follows one season's shock, district by district, through local stores, mills and roads to people. We looked at public documents only, so such work may exist where we could not see it.</p></div>
+</div></div>
+<div class="g4-band alt" id="fs-architecture"><div class="wrap">
+<header class="g4-head"><h3>One part of a shared SERVIR platform</h3><div><p>Food Security sits beside Global Risk and Natural Resource Management. It adds the food chain models and the pack that answers questions. The gateway (§02), data catalog and server are shared by all three (§07).</p></div></header>
+<div class="gr-map">
+<div class="gr-band">
+<div><b>Ministries and food agencies</b>Reserves, imports and early warning</div>
+<div><b>SERVIR hubs</b>Local review and national dashboards</div>
+<div><b>AI assistants</b>Claude, ChatGPT or a hub's own agent</div>
+</div>
+<div class="gr-entry">
+<div class="gr-gate"><div><b>Gateway</b>One sign-in and one address for every part (§02). Until it exists, AI assistants sign in to the food security pack directly.</div><span class="pill pill-open">Not built</span></div>
+<div class="gr-down live">Today, assistants sign in directly</div>
+</div>
+<div class="gr-stages">
+<div class="gr-stage">
+<h4><span class="gr-letter">A</span>Run the models</h4>
+<p>Turn open data into crop, road and food supply results.</p>
+<div class="gr-part">
+<h5>Food chain models</h5>
+<p>One command for each part of the board above, from crop condition to food shocks.</p>
+<span class="pill pill-partner">In testing</span>
+</div>
+<div class="gr-down live up">rows the models read and write</div>
+<div class="gr-part">
+<h5>One shared results table</h5>
+<p>Each row holds a place, a crop, a season, a value, its source and how sure we are. A road model can read a crop result without extra work.</p>
+<span class="pill pill-partner">Runs on real data</span>
+</div>
+<div class="gr-down live up">read by web address</div>
+<div class="gr-part">
+<h5>Open data</h5>
+<p>ERA5, CHIRPS, WorldCereal, FAOSTAT, HarvestStat, SPAM and OpenStreetMap.</p>
+<span class="pill pill-partner">Used by the models</span>
+</div>
+</div>
+<div class="gr-across">results that pass</div>
+<div class="gr-stage">
+<h4><span class="gr-letter">B</span>Review and publish</h4>
+<p>Let local experts see a result before anyone relies on it.</p>
+<div class="gr-part">
+<h5>Local review</h5>
+<p>A reviewer in each place checks the result against what really happened.</p>
+<span class="pill pill-open">No reviews yet</span>
+</div>
+<div class="gr-down">after approval</div>
+<div class="gr-part">
+<h5>SERVIR data catalog</h5>
+<p>Checks each public result and publishes it with its licence, source and confidence (§07).</p>
+<span class="pill pill-build">Partly built</span>
+</div>
+</div>
+<div class="gr-across">approved results</div>
+<div class="gr-stage live">
+<h4><span class="gr-letter">C</span>Answer a question</h4>
+<p>Give a cited answer about one country and one crop.</p>
+<div class="gr-part">
+<h5>Food security pack</h5>
+<p>Gathers climate signals, crop conditions, crop calendars and archived documents. Each piece of evidence gets a number.</p>
+<span class="pill pill-resolved">Live</span>
+</div>
+<div class="gr-down live">numbered evidence</div>
+<div class="gr-part">
+<h5>Checked answer with a receipt</h5>
+<p>The assistant drafts the words. The server checks them against the evidence, then issues a receipt that anyone can open.</p>
+<span class="pill pill-resolved">Live</span>
+</div>
+</div>
+</div>
+<div class="gr-key"><span class="live">Works today</span><span>Designed, not connected yet</span></div>
+</div>
+<p class="g4-after">The two halves are not joined yet. The live pack answers from evidence it already holds, and SERVIR-FSP produces new results from open data. The middle step is a proposal, and no SERVIR-FSP result has travelled the whole route. <a href="#fs-engineering">See the engineering detail</a></p>
+</div></div>
+<div class="g4-band" id="fs-next"><div class="wrap">
+<header class="g4-head"><h3>Prove the chain in one place, then widen it</h3><div><p>All links are being built side by side. These are the steps that would turn the most blocks on the board green.</p></div></header>
+<ol class="g4-next">
+<li><b>Put the maize season in Zambia to the test</b>Write down what the models expect before the 2027 harvest, then score them after it.</li>
+<li><b>Find a local reviewer for each of the six places</b>No result goes live without one.</li>
+<li><b>Reproduce one past food shock</b>Five were tried, and none matched well enough.</li>
+<li><b>Open the tree-crop maps</b>The code for cocoa, coffee, rubber and palm oil is ready and waits for map access.</li>
+<li><b>Get crop maps that separate one crop from another</b>Wheat, soy, sorghum and millet are now read over all cropland.</li>
+<li><b>Fill in storage and household income</b>They decide how long a family can cope.</li>
+<li><b>Carry climate through every link</b>Pests, farm care, roads and food shocks come after the crops.</li>
+<li><b>Send the first approved result to the live platform</b>So that a planner can ask for it and see how sure we are.</li>
+</ol>
+<div class="g4-deeper"><a href="09-services.html"><b>Hub services</b>The wider list behind the use cases</a><a href="#food-security-engineering"><b>Engineering detail</b>The build plan, data layers, contracts and agents</a><a href="07-shared-infra.html"><b>Shared platform</b>The parts used by all three services</a></div>
+</div></div>
+</section>
+<section class="plan-section" id="food-security-engineering">
 <div class="wrap">
-<div class="section-head"><span class="section-num">05</span><h2>Food Security Platform — Engineering Detail</h2></div>
-<p class="section-dek"><b>GeoAI AgriNexus</b> (Google.org-funded). Climate-driver-led, not commodity-led — but the <em>build list</em> is commodity-shaped, because what has to be constructed is a crop-type layer, a yield method and a calendar per commodity. Same three-clock structure as Global Risk: what the crop is doing now, what this season will produce, and how the calendar itself moves under climate change. Currently maize-centric; EUDR compliance is confirmed scope (Decision #3, resolved).</p>
-<div class="note">
-<strong>What runs today.</strong> The live SERVIR Global Platform (§02) has a food security pack. Ask about a country and a crop, and it gathers El Niño and Indian Ocean indices, GEOGLAM crop conditions, crop calendars and archived documents, then checks the answer against them. It is built around Kenya, Zambia and Ecuador. It does not forecast yields; those cells below are still to build.
+<div class="section-head"><span class="section-num">05</span><h2>Food Security: engineering detail</h2></div>
+<p class="section-dek">The background to the <a href="#food-security">Food Security page</a>: notes on the use cases, the build plan for each crop, the data layers, and how the parts connect.</p>
+<h3 class="gx-part" id="fs-cases">Notes on the use cases</h3>
+<p>Twenty-three hub-submitted cases already sit behind this platform's PDD. The <a href="#fs-users">twelve on the Food Security page</a> are the ones documented publicly with a named institution and a named decision, which makes them the strongest evidence of real demand.</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th>Use case</th><th>Where it sits in the build matrix</th></tr></thead>
+<tbody>
+<tr><td>Crop mapping and condition: Senegal</td><td>Sorghum &amp; millet × Clocks 1–2 · Backbone</td></tr>
+<tr><td>In-season wheat mapping: Afghanistan</td><td>Wheat × Clocks 1–2 — <em>the cell already marked "built"</em></td></tr>
+<tr><td>Rice mapping from phones and satellites: Nepal</td><td>Rice × Clock 1 · Backbone + People</td></tr>
+<tr><td>National crop monitor: Kenya</td><td>Maize × Clocks 1–2 · People</td></tr>
+<tr><td>Crop insurance sampling: Greater Horn of Africa</td><td>Maize × Clocks 1–2 · Assets</td></tr>
+<tr><td>Crop insurance payouts: Kenya</td><td>Maize × Clock 1 · People + Assets</td></tr>
+<tr><td>Desert locust risk mapping, P-LOCUST: West Africa</td><td>Sorghum &amp; millet × Clock 1 · Environment</td></tr>
+<tr><td>Land and Agriculture Monitoring Project: Myanmar</td><td>Rice × Clock 1 · Environment</td></tr>
+<tr><td>Agriculture Atlas of Nepal</td><td>Multi-commodity × Clock 2 · Assets</td></tr>
+<tr><td>Mapping soil fertility: Ecuador</td><td>Management practice layer · Backbone</td></tr>
+<tr><td>Water ponds for herders, WENDOU: Senegal</td><td>Rangeland forage × Clock 1 · People</td></tr>
+<tr><td>Climate-informed decisions: a regional group of analysts</td><td>Cross-commodity × Clocks 1–3 — <em>and the capacity ladder in §03</em></td></tr>
+</tbody>
+</table>
+</div>
+<p style="font-size:0.9rem;color:var(--ink-soft);">Five further Food Security services describe a user class rather than a named ministry and are carried as capability evidence: the <b>Regional Drought Monitoring and Outlook System</b> (South Asia), <b>National Agricultural Drought Watch</b> (Nepal), <b>Rangelands Decision Support Tool</b> (Zambia operational, Kenya in development), <b>Farm Action Toolkit</b> (Bhutan) and <b>Southeast Asia Drought Watch</b>.</p>
+<div class="note gold">
+<strong>Hub-sequencing mismatch, restated against the evidence.</strong> The PDD names South Asia, Tropical South America and Mesoamerica as associated hubs — but the documented demand above clusters in <b>Eastern &amp; Southern Africa</b> (Kenya crop monitor, two insurance cases, the analyst cohort) and <b>West Africa</b> (Senegal, P-LOCUST, WENDOU), which match the 9 and 3 hub-submitted cases respectively. Sequencing capacity investment should follow this, not the PDD's associated-hub list (Decision #8's residual).
     </div>
-<h3 class="subhead">Fig. 4 — The build matrix</h3>
+<div class="note open">
+<strong>FEWS NET operational risk.</strong> Reporting is halted for Somalia, Afghanistan and Yemen as of August 2026 despite active acute food insecurity in all three. F5 is the engineering answer; it is not a solution to the underlying risk, which stays worth flagging to funders and users rather than quietly absorbing.
+    </div>
+<h3 class="gx-part" id="fs-engineering">Engineering detail</h3>
+<p><b>GeoAI AgriNexus</b> (Google.org-funded). Climate-driver-led, not commodity-led — but the <em>build list</em> is commodity-shaped, because what has to be constructed is a crop-type layer, a yield method and a calendar per commodity. Same three-clock structure as Global Risk: what the crop is doing now, what this season will produce, and how the calendar itself moves under climate change. Currently maize-centric; EUDR compliance is confirmed scope (Decision #3, resolved).</p>
+<div class="note">
+<strong>What runs today.</strong> The live SERVIR Global Platform (§02) has a food security pack. Ask about a country and a crop, and it gathers El Niño and Indian Ocean indices, GEOGLAM crop conditions, crop calendars and archived documents, then checks the answer against them. It is built around Kenya, Zambia and Ecuador. It does not forecast yields. SERVIR-FSP now tests yield forecasts, and none of its results is on the live platform yet.
+    </div>
+<h3 class="subhead">How the models work</h3>
+<p>The models live in a private repository, SERVIR-FSP, while they are tested. Every part of the <a href="#fs-status">status board</a> is one command that reads open data and writes the same kind of table.</p>
+<div class="card-grid">
+<div class="card"><span class="tag">Shared table</span><h4>One row format</h4><p>Each row holds a place, a crop, a clock, a measure, a value with its unit, the season, the source and the licence. It carries the idea of the FieldObservation contract below, for provinces and districts as well as fields.</p></div>
+<div class="card"><span class="tag">Honesty</span><h4>Three levels of confidence</h4><p>A row is marked as detection, estimation or proxy. A stand-in measure can never look like a direct one.</p></div>
+<div class="card"><span class="tag">Yield test</span><h4>Four simple guesses to beat</h4><p>The average, the last known yield, the trend, and the mean of the last three. Each past year is forecast with only what was known then.</p></div>
+<div class="card"><span class="tag">Food shock</span><h4>Harvest to price to family</h4><p>The model moves food along real roads from surplus to shortage, finds the price in each place, and then asks which households can still afford it.</p></div>
+</div>
+<h3 class="subhead" id="fs-matrix-plan">Fig. 4 — The build matrix</h3>
+<p>This is the build plan from September 2026: what each cell would be made from. For what has been built and tested since, see the <a href="#fs-crops">status of each crop</a>.</p>
 <div class="mx-wrap">
 <div class="mx mx-4">
 <div class="mx-corner"></div>
@@ -2143,7 +2456,7 @@ agent.gate     groundedness check before any number is published</div>
 <span><i class="lg-na"></i>A different question, answered elsewhere in the platform</span>
 </div>
 <div class="note">
-<strong>What the matrix says at a glance.</strong> The cereals column is in good shape — wheat is nearly complete, maize and rice are close. <b>The build weight sits in two places</b>: the six commodities that need a crop-type layer built from scratch through <code>servir-aces</code> (Decision #20, unprioritised), and Clock 3 across the board, which depends entirely on the DSSAT-versus-PCSE/WOFOST bake-off that has not been scoped (Decision #13). Cassava is the honest failure — a staple for hundreds of millions with no usable EO method on any clock.
+<strong>What the plan said at a glance, September 2026.</strong> The cereals column is in good shape — wheat is nearly complete, maize and rice are close. <b>The build weight sits in two places</b>: the six commodities that need a crop-type layer built from scratch through <code>servir-aces</code> (Decision #20, unprioritised), and Clock 3 across the board, which depends entirely on the DSSAT-versus-PCSE/WOFOST bake-off that has not been scoped (Decision #13). Cassava is the honest failure — a staple for hundreds of millions with no usable EO method on any clock.
     </div>
 <h3 class="subhead">Fig. 5 — How the elements interact</h3>
 <div class="diagram-wrap">
@@ -2356,6 +2669,7 @@ on outage or country exclusion
 </table>
 </div>
 <h3 class="subhead">Domain agents</h3>
+<p>These seven agents are the design. None is built yet.</p>
 <div class="table-scroll">
 <table>
 <thead><tr><th>Agent</th><th>MCP-wrapped tools</th><th>Workflow it encodes</th></tr></thead>
@@ -2370,149 +2684,6 @@ on outage or country exclusion
 </tbody>
 </table>
 </div>
-<h3 class="subhead">Use cases from the SERVIR archive</h3>
-<p>Twenty-three hub-submitted cases already sit behind this platform's PDD. The twelve below are the ones documented publicly with a named institution and a named decision — the strongest evidence that the matrix above is aimed at real demand.</p>
-<div class="uc-grid">
-<div class="uc">
-<span class="uc-hub">West Africa · ICRISAT</span>
-<h4>Crop type mapping and condition assessment — Senegal</h4>
-<dl>
-<dt>User</dt><dd><b>Ministry of Agriculture and Rural Infrastructure</b>; <b>DAPSA</b> named as target next user</dd>
-<dt>Tool</dt><dd>Field survey + remote sensing; inter-annual NDVI / LSWI comparison in the Peanut Basin</dd>
-<dt>Decision</dt><dd>National crop area estimation and yield forecasting, replacing ground-only agricultural surveys</dd>
-<dt>Matrix</dt><dd>Sorghum &amp; millet × Clocks 1–2 · Backbone</dd>
-</dl>
-<span class="src"><a href="https://servirglobal.net/services/crop-type-mapping-and-condition-assessment-senegal">servirglobal.net/services/crop-type-mapping-and-condition-assessment-senegal</a></span>
-</div>
-<div class="uc">
-<span class="uc-hub">Hindu Kush Himalaya · ICIMOD</span>
-<h4>In-season wheat mapping — Afghanistan</h4>
-<dl>
-<dt>User</dt><dd><b>Ministry of Agriculture, Irrigation and Livestock (MAIL)</b></dd>
-<dt>Tool</dt><dd>GEE wheat mapping — rough estimate at season start, &gt;85% midseason, ~90% at harvest for rainfed</dd>
-<dt>Decision</dt><dd>Yearly national wheat production estimates used for food-security planning</dd>
-<dt>Matrix</dt><dd>Wheat × Clocks 1–2 — <em>the cell already marked "built"</em></dd>
-</dl>
-<span class="src"><a href="https://servirglobal.net/news/servir-develops-new-method-afghanistan-wheat-mapping-enhance-food-security">servirglobal.net/news — Afghanistan wheat mapping</a></span>
-</div>
-<div class="uc">
-<span class="uc-hub">Hindu Kush Himalaya · ICIMOD</span>
-<h4>Rice mapping from phone plus satellite — Nepal</h4>
-<dl>
-<dt>User</dt><dd><b>Ministry of Agriculture and Livestock Development (MoALD)</b></dd>
-<dt>Tool</dt><dd>GeoFairy (farmer smartphone reporting) + RiceMapEngine + CropScape</dd>
-<dt>Decision</dt><dd>Rice area and health in the Terai — evidence for policymakers and resource allocation during floods</dd>
-<dt>Matrix</dt><dd>Rice × Clock 1 · Backbone + People</dd>
-</dl>
-<span class="src"><a href="https://appliedsciences.nasa.gov/our-impact/story/phone-food-mapping-rice-nepal">appliedsciences.nasa.gov — phone + satellite rice mapping in Nepal</a></span>
-</div>
-<div class="uc">
-<span class="uc-hub">Eastern &amp; Southern Africa · RCMRD</span>
-<h4>Kenya National Crop Monitor</h4>
-<dl>
-<dt>User</dt><dd><b>Ministry of Agriculture, Irrigation, Livestock and Fisheries</b>, with GEOGLAM</dd>
-<dt>Tool</dt><dd>National instance of the GEOGLAM Crop Monitor approach</dd>
-<dt>Decision</dt><dd>Early warning of drought-related crop failure so government can act pre-emptively — a comparable Uganda case released $4 M for ~150,000 people</dd>
-<dt>Matrix</dt><dd>Maize × Clocks 1–2 · People</dd>
-</dl>
-<span class="src"><a href="https://geospatialworld.net/news/kenyas-first-national-crop-monitor-set-to-strengthen-food-security/">geospatialworld.net — Kenya national crop monitor</a></span>
-</div>
-<div class="uc">
-<span class="uc-hub">Eastern &amp; Southern Africa</span>
-<h4>Crop insurance sampling — Greater Horn of Africa</h4>
-<dl>
-<dt>Users</dt><dd><b>Kenya Government crop insurance programme</b>; <b>QUIIC</b> (Quality Agricultural Index Insurance Certification for East Africa)</dd>
-<dt>Tool</dt><dd>Regional Cropland Assessment and Monitoring Service — CHIRPS, Landsat/Sentinel crop-type, climate outlooks, market data</dd>
-<dt>Decision</dt><dd>Geospatially-informed sampling for insurance verification — "over 70% cost reduction and reduced sampling time"</dd>
-<dt>Matrix</dt><dd>Maize × Clocks 1–2 · Assets</dd>
-</dl>
-<span class="src"><a href="https://www.servirglobal.net/ServiceCatalogue/details/5c19008a935208d9a25c1275">servirglobal.net — Regional Cropland Assessment and Monitoring Service</a></span>
-</div>
-<div class="uc">
-<span class="uc-hub">Eastern &amp; Southern Africa</span>
-<h4>Crop insurance payout targeting — Kenya</h4>
-<dl>
-<dt>Users</dt><dd><b>RCMRD</b>; <b>NASA Harvest</b>; <b>Swiss Re Foundation</b>, through Kenya's agricultural insurance programme</dd>
-<dt>Tool</dt><dd>Satellite vegetation-index mapping of crop health and farm productivity</dd>
-<dt>Decision</dt><dd>Which farms are identified as failing and therefore receive payouts — reaching "425,000 farmers in 2019, a more than 1,300% increase since 2015"</dd>
-<dt>Matrix</dt><dd>Maize × Clock 1 · People + Assets</dd>
-</dl>
-<span class="src"><a href="https://appliedsciences.nasa.gov/our-impact/story/nasa-earth-observations-help-kenya-aid-program-reach-more-farmers">appliedsciences.nasa.gov — Kenya insurance programme</a></span>
-</div>
-<div class="uc">
-<span class="uc-hub">West Africa</span>
-<h4>P-LOCUST — Desert Locust risk mapping</h4>
-<dl>
-<dt>Users</dt><dd><b>AGRHYMET Regional Centre</b> (Niger), which launched the service; <b>CLCPRO</b>; <b>CIRAD</b></dd>
-<dt>Tool</dt><dd>Locust prediction model plus a real-time ecological monitoring platform</dd>
-<dt>Decision</dt><dd>Where to concentrate locust monitoring and preventive control before an outbreak threatens crops</dd>
-<dt>Matrix</dt><dd>Sorghum &amp; millet × Clock 1 · Environment</dd>
-</dl>
-<span class="src"><a href="https://servir.icrisat.org/desert-locust-risk-mapping-p-locust/">servir.icrisat.org/desert-locust-risk-mapping-p-locust</a></span>
-</div>
-<div class="uc">
-<span class="uc-hub">Southeast Asia · ADPC</span>
-<h4>Land and Agriculture Monitoring Project — Myanmar</h4>
-<dl>
-<dt>User</dt><dd><b>USAID/Burma</b></dd>
-<dt>Tool</dt><dd>LAMP — vegetation productivity, forest dynamics, cultivation patterns and fire activity with before/after comparison</dd>
-<dt>Decision</dt><dd>Assessing landscape-scale programme performance and tracking rice cultivation change</dd>
-<dt>Matrix</dt><dd>Rice × Clock 1 · Environment</dd>
-</dl>
-<span class="src"><a href="https://servir.adpc.net/tools/lamp_detail.html">servir.adpc.net/tools/lamp_detail.html</a></span>
-</div>
-<div class="uc">
-<span class="uc-hub">Hindu Kush Himalaya · ICIMOD</span>
-<h4>Agriculture Atlas of Nepal</h4>
-<dl>
-<dt>Users</dt><dd><b>Ministry of Agricultural Development</b>; <b>National Planning Commission</b>; <b>DHM</b>; <b>Central Bureau of Statistics</b>; <b>Department of Irrigation</b></dd>
-<dt>Tool</dt><dd>Web-GIS with district-level production for cereals, cash crops, legumes, vegetables, fruits and livestock</dd>
-<dt>Decision</dt><dd>Agricultural planning and resource allocation at district level</dd>
-<dt>Matrix</dt><dd>Multi-commodity × Clock 2 · Assets</dd>
-</dl>
-<span class="src"><a href="https://servir.icimod.org/science-applications/agriculture-atlas-of-nepal/">servir.icimod.org/science-applications/agriculture-atlas-of-nepal</a></span>
-</div>
-<div class="uc">
-<span class="uc-hub">Amazonia</span>
-<h4>Mapping soil fertility — Ecuador</h4>
-<dl>
-<dt>User</dt><dd><b>Ministerio de Agricultura y Ganadería (MAG)</b></dd>
-<dt>Tool</dt><dd>Digital Soil Mapping — 30 m nutrient maps plus degradation assessment (organic carbon, erosion)</dd>
-<dt>Decision</dt><dd>MAG's national plan for participatory soil conservation — where to act on fertility loss and degradation</dd>
-<dt>Matrix</dt><dd>Management practice layer · Backbone</dd>
-</dl>
-<span class="src"><a href="https://servirglobal.net/services/mapping-soil-fertility-ecuador">servirglobal.net/services/mapping-soil-fertility-ecuador</a></span>
-</div>
-<div class="uc">
-<span class="uc-hub">West Africa · ICRISAT</span>
-<h4>WENDOU — ephemeral water bodies for pastoralists, Senegal</h4>
-<dl>
-<dt>Users</dt><dd><b>AVSF</b> (Agronomes et Vétérinaires Sans Frontières) disseminates; <b>Jokalante</b> handles phone/radio delivery</dd>
-<dt>Tool</dt><dd>WENDOU platform, pushed out via community radio, relay antennas and text/audio SMS in several languages</dd>
-<dt>Decision</dt><dd>Where pastoralists move livestock and how communities plan around seasonal pond availability</dd>
-<dt>Matrix</dt><dd>Rangeland forage × Clock 1 · People</dd>
-</dl>
-<span class="src"><a href="https://servir.icrisat.org/monitoring-ephemeral-water-bodies-wendou/">servir.icrisat.org/monitoring-ephemeral-water-bodies-wendou</a></span>
-</div>
-<div class="uc">
-<span class="uc-hub">Eastern &amp; Southern Africa</span>
-<h4>Climate-informed decision making — regional analyst cohort</h4>
-<dl>
-<dt>Users</dt><dd><b>UCSB Climate Hazards Center</b>; <b>RCMRD</b>; <b>Kenya Forest Service</b>; <b>WFP</b>; <b>IGAD ICPAC</b>; analysts from Kenya, Tanzania, Zambia, Malawi</dd>
-<dt>Tool</dt><dd>CHIRPS, Early Warning Explorer, ClimateSERV, FEWS NET Land Data Assimilation System</dd>
-<dt>Decision</dt><dd>Day-to-day agricultural drought monitoring, index insurance and seasonal scenario development by national analysts</dd>
-<dt>Matrix</dt><dd>Cross-commodity × Clocks 1–3 — <em>and the capacity ladder in §03</em></dd>
-</dl>
-<span class="src"><a href="https://agrilinks.org/post/climate-hazards-center-rcmrd-and-servir-facilitate-climate-informed-decision-making-eastern-and">agrilinks.org — CHC, RCMRD and SERVIR climate-informed decision making</a></span>
-</div>
-</div>
-<p style="font-size:0.9rem;color:var(--ink-soft);">Five further Food Security services describe a user class rather than a named ministry and are carried as capability evidence: the <b>Regional Drought Monitoring and Outlook System</b> (South Asia), <b>National Agricultural Drought Watch</b> (Nepal), <b>Rangelands Decision Support Tool</b> (Zambia operational, Kenya in development), <b>Farm Action Toolkit</b> (Bhutan) and <b>Southeast Asia Drought Watch</b>.</p>
-<div class="note gold">
-<strong>Hub-sequencing mismatch, restated against the evidence.</strong> The PDD names South Asia, Tropical South America and Mesoamerica as associated hubs — but the documented demand above clusters in <b>Eastern &amp; Southern Africa</b> (Kenya crop monitor, two insurance cases, the analyst cohort) and <b>West Africa</b> (Senegal, P-LOCUST, WENDOU), which match the 9 and 3 hub-submitted cases respectively. Sequencing capacity investment should follow this, not the PDD's associated-hub list (Decision #8's residual).
-    </div>
-<div class="note open">
-<strong>FEWS NET operational risk.</strong> Reporting is halted for Somalia, Afghanistan and Yemen as of August 2026 despite active acute food insecurity in all three. F5 is the engineering answer; it is not a solution to the underlying risk, which stays worth flagging to funders and users rather than quietly absorbing.
-    </div>
 </div>
 </section>
 
@@ -3444,5 +3615,6 @@ on outage or country exclusion
 
 <script src="assets/model-map-data.js" defer></script>
 <script src="assets/model-map.js" defer></script>
+<script src="assets/food-status.js" defer></script>
 </body>
 </html>

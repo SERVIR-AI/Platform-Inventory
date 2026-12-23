@@ -1,0 +1,437 @@
+{
+ "as_of": "23 December 2026",
+ "links": [
+  {
+   "name": "Field",
+   "question": "What is growing, and how is it doing?",
+   "crops": "now",
+   "items": [
+    {
+     "name": "Crop calendars",
+     "state": "runs",
+     "note": "Maize and wheat across Africa"
+    },
+    {
+     "name": "Irrigation",
+     "state": "runs",
+     "note": "Six places and Kenya. No ground check yet"
+    },
+    {
+     "name": "Fertilizer",
+     "state": "runs",
+     "note": "National figures for 18 countries"
+    },
+    {
+     "name": "Crop residue",
+     "state": "runs",
+     "note": "Africa, from a stand-in measure"
+    },
+    {
+     "name": "Disease weather",
+     "state": "runs",
+     "note": "Five diseases of wheat, rice and soy"
+    },
+    {
+     "name": "Pest weather",
+     "state": "runs",
+     "note": "Fall armyworm and coffee berry borer"
+    },
+    {
+     "name": "Field boundaries",
+     "state": "started",
+     "note": "Accuracy test is ready. No map tested yet"
+    },
+    {
+     "name": "Tillage",
+     "state": "none",
+     "note": "Which fields are ploughed"
+    }
+   ]
+  },
+  {
+   "name": "Harvest",
+   "question": "How much will come in?",
+   "crops": "season",
+   "items": [
+    {
+     "name": "Global maize watch",
+     "state": "passed",
+     "note": "157 countries. Beats the usual guess on past shocks"
+    },
+    {
+     "name": "Soil moisture watch",
+     "state": "runs",
+     "note": "4,074 countries and provinces"
+    },
+    {
+     "name": "Land productivity",
+     "state": "runs",
+     "note": "3,457 provinces. Agrees with records in some countries only"
+    },
+    {
+     "name": "Crop growth model",
+     "state": "started",
+     "note": "For yields under a changed climate"
+    }
+   ]
+  },
+  {
+   "name": "Storage and mills",
+   "question": "Where is food kept and processed?",
+   "crops": null,
+   "items": [
+    {
+     "name": "Map of food sites",
+     "state": "runs",
+     "note": "150,021 sites. Many mills are missing"
+    },
+    {
+     "name": "Storage and mill capacity",
+     "state": "none",
+     "note": "How much each site can hold or process"
+    }
+   ]
+  },
+  {
+   "name": "Distribution",
+   "question": "Can food reach the places that need it?",
+   "crops": null,
+   "items": [
+    {
+     "name": "Road network",
+     "state": "runs",
+     "note": "Half of 45 test distances within 1.3%"
+    },
+    {
+     "name": "Trade between countries",
+     "state": "runs",
+     "note": "Nine crops, for 2020 only"
+    },
+    {
+     "name": "Market prices",
+     "state": "started",
+     "note": "Runs on five sample files"
+    }
+   ]
+  },
+  {
+   "name": "People",
+   "question": "Who will go short, and when?",
+   "crops": null,
+   "items": [
+    {
+     "name": "Food shock model",
+     "state": "held",
+     "note": "Tried on five past shocks. None reproduced well enough"
+    },
+    {
+     "name": "Hunger ratings",
+     "state": "started",
+     "note": "Reader for FEWS NET and IPC phases"
+    },
+    {
+     "name": "Food aid and hunger surveys",
+     "state": "started",
+     "note": "Reader for World Food Programme data"
+    },
+    {
+     "name": "Crop stress index",
+     "state": "started",
+     "note": "Reader for the FAO index"
+    },
+    {
+     "name": "Household income",
+     "state": "none",
+     "note": "What families can afford to buy"
+    }
+   ]
+  },
+  {
+   "name": "Changing climate",
+   "question": "How will each link change by mid-century?",
+   "crops": "climate",
+   "items": [
+    {
+     "name": "Shifted seasons",
+     "state": "runs",
+     "note": "661 maize and wheat place-seasons. All get shorter"
+    },
+    {
+     "name": "Climate and farm care",
+     "state": "none",
+     "note": "Water, soil and fertilizer needs"
+    },
+    {
+     "name": "Climate, pests and disease",
+     "state": "none",
+     "note": "Where risk moves next"
+    },
+    {
+     "name": "Climate, mills and roads",
+     "state": "none",
+     "note": "Heat, floods and closed routes"
+    },
+    {
+     "name": "Climate and food shocks",
+     "state": "none",
+     "note": "How often shocks return"
+    }
+   ]
+  },
+  {
+   "name": "Getting it used",
+   "question": "How does a planner see the answer?",
+   "crops": null,
+   "items": [
+    {
+     "name": "Food security answers",
+     "state": "live",
+     "note": "On the SERVIR platform for maize in Kenya and Zambia, and rice in Ecuador"
+    },
+    {
+     "name": "New results on the platform",
+     "state": "started",
+     "note": "32 country drafts prepared, none published"
+    },
+    {
+     "name": "Deforestation-free supply records",
+     "state": "started",
+     "note": "Evidence store for EU rules. Needs legal review"
+    },
+    {
+     "name": "AI agents",
+     "state": "none",
+     "note": "Seven designed"
+    }
+   ]
+  },
+  {
+   "name": "Shared base",
+   "question": "What does every model rely on?",
+   "crops": null,
+   "items": [
+    {
+     "name": "One shared results table",
+     "state": "runs",
+     "note": "Every model writes the same kind of row"
+    },
+    {
+     "name": "Shared weather and harvest data",
+     "state": "runs",
+     "note": "Weather for 4,594 provinces, harvests for 1,128 African districts"
+    }
+   ]
+  }
+ ],
+ "crops": [
+  {
+   "name": "Maize",
+   "kind": "staple",
+   "now": {
+    "state": "runs",
+    "text": "Condition for 34 counties in Kenya and 70 districts in Zambia."
+   },
+   "season": {
+    "state": "passed",
+    "text": "27 yield series in 21 countries were tried. Only the main season in Somalia passed, 9% better than the best simple guess. We treat it as provisional."
+   },
+   "climate": {
+    "state": "runs",
+    "text": "625 districts in 27 countries."
+   },
+   "result": "Ripens about 16 days sooner by 2050. Yield passes in Somalia only",
+   "weak": "One pass in 27 can be luck. The Zambian map ranks provinces well in the 2024 drought (0.82), and its districts poorly.",
+   "next": "Test the season now in the ground in Zambia."
+  },
+  {
+   "name": "Rice",
+   "kind": "staple",
+   "now": {
+    "state": "runs",
+    "text": "22,291 ha of flooded rice mapped by radar at Niono, Mali, in 2024."
+   },
+   "season": {
+    "state": "held",
+    "text": "64 runs in 16 African countries and four in Ecuador. None passed."
+   },
+   "climate": {
+    "state": "runs",
+    "text": "Niono only. Ripens about 10 days sooner."
+   },
+   "result": "Flooded fields mapped in Mali. No yield passes",
+   "weak": "No field check yet. The climate result changes sign with the heat rule used.",
+   "next": "Map flooded rice in Ecuador and Nepal."
+  },
+  {
+   "name": "Wheat",
+   "kind": "staple",
+   "now": {
+    "state": "runs",
+    "text": "61 zones in Ethiopia, near normal this season."
+   },
+   "season": {
+    "state": "held",
+    "text": "Four countries and 16 settings. None passed."
+   },
+   "climate": {
+    "state": "runs",
+    "text": "Ripens 7 to 18 days sooner by 2041 to 2060. Days of harmful heat at grain fill more than double in South Africa."
+   },
+   "result": "Heat at grain fill more than doubles in South Africa",
+   "weak": "Condition does not follow past yields in Ethiopia (correlation -0.05), because there is no wheat map to look through.",
+   "next": "Read condition over wheat fields only."
+  },
+  {
+   "name": "Sorghum and millet",
+   "kind": "staple",
+   "now": {
+    "state": "runs",
+    "text": "25 places in southern Niger, read over all cropland."
+   },
+   "season": {
+    "state": "held",
+    "text": "240 settings. One passed, which is what luck would give."
+   },
+   "climate": {
+    "state": "runs",
+    "text": "Niger and Burkina Faso. 3 to 11 days shorter, or 0 to 3 for varieties that follow day length."
+   },
+   "result": "Runs in the Sahel. The yield test failed",
+   "weak": "There is no open map that separates sorghum and millet from other crops.",
+   "next": "Get a crop map for the Sahel."
+  },
+  {
+   "name": "Cassava",
+   "kind": "staple",
+   "now": {
+    "state": "runs",
+    "text": "Rain as a stand-in, in six countries. Nine of 18 places in Angola are dry."
+   },
+   "season": {
+    "state": "held",
+    "text": "Eight countries. None passed."
+   },
+   "climate": {
+    "state": "runs",
+    "text": "Land suited to cassava, in eight countries."
+   },
+   "result": "Half of the places checked in Angola are dry",
+   "weak": "Land suitability and rain are stand-ins. Neither measures the crop itself.",
+   "next": "Look for a better sign of a poor harvest than rain."
+  },
+  {
+   "name": "Soy",
+   "kind": "staple",
+   "now": {
+    "state": "runs",
+    "text": "One area around Sorriso, Brazil."
+   },
+   "season": {
+    "state": "passed",
+    "text": "Four states in southern Brazil, over 27 years."
+   },
+   "climate": {
+    "state": "runs",
+    "text": "One area at Selvíria, Brazil. Ripens about two days later."
+   },
+   "result": "Yield error 0.41 t/ha, against 0.50 for the best simple guess",
+   "weak": "The 2026 forecast looks too low. Condition is read over all cropland.",
+   "next": "Check 2026 against the official harvest."
+  },
+  {
+   "name": "Pasture",
+   "kind": "staple",
+   "now": {
+    "state": "runs",
+    "text": "23 dryland counties in Kenya."
+   },
+   "season": {
+    "state": "passed",
+    "text": "Beats the simple guesses from 22 February for the long rains and 22 November for the short rains, over 28 to 31 past seasons."
+   },
+   "climate": {
+    "state": "runs",
+    "text": "Rain only, and the direction of change in East Africa is disputed."
+   },
+   "result": "Same drought class as the official bulletin in 87% of counties, July 2026",
+   "weak": "Agreement was only 45% in February 2026. Within one class it was 90% or more in both months.",
+   "next": "Try it in Senegal and Zambia."
+  },
+  {
+   "name": "Cocoa",
+   "kind": "tree",
+   "now": {
+    "state": "started",
+    "text": "Code is ready. It needs access to the tree-crop maps."
+   },
+   "season": {
+    "state": "na",
+    "text": "Trees stand for decades, so this is a question about where they grow and not about one season."
+   },
+   "climate": {
+    "state": "runs",
+    "text": "Six countries in West and Central Africa. Suitable land falls."
+   },
+   "result": "Model finds today's cocoa areas well in Côte d'Ivoire (0.94) and Ghana (0.91)",
+   "weak": "The size of the fall depends too much on the settings to quote one number.",
+   "next": "Open the tree-crop maps."
+  },
+  {
+   "name": "Coffee",
+   "kind": "tree",
+   "now": {
+    "state": "started",
+    "text": "Code is ready. It needs access to the tree-crop maps."
+   },
+   "season": {
+    "state": "na",
+    "text": "Trees stand for decades, so this is a question about where they grow and not about one season."
+   },
+   "climate": {
+    "state": "runs",
+    "text": "1,264 provinces in 54 countries."
+   },
+   "result": "Land suited to arabica falls 35% by mid-century, and moves 170 m uphill",
+   "weak": "Too strict in dry places where farmers irrigate or shade. Robusta results are not ready to quote.",
+   "next": "Open the tree-crop maps."
+  },
+  {
+   "name": "Rubber",
+   "kind": "tree",
+   "now": {
+    "state": "started",
+    "text": "Code is ready. It needs access to the tree-crop maps."
+   },
+   "season": {
+    "state": "na",
+    "text": "Trees stand for decades, so this is a question about where they grow and not about one season."
+   },
+   "climate": {
+    "state": "runs",
+    "text": "25 countries in Asia and Africa."
+   },
+   "result": "Slightly better than rain alone at finding rubber (0.74 against 0.69)",
+   "weak": "Not for use in the Americas. It misses most of the places in Brazil where rubber is grown.",
+   "next": "Open the tree-crop maps."
+  },
+  {
+   "name": "Palm oil",
+   "kind": "tree",
+   "now": {
+    "state": "started",
+    "text": "Code is ready. It needs access to the tree-crop maps."
+   },
+   "season": {
+    "state": "held",
+    "text": "30 settings in Malaysia, Pará and Colombia. None passed."
+   },
+   "climate": {
+    "state": "runs",
+    "text": "24 countries."
+   },
+   "result": "West Africa loses suitable land. Malaysia and Indonesia keep nearly all",
+   "weak": "The answer depends on how much heat palms can stand.",
+   "next": "Open the tree-crop maps."
+  }
+ ]
+}
