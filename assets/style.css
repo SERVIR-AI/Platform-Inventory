@@ -776,7 +776,7 @@ section.plan-section.g4{padding:0; border-top:0;}
 .fs-key i{display:inline-block; width:16px; height:16px; border-width:1px; border-style:solid; border-radius:4px; margin-right:9px; vertical-align:-2px;}
 .fs-key .fs-none{border-style:dashed;}
 .fs-key li > span{display:block; font-size:13.5px; line-height:1.45; color:var(--ink-soft); padding-left:25px;}
-.fs-board{margin-top:34px;}
+.fs-board{margin-top:20px;}
 .fs-row{display:grid; grid-template-columns:200px minmax(0,1fr); gap:0 32px; padding:20px 0; border-top:1px solid var(--line);}
 .fs-link h4{font-size:21px; line-height:1.2;}
 .fs-link p{margin:4px 0 0; font-size:14px; line-height:1.45; color:var(--ink-soft);}
@@ -804,6 +804,9 @@ section.plan-section.g4{padding:0; border-top:0;}
 .fs-cover tbody tr:last-child td{border-bottom:1px solid var(--line);} .fs-cover td span{display:none;} .fs-cover td i{display:inline-block; width:14px; height:14px; border-radius:50%; background:var(--accent);}
 .fs-cover tfoot th, .fs-cover tfoot td{border-bottom:0;} .fs-cover tfoot b{font-family:var(--font-display); font-size:24px;} .fs-cover .zero b{color:var(--open);}
 .fs-panel .fs-ex-list li{display:list-item; padding:4px 0; border:0; font-size:14.5px;}
+.fs-all{margin-top:28px;} .fs-all > summary{display:flex; align-items:center; justify-content:space-between; min-height:52px; padding:0 20px; border:1px solid var(--line); border-radius:8px; background:var(--paper-raised); color:var(--accent-strong); font-size:16px; font-weight:600; cursor:pointer; list-style:none;}
+.fs-all > summary::-webkit-details-marker{display:none;} .fs-all > summary::after{content:""; width:9px; height:9px; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg); margin:-4px 4px 0 0;} .fs-all[open] > summary::after{transform:rotate(225deg); margin-top:4px;}
+.fs-all > summary:hover{border-color:var(--accent);} .fs-all > summary:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
 .fs-second{margin-top:64px; padding-top:44px; border-top:1px solid var(--line);}
 .fs-flow{display:grid; grid-template-columns:176px minmax(0,1fr) 218px; gap:14px 0; position:relative; padding-top:58px;}
 .fs-flow::before{content:""; position:absolute; inset:0 0 -12px auto; width:200px; background:var(--accent-soft); border-radius:10px;}

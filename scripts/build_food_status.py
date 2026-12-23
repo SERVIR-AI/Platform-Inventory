@@ -74,7 +74,7 @@ def board(data: dict) -> str:
                   f"<span>{meaning}</span></li>" for s, (name, cls, meaning) in STATES.items())
     rows = []
     for link in data["links"]:
-        tiles = [crop_tile(data, link["crops"])] if link["crops"] else []
+        tiles = [crop_tile(data, clock) for clock in link["crops"]]
         for i in link["items"]:
             name, cls = label(i["state"])
             tiles.append(f'<div class="fs-tile {cls}" data-s="{i["state"]}"><b>{escape(i["name"])}</b>'
@@ -82,7 +82,8 @@ def board(data: dict) -> str:
         rows.append(f'<div class="fs-row"><div class="fs-link"><h4>{escape(link["name"])}</h4><p>{escape(link["question"])}</p></div>'
                     f'<div class="fs-tiles">{"".join(tiles)}</div></div>')
     return (f'<div class="fs-bar" role="img" aria-label="Status of {total} parts">{bar}</div>\n<ul class="fs-key">{key}</ul>\n'
-            f'<div class="fs-board" id="fs-board">\n' + "\n".join(rows) + "\n</div>")
+            f'<details class="fs-all" id="fs-all"><summary>See all {total} parts, step by step</summary>\n'
+            f'<div class="fs-board" id="fs-board">\n' + "\n".join(rows) + "\n</div></details>")
 
 
 def block_parts(data: dict, block: dict) -> list[dict]:

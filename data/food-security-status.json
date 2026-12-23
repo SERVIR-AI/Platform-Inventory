@@ -2,15 +2,27 @@
   "as_of": "23 December 2026",
   "links": [
     {
-      "name": "Field",
-      "question": "What is growing, and how is it doing?",
-      "crops": "now",
+      "name": "The field",
+      "question": "What grows where, and when?",
+      "crops": [],
       "items": [
         {
           "name": "Crop calendars",
           "state": "runs",
           "note": "Maize and wheat across Africa"
         },
+        {
+          "name": "Field boundaries",
+          "state": "started",
+          "note": "Accuracy test is ready. No map tested yet"
+        }
+      ]
+    },
+    {
+      "name": "Farm management and threats",
+      "question": "What do farmers do, and what attacks the crop?",
+      "crops": [],
+      "items": [
         {
           "name": "Irrigation",
           "state": "runs",
@@ -37,11 +49,6 @@
           "note": "Fall armyworm and coffee berry borer"
         },
         {
-          "name": "Field boundaries",
-          "state": "started",
-          "note": "Accuracy test is ready. No map tested yet"
-        },
-        {
           "name": "Tillage",
           "state": "none",
           "note": "Which fields are ploughed"
@@ -49,9 +56,12 @@
       ]
     },
     {
-      "name": "Harvest",
-      "question": "How much will come in?",
-      "crops": "season",
+      "name": "The harvest",
+      "question": "How are crops doing, and what will they give?",
+      "crops": [
+        "now",
+        "season"
+      ],
       "items": [
         {
           "name": "Global maize watch",
@@ -67,18 +77,13 @@
           "name": "Land productivity",
           "state": "runs",
           "note": "3,457 provinces. Agrees with records in some countries only"
-        },
-        {
-          "name": "Crop growth model",
-          "state": "started",
-          "note": "For yields under a changed climate"
         }
       ]
     },
     {
-      "name": "Storage and mills",
-      "question": "Where is food kept and processed?",
-      "crops": null,
+      "name": "Infrastructure",
+      "question": "Can food be stored, milled and moved?",
+      "crops": [],
       "items": [
         {
           "name": "Map of food sites",
@@ -89,14 +94,7 @@
           "name": "Storage and mill capacity",
           "state": "none",
           "note": "How much each site can hold or process"
-        }
-      ]
-    },
-    {
-      "name": "Distribution",
-      "question": "Can food reach the places that need it?",
-      "crops": null,
-      "items": [
+        },
         {
           "name": "Road network",
           "state": "runs",
@@ -115,9 +113,9 @@
       ]
     },
     {
-      "name": "People",
+      "name": "The people",
       "question": "Who will go short, and when?",
-      "crops": null,
+      "crops": [],
       "items": [
         {
           "name": "Food shock model",
@@ -147,10 +145,17 @@
       ]
     },
     {
-      "name": "Changing climate",
-      "question": "How will each link change by mid-century?",
-      "crops": "climate",
+      "name": "Climate change",
+      "question": "How will each step change by mid-century?",
+      "crops": [
+        "climate"
+      ],
       "items": [
+        {
+          "name": "Crop growth model",
+          "state": "started",
+          "note": "For yields under a changed climate"
+        },
         {
           "name": "Shifted seasons",
           "state": "runs",
@@ -181,7 +186,7 @@
     {
       "name": "Getting it used",
       "question": "How does a planner see the answer?",
-      "crops": null,
+      "crops": [],
       "items": [
         {
           "name": "Food security answers",
@@ -208,7 +213,7 @@
     {
       "name": "Shared base",
       "question": "What does every model rely on?",
-      "crops": null,
+      "crops": [],
       "items": [
         {
           "name": "One shared results table",
