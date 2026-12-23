@@ -18,7 +18,8 @@ on a specific claude.ai conversation.
 | [`03-geoai.html`](03-geoai.html) | GeoAI strategy alignment |
 | [`04-global-risk.html`](04-global-risk.html) | Global Risk (RiskMap) — 23 hazards × 3 clocks |
 | [`04-global-risk-engineering.html`](04-global-risk-engineering.html) | Global Risk engineering detail, and notes on the use cases |
-| [`05-food-security.html`](05-food-security.html) | Food Security (AgriNexus) |
+| [`05-food-security.html`](05-food-security.html) | Food Security (AgriNexus): status board, 11 crops × 3 clocks |
+| [`05-food-security-engineering.html`](05-food-security-engineering.html) | Food Security engineering detail, and notes on the use cases |
 | [`06-nrm.html`](06-nrm.html) | Natural Resource Management (LCEM) |
 | [`07-shared-infra.html`](07-shared-infra.html) | Cross-platform shared infrastructure |
 | [`08-decisions.html`](08-decisions.html) | 23 tracked decisions · phased roadmap |
@@ -50,7 +51,7 @@ running the files through Jekyll.
 
 ### Other formats
 
-- [`SERVIR-Engineering-Plan.pptx`](SERVIR-Engineering-Plan.pptx) — the plan as a 54-slide deck, generated
+- [`SERVIR-Engineering-Plan.pptx`](SERVIR-Engineering-Plan.pptx) — the plan as a 58-slide deck, generated
   from the same corrected content as the site (v5.0). Headings use Roboto Condensed where available,
   substituting on machines without it.
 - [`SERVIR-Engineering-Plan-doc.html`](SERVIR-Engineering-Plan-doc.html) — a Google Docs–importable export
@@ -98,3 +99,8 @@ inactive entries correct.** One request now, not 95.
 Note for anyone re-testing from a Claude sandbox: `appcenter.servirglobal.net` is not in the
 default egress allowlist there, so the crawl returns nothing and the first safeguard fires. That is
 the sandbox, not the script. GitHub Actions runners reach it fine.
+
+## Updating the Food Security status board
+
+Change a status in `data/food-security-status.json`, then run `python scripts/build_food_status.py`.
+It rewrites the board, the crop table and the counts on the page, and in `full-plan.html`.
