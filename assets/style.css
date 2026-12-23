@@ -795,6 +795,7 @@ section.plan-section.g4{padding:0; border-top:0;}
 .fs-board[data-on] .fs-tile[data-s], .fs-board[data-on] .fs-squares i{opacity:.16;}
 .fs-board[data-on] .fs-tile.on, .fs-board[data-on] .fs-squares i.on{opacity:1;}
 .fs-flow ~ .g4-after{margin-top:34px;}
+.fs-credit{margin-top:28px; padding:20px 24px 22px; background:var(--accent-soft); border-radius:10px;} .fs-credit h4{font-size:21px; line-height:1.2;} .fs-credit p{margin:8px 0 0; max-width:82ch;}
 .fs-second{margin-top:64px; padding-top:44px; border-top:1px solid var(--line);}
 .fs-flow{display:grid; grid-template-columns:176px minmax(0,1fr) 218px; gap:14px 0; position:relative; padding-top:58px;}
 .fs-flow::before{content:""; position:absolute; inset:0 0 -12px auto; width:200px; background:var(--accent-soft); border-radius:10px;}

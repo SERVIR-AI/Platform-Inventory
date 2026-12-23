@@ -450,7 +450,7 @@
         },
         {
           "title": "Crop type",
-          "example": "WorldCereal, Afghanistan wheat maps",
+          "example": "WorldCereal, Forest Data Partnership",
           "does": "Shows which crop grows where. Without it, a dry field of weeds and a failing maize field look the same.",
           "parts": [
             {
@@ -486,22 +486,22 @@
             {
               "name": "Cocoa",
               "state": "started",
-              "note": "Reader is built. It needs access to the tree-crop maps"
+              "note": "The Forest Data Partnership map is open. Our reader is built, and still needs access to load it"
             },
             {
               "name": "Coffee",
               "state": "started",
-              "note": "Reader is built. It needs access to the tree-crop maps"
+              "note": "The Forest Data Partnership map is open. Our reader is built, and still needs access to load it"
             },
             {
               "name": "Rubber",
               "state": "started",
-              "note": "Reader is built. It needs access to the tree-crop maps"
+              "note": "The Forest Data Partnership map is open. Our reader is built, and still needs access to load it"
             },
             {
               "name": "Palm oil",
               "state": "started",
-              "note": "Reader is built. It needs access to the tree-crop maps"
+              "note": "The Forest Data Partnership map is open. Our reader is built, and still needs access to load it"
             }
           ],
           "scale": "One country or smaller"
