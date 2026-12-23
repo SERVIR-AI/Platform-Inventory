@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>04 Global Risk: engineering detail — SERVIR Platform Inventory</title>
 <meta name="description" content="SERVIR Platform Ecosystem — engineering plan, hub service inventory and capability register.">
-<link rel="stylesheet" href="assets/style.css?v=eb490d6c">
+<link rel="stylesheet" href="assets/style.css?v=c5eb9e05">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 </head>
 <body>
@@ -250,21 +250,15 @@ legend      a label for each class</pre>
 </div>
 <h4 class="minor">Which hazards can be called today</h4>
 <p>All 23 hazards have model code. To run on the platform, a hazard also needs its own command and an entry on the task card that the job layer reads. To reach the risk pack, it needs a 1 to 5 class map.</p>
-<div class="gr-ready" aria-hidden="true"><div class="full" style="grid-column:span 20"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="half" style="grid-column:span 3"><i></i><i></i><i></i></div></div>
-<div class="gr-groups gx-wide">
+<div class="gr-ready" aria-hidden="true"><div class="full" style="grid-column:span 23"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="gr-groups gx-wide" style="grid-template-columns:minmax(0,1fr);">
 <div>
-<h5><span class="gr-swatch full"></span>20 hazards: command and task card</h5>
+<h5><span class="gr-swatch full"></span>All 23 hazards: command and task card</h5>
 <p>Next: a first run through the job layer.</p>
-<ul><li>River flood</li><li>Pluvial and flash flood</li><li>Coastal flood and storm surge</li><li>Extreme precipitation</li><li>Sea level rise</li><li>Water stress</li><li>Tropical cyclone wind</li><li>Hail and severe convective storm</li><li>Non-tropical windstorm</li><li>Extreme heat</li><li>Cold and frost</li><li>Drought</li><li>Wildfire</li><li>Earthquake</li><li>Tsunami</li><li>Volcano</li><li>Landslide</li><li>Glacial lake outburst flood</li><li>Snow avalanche</li><li>Land subsidence</li></ul>
+<ul><li>River flood</li><li>Pluvial and flash flood</li><li>Coastal flood and storm surge</li><li>Extreme precipitation</li><li>Sea level rise</li><li>Water stress</li><li>Tropical cyclone wind</li><li>Hail and severe convective storm</li><li>Non-tropical windstorm</li><li>Extreme heat</li><li>Cold and frost</li><li>Drought</li><li>Wildfire</li><li>Earthquake</li><li>Tsunami</li><li>Volcano</li><li>Landslide</li><li>Glacial lake outburst flood</li><li>Snow avalanche</li><li>Land subsidence</li><li>Air quality and smoke</li><li>Dust and sand storm</li><li>Ice storm and freezing rain</li></ul>
 </div>
-<div>
-<h5><span class="gr-swatch half"></span>3 hazards: command only</h5>
-<p>Next: add them to the task card. This is in review.</p>
-<ul><li>Air quality and smoke</li><li>Dust and sand storm</li><li>Ice storm and freezing rain</li></ul>
 </div>
-
-</div>
-<p style="margin-top:22px;">Twenty hazards can now write 1 to 5 class maps from their command. The ones for earthquake and wildfire are in review. Severe storm maps work in the United States only. Air quality and dust maps have not been made from real data yet. The class breaks are provisional.</p>
+<p style="margin-top:22px;">Every hazard can now write 1 to 5 class maps. The severe storm ones work in the United States only. Dust maps can be used with care, and the air quality ones cover the six regions run so far. The class breaks are provisional, except that all flood maps now share one set of depth limits: 0.3, 0.5, 1.2 and 2.0 m.</p>
 <h4 class="minor">What has to be connected, in order</h4>
 <ol class="gr-next">
 <li><span>1</span><div><h5>Release the container</h5><p>The build is automated, but no version of the SERVIR-GRP container has been released.</p></div><span class="pill pill-build">Ready to do</span></li>
@@ -379,7 +373,7 @@ agent.gate     groundedness check before any number is published</div>
 <table>
 <thead><tr><th>Gap</th><th>Status</th><th>Partner</th></tr></thead>
 <tbody>
-<tr><td>Probabilistic / annualized loss (AAL, PML)</td><td><span class="pill pill-build">In build</span></td><td><b>SERVIR-GRP</b> — SERVIR's own open hazard and loss models, built from published methods and open data. All 23 hazards are coded and 20 have been checked on real data; outside review and tuning to loss records come next.</td></tr>
+<tr><td>Probabilistic / annualized loss (AAL, PML)</td><td><span class="pill pill-build">In build</span></td><td><b>SERVIR-GRP</b> — SERVIR's own open hazard and loss models, built from published methods and open data. All 23 hazards are coded and 21 have been checked on real data; outside review and tuning to loss records come next.</td></tr>
 <tr><td>Open-source fallback / benchmark</td><td><span class="pill pill-partner">Partner</span></td><td><b>CLIMADA</b> (ETH Zurich) — free, GPLv3, covers most perils via <code>climada_petals</code>.</td></tr>
 <tr><td>Global multi-hazard alerting</td><td><span class="pill pill-partner">Partner</span></td><td><b>GDACS</b> — free, global, not yet integrated anywhere internally.</td></tr>
 <tr><td>Storm surge, sea level rise</td><td><span class="pill pill-build">Partner + Build</span></td><td>Annual models built in SERVIR-GRP. <b>NOAA STOFS-2D</b> is the open forecast source for the near-real-time clock.</td></tr>
