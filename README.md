@@ -18,7 +18,7 @@ on a specific claude.ai conversation.
 | [`03-geoai.html`](03-geoai.html) | GeoAI strategy alignment |
 | [`04-global-risk.html`](04-global-risk.html) | Global Risk (RiskMap) — 23 hazards × 3 clocks |
 | [`04-global-risk-engineering.html`](04-global-risk-engineering.html) | Global Risk engineering detail, and notes on the use cases |
-| [`05-food-security.html`](05-food-security.html) | Food Security (AgriNexus): status board, 11 crops × 3 clocks |
+| [`05-food-security.html`](05-food-security.html) | Food Security (AgriNexus): status dashboard, 11 crops × 4 questions |
 | [`05-food-security-engineering.html`](05-food-security-engineering.html) | Food Security engineering detail, and notes on the use cases |
 | [`06-nrm.html`](06-nrm.html) | Natural Resource Management (LCEM) |
 | [`07-shared-infra.html`](07-shared-infra.html) | Cross-platform shared infrastructure |
@@ -103,7 +103,8 @@ the sandbox, not the script. GitHub Actions runners reach it fine.
 ## Updating the Food Security status board
 
 Change a status in `data/food-security-status.json`, then run `python scripts/build_food_status.py`.
-It rewrites the board, the crop table and the counts on the page, and in `full-plan.html`.
+It rewrites the picture, the four checks, the crop table, the list of pieces and the counts on the page, and in `full-plan.html`.
+Statuses follow the status files in the private SERVIR-FSP repository, reworded for a public page.
 
 ## After changing a style or script
 

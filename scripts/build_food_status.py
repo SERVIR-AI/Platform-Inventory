@@ -23,18 +23,18 @@ FULL = ROOT / "full-plan.html"
 # state: label, colour class, meaning
 STATES = {
     "live": ("Live", "fs-live", "in use on the public platform"),
-    "passed": ("Passed its test", "s-live", "works on real data, and beat a simple guess on past years in at least one place"),
-    "runs": ("Runs on real data", "s-partner", "gives real results that are not proven yet"),
-    "held": ("Held back", "s-gap", "tested and failed, so its results are not used"),
-    "started": ("Started", "s-build", "code exists, with no real result yet"),
-    "none": ("Not built", "fs-none", "planned, no code yet"),
+    "passed": ("Passes in part", "s-live", "passes its test in some places, seasons or crops, and not in others"),
+    "runs": ("Runs, not tested", "s-partner", "gives real results that have not been tested yet"),
+    "held": ("Failed its test", "s-gap", "runs on real data, and is held back because it missed the mark"),
+    "started": ("Waiting for data", "s-build", "built, and has run only on sample data"),
+    "none": ("Not built yet", "fs-none", "planned, no code yet"),
 }
 NOT_PLANNED = ("Not planned", "s-na")
-CLOCKS = {"now": "This season", "season": "Harvest forecast", "climate": "Warmer climate"}
+CLOCKS = {"map": "Where it grows", "now": "How it is doing", "season": "What it will give", "climate": "As it warms"}
+SCALES = {"global": "Every country", "regional": "Several countries", "local": "One country or smaller"}
 COVERS = {"field": "Field, crop", "farm": "Farm care", "pests": "Pests", "harvest": "Harvest", "chain": "Mills, roads",
           "people": "People", "climate": "Warmer climate"}
-SHORT = {"passed": "Passed", "runs": "Runs", "held": "Held back"}
-VERBS = {"live": "live", "passed": "passed", "runs": "run on real data", "held": "held back", "started": "started",
+VERBS = {"live": "live", "passed": "pass in part", "runs": "run", "held": "failed", "started": "waiting for data",
          "none": "not built", "na": "not planned"}
 
 
@@ -53,7 +53,7 @@ def numbers(data: dict) -> str:
     total = sum(n[s] for s in STATES)
     real = n["live"] + n["passed"] + n["runs"] + n["held"]
     cells = [(total, "parts in the plan"), (real, "already run on real data"),
-             (n["passed"], "passed a test on past years"), (0, "reviewed by a local expert so far")]
+             (n["passed"], "pass a test in part, and none in full"), (0, "reviewed by a local expert so far")]
     return '<dl class="g4-nums">' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in cells) + "</dl>"
 
 
@@ -66,27 +66,88 @@ def status_bar(data: dict) -> str:
     return f'<div class="fs-bar" role="img" aria-label="Status of {total} parts">{bar}</div>\n<ul class="fs-key">{key}</ul>'
 
 
+def checks(data: dict) -> str:
+    """The four checks a part has to get through, and how many are through each."""
+    n = count(data)
+    total = sum(n[s] for s in STATES)
+    rows = [(n["live"] + n["passed"] + n["runs"] + n["held"], "It runs on real data",
+             "In at least one real place. The rest have run only on sample data, or are not built."),
+            (n["live"], "It runs inside SERVIR",
+             "Only the answers already on the SERVIR platform. The new models run in a development workspace for now."),
+            (n["passed"], "It passes its own test",
+             "All of these pass only in part, meaning in some places, seasons or crops. None passes everywhere."),
+            (n["live"], "It goes live",
+             "A local reviewer has to see each new result first. None has been reviewed or sent yet.")]
+    return '<ol class="fs-checks">' + "".join(
+        f'<li><strong>{a} <small>of {total}</small></strong><span class="fs-meter"><i style="width:{100 * a / total:.1f}%"></i></span>'
+        f"<h5>{b}</h5><p>{c}</p></li>" for a, b, c in rows) + "</ol>"
+
+
+def facts(part: dict) -> str:
+    """Where a part has run, what works and its limit."""
+    rows = "".join(f"<div><dt>{t}</dt><dd>{escape(part[k])}</dd></div>"
+                   for k, t in (("where", "Where"), ("works", "Works"), ("limit", "Limit")) if part.get(k))
+    return f'<dl class="fs-facts">{rows}</dl>' if rows else ""
+
+
+def scales(parts: list[dict]) -> list[str]:
+    """Where real results exist. Parts that have run only on sample data do not count."""
+    return [s for s in SCALES if any(s in p.get("scale", []) and p["state"] not in ("started", "none") for p in parts)]
+
+
+def scale_bar(parts: list[dict]) -> str:
+    on = scales(parts)
+    if not on:
+        return ""
+    cells = "".join(f'<li class="on">{t}</li>' if s in on else f"<li>{t}<span>not at this scale</span></li>" for s, t in SCALES.items())
+    return f'<h5>Scale it works at</h5><ul class="fs-scales">{cells}</ul>'
+
+
+def pieces(data: dict) -> str:
+    """Every piece being built, in the project's own groups, with one square for each part."""
+    items = {i["name"]: i for link in data["links"] for i in link["items"]}
+    crops = {c["name"]: c for c in data["crops"]}
+    used, out = Counter(), []
+    for g in data["pieces"]:
+        rows = ""
+        for piece in g["items"]:
+            if piece.get("crop"):
+                parts = [{"name": t, **crops[piece["name"]][k]} for k, t in CLOCKS.items() if crops[piece["name"]][k]["state"] != "na"]
+            else:
+                parts = [items[n] for n in piece["parts"]]
+                used.update(piece["parts"])
+            words = ", ".join(f'{p["name"]}: {label(p["state"])[0]}' for p in parts)
+            squares = "".join(f'<i class="{label(p["state"])[1]}" title="{escape(p["name"])}: {label(p["state"])[0]}"></i>' for p in parts)
+            rows += (f'<li><b>{escape(piece["name"])}</b><span class="fs-squares" role="img" aria-label="{escape(words)}">{squares}</span>'
+                     f'<span>{escape(piece["does"])}</span></li>')
+        out.append(f'<div><h5>{g["group"]}</h5><ul>{rows}</ul></div>')
+    if wrong := [n for n in items if used[n] != 1]:
+        raise SystemExit(f"The list of pieces misses or repeats {', '.join(wrong)}")
+    n = sum(len(g["items"]) for g in data["pieces"])
+    return (f'<details class="fs-pieces"><summary>Every piece being built: {n} pieces in {len(data["pieces"])} groups</summary>\n'
+            f'<p>The groups and names are the ones the project uses. Each square is one part, in the colors of the dashboard.</p>\n'
+            f'<div class="fs-groups">{"".join(out)}</div></details>')
+
+
 def block_groups(data: dict, block: dict) -> list[tuple[str, list[dict]]]:
     """What a block holds. Each group has a name and its parts: one part, or one per crop.
 
-    Parts are named items, crops as "clock:which", or written in the block.
+    Parts are named items, or crops as "question:which".
     """
     items = {i["name"]: i for link in data["links"] for i in link["items"]}
-    groups, own = [], [p for p in block["parts"] if isinstance(p, dict)]
-    if own:
-        groups.append((block.get("crops", own[0]["name"]), own))
-    for ref in (p for p in block["parts"] if isinstance(p, str)):
+    groups = []
+    for ref in block["parts"]:
         if ":" not in ref:
             groups.append((ref, [items[ref]]))
             continue
         clock, which = ref.split(":")
-        parts = [{"name": c["name"], "state": c[clock]["state"], "note": c[clock].get("short", c[clock]["text"])}
+        parts = [{**c[clock], "name": c["name"], "note": c[clock].get("short", "")}
                  for c in data["crops"] if which in ("all", c["name"])]
         if len(parts) == 1:
             parts[0]["name"] = f"{which}, {CLOCKS[clock].lower()}"
             groups.append((parts[0]["name"], parts))
         else:
-            groups.append((f"Eleven crops, {CLOCKS[clock].lower()}", parts))
+            groups.append((CLOCKS[clock] + ", by crop", parts))
     return groups
 
 
@@ -107,7 +168,9 @@ def examples(data: dict, block: dict) -> str:
     """SERVIR services that already do what a block does, then other tools."""
     cases = {c["id"]: c for c in data["cases"]}
     rows = [f'<li><a href="{escape(cases[i]["url"])}">{escape(cases[i]["name"])}</a>: {escape(cases[i]["decision"])}</li>'
-            for i in block.get("cases", [])] + [f"<li>{escape(o)}</li>" for o in block.get("others", [])]
+            for i in block.get("cases", [])] + [
+        f'<li><a href="{escape(o["url"])}">{escape(o["name"])}</a>: {escape(o["note"])}</li>' if isinstance(o, dict) else f"<li>{escape(o)}</li>"
+        for o in block.get("others", [])]
     return f'<ul class="fs-ex-list">{"".join(rows)}</ul>' if rows else f'<p>{escape(block["example"])}.</p>'
 
 
@@ -131,16 +194,18 @@ def picture(data: dict) -> str:
         parts = [p for _, group in groups for p in group]
         shown.update(p["name"] for p in parts)
         slug = "fs-b-" + re.sub(r"\W+", "-", block["title"].lower())
-        lines = "".join(f'<span class="{c}">{escape(block[k])}</span>' for k, c in (("example", "fs-ex"), ("scale", "fs-sc")) if block.get(k))
-        rowset = "".join(f'<li><b>{escape(p["name"])}</b><em class="{label(p["state"])[1]}">{label(p["state"])[0]}</em>'
-                         f'<span>{escape(p["note"].rstrip("."))}.</span></li>' for p in parts)
+        lines = f'<span class="fs-ex">{escape(block["example"])}</span>' if "example" in block else ""
+        if on := scales(parts):
+            lines += f'<span class="fs-sc">{SCALES[on[0]] if len(on) == 1 else "Every country, down to one" if len(on) == 3 or on == ["global", "local"] else " and ".join(SCALES[s].lower() for s in on).capitalize()}</span>'
+        rowset = "".join(f'<li><b>{escape(p["name"])}</b><em class="{label(p["state"])[1]}">{label(p["state"])[0]}</em>{facts(p)}</li>'
+                         for p in parts)
         extra = f'<h5>The question for 2050</h5><p>{escape(block["question"])}</p>' if "question" in block else ""
         if climate:
             extra = (f'<h5>Examples</h5>{examples(data, block)}'
                      f'<h5>As the climate changes</h5><p>{escape(climate["question"])}</p>')
         panels.append(f'<div class="fs-panel" id="{slug}" popover><button type="button" popovertarget="{slug}" '
                       f'popovertargetaction="hide">Close</button><h4>{escape(block["title"])}</h4><p>{escape(block["does"])}</p>'
-                      f'<h5>Status</h5><ul>{rowset}</ul>{extra}</div>')
+                      f'{scale_bar(parts)}<h5>Status</h5><ul>{rowset}</ul>{extra}</div>')
         if groups[0][0] == block["title"]:  # the block is its only part, so the block itself takes the color
             text, cls = label(parts[0]["state"])
             return (f'<button type="button" class="fs-block fs-part {cls}" data-s="{parts[0]["state"]}" popovertarget="{slug}">'
@@ -167,21 +232,18 @@ def picture(data: dict) -> str:
 
 
 def matrix(data: dict) -> str:
-    maps = next(b for r in data["picture"] for b in r["blocks"] if b["title"] == "Crop type")["parts"]
-    grows = {m["name"]: f'{STATES[m["state"]][0]}. {m["note"]}.' for m in maps}
-    out = ['<div class="g4-matrix fs-matrix">', '<div class="g4-cols" aria-hidden="true"><span>Crop</span>'
-           + "".join(f"<span>{t}</span>" for t in CLOCKS.values()) + "<span>Main result so far</span></div>"]
+    out = ['<div class="g4-matrix fs-matrix">', '<div class="g4-cols" aria-hidden="true"><span>Crop, and main result so far</span>'
+           + "".join(f"<span>{t}</span>" for t in CLOCKS.values()) + "</div>"]
     for kind, title in (("staple", "Food crops, soy and pasture"), ("tree", "Tree crops")):
         out.append(f'<h4 class="g4-group">{title}</h4>')
         for c in (c for c in data["crops"] if c["kind"] == kind):
-            chips = "".join(f'<span class="g4-chip {label(c[k]["state"])[1]}"><i>{t}</i>'
-                            f'{SHORT.get(c[k]["state"], label(c[k]["state"])[0])}</span>' for k, t in CLOCKS.items())
-            more = [("Where it grows", grows[c["name"]])] if c["name"] in grows else []
-            more += [(t, c[k]["text"]) for k, t in CLOCKS.items()]
-            more += [("Main result", c["result"] + "."), ("Known weak spot", c["weak"]), ("Next step", c["next"])]
-            out.append(f'<details class="g4-haz"><summary><span class="g4-name">{escape(c["name"])}</span>{chips}'
-                       f'<span class="g4-res">{escape(c["result"])}</span></summary>\n<div class="g4-more">'
-                       + "".join(f"<div><b>{t}</b><p>{escape(x)}</p></div>" for t, x in more) + "</div></details>")
+            chips = "".join(f'<span class="g4-chip {label(c[k]["state"])[1]}"><i>{t}</i><b>{label(c[k]["state"])[0]}</b>'
+                            f'<span>{escape(c[k].get("where", ""))}</span></span>' for k, t in CLOCKS.items())
+            more = "".join(f"<div><b>{t}</b>" + "".join(f"<p>{lead}{escape(c[k][f])}</p>" for f, lead in (("works", ""), ("limit", "<i>Limit:</i> "))
+                                                        if c[k].get(f)) + "</div>" for k, t in CLOCKS.items())
+            out.append(f'<details class="g4-haz"><summary><span class="g4-name">{escape(c["name"])}<small>{escape(c["result"])}</small></span>{chips}'
+                       f'</summary>\n<div class="g4-more"><div><b>Known weak spot</b><p>{escape(c["weak"])}</p><b>Next step</b>'
+                       f'<p>{escape(c["next"])}</p></div>{more}</div></details>')
     out.append("</div>")
     return "\n".join(out)
 
@@ -205,7 +267,8 @@ def section(path: Path) -> str:
 def main() -> None:
     data = json.loads((ROOT / "data/food-security-status.json").read_text())
     html = PAGE.read_text()
-    for name, body in (("numbers", numbers(data)), ("picture", picture(data)), ("bar", status_bar(data)), ("coverage", coverage(data)), ("matrix", matrix(data)),
+    for name, body in (("numbers", numbers(data)), ("picture", picture(data)), ("bar", status_bar(data)), ("checks", checks(data)),
+                       ("pieces", pieces(data)), ("coverage", coverage(data)), ("matrix", matrix(data)),
                        ("date", f'Status on {data["as_of"]}.')):
         html = fill(html, name, body)
     PAGE.write_text(html)

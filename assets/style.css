@@ -838,7 +838,26 @@ section.plan-section.g4{padding:0; border-top:0;}
   .fs-clim{gap:8px; margin-top:10px; padding:10px; background:var(--accent-soft); border-radius:10px;}
   .fs-clim .fs-block::before{content:"As the climate changes"; font-size:13px; color:var(--ink-soft);}
 }
-.fs-matrix .g4-chip{text-align:center;}
+.fs-facts{grid-column:1/-1; margin:4px 0 0; font-size:14px; line-height:1.45;} .fs-facts > div{display:grid; grid-template-columns:52px minmax(0,1fr); gap:8px; padding:2px 0;} .fs-facts dt{color:var(--ink-soft);} .fs-facts dd{margin:0;}
+.fs-panel .fs-scales{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; margin-top:8px;} .fs-panel .fs-scales li{display:block; padding:7px 10px; border:1px dashed var(--ink-faint); border-radius:6px; font-size:13.5px; line-height:1.35; color:var(--ink-soft);}
+.fs-panel .fs-scales .on{border:1px solid var(--accent-strong); background:var(--accent-strong); color:var(--paper-raised); font-weight:600;} .fs-panel .fs-scales span{display:block; font-size:12.5px;}
+.fs-checkbox{margin-top:44px; padding-top:32px; border-top:1px solid var(--line);} .fs-checkbox h4{font-size:26px; line-height:1.2;} .fs-checkbox > p{margin:6px 0 0; color:var(--ink-soft);}
+.fs-checks{list-style:none; margin:24px 0 0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:28px;}
+.fs-checks strong{display:block; font-family:var(--font-display); font-size:42px; line-height:1;} .fs-checks small{font-size:18px; font-weight:500; color:var(--ink-soft);}
+.fs-checks h5{font-family:var(--font-display); font-size:19px; margin:14px 0 0;} .fs-checks p{margin:4px 0 0; font-size:14.5px; line-height:1.5; color:var(--ink-soft);}
+.fs-state{margin:8px 0 0;}
+.fs-pieces{margin-top:28px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:14px 0;} .fs-pieces summary{cursor:pointer; font-family:var(--font-display); font-size:20px; font-weight:600; color:var(--accent-strong);} .fs-pieces > p{margin:8px 0 0; font-size:15px; color:var(--ink-soft);}
+.fs-groups{columns:3 290px; column-gap:36px; margin-top:18px;} .fs-groups > div{break-inside:avoid; margin-bottom:24px;} .fs-groups h5{font-family:var(--font-display); font-size:18px; margin:0 0 6px;} .fs-groups ul{list-style:none; margin:0; padding:0;}
+.fs-groups li{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1px 12px; align-items:center; padding:8px 0; border-top:1px solid var(--line); font-size:14.5px; line-height:1.4;} .fs-groups li > span:last-child{grid-column:1/-1; font-size:13.5px; color:var(--ink-soft);} .fs-groups .fs-squares{display:flex; gap:3px;} .fs-groups .fs-squares i{width:13px; height:13px;}
+.fs-matrix .g4-cols, .fs-matrix summary, .fs-matrix .g4-more{grid-template-columns:minmax(0,250px) repeat(4,minmax(0,1fr)) 20px; gap:0 8px;} .fs-matrix summary{align-items:stretch;} .fs-matrix summary::after{align-self:center;} .fs-matrix .g4-name{align-self:center;}
+.fs-matrix .g4-chip{padding:7px 10px;} .fs-matrix .g4-chip b{display:block; font-weight:600;} .fs-matrix .g4-chip span{display:block; font-size:12.5px; font-weight:400; line-height:1.35; color:var(--ink-soft);} .fs-matrix .g4-chip.fs-none{border-width:1px; border-style:dashed; color:var(--ink-soft);}
+.fs-matrix .g4-more{font-size:13.5px; padding:10px 0 24px;} .fs-matrix .g4-more > div{padding-right:10px;} .fs-matrix .g4-more > div + div{padding-left:10px;} .fs-matrix .g4-more i{font-style:normal; color:var(--ink);} .fs-matrix .g4-more p + p, .fs-matrix .g4-more p + b{display:block; margin-top:8px;}
+@media (max-width:1000px){
+  .fs-checks{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .fs-matrix summary{grid-template-columns:repeat(2,minmax(0,1fr)) 20px; gap:7px 8px;} .fs-matrix .g4-name{grid-column:1 / 3;} .fs-matrix summary::after{grid-column:3; grid-row:1;} .fs-matrix .g4-chip:nth-of-type(even){grid-column:1;}
+  .fs-matrix .g4-more{grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 24px;} .fs-matrix .g4-more > div, .fs-matrix .g4-more > div + div{padding:0;} .fs-matrix .g4-more > div:first-child{grid-column:1/-1;}
+}
+@media (max-width:640px){.fs-checks, .fs-matrix .g4-more{grid-template-columns:minmax(0,1fr);}}
 .fs-maps{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px;}
 .fs-maps .gx-map{box-shadow:none;}
 .fs-tests td:nth-child(2){white-space:normal;}
