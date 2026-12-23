@@ -8,13 +8,13 @@
         {
           "name": "Crop calendars",
           "state": "passed",
-          "note": "Maize and wheat in Africa. Three in four maize places match",
+          "note": "Five crops in 83 countries. 71 of 96 African seasons fit reports",
           "scale": [
             "regional"
           ],
-          "where": "Maize and wheat in sub-Saharan Africa",
-          "works": "623 of 836 maize places match a season their country reports.",
-          "limit": "Only 77 of 314 wheat places match. East Africa's long rains and all other crops are still missing."
+          "where": "Maize, rice, wheat, sorghum and millet in 83 countries",
+          "works": "Covers every season of the year, including East Africa's long rains. 71 of 96 African country seasons start near a planting month the country reports.",
+          "limit": "Big producers such as India, China, Brazil and the United States are missing, and so is soy. Dates show the earliest planting, and wheat looks early. Not checked against field records."
         },
         {
           "name": "Field boundaries",
@@ -172,14 +172,14 @@
         },
         {
           "name": "Trade between countries",
-          "state": "runs",
-          "note": "Nine crops, for 2020 only",
+          "state": "passed",
+          "note": "Ten crops, every year from 1995 to 2024",
           "scale": [
             "global"
           ],
-          "where": "Nine crops",
-          "works": "Who buys which crop from whom.",
-          "limit": "For 2020 only."
+          "where": "Ten crops",
+          "works": "Who buys which crop from whom, every year from 1995 to 2024.",
+          "limit": "Wheat into Egypt, Nigeria and Saudi Arabia looks counted twice, and trade that customs never saw is missing."
         },
         {
           "name": "Market prices",
@@ -211,13 +211,14 @@
         },
         {
           "name": "Hunger ratings",
-          "state": "started",
-          "note": "Reader for FEWS NET ratings",
+          "state": "passed",
+          "note": "Runs on current ratings for 38 countries",
           "scale": [
             "regional"
           ],
+          "where": "38 countries with a rating for December 2026",
           "works": "A reader for every country FEWS NET covers. When there is no recent rating it says so and gives none.",
-          "limit": "Not run on live data yet."
+          "limit": "Ratings come out about five weeks late, so today is always a projection. Zambia has none from late 2017 to mid 2026."
         },
         {
           "name": "Food aid and hunger surveys",
