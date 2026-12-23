@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Land subsidence: full method | SERVIR Platform Inventory</title>
+<meta name="description" content="How fast the ground is sinking, how sure we are, the chance that buildings crack, and yearly losses from settlement, clay soils and sinkholes. Its sinking rates also feed the flood and sea level models.">
+<link rel="stylesheet" href="../assets/style.css?v=fc2efc4e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/methods.css?v=8ea09455">
+</head>
+<body>
+<header class="servir-header">
+  <img class="servir-header__logo" src="../assets/servir-logo.png" alt="SERVIR — Global Collaborative">
+  <div class="servir-header__rule" aria-hidden="true"></div>
+  <div>
+    <div class="servir-header__domain">Platform Ecosystem &mdash; Engineering Plan</div>
+    <div class="servir-header__scope">Global Risk &middot; Food Security &middot; Natural Resource Management</div>
+  </div>
+</header>
+<nav class="topnav"><div class="topnav-inner">
+<span class="topnav-brand">Platform Inventory</span>
+<a href="../index.html">Overview</a>
+<a href="../01-architecture.html">Build</a>
+<a href="../02-gateway.html">Gateway</a>
+<a href="../03-geoai.html">GeoAI</a>
+<a href="../04-global-risk.html" class="active">Global Risk</a>
+<a href="../05-food-security.html">Food Security</a>
+<a href="../06-nrm.html">NRM</a>
+<a href="../07-shared-infra.html">Shared</a>
+<a href="../08-decisions.html">Decisions</a>
+<a href="../09-services.html">Services</a>
+<a href="../10-nasa.html">NASA</a>
+<a href="../11-appendix.html">Sources</a>
+<a href="../full-plan.html">One page</a>
+</div></nav>
+<main class="mf">
+<header class="mf-hero"><div class="wrap"><div class="mf-hero-t">
+<p class="mf-back"><a href="../04-global-risk.html">Global Risk</a> / <a href="../04-global-risk-methods.html#land-subsidence">Methods</a></p>
+<h1>Land subsidence</h1>
+<p>How fast the ground is sinking, how sure we are, the chance that buildings crack, and yearly losses from settlement, clay soils and sinkholes. Its sinking rates also feed the flood and sea level models.</p>
+<p class="mf-status"><span class="g4-chip s-live">Checked</span> Tested on real data, not yet approved for decisions. As of 23 December 2026.</p>
+</div><svg class="mf-art" viewBox="0 0 320 150" role="img" aria-label="Ground sinking under a house, below its old level"><path class="gd" d="M0 150V72H84C116 72 120 98 160 98S204 72 236 72H320V150z"/><path class="dk" d="M84 72H236"/><g transform="rotate(7 160 98)"><g transform="translate(148 97) scale(1.2)"><path class="bd" d="M0 0v-15h22V0z"/><path class="rf" d="M-3 -14L11 -25L25 -14z"/><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"/></g></g><path class="ar" d="M122 112L122 134M125.4 127.9L122 134L118.6 127.9"/><path class="ar" d="M160 112L160 138M163.4 131.9L160 138L156.6 131.9"/><path class="ar" d="M198 112L198 134M201.4 127.9L198 134L194.6 127.9"/><g transform="translate(34 72) scale(1.1)"><path class="bd" d="M0 0v-15h22V0z"/><path class="rf" d="M-3 -14L11 -25L25 -14z"/><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"/></g><g transform="translate(272 72) scale(1)"><path class="ln" d="M0 0V-10"/><path class="tr" d="M0 -32L10 -8H-10z"/></g></svg></div></header>
+<div class="mf-flowband"><div class="wrap"><h2>From data to loss</h2><ol class="mf-flow"><li><b>Sinking rate</b> InSAR, finest wins</li><li><b>Uneven sinking</b> angular distortion</li><li><b>Settlement damage</b> Boscardin-Cording</li><li><b>Clay shrink-swell</b> drought years</li><li><b>Sinkholes</b> karst rates</li><li><b>Yearly loss</b></li></ol></div></div>
+<div class="wrap mf-body"><nav class="mf-toc" aria-label="On this page"><a href="#short">In short</a><a href="#equations">Key equations</a><a href="#method">The method, step by step</a><a href="#maps">The maps it makes</a><a href="#data">Data and versions</a><a href="#regions">By region and climate zone</a><a href="#tests">How it tests</a><a href="#limits">What it cannot do yet</a><a href="#time">Live conditions and future climate</a><a href="#papers">Papers</a></nav><div>
+<section class="mf-sec" id="short"><h2>In short</h2>
+<ol class="mf-steps"><li><b>Sinking rate, finest wins.</b> Satellite radar (InSAR) velocity maps where they exist; elsewhere, global susceptibility maps turned into rates by learning a typical rate per class from places that do have InSAR, with separate rates for river deltas and cities.</li><li><b>Settlement damage.</b> Uniform sinking does little damage; uneven sinking across a building's footprint cracks it. The model computes that unevenness (angular distortion) and brings every map to the same 50 m scale, because coarse maps hide steep edges. Damage is the average of two curves: engineering limits (Boscardin and Cording 1989) and a survey of 386 Dutch houses (Prosperi et al. 2023). Repair costs come from Costa et al. (2020). A slow process has no return period, so damage is spread over a 30-year repair cycle, and future sinking rates are allowed to change.</li><li><b>Clay shrink-swell.</b> Clay soils shrink in drought and crack foundations. The driver is how unusually dry the soil is for that place. The curve is fitted to French insurance claims, scaled by clay class, and shares simulated drought years with the drought model.</li><li><b>Sinkholes.</b> Random events at a rate per building, on karst or off it, learned from Florida's public reports.</li></ol></section>
+<section class="mf-sec" id="equations"><h2>Key equations</h2>
+<figure class="mf-eq"><figcaption>Uneven sinking under a building</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>∇</mi><mi>v</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>⋅</mo><mi>t</mi></mrow></semantics></math></div><p>v is the sinking rate and t the years ahead. Cracks follow β, not the total sinking.</p></figure><figure class="mf-eq"><figcaption>Clay that shrinks in drought</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mo>=</mo><mn>5.83</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>4</mn></mrow></msup><mspace width="0.167em"></mspace><mi>c</mi><mspace width="0.167em"></mspace><msup><mi>a</mi><mn>1.5</mn></msup></mrow></semantics></math></div><p>a is how unusually dry the soil is, in standard deviations up to 4, and c is 0.14, 0.40 or 1.0 for low, medium and high clay.</p></figure></section>
+<section class="mf-sec" id="method"><h2>The method, step by step</h2>
+<h3>Hazard: vertical velocity, finest wins</h3>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Product</th>
+<th>Resolution</th>
+<th>Coverage</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OPERA DISP-S1 (NASA JPL)</td>
+<td>30 m</td>
+<td>US, southern Canada, Mexico, Central America to Panama, from July 2016</td>
+<td>high</td>
+</tr>
+<tr>
+<td>EGMS Ortho vertical (Copernicus)</td>
+<td>100 m, EPSG:3035</td>
+<td>Copernicus countries, 2018 onward, yearly updates</td>
+<td>high (GNSS-calibrated)</td>
+</tr>
+<tr>
+<td>LiCSBAS / HyP3 + MintPy runs</td>
+<td>30 to 100 m</td>
+<td>any city or basin, on demand</td>
+<td>medium</td>
+</tr>
+<tr>
+<td>Published city grids (Tay 2022, Wu 2022, Payne 2025 Iran)</td>
+<td>30 to 100 m</td>
+<td>cities</td>
+<td>medium</td>
+</tr>
+<tr>
+<td>Global susceptibility (Hasan et al. 2023; class rates measured in Iran, California and 40 deltas; city rates from 82 Chinese cities, Ao et al. 2024)</td>
+<td>about 2 km</td>
+<td>global</td>
+<td>low</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each cell takes the finest source with a value. The global maps are classes, not rates, so the model learns a median velocity per class from cells where InSAR exists, and transfers it to cells with none. This is the same "susceptibility to rate" step the landslide model uses for the NASA susceptibility map. Cities need their own rates: the global map puts most sinking Chinese cities in its lowest class. That city floor is low confidence and too high for stable cities.</p>
+<p>InSAR helpers for products that are not already vertical velocities:</p>
+<ul>
+<li>Two viewing angles: ascending plus descending line of sight to vertical and east (north dropped, as near-polar orbits barely see it).</li>
+<li>One viewing angle, assuming no horizontal motion.</li>
+<li>Time series: linear trend plus annual sinusoid per pixel. The trend is the permanent rate the damage model uses; the seasonal amplitude is the recoverable part (a harmonic stand-in for the ICA separation of Payne et al. 2025). A large seasonal ratio flags clay or seasonal pumping.</li>
+</ul>
+<h3>Settlement damage from angular distortion</h3>
+<p>Uniform sinking does little damage. Differential settlement across a footprint cracks buildings, so the intensity is angular distortion, beta = |grad v| × t (Cigna and Tapete 2021; Ohenhen et al. 2025; Payne et al. 2025).</p>
+<p><strong>One 50 m scale</strong>. Coarser pixels smooth the gradient, so every gradient is brought to 50 m:</p>
+<ul>
+<li>products finer than 150 m: g50 = g × (spacing / 50)^p, with p from 1.5 for gentle gradients to 0.2 for steep ones, measured by coarsening five fine maps;</li>
+<li>coarser products (900 m delta grids, global classes): a statistical link from velocity to distortion, 6.62e-7 × (5 + |v|)^1.043 per year, with a spread of 0.90 (ln) within and 0.43 between places.</li>
+</ul>
+<p><strong>Classes</strong> at the horizon: low below 1/3000, medium 1/3000 to 1/1500, high 1/1500 to 1/500, very high above 1/500 (Cigna and Tapete 2021; Payne et al. 2025).</p>
+<p><strong>Damage curves</strong>: a logic tree with equal weights on</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Branch</th>
+<th>Basis</th>
+<th>Light damage at 1/500, masonry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Engineering limits</td>
+<td>Boscardin and Cording 1989 medians (1/1000, 1/667, 1/300, 1/150), dispersion 0.6</td>
+<td>88 %</td>
+</tr>
+<tr>
+<td>Building survey</td>
+<td>Prosperi et al. 2023, 386 Dutch masonry buildings, shallow foundations</td>
+<td>13 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Framed buildings use 1.5 times the engineering medians and the survey's piled curve. Loss ratios are repair cost over building value from Costa et al. (2020): 0.5, 2.2, 7.9 and 27.5 % for the four states. Run each branch alone for the low and high estimate. The equal weights are a judgement.</p>
+<p><strong>Annualisation.</strong> A rate has no return period. The model uses a repair cycle of 30 years: distortion grows linearly, and the expected damage at the end of the cycle divided by its length is the average annual loss. Future rates carry a spread of 0.5 because published rates change by about a factor of 2 within one or two decades.</p>
+<h3>Clay shrink-swell</h3>
+<p>InSAR barely sees clay shrink-swell, so it is driven by drought. A 500 mm bucket water balance gives each year's soil moisture deficit; the driver is its anomaly, in standard deviations of the local record. The curve is 5.83e-4 × class factor × anomaly^1.5, flat above 4, with factors 0.14, 0.40 and 1.0 for low, medium and high clay classes. It is fitted to French Cat Nat drought claims. It transfers with a factor: 1.0 France, 0.2 UK (one year of claims), 0.5 to 0.7 elsewhere (a guess inside that range). Simulated years are whole historical years resampled; pass the drought model's year index so clay and drought crop losses fall in the same years.</p>
+<h3>Sinkholes and collapse</h3>
+<p>Damaged buildings per building per year from Florida's incident reports: 2.7e-6 on karst, 6.4e-7 elsewhere. Where an area inventory exists, the model learns rates per km² by karst or mining class instead. Slow karst cracking (most of Florida's insurance claims) is not modelled.</p>
+<h3>Year loss table</h3>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Component</th>
+<th>event_id</th>
+<th>Events per year</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Settlement</td>
+<td>1</td>
+<td>one per region</td>
+</tr>
+<tr>
+<td>Shrink-swell</td>
+<td>2</td>
+<td>one per region (the drought season)</td>
+</tr>
+<tr>
+<td>Sinkholes</td>
+<td>10, 11 ...</td>
+<td>one per sinkhole that hits value</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="mf-sec" id="maps"><h2>The maps it makes</h2>
+<p>Each run writes the hazard itself as Cloud-Optimised GeoTIFFs, at 0.01 degrees by default. A layer is written only where its input is given.</p>
+<p>The test regions use the radar map's own step: 100 m for Tehran, 500 m means for Houston and Ho Chi Minh City, about 1 km elsewhere.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Layer</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intensity</td>
+<td><code>subsidence_velocity.tif</code></td>
+<td>mm a year, sinking negative</td>
+</tr>
+<tr>
+<td>Intensity</td>
+<td><code>subsidence_total_30yr.tif</code>, <code>_low</code>, <code>_high</code></td>
+<td>total sinking over the next 30 years (which also sets the number in the name), m, sinking negative</td>
+</tr>
+<tr>
+<td>Intensity</td>
+<td><code>subsidence_distortion.tif</code>, <code>_low</code>, <code>_high</code></td>
+<td>mm per m after the horizon; best estimate, 16th and 84th percentile</td>
+</tr>
+<tr>
+<td>Intensity</td>
+<td><code>subsidence_clay_class.tif</code></td>
+<td>shrink-swell class 0 to 3</td>
+</tr>
+<tr>
+<td>Intensity</td>
+<td><code>subsidence_clay_deficit_rp&lt;2,5,10,20&gt;.tif</code></td>
+<td>yearly peak soil moisture deficit on swelling clay, mm</td>
+</tr>
+<tr>
+<td>Extent</td>
+<td><code>subsidence_extent.tif</code>; <code>subsidence_distortion_extent.tif</code></td>
+<td>1 where class 4 or 5; 1 where distortion passes 1/500</td>
+</tr>
+<tr>
+<td>Frequency</td>
+<td><code>subsidence_prob_distortion_gt1in&lt;3000,1500,500&gt;.tif</code></td>
+<td>chance per year, the average over the horizon</td>
+</tr>
+<tr>
+<td>Frequency</td>
+<td><code>subsidence_sinkhole_rate.tif</code>, <code>_low</code>, <code>_high</code></td>
+<td>reported sinkholes per km² a year on karst</td>
+</tr>
+<tr>
+<td>Class</td>
+<td><code>subsidence_class.tif</code></td>
+<td>1 to 5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Settlement is slow, so it has a rate and a yearly chance, not return periods. Duration, arrival time and season do not apply.</p>
+<p>Read them with these limits:</p>
+<ul>
+<li><strong>Total sinking assumes the rate holds.</strong> It is the rate times the horizon, only where there is a measured or modelled rate. Delta cells follow the pumping path set for the region, as the distortion does. <code>_low</code> and <code>_high</code> show how much rates tend to change in time (0.5 ln), not the measurement error. The model has no upper limit on compaction, so very fast rates may level off sooner. Clay movement and sinkholes are left out.</li>
+<li><strong>Clay movement in mm is not mapped.</strong> The model goes from drought to loss without computing it. The class and the soil dryness are its two drivers. A 20-year level needs at least 40 years of climate data, and a 100-year level is not supported.</li>
+<li><strong>The sinkhole rate is one number for all karst</strong>, from Florida. The map shows where, not how the rate varies. <code>_low</code> and <code>_high</code> hold only the counting error, not the much larger doubt about using it outside Florida.</li>
+<li><strong>Tile edges are repaired, not perfect.</strong> Radar maps are mosaics, and the rate can jump by several mm a year along a straight line where two tiles meet. The model finds these lines in maps of 150 m or finer, keeps the distortion from crossing them and brings the pieces to one zero. In Tehran our rates still differ from an independent radar map by a median of 7.6 mm a year (11.7 before), mostly because ours are about 27 % slower in the deepest bowls.</li>
+<li><code>subsidence_extent.tif</code> also counts high clay class, so coarse clay maps give it blocky edges. Use the distortion extent for uneven sinking alone.</li>
+</ul>
+</section>
+<section class="mf-sec" id="data"><h2>Data and versions</h2>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Product</th>
+<th>Resolution</th>
+<th>Coverage</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OPERA DISP-S1 (NASA JPL)</td>
+<td>30 m</td>
+<td>US, southern Canada, Mexico and Central America to Panama, from 2016</td>
+<td>High</td>
+</tr>
+<tr>
+<td>EGMS Ortho vertical (Copernicus)</td>
+<td>100 m</td>
+<td>Copernicus countries, 2018 on</td>
+<td>High</td>
+</tr>
+<tr>
+<td>On-demand InSAR (LiCSBAS, HyP3 + MintPy)</td>
+<td>30 to 100 m</td>
+<td>any city or basin</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>Published city studies</td>
+<td>30 to 100 m</td>
+<td>cities</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>Global susceptibility (Hasan et al. 2023)</td>
+<td>2 km</td>
+<td>global</td>
+<td>Low</td>
+</tr>
+</tbody>
+</table></div>
+<p>Clay: BRGM (France), BGS GeoSure, USDA soil data (US), SoilGrids elsewhere. Karst: WOKAM global map and national maps.</p>
+<p>Each dataset keeps its own licence and terms of use.</p></section>
+<section class="mf-sec" id="regions"><h2>By region and climate zone</h2>
+<p>The method runs anywhere on global data. Where a region has something better, that replaces one step at a time. The first table is the best approach we know of. The last part is what the model does now.</p><h3>The best approach in each region</h3>
+<p><strong>Everywhere, by default:</strong> Global susceptibility plus InSAR velocities (EGMS, OPERA, LiCSAR); clay shrink-swell from drought years.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>Best method or data</th>
+<th>Compared with baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>OPERA DISP-S1 30 m InSAR</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>EGMS 100 m InSAR; French clay shrink-swell model</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>LiCSAR InSAR and Iran studies</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>Baseline plus on-demand InSAR for priority cities</td>
+<td>Baseline plus regional data</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>City InSAR studies (82 Chinese cities, Jakarta, Bangkok, Mekong)</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>South and Central America</td>
+<td>OPERA (Mexico, Central America); on-demand InSAR in South America</td>
+<td>Regional method</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Climate and ecological zones</h3>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Zone (subsidence)</th>
+<th>Method that fits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deltas and coastal plains</td>
+<td>Groundwater pumping and sediment compaction, from InSAR and aquifer models</td>
+</tr>
+<tr>
+<td>Karst</td>
+<td>Sinkhole susceptibility from karst maps (WOKAM)</td>
+</tr>
+<tr>
+<td>Temperate clay soils</td>
+<td>Clay shrink-swell driven by drought years (French CCR and BRGM method)</td>
+</tr>
+<tr>
+<td>Permafrost</td>
+<td>Ground thaw settlement from permafrost maps and warming</td>
+</tr>
+</tbody>
+</table></div>
+<h3>What the model does today</h3>
+<p>Two switches apply: region and zone.</p>
+<p><strong>Region</strong> (the exposure's ISO3 codes). Each region's own velocity products are sampled first, then the global sources.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>Velocity products</th>
+<th>Clay</th>
+<th>Delta pumping scenario</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>OPERA DISP-S1 30 m</td>
+<td>gSSURGO linear extensibility, curve transferred x0.7</td>
+<td>persist</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>EGMS Ortho 100 m</td>
+<td>BRGM classes, GeoSure; curve calibrated on French claims (x1.0 France, x0.2 UK, x0.5 elsewhere)</td>
+<td>persist</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>LiCSBAS on LiCSAR frames; Payne 2025 Iran</td>
+<td>SoilGrids, x0.5</td>
+<td>accelerate (irrecoverable aquifers)</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>global susceptibility; on-demand InSAR for Lagos, Alexandria, Accra, Nairobi, Dar es Salaam, Johannesburg</td>
+<td>SoilGrids, x0.5</td>
+<td>accelerate</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>city studies (Chaussard 2013, Erban 2014, Tay 2022)</td>
+<td>SoilGrids, x0.5</td>
+<td>persist ("recover" for Bangkok, Tokyo, Shanghai)</td>
+</tr>
+<tr>
+<td>Latin America</td>
+<td>OPERA to Panama; on-demand InSAR in South America</td>
+<td>SoilGrids, x0.5</td>
+<td>persist</td>
+</tr>
+</tbody>
+</table></div>
+<p>The clay transfer factors rest on French claims and one year of UK claims; the others are guesses until more claims are found.</p>
+<p><strong>Zone</strong>, each zone switches on its component; a cell can be in several:</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Zone</th>
+<th>Rule (defaults in <code>ZoneRules</code>)</th>
+<th>Component</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Delta and coastal plain</td>
+<td>elevation &lt;= 10 m and coast &lt;= 50 km, a delta mask (Tessler 2015), or RESOLVE biome 9 or 14</td>
+<td>InSAR rate projected over the horizon with the region's pumping scenario; <code>AquiferCompaction</code> (delayed-drainage, Riley 1969 time constant) and where heads are known</td>
+</tr>
+<tr>
+<td>Karst</td>
+<td>WOKAM or national karst class &gt; 0</td>
+<td>sinkholes</td>
+</tr>
+<tr>
+<td>Temperate clay</td>
+<td>Köppen group C or D and clay class &gt;= 1</td>
+<td>shrink-swell (add "A", "B" to to try tropical vertisols)</td>
+</tr>
+<tr>
+<td>Permafrost</td>
+<td>Obu 2019 probability &gt;= 0.1, else Köppen ET, EF, Dfc, Dfd, Dwc, Dwd, Dsc, Dsd or RESOLVE tundra</td>
+<td>thaw settlement: Stefan active layer x IPA ground-ice strain (Hjort 2018 logic), distortion = 0.5 x settlement / 15 m (placeholder)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Köppen-Geiger values follow Beck et al. (2018, 2023).</p>
+</section>
+<section class="mf-sec" id="tests"><h2>How it tests</h2>
+<div class="mf-test"><p>All 13 required checks pass. In four parts of Iran the map ranks sinking ground almost exactly as an independent radar map does.</p></div><h3>In more detail</h3>
+<p>One command runs 12 tests on open data, and all pass (December 22, 2026; limits set after a first look at the data). French clay claims for 2010 to 2022 are predicted from 1989 to 2009 with a total ratio of 1.01. In 8 US cities the share of land with uneven sinking is within a factor of 2 of a published study. Sinkhole counts by Florida county rank correctly (0.89). Sinking rates match GNSS stations closely in California (0.97) and moderately in river deltas (0.55). Test regions: Houston, Grijalva (Mexico), Magdalena (Colombia), Nile, Tehran, Ho Chi Minh City, France and Florida.</p>
+</section>
+<section class="mf-sec" id="limits"><h2>What it cannot do yet</h2>
+<ul><li>No open record of repair costs exists for settlement, so those losses are a range of about a factor of 3 to 6.</li><li>The clay curve rests on French claims and one year of UK claims.</li><li>The 30-year repair cycle is a convention.</li><li>Timber piles, roads, pipes and earth fissures are not modelled.</li></ul><h3>In more detail</h3>
+<p>No open record of claims or repair costs exists for settlement damage, so those losses are a range (about a factor of 3 to 6), not a tested number. The clay curve rests on French claims and one year of UK claims; elsewhere it is a scaled guess. The 30-year repair cycle is a convention. Maps coarser than 150 m give distortion only as a statistical estimate. Timber piles, roads, pipes, slow karst cracking and earth fissures are not modelled. Mining and hydrocarbon subsidence only where they show in InSAR.</p>
+</section>
+<section class="mf-sec" id="time"><h2>Live conditions and future climate</h2>
+<p>This page covers the average-year model. The same method can also follow live conditions, or a warmer climate.</p><div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th></th>
+<th>Ready</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Live conditions</strong></td>
+<td>Partial</td>
+<td>InSAR updates every few months (EGMS, OPERA)</td>
+</tr>
+<tr>
+<td><strong>Future climate</strong></td>
+<td>Partial</td>
+<td>Clay shrink-swell from drought scenarios only</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="mf-sec" id="papers"><h2>Papers</h2>
+<p>The 22 papers and reports the method cites.</p><ul class="mf-refs"><li><a href="https://doi.org/10.1126/science.adl4366">Ao et al. 2024.</a> A national-scale assessment of land subsidence in China's major cities. <em>Science 384</em></li><li><a href="https://doi.org/10.5194/hess-29-2321-2025">Barthelemy et al. 2025.</a> Analysis of past and future droughts causing clay shrinkage in France. <em>Hydrology and earth system sciences</em></li><li><a href="https://doi.org/10.1038/sdata.2018.214">Beck et al. 2018.</a> Present and future Koppen-Geiger climate classification maps at 1-km resolution. <em>Scientific Data 5</em></li><li><a href="https://doi.org/10.1038/s41597-023-02549-6">Beck et al. 2023.</a> High-resolution (1 km) Koppen-Geiger maps for 1901-2099 based on constrained CMIP6 projections. <em>Scientific Data 10</em></li><li><span>When uneven sinking cracks buildings</span><a href="https://doi.org/10.1061/(asce)0733-9410(1989)115:1(1)">Boscardin &amp; Cording 1989.</a> Building response to excavation-induced settlement. <em>Journal of Geotechnical Engineering 115(1)</em></li><li><a href="https://doi.org/10.1016/j.rse.2012.10.015">Chaussard et al. 2013.</a> Sinking cities in Indonesia: ALOS PALSAR detects rapid subsidence due to groundwater and gas extraction. <em>Remote Sensing of Environment 128</em></li><li><a href="https://doi.org/10.1016/j.rse.2020.112161">Cigna &amp; Tapete 2021.</a> Present-day land subsidence rates, surface faulting hazard and risk in Mexico City with 2014-2020 Sentinel-1 IW InSAR. <em>Remote Sensing of Environment 253:112161</em></li><li><span>Repair costs</span><a href="https://doi.org/10.5194/piahs-382-577-2020">Costa et al. 2020.</a> Systematic assessment of damage to buildings due to groundwater lowering-induced subsidence: methodology for large scale application in the Netherlands. <em>Proceedings of the International Association of Hydrological Sciences</em></li><li><a href="https://doi.org/10.1088/1748-9326/9/8/084010">Erban, Gorelick &amp; Zebker 2014.</a> Groundwater extraction, land subsidence, and sea-level rise in the Mekong Delta, Vietnam. <em>Environmental Research Letters 9:084010</em></li><li><span>Global sinking-prone ground</span><a href="https://doi.org/10.1038/s41467-023-41933-z">Hasan et al. 2023.</a> Global land subsidence mapping reveals widespread loss of aquifer storage capacity. <em>Nature Communications 14:6180</em></li><li><a href="https://doi.org/10.1126/science.abb8549">Herrera-Garcia et al. 2021.</a> Mapping the global threat of land subsidence. <em>Science 371(6524):34</em></li><li><a href="https://doi.org/10.1038/s41467-018-07557-4">Hjort et al. 2018.</a> Degrading permafrost puts Arctic infrastructure at risk by mid-century. <em>Nature Communications</em></li><li><a href="https://doi.org/10.3389/fbuil.2021.754761">Mostafiz et al. 2021.</a> Property Risk Assessment for Expansive Soils in Louisiana. <em>Frontiers in Built Environment</em></li><li><a href="https://doi.org/10.3389/fenvs.2021.780870">Mostafiz et al. 2021.</a> Property Risk Assessment of Sinkhole Hazard in Louisiana, U.S.A. <em>Frontiers in Environmental Science</em></li><li><a href="https://doi.org/10.1016/j.earscirev.2019.04.023">Obu et al. 2019.</a> Northern Hemisphere permafrost map based on TTOP modelling for 2000-2016 at 1 km2 scale. <em>Earth-Science Reviews</em></li><li><a href="https://doi.org/10.1038/s44284-025-00240-y">Ohenhen et al. 2025.</a> Land subsidence risk to infrastructure in US metropolises. <em>Nature Cities 2(6)</em></li><li><a href="https://doi.org/10.1029/2024JB030367">Payne et al. 2025.</a> Widespread extent of irrecoverable aquifer depletion revealed by country-wide analysis of land surface subsidence hazard in Iran. <em>JGR Solid Earth 130</em></li><li><span>Survey of damaged houses</span><a href="https://doi.org/10.1016/j.jobe.2023.106094">Prosperi et al. 2023.</a> Empirical fragility and ROC curves for masonry buildings subjected to settlements. <em>Journal of Building Engineering</em></li><li><a href="https://iahs.info/uploads/dms/088047.pdf">Riley 1969.</a> Analysis of borehole extensometer data from central California. <em>IAHS Publication 89, pp. 423-431</em></li><li><a href="https://doi.org/10.1038/s41893-022-00947-z">Tay et al. 2022.</a> Sea-level rise from land subsidence in major coastal cities. <em>Nature Sustainability 5</em></li><li><a href="https://doi.org/10.1126/science.aab3574">Tessler et al. 2015.</a> Profiling risk and sustainability in coastal deltas of the world. <em>Science 349</em></li><li><a href="https://doi.org/10.1029/2022GL098477">Wu, Wei &amp; D'Hondt 2022.</a> Subsidence in coastal cities throughout the world observed by InSAR. <em>GRL 49(7)</em></li></ul></section>
+</div></div>
+<nav class="wrap mf-next" aria-label="Other methods"><a href="landslide.html"><span>Previous method</span>Landslide</a><a href="../04-global-risk-methods.html"><span>Front page</span>All methods</a><a href="avalanche.html"><span>Next method</span>Snow avalanche</a></nav>
+</main><footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
+<script src="../assets/methods.js?v=072e688b" defer></script>
+</body>
+</html>

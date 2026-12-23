@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Water stress: full method | SERVIR Platform Inventory</title>
+<meta name="description" content="How much of the renewable water people, farms and industry already take, scored 0 to 5, with the chance of a highly stressed month or year and the crop losses when supply falls short.">
+<link rel="stylesheet" href="../assets/style.css?v=fc2efc4e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/methods.css?v=8ea09455">
+</head>
+<body>
+<header class="servir-header">
+  <img class="servir-header__logo" src="../assets/servir-logo.png" alt="SERVIR — Global Collaborative">
+  <div class="servir-header__rule" aria-hidden="true"></div>
+  <div>
+    <div class="servir-header__domain">Platform Ecosystem &mdash; Engineering Plan</div>
+    <div class="servir-header__scope">Global Risk &middot; Food Security &middot; Natural Resource Management</div>
+  </div>
+</header>
+<nav class="topnav"><div class="topnav-inner">
+<span class="topnav-brand">Platform Inventory</span>
+<a href="../index.html">Overview</a>
+<a href="../01-architecture.html">Build</a>
+<a href="../02-gateway.html">Gateway</a>
+<a href="../03-geoai.html">GeoAI</a>
+<a href="../04-global-risk.html" class="active">Global Risk</a>
+<a href="../05-food-security.html">Food Security</a>
+<a href="../06-nrm.html">NRM</a>
+<a href="../07-shared-infra.html">Shared</a>
+<a href="../08-decisions.html">Decisions</a>
+<a href="../09-services.html">Services</a>
+<a href="../10-nasa.html">NASA</a>
+<a href="../11-appendix.html">Sources</a>
+<a href="../full-plan.html">One page</a>
+</div></nav>
+<main class="mf">
+<header class="mf-hero"><div class="wrap"><div class="mf-hero-t">
+<p class="mf-back"><a href="../04-global-risk.html">Global Risk</a> / <a href="../04-global-risk-methods.html#water-stress">Methods</a></p>
+<h1>Water stress</h1>
+<p>How much of the renewable water people, farms and industry already take, scored 0 to 5, with the chance of a highly stressed month or year and the crop losses when supply falls short.</p>
+<p class="mf-status"><span class="g4-chip s-live">Checked</span> Tested on real data, not yet approved for decisions. As of 23 December 2026.</p>
+</div><svg class="mf-art" viewBox="0 0 320 150" role="img" aria-label="A reservoir drawn far below its full level"><path class="gd" d="M0 150V60H56C74 60 82 126 104 126H216C238 126 246 60 264 60H320V150z"/><path class="wa" d="M82 106H238C233 118 226 126 216 126H104C94 126 87 118 82 106z"/><path class="dk" d="M58 64H262M70 86H250"/><path class="ar" d="M160 68L160 100M163.4 93.9L160 100L156.6 93.9"/><path class="ln" d="M20 60V46M30 60V42M40 60V46M282 60V46M292 60V42M302 60V46"/></svg></div></header>
+<div class="mf-flowband"><div class="wrap"><h2>From data to loss</h2><ol class="mf-flow"><li><b>River network</b> HydroBASINS or grid</li><li><b>Supply and demand</b> ISIMIP3a by year</li><li><b>Anchor to Aqueduct 4.0</b></li><li><b>Stress per year</b> and month</li><li><b>Monthly shortfall</b> by sector</li><li><b>Irrigated crop loss</b></li></ol></div></div>
+<div class="wrap mf-body"><nav class="mf-toc" aria-label="On this page"><a href="#short">In short</a><a href="#equations">Key equations</a><a href="#method">The method, step by step</a><a href="#maps">The maps it makes</a><a href="#data">Data and versions</a><a href="#regions">By region and climate zone</a><a href="#once">Counting each loss once</a><a href="#tests">How it tests</a><a href="#limits">What it cannot do yet</a><a href="#time">Live conditions and future climate</a><a href="#papers">Papers</a></nav><div>
+<section class="mf-sec" id="short"><h2>In short</h2>
+<ol class="mf-steps"><li><b>River network and available water.</b> Runoff is summed down the river network (a grid, or HydroBASINS sub-basins), and water used upstream is taken off. This follows WRI Aqueduct (Hofste et al. 2019; Kuzma et al. 2023).</li><li><b>Stress in every year and month.</b> Withdrawals divided by available water, from yearly global water model runs (ISIMIP3a: PCR-GLOBWB, WaterGAP2, H08 and CWatM).</li><li><b>Anchor.</b> Global water models disagree most on demand, so demand is scaled until the long-run stress matches a trusted reference: Aqueduct 4.0 worldwide, national products where they exist. Each historical year is lifted to today's demand while keeping its weather.</li><li><b>Simulated years.</b> Whole historical years are resampled, so supply, demand and seasons stay together. The drought model uses the same years.</li><li><b>Shortfall.</b> A monthly water balance keeps an environmental flow in the river, lets reservoirs and aquifers carry water into dry months, and cuts irrigation first, as most water laws do.</li><li><b>Loss.</b> Irrigated crop yield loss follows the FAO yield response factor (Doorenbos and Kassam 1979). Shortfalls to towns and industry are valued only where a local price of water is supplied; no default value is used.</li></ol><p class="mf-note"><b>No double counting.</b> Drought counts rain-fed crops and water stress counts irrigated crops. Both use the same simulated years, so no crop loss is counted twice.</p></section>
+<section class="mf-sec" id="equations"><h2>Key equations</h2>
+<figure class="mf-eq"><figcaption>Water stress and its score</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mfrac><mtext mathvariant="normal">withdrawals</mtext><mtext mathvariant="normal">available water</mtext></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mtext mathvariant="normal">score</mtext><mo>=</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo>,</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mspace width="0.278em"></mspace><msub><mo>log</mo><mn>2</mn></msub><mfrac><mi>r</mi><mn>0.1</mn></mfrac><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></div><p>A score of 5 is extremely high stress.</p></figure><figure class="mf-eq"><figcaption>Crop loss when water falls short</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mfrac><msub><mi>Y</mi><mi>a</mi></msub><msub><mi>Y</mi><mi>m</mi></msub></mfrac><mo>=</mo><msub><mi>K</mi><mi>y</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mi>E</mi><msub><mi>T</mi><mi>a</mi></msub></mrow><mrow><mi>E</mi><msub><mi>T</mi><mi>m</mi></msub></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mo>ℓ</mo><mo>=</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mspace width="0.167em"></mspace><msub><mi>K</mi><mi>y</mi></msub><mspace width="0.167em"></mspace><mi>w</mi><mspace width="0.167em"></mspace><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></div><p>Y is yield and ET crop water use, actual over maximum. K<sub>y</sub> is the crop’s sensitivity, w the share of its water that comes from irrigation and s the share of that not delivered.</p></figure></section>
+<section class="mf-sec" id="method"><h2>The method, step by step</h2>
+<ol type="1">
+<li><strong>Network and available water.</strong> Units are grid cells (a flow-direction grid) or sub-basins (HydroBASINS, HUC12 or Otto catchments). Available blue water = runoff summed over everything upstream minus consumptive use upstream (Hofste et al. 2019; Kuzma et al. 2023). Own consumption is part of the unit's demand.</li>
+<li><strong>Stress.</strong> BWS = gross withdrawals / available water, monthly and annual, in every year. Baseline = OLS trend value at the last year (Aqueduct's choice, so rising demand is not averaged away) or the plain mean. Categories at 10/20/40/80 %. The score (see the equations above) reproduces Aqueduct's category bounds. Arid-and-low-use mask: available &lt; 0.03 m/yr and withdrawals &lt; 0.012 m/yr over the unit area.</li>
+<li><strong>Variability.</strong> IAV = CV of annual available water; SEV = CV of the 12 long-term monthly means.</li>
+<li><strong>Anchoring.</strong> Yearly global series (ISIMIP3a or a 5 arcmin PCR-GLOBWB run) disagree most on demand. A factor scales demand per unit so the model baseline matches the reference BWS that the unit's region switch names (Aqueduct 4.0 by default; NWAA, WEI+, ANA, CONAGUA, CGWB where present). A second factor lifts each historical year's demand to the present-day level and keeps the weather-driven ups and downs.</li>
+<li><strong>Stochastic years.</strong> Whole historical years are resampled (optionally in blocks for multi-year droughts), so supply, demand and seasonality stay paired. The same indices go to the drought crop model.</li>
+<li><strong>Shortfall.</strong> Monthly bucket: supply = available water minus environmental flow (Variable Monthly Flow, Pastor et al. 2014: 60 % of mean monthly flow in low-flow months, 30 % in high-flow months, 45 % otherwise) plus non-renewable supply (desalination, fossil groundwater, transfers); storage (reservoirs and refillable aquifer storage) carries surplus into dry months. Shortage falls on the lowest-priority sector first: irrigation after domestic, livestock, industry and energy (the order in most water laws, e.g. Brazil Law 9.433/1997, Mexico's Ley de Aguas Nacionales).</li>
+<li><strong>Loss links.</strong>
+<ul>
+<li>Irrigated crops: the FAO yield response to water (Doorenbos and Kassam 1979; see the equations above). Seasonal Ky from FAO Water Reports 22, Table 1: maize 1.25, wheat (winter) 1.00, cotton 0.85, bean 1.15, groundnut 0.70, potato 1.10, soybean 0.85, sugarcane 1.20, sunflower 0.95. Rice and other crops still need a value. - Domestic and industrial: unmet m³ × value of water. <strong>No default value is given</strong>; use a local tariff, tankering cost or hydro-economic study.</li>
+<li>One event per (link, crop, unit) per simulated year, its own rows.</li>
+</ul></li>
+</ol>
+<h3>Water depletion</h3>
+<p>The unit table also carries <strong>water depletion</strong> (Brauman et al. 2016): upstream consumptive use over upstream natural runoff, and its 1-5 class (1: at most 5 %; 2: 5-25 %; 3: 25-75 % with dry-year depletion; 4: 25-75 % with a month above 75 % every year; 5: above 75 %). It separates heavy re-use (high stress, low depletion) from water that is really used up. The WWF Water Risk Filter (v3.1, 2026) scores water availability from four equal-weight inputs (depletion 30 %, Aqueduct baseline water stress 30 %, groundwater trend from GLWS 2003-2019 30 %, SBTN freshwater quantity target 10 %) at HydroBASINS level 7; the SBTN state-of-nature layers (Camargo et al. 2024) are a further benchmark.</p>
+<h3>Delivery zones</h3>
+<p>At 0.5 degrees a dry cell or city beside a main river sees only its own runoff, so dry-region losses came out far too high. With delivery zones, every unit of a zone (here a HydroBASINS level-6 sub-basin) draws on the zone's outlet flow plus what the zone's other units consumed upstream; environmental flow is the outlet's, and storage, transfers, desalination and fossil groundwater are pooled. Each unit's unmet demand is the zone's unmet demand times the unit's share of zone demand. It changes losses only, not the stress indicators, which stay withdrawals over renewable water.</p>
+<h3>Runoff correction</h3>
+<p>The Murray-Darling test showed the three ISIMIP3a models put 2.3x (H08), 5.4x (WaterGAP2-2e) and 6.2x (CWatM) the runoff that the Bureau of Meteorology National Water Account records, so stress came out about one sixth of the real level although demand was right. The model can take a table of observed over modelled runoff per sub-basin, from river gauges or a national water account. Model runoff is scaled before routing, so stress, depletion and losses all use the corrected water.</p>
+</section>
+<section class="mf-sec" id="maps"><h2>The maps it makes</h2>
+<p>Every run on grid cells writes these maps (Cloud-Optimised GeoTIFF). The model ensemble writes the same set from the median of the models, plus a map of their spread.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Map</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intensity</td>
+<td><code>water_stress_bws.tif</code> (the ensemble), <code>water_stress_bws_rp10.tif</code></td>
+<td>demand over available water: long run, and the level passed in 1 year in 10 (capped at 10)</td>
+</tr>
+<tr>
+<td>Extent</td>
+<td><code>water_stress_extent.tif</code>, <code>water_stress_extent_rp10.tif</code></td>
+<td>1 where the ratio is above 0.4; arid low-use land counts as 0</td>
+</tr>
+<tr>
+<td>Frequency</td>
+<td><code>water_stress_p_gt40.tif</code></td>
+<td>chance of stress above 40 %: per month in the tropics, arid zones and Europe, per year elsewhere</td>
+</tr>
+<tr>
+<td>Class</td>
+<td><code>water_stress_class.tif</code>, <code>water_stress_class_legend.json</code></td>
+<td>1 to 5; 0 (no data) also covers arid low-use land, which the extent map tells apart from missing cells</td>
+</tr>
+<tr>
+<td>Duration</td>
+<td><code>water_stress_months_gt40.tif</code></td>
+<td>mean months a year above 40 %</td>
+</tr>
+<tr>
+<td>Season</td>
+<td><code>water_stress_peak_month.tif</code></td>
+<td>month with the highest mean stress</td>
+</tr>
+<tr>
+<td>Beside the score</td>
+<td><code>water_stress_bws_net.tif</code>, <code>water_stress_bws_renewable.tif</code></td>
+<td>water consumed instead of withdrawn; stress without desalinated water and groundwater pumped beyond recharge</td>
+</tr>
+<tr>
+<td>Beside the score</td>
+<td><code>water_stress_depletion.tif</code></td>
+<td>depletion (Brauman et al. 2016): water used up over natural runoff, from upstream and local; share 0 to 1, mean of the yearly ratios</td>
+</tr>
+<tr>
+<td>Beside the score</td>
+<td><code>water_stress_groundwater_trend.tif</code> (only when satellite storage data are given)</td>
+<td>trend in groundwater storage, mm of water a year, negative = loss</td>
+</tr>
+</tbody>
+</table></div>
+<p>Speed and arrival time do not apply. The 10-year level is read straight from the years of the record (49 in the test regions), so rarer levels are not mapped.</p>
+<p><strong>The frequency maps use today's water use (since 23 December 2026).</strong> The main map uses the 2019 level of water use. The 10-year, chance, duration and depletion maps now lift every past year to that level too, as the losses do (the default). The level comes from a line through the nearest years, 15 on either side. Where use started, stopped or jumped partway through the record, no trend fits: if the lifted use, averaged over any five years, is more than 1.5 times today's level or less than two thirds of it, every past year gets today's use instead, in the monthly pattern of the last five years. Those cells keep the river's ups and downs but lose their own changes in use. <strong>River flow is too low in the Andes.</strong> Without a correction, flow is 0.59 of the gauges in central Chile and 0.36 on the Peru coast, so stress reads too high wherever rivers come from the mountains. The Peru coast now uses gauge factors, which bring flow at gauges left out of the fit to 1.05 of the record. Only about a fifth of its cells lie upstream of a gauge that sets a factor; the rest get the typical factor and are less certain. In central Chile the factors did not help on rivers without a gauge, so Chile stays uncorrected and its stress still reads too high.</p>
+<p>Depletion and net stress both count water used up. Depletion divides it by natural runoff and stops at 1. Net stress divides it by the water left after use upstream, so it can pass 1.</p>
+<p><strong>Groundwater storage trend.</strong> This optional map uses G3P v1.12, monthly from April 2002 to September 2023 on a 0.5 degree grid. The trend is a straight line over whole years only. Read it with care:</p>
+<ul>
+<li>It is a depth of water lost from storage, not a fall in the water table. The water table falls several times faster, by an amount that depends on the rock.</li>
+<li>The satellites see a few hundred km (200 to 300 km for G3P), so neighbouring cells repeat each other and one aquifer is not told apart from the next.</li>
+<li>In dry regions such as the Middle East, the monthly error can be as large as the signal (G3P paper, doi 10.5194/essd-18-7787-2026).</li>
+<li>The model never uses it: the score, classes and losses are the same with or without the file.</li>
+</ul>
+<p><strong>Water lost from the river itself (optional).</strong> Rivers in dry country lose water to evaporation, the ground, floodplains and big reservoirs. A factor on local runoff cannot show that: it dries out the streams instead. The task does nothing without the column. The São Francisco, Murray-Darling and Arizona runs use it, because it does best, or level with the best, at gauges left out of the fit. Eastern Spain uses no gauge correction, for the same reason.</p>
+</section>
+<section class="mf-sec" id="data"><h2>Data and versions</h2>
+<ul><li>WRI Aqueduct 4.0</li><li>ISIMIP3a global water models</li><li>HydroBASINS river basins</li><li>GRACE groundwater trends</li><li>Maps of irrigated crops</li><li>National water accounts where they exist</li></ul><p>WRI Aqueduct 4.0; ISIMIP3a global water sector, monthly at 0.5°; PCR-GLOBWB 2 at 5 arcmin; HydroBASINS; GRACE groundwater trends; British Geological Survey Africa groundwater maps; SPAM 2020 or MIRCA2000 irrigated shares; national references USGS NWAA, EEA WEI+, ANA (Brazil), CONAGUA (Mexico) and CGWB (India).</p>
+<p>Each dataset keeps its own licence and terms of use.</p></section>
+<section class="mf-sec" id="regions"><h2>By region and climate zone</h2>
+<p>The method runs anywhere on global data. Where a region has something better, that replaces one step at a time. The first table is the best approach we know of. The last part is what the model does now.</p><h3>The best approach in each region</h3>
+<p><strong>Everywhere, by default:</strong> Aqueduct 4.0 baseline water stress with an ISIMIP3 spread.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>Best method or data</th>
+<th>Compared with baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>USGS NWAA at HUC12</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>EEA WEI+ and E-HYPE</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>Models with desalination and fossil groundwater (GRACE)</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>Aqueduct with BGS groundwater maps</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>CGWB blocks (India)</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>South and Central America</td>
+<td>ANA water balance (Brazil)</td>
+<td>Regional method</td>
+</tr>
+</tbody>
+</table></div>
+<h3>What the model does today</h3>
+<p>Each unit gets the set-up of its country and climate zone:</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>Supply / demand</th>
+<th>Anchor (reference BWS)</th>
+<th>Extra rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global</td>
+<td>ISIMIP3a (PCR-GLOBWB, WaterGAP2, H08, CWatM) or PCR-GLOBWB 5 arcmin</td>
+<td>Aqueduct 4.0</td>
+<td>GRACE-DA groundwater trend</td>
+</tr>
+<tr>
+<td>United States</td>
+<td>USGS NWAA at HUC12</td>
+<td>NWAA</td>
+<td></td>
+</tr>
+<tr>
+<td>Mexico</td>
+<td>ISIMIP3a</td>
+<td>CONAGUA aquifers and basins</td>
+<td></td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>E-HYPE</td>
+<td>EEA WEI+ (seasonal)</td>
+<td>monthly headline</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>H08 with desalination and fossil groundwater</td>
+<td>Aqueduct</td>
+<td>warns if no</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>ISIMIP3a, irrigation demand corrected with WaPOR v3 ET</td>
+<td>Aqueduct</td>
+<td>BGS aquifer storage as buffer; warns if missing</td>
+</tr>
+<tr>
+<td>India</td>
+<td>ISIMIP3a</td>
+<td>CGWB assessment units</td>
+<td></td>
+</tr>
+<tr>
+<td>Brazil</td>
+<td>ANA Balanço Hídrico</td>
+<td>ANA</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Köppen zone</th>
+<th>Effect in the run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B (arid)</td>
+<td>monthly headline probability; storage buffer required (warning if missing)</td>
+</tr>
+<tr>
+<td>A (tropical)</td>
+<td>monthly headline probability (dry-season stress)</td>
+</tr>
+<tr>
+<td>D, E (snow, polar, high mountain)</td>
+<td>glacier/snow melt term added to supply only here; warning if not given</td>
+</tr>
+<tr>
+<td>C (temperate)</td>
+<td>defaults</td>
+</tr>
+</tbody>
+</table></div>
+<p>A unit falls back to Aqueduct where its regional product has no value.</p>
+</section>
+<section class="mf-sec" id="once"><h2>Counting each loss once</h2>
+<ul>
+<li>Drought crop loss is driven by growing-season SPEI and applies to <strong>rain-fed</strong> production. Water stress applies only to <strong>irrigated</strong> production, through delivery shortfall. Production is split by the irrigated share of each crop, and each model gets its part.</li>
+<li>Run both on the <strong>same simulated years</strong> so dry years hit both perils together and the combined AEP is not too thin.</li>
+<li>If the drought link was calibrated on total FAOSTAT yields in a heavily irrigated country, refit it on rain-fed yields before combining.</li>
+<li>Chronic stress itself is never a loss; only the year's unmet demand is.</li>
+<li><strong>All water-supply losses belong to water stress</strong>: drought's humid-tropics and snow models keep only hydropower losses and hand water supply to water stress.</li>
+</ul>
+</section>
+<section class="mf-sec" id="tests"><h2>How it tests</h2>
+<div class="mf-test"><p>7 of 13 regions agree with the atlas, which is itself a model. At unseen gauges, a flow correction helps in Brazil, Arizona and the Murray-Darling basin.</p></div></section>
+<section class="mf-sec" id="limits"><h2>What it cannot do yet</h2>
+<ul><li>Rice and tree crops still need their own yield response values.</li><li>Shortfalls to towns and industry are valued only where a local price of water is supplied.</li><li>Upstream users are assumed to get all they ask for.</li></ul><h3>In more detail</h3>
+<p>The Aqueduct score formula, the thresholds for "arid and low water use" and the ISIMIP3a variable names are still to be checked against the technical notes. Rice and perennial crops need yield response values. There is no calibrated value of water for towns per country. Upstream users are assumed to get all they ask for, as in Aqueduct.</p>
+</section>
+<section class="mf-sec" id="time"><h2>Live conditions and future climate</h2>
+<p>This page covers the average-year model. The same method can also follow live conditions, or a warmer climate.</p><div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th></th>
+<th>Ready</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Live conditions</strong></td>
+<td>Partial</td>
+<td>Monthly groundwater and reservoir status only</td>
+</tr>
+<tr>
+<td><strong>Future climate</strong></td>
+<td>Yes</td>
+<td>Aqueduct 2030, 2050 and 2080 scenarios</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="mf-sec" id="papers"><h2>Papers</h2>
+<p>The 7 papers and reports the method cites.</p><ul class="mf-refs"><li><a href="https://doi.org/10.1038/s41597-023-02549-6">Beck et al. 2023.</a> High-resolution (1 km) Koppen-Geiger maps for 1901-2099 based on constrained CMIP6 projections. <em>Scientific Data 10</em></li><li><span>H08 water model</span><a href="https://doi.org/10.5194/hess-22-789-2018">Hanasaki et al. 2018.</a> A global hydrological simulation to specify the sources of water used by humans. <em>Hydrology and Earth System Sciences</em></li><li><span>Water stress along the river network</span><a href="https://doi.org/10.46830/writn.18.00146">Hofste et al. 2019.</a> Aqueduct 3.0: updated decision-relevant global water risk indicators. <em>WRI Technical Note</em></li><li><span>Reference stress levels</span><a href="https://doi.org/10.46830/writn.23.00061">Kuzma et al. 2023.</a> Aqueduct 4.0: updated decision-relevant global water risk indicators. <em>WRI Technical Note</em></li><li><a href="https://doi.org/10.1088/1748-9326/7/2/024009">MacDonald et al. 2012.</a> Quantitative maps of groundwater resources in Africa. <em>Environmental Research Letters</em></li><li><span>WaterGAP water model</span><a href="https://doi.org/10.5194/gmd-17-8817-2024">Müller Schmied et al. 2024.</a> The global water resources and use model WaterGAP v2.2e: description and evaluation of modifications and new features. <em>Geoscientific Model Development</em></li><li><span>PCR-GLOBWB water model</span><a href="https://doi.org/10.5194/gmd-11-2429-2018">Sutanudjaja et al. 2018.</a> PCR-GLOBWB 2: a 5 arcmin global hydrological and water resources model. <em>Geoscientific Model Development</em></li></ul></section>
+</div></div>
+<nav class="wrap mf-next" aria-label="Other methods"><a href="glacial-lake-flood.html"><span>Previous method</span>Glacial lake outburst flood</a><a href="../04-global-risk-methods.html"><span>Front page</span>All methods</a><a href="tropical-cyclone-wind.html"><span>Next method</span>Tropical cyclone wind</a></nav>
+</main><footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
+<script src="../assets/methods.js?v=072e688b" defer></script>
+</body>
+</html>

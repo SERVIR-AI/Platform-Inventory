@@ -11,7 +11,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LINK = re.compile(r'((?:href|src)=")(assets/[\w.-]+\.(?:css|js))(?:\?v=\w+)?(")')
+LINK = re.compile(r'((?:href|src)="(?:\.\./)?)(assets/[\w.-]+\.(?:css|js))(?:\?v=\w+)?(")')
 
 
 def stamp(match: re.Match) -> str:
@@ -20,12 +20,12 @@ def stamp(match: re.Match) -> str:
 
 
 def main() -> None:
-    for page in sorted(ROOT.glob("*.html")):
+    for page in sorted([*ROOT.glob("*.html"), *ROOT.glob("methods/*.html")]):
         old = page.read_text(encoding="utf-8")
         new = LINK.sub(stamp, old)
         if new != old:
             page.write_text(new, encoding="utf-8")
-            print("updated", page.name)
+            print("updated", page.relative_to(ROOT))
 
 
 if __name__ == "__main__":

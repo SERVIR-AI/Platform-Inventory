@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyclone storm surge: full method | SERVIR Platform Inventory</title>
+<meta name="description" content="Surge losses storm by storm, using the same storms and years as the cyclone wind model. A country&#x27;s 1-in-100-year cyclone loss then counts wind and surge from the same storm.">
+<link rel="stylesheet" href="../assets/style.css?v=fc2efc4e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/methods.css?v=8ea09455">
+</head>
+<body>
+<header class="servir-header">
+  <img class="servir-header__logo" src="../assets/servir-logo.png" alt="SERVIR — Global Collaborative">
+  <div class="servir-header__rule" aria-hidden="true"></div>
+  <div>
+    <div class="servir-header__domain">Platform Ecosystem &mdash; Engineering Plan</div>
+    <div class="servir-header__scope">Global Risk &middot; Food Security &middot; Natural Resource Management</div>
+  </div>
+</header>
+<nav class="topnav"><div class="topnav-inner">
+<span class="topnav-brand">Platform Inventory</span>
+<a href="../index.html">Overview</a>
+<a href="../01-architecture.html">Build</a>
+<a href="../02-gateway.html">Gateway</a>
+<a href="../03-geoai.html">GeoAI</a>
+<a href="../04-global-risk.html" class="active">Global Risk</a>
+<a href="../05-food-security.html">Food Security</a>
+<a href="../06-nrm.html">NRM</a>
+<a href="../07-shared-infra.html">Shared</a>
+<a href="../08-decisions.html">Decisions</a>
+<a href="../09-services.html">Services</a>
+<a href="../10-nasa.html">NASA</a>
+<a href="../11-appendix.html">Sources</a>
+<a href="../full-plan.html">One page</a>
+</div></nav>
+<main class="mf">
+<header class="mf-hero"><div class="wrap"><div class="mf-hero-t">
+<p class="mf-back"><a href="../04-global-risk.html">Global Risk</a> / <a href="../04-global-risk-methods.html#cyclone-storm-surge">Methods</a></p>
+<h1>Cyclone storm surge</h1>
+<p>Surge losses storm by storm, using the same storms and years as the cyclone wind model. A country's 1-in-100-year cyclone loss then counts wind and surge from the same storm.</p>
+<p class="mf-status"><span class="g4-chip s-live">Checked</span> Tested on real data, not yet approved for decisions. As of 23 December 2026.</p>
+</div><svg class="mf-art" viewBox="0 0 320 150" role="img" aria-label="A cyclone piling water against the coast"><g class="sp" transform="translate(78 40) scale(1.35)"><path d="M0 -7C16 -16 30 -4 26 12"/><path d="M0 7C-16 16 -30 4 -26 -12"/><circle r="7"/></g><path class="gd" d="M0 150V136C90 134 130 116 176 104H320V150z"/><path class="wa" d="M0 112C40 112 70 106 104 94C130 84 160 80 196 84L246 104H176C130 116 90 134 0 136z"/><path class="dk" d="M0 112H150"/><path class="ar" d="M120 58L168 66M162.5 61.7L168 66L161.4 68.3"/><g transform="translate(262 104) scale(1)"><path class="bd" d="M0 0v-15h22V0z"/><path class="rf" d="M-3 -14L11 -25L25 -14z"/><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"/></g><g transform="translate(302 104) scale(1)"><path class="ln" d="M0 0V-10"/><path class="tr" d="M0 -32L10 -8H-10z"/></g></svg></div></header>
+<div class="mf-flowband"><div class="wrap"><h2>From data to loss</h2><ol class="mf-flow"><li><b>STORM tracks</b> 10,000 years</li><li><b>Surge</b> five shelf strips</li><li><b>Scale to COAST-RP</b> and add the tide</li><li><b>Storm rate</b> IBTrACS</li><li><b>Spread inland</b> DeltaDTM 30 m</li><li><b>Maps and yearly loss</b></li></ol></div></div>
+<div class="wrap mf-body"><nav class="mf-toc" aria-label="On this page"><a href="#short">In short</a><a href="#equations">Key equations</a><a href="#method">The method, step by step</a><a href="#maps">The maps it makes</a><a href="#data">Data and versions</a><a href="#regions">By region and climate zone</a><a href="#once">Counting each loss once</a><a href="#tests">How it tests</a><a href="#limits">What it cannot do yet</a><a href="#time">Live conditions and future climate</a><a href="#papers">Papers</a></nav><div>
+<section class="mf-sec" id="short"><h2>In short</h2>
+<ol class="mf-steps"><li><b>Storms.</b> The same 10,000 years of synthetic cyclone tracks (STORM) as the wind model.</li><li><b>Shelf.</b> For each coastal point, the width of the shallow shelf and its depth in five strips from shore to shelf edge.</li><li><b>Surge.</b> Low pressure raises the sea and onshore wind piles water up, strip by strip. A larger storm, or a shallower shelf, gives more surge.</li><li><b>Tide.</b> The storm tide is the highest total of the surge and a random piece of the local tide around the storm.</li><li><b>Consistency.</b> One factor per point on the surge alone, so storm tides match the cyclone-only levels of COAST-RP, an ocean model run on the same kind of storms. The tide is never scaled.</li><li><b>Storm rate.</b> The simulated storm set was built to match whole oceans, not single coasts. A check compares it with the recorded storms of 1980 to 2018, and an option corrects the rate where they differ.</li><li><b>Inland, defences, damage.</b> The same steps and code as the coastal flood model. Losses to people, homes, other buildings, crops and land stay separate, with a low and a high.</li></ol><p class="mf-note"><b>No double counting.</b> Where this model runs, the coastal flood model uses sea levels without cyclones. Wind and surge damage are combined, not added.</p></section>
+<section class="mf-sec" id="equations"><h2>Key equations</h2>
+<figure class="mf-eq"><figcaption>Wind and surge on one building</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>1</mn><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>D</mi><mrow><mi>w</mi><mi>i</mi><mi>n</mi><mi>d</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>D</mi><mrow><mi>s</mi><mi>u</mi><mi>r</mi><mi>g</mi><mi>e</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></div><p>D is the share of the building lost. A building already lost to wind can’t be lost again to water.</p></figure></section>
+<section class="mf-sec" id="method"><h2>The method, step by step</h2>
+<h3>Why a separate surge model</h3>
+<p>The coastal flood model reads return levels at each coastal point. That gives the right local curve but loses the link between a storm's wind and its surge, and between places hit by the same storm. This model runs surge storm by storm from the same STORM tracks as the wind model, so wind and surge rows of one storm share year and event id in the shared year loss table.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Step</th>
+<th>Global default</th>
+<th>Finer where it exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Tracks</td>
+<td>STORM IBTrACS v4, 10,000 years per basin (same as wind)</td>
+<td>STORM future climate; a second track set (CHAZ, IRIS)</td>
+</tr>
+<tr>
+<td>2. Coastal points</td>
+<td>COAST-RP v2 / GTSM stations (about every 10 to 50 km)</td>
+<td>Denser national points</td>
+</tr>
+<tr>
+<td>3. Shelf</td>
+<td>GEBCO, 15 arc-second: width to the 100 m depth line, onshore direction, and mean depth of five strips from shore to shelf edge</td>
+<td>EMODnet (Europe), NOAA CUDEM (US), national charts</td>
+</tr>
+<tr>
+<td>4. Wind and pressure</td>
+<td>STORM's own Holland wind model as a vector, evaluated over each strip; Holland pressure profile</td>
+<td></td>
+</tr>
+<tr>
+<td>5. Surge</td>
+<td>Low pressure plus steady wind set-up, solved strip by strip from the shelf edge to the shore (Dean and Dalrymple 1991). Drag after Garratt (1977), capped at 2.5e-3</td>
+<td><code>xu</code>: the SLOSH-based rule used in CLIMADA; any trained emulator through <code>SurgeEmulator</code></td>
+</tr>
+<tr>
+<td>6. Tide</td>
+<td>Storm tide = highest total of the surge and a random piece of the local tide, from 24 hours before the surge peak to 48 hours after. The same rule as COAST-RP</td>
+<td><code>none</code>, <code>high</code>, <code>random</code></td>
+</tr>
+<tr>
+<td>7. Scaling</td>
+<td>One factor per point on the <strong>surge only</strong>, fitted so storm tides match COAST-RP's cyclone-only levels (10 to 1,000 years), which are first moved toward tide gauges</td>
+<td>USACE CHS (US), C3A (Latin America) as the target</td>
+</tr>
+<tr>
+<td>8. Storm rate</td>
+<td>Optional: observed over simulated hurricane arrivals on this coast, applied to every level and loss</td>
+<td></td>
+</tr>
+<tr>
+<td>9. Sea level zero</td>
+<td>Mean sea level on EGM2008 at each point, from the coastal flood model's table</td>
+<td>Local tide gauge datums</td>
+</tr>
+<tr>
+<td>10. Inland</td>
+<td>Water moves cell to cell from the shore and loses height by the land it crosses (ESA WorldCover), on DeltaDTM ground</td>
+<td>Lidar ground, or from a local check; SFINCS for bays and deltas</td>
+</tr>
+<tr>
+<td>11. Defences</td>
+<td>A place floods only when the water passes its defence standard and the ordinary spring tide</td>
+<td>National defence data</td>
+</tr>
+<tr>
+<td>12. Damage</td>
+<td>JRC curves by region with the shared cap for brick and concrete; people, homes, other buildings, cropland and land kept apart</td>
+<td>National curves</td>
+</tr>
+</tbody>
+</table></div>
+<p>Steps 9 to 12 are the coastal flood model's own code, so the two models differ only in the water level at the coast.</p>
+</section>
+<section class="mf-sec" id="maps"><h2>The maps it makes</h2>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Dimension</th>
+<th>File</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Depth</td>
+<td><code>surge_depth_rp&lt;N&gt;.tif</code>, 10 to 1,000 years</td>
+<td>Metres above ground</td>
+</tr>
+<tr>
+<td>Storm tide at the shore</td>
+<td><code>surge_storm_tide_rp&lt;N&gt;.tif</code></td>
+<td>Metres above present mean sea level on shore cells: tide and surge of cyclones with wave set-up (which can be left out). Same layer as the coastal flood model.</td>
+</tr>
+<tr>
+<td>Extent</td>
+<td><code>surge_extent_rp&lt;N&gt;.tif</code></td>
+<td>Depth above 0.1 m; 255 is no data</td>
+</tr>
+<tr>
+<td>Frequency</td>
+<td><code>surge_prob_hit.tif</code>, <code>surge_prob_depth_gt0.5m.tif</code>, <code>_gt1m.tif</code></td>
+<td>Chance per year, read between levels</td>
+</tr>
+<tr>
+<td>Duration</td>
+<td><code>surge_duration_rp100.tif</code></td>
+<td>Hours the sea stands above the ground, median of the 20 storms nearest the 100-year level</td>
+</tr>
+<tr>
+<td>Season</td>
+<td><code>surge_season_peak_month.tif</code>, <code>surge_season.csv</code></td>
+<td>Months of storms at or above the 10-year level</td>
+</tr>
+<tr>
+<td>Class</td>
+<td><code>surge_class.tif</code></td>
+<td>Danger by the 100-year depth with the limits all flood maps share: 0 is dry (0.1 m or less), 1 to 5 change at 0.3, 0.5, 1.2 and 2 m, 255 is no data. Too low where waves or fast water add danger</td>
+</tr>
+<tr>
+<td>Range</td>
+<td><code>surge_depth_rp100_low.tif</code>, <code>_high.tif</code> and extents</td>
+<td>See the note below the table</td>
+</tr>
+<tr>
+<td>30-year outlook</td>
+<td>same names with <code>_y30</code></td>
+<td>Sea level rise with its source; storms as today. Maps only</td>
+</tr>
+<tr>
+<td>Losses</td>
+<td><code>loss_by_country.csv</code>, <code>loss_by_return_period.csv</code></td>
+<td>Average per year and per return period, by part, low, central and high</td>
+</tr>
+<tr>
+<td>Events</td>
+<td><code>surge_events.parquet</code>, <code>ylt.parquet</code>, <code>people_ylt.parquet</code>, <code>crops_ylt.parquet</code>, <code>land_km2_ylt.parquet</code></td>
+<td>One row per storm; <code>ylt.parquet</code> uses the shared year loss table format</td>
+</tr>
+<tr>
+<td>Water levels</td>
+<td><code>surge_levels.csv</code></td>
+<td>Storm tide per point and return period</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Low and high.</strong> Low: water loses three times as much height over land. High: no loss over land (a plain level surface) plus wave set-up on every open coast. High is an outer bound, not a likely value.</p>
+<p>Not mapped: arrival time and flow speed. They need a dynamic model (SFINCS). Never add these maps or losses to coastal flood results, which already include cyclones, unless that model ran on water levels without cyclones.</p>
+</section>
+<section class="mf-sec" id="data"><h2>Data and versions</h2>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Input</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>STORM synthetic cyclone tracks</td>
+<td>v4 (July 2022)</td>
+</tr>
+<tr>
+<td>COAST-RP</td>
+<td>v2</td>
+</tr>
+<tr>
+<td>COAST-HG tides</td>
+<td>v2</td>
+</tr>
+<tr>
+<td>IBTrACS storm records</td>
+<td>v04r01</td>
+</tr>
+<tr>
+<td>GEBCO bathymetry</td>
+<td>GEBCO_2026, 15 arc-second</td>
+</tr>
+<tr>
+<td>DeltaDTM, FLOPROS</td>
+<td>As for coastal flood</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each dataset keeps its own licence and terms of use.</p></section>
+<section class="mf-sec" id="regions"><h2>By region and climate zone</h2>
+<p>The method runs anywhere on global data. Where a region has something better, that replaces one step at a time. The first table is the best approach we know of. The last part is what the model does now.</p><h3>The best approach in each region</h3>
+<p>As for coastal flood. Surge-specific upgrades: USACE CHS for the US and Puerto Rico, IH Cantabria C3A for Latin America, unstructured surge models with embankments for Bangladesh, Project NOAH for the Philippines, and EMODnet and NOAA CUDEM bathymetry where available.</p>
+<h3>What the model does today</h3>
+<p>Each coastal point gets the method of its region, then that of its country where there is one.</p>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Region</th>
+<th>Switch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>Target levels USACE CHS, check FEMA ADCIRC, inland SFINCS. Puerto Rico and USVI: SLOSH check.</td>
+</tr>
+<tr>
+<td>Latin America and Caribbean</td>
+<td>Target levels IH Cantabria C3A, fallback COAST-RP. Guadeloupe and Martinique also C3A.</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>No TC surge (coastal flood covers it). Reunion and Mayotte keep TC surge.</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>Baseline. Oman runs Arabian Sea cyclones. Red Sea coasts (SAU, EGY, ERI, SDN) add wave set-up.</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>No TC surge, except Mozambique, Madagascar, Comoros, Mauritius, Seychelles, Tanzania, Somalia and South Africa.</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>Bangladesh: Khan et al. 2022 target levels, embankment crests in place of FLOPROS, SFINCS inland. Philippines: Project NOAH check.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Functions: The ranking has no climate or ecological zone switch for surge, so none is applied.</p>
+</section>
+<section class="mf-sec" id="once"><h2>Counting each loss once</h2>
+<ol type="1">
+<li><strong>Surge in the coastal flood model.</strong> COAST-RP publishes its cyclone and other-storm levels separately. Where this model runs, coastal flood runs on the other-storm file.</li>
+<li><strong>Tide.</strong> COAST-RP levels are storm tides. The first version scaled <em>surge</em> to them and then added the tide again. Now both sides are storm tides made by the same rule, and only the surge is scaled.</li>
+<li><strong>Wind and surge on the same building.</strong> Combined, not added, with wind first (see the equation above). The maps show surge alone.</li>
+<li><strong>Wind curves.</strong> The wind curves were fitted to reported cyclone damage, which includes surge. Wind plus surge is an upper estimate until both are refitted together.</li>
+</ol>
+</section>
+<section class="mf-sec" id="tests"><h2>How it tests</h2>
+<div class="mf-test"><p>Both coastal flood and cyclone surge tests are listed here.</p><p>The 10-year water level is off by 9 cm. 38 of 43 cyclone surge checks pass on 12 coasts, and surge maps now include storm waves.</p></div><h3>In more detail</h3>
+<p>Reviewed and run on real data in December 2026. One command checks 12 coasts on four continents. For 20 US hurricanes, 1944 to 2005, the surge physics alone gives the right height on average (ratio 1.04) with a typical error of 1.2 m. At Beira, Mozambique, where the first version failed because it counted the tide as surge, the 1,000-year level is now 4.3 m against 4.2 m in COAST-RP. On the US Gulf coast the simulated storm set brings about half the hurricanes on record, so use the storm rate option there. The model fails the check against past surges in Queensland.</p>
+</section>
+<section class="mf-sec" id="limits"><h2>What it cannot do yet</h2>
+<ul><li>Bays and funnel-shaped coasts come out too low, by about half in the worst cases tested.</li><li>Waves enter only in the high estimate, and tide and surge are simply added.</li><li>The storm rate rests on 39 seasons.</li><li>Losses have not been compared with recorded surge losses.</li></ul><h3>In more detail</h3>
+<p>Bays and funnel-shaped coasts come out too low, by about half in the worst cases we tested, because water is piled against a straight shelf. Waves enter only in the high estimate. The storm rate rests on 39 seasons. Tide and surge are simply added. Losses have not been compared with recorded surge losses.</p>
+</section>
+<section class="mf-sec" id="time"><h2>Live conditions and future climate</h2>
+<p>This page covers the average-year model. The same method can also follow live conditions, or a warmer climate.</p><p>Near real time: surge from official advisory tracks through the same chain. Climate-adjusted: STORM future-climate tracks plus sea level rise.</p>
+</section>
+<section class="mf-sec" id="papers"><h2>Papers</h2>
+<p>The 7 papers and reports the method cites.</p><ul class="mf-refs"><li><a href="https://doi.org/10.1029/2020WR028673">Bates et al. 2021.</a> Combined modeling of US fluvial, pluvial, and coastal flood hazard under current and future climates. <em>Water Resources Research</em></li><li><span>Simulated storms</span><a href="https://doi.org/10.1038/s41597-020-0381-2">Bloemendaal et al. 2020.</a> Generation of a global synthetic tropical cyclone hazard dataset using STORM. <em>Scientific Data</em></li><li><span>Storm tide levels to match</span><a href="https://doi.org/10.1038/s43247-021-00204-9">Dullaart et al. 2021.</a> Accounting for tropical cyclones more than doubles the global population exposed to low-probability coastal flooding. <em>Communications Earth &amp; Environment</em></li><li><a href="https://doi.org/10.1029/2020EF001882">Hinkel et al. 2021.</a> Uncertainty and bias in global to regional scale assessments of current and future coastal flood risk. <em>Earth's Future</em></li><li><span>Damage by water depth</span><a href="https://doi.org/10.2760/16510">Huizinga et al. 2017.</a> Global flood depth-damage functions: methodology and the database with guidelines. <em>JRC Technical Report</em></li><li><a href="https://doi.org/10.5194/nhess-22-2359-2022">Khan et al. 2022.</a> Storm surge hazard over Bengal delta: a probabilistic-deterministic modelling approach. <em>NHESS</em></li><li><span>Waves, in the high estimate</span><a href="https://doi.org/10.1016/j.coastaleng.2005.12.005">Stockdon et al. 2006.</a> Empirical parameterization of setup, swash, and runup. <em>Coastal Engineering</em></li></ul></section>
+</div></div>
+<nav class="wrap mf-next" aria-label="Other methods"><a href="coastal-flood.html"><span>Previous method</span>Coastal flood</a><a href="../04-global-risk-methods.html"><span>Front page</span>All methods</a><a href="sea-level-rise.html"><span>Next method</span>Sea level rise</a></nav>
+</main><footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
+<script src="../assets/methods.js?v=072e688b" defer></script>
+</body>
+</html>

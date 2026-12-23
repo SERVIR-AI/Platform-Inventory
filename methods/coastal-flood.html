@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coastal flood: full method | SERVIR Platform Inventory</title>
+<meta name="description" content="Coastal flood depth for return periods from 1 to 1,000 years, the people flooded and the yearly loss, for today&#x27;s sea level and future ones.">
+<link rel="stylesheet" href="../assets/style.css?v=fc2efc4e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/methods.css?v=8ea09455">
+</head>
+<body>
+<header class="servir-header">
+  <img class="servir-header__logo" src="../assets/servir-logo.png" alt="SERVIR — Global Collaborative">
+  <div class="servir-header__rule" aria-hidden="true"></div>
+  <div>
+    <div class="servir-header__domain">Platform Ecosystem &mdash; Engineering Plan</div>
+    <div class="servir-header__scope">Global Risk &middot; Food Security &middot; Natural Resource Management</div>
+  </div>
+</header>
+<nav class="topnav"><div class="topnav-inner">
+<span class="topnav-brand">Platform Inventory</span>
+<a href="../index.html">Overview</a>
+<a href="../01-architecture.html">Build</a>
+<a href="../02-gateway.html">Gateway</a>
+<a href="../03-geoai.html">GeoAI</a>
+<a href="../04-global-risk.html" class="active">Global Risk</a>
+<a href="../05-food-security.html">Food Security</a>
+<a href="../06-nrm.html">NRM</a>
+<a href="../07-shared-infra.html">Shared</a>
+<a href="../08-decisions.html">Decisions</a>
+<a href="../09-services.html">Services</a>
+<a href="../10-nasa.html">NASA</a>
+<a href="../11-appendix.html">Sources</a>
+<a href="../full-plan.html">One page</a>
+</div></nav>
+<main class="mf">
+<header class="mf-hero"><div class="wrap"><div class="mf-hero-t">
+<p class="mf-back"><a href="../04-global-risk.html">Global Risk</a> / <a href="../04-global-risk-methods.html#coastal-flood">Methods</a></p>
+<h1>Coastal flood</h1>
+<p>Coastal flood depth for return periods from 1 to 1,000 years, the people flooded and the yearly loss, for today's sea level and future ones.</p>
+<p class="mf-status"><span class="g4-chip s-live">Checked</span> Tested on real data, not yet approved for decisions. As of 23 December 2026.</p>
+</div><svg class="mf-art" viewBox="0 0 320 150" role="img" aria-label="The sea above its normal level, reaching the houses behind the shore"><path class="gd" d="M0 150V128C70 128 96 104 130 100C150 97 152 90 162 90C172 90 176 100 190 102H320V150z"/><path class="wa" d="M0 82Q12 77 24 82T48 82T72 82T96 82T120 82T144 82H250L272 102H190C176 100 172 90 162 90C152 90 150 97 130 100C96 104 70 128 0 128z"/><path class="dk" d="M0 104H118"/><g transform="translate(206 102) scale(1)"><path class="bd" d="M0 0v-15h22V0z"/><path class="rf" d="M-3 -14L11 -25L25 -14z"/><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"/></g><g transform="translate(280 102) scale(1)"><path class="bd" d="M0 0v-15h22V0z"/><path class="rf" d="M-3 -14L11 -25L25 -14z"/><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"/></g><path class="ar" d="M30 101L30 86M26.6 92.1L30 86L33.4 92.1"/></svg></div></header>
+<div class="mf-flowband"><div class="wrap"><h2>From data to loss</h2><ol class="mf-flow"><li><b>Storm tide levels</b> COAST-RP</li><li><b>Gauge correction</b> and mean sea level</li><li><b>Spread inland</b> DeltaDTM 30 m</li><li><b>Defences</b> FLOPROS</li><li><b>Depth-damage</b> JRC</li><li><b>Yearly loss</b></li></ol></div></div>
+<div class="wrap mf-body"><nav class="mf-toc" aria-label="On this page"><a href="#short">In short</a><a href="#equations">Key equations</a><a href="#method">The method, step by step</a><a href="#maps">The maps it makes</a><a href="#data">Data and versions</a><a href="#regions">By region and climate zone</a><a href="#once">Counting each loss once</a><a href="#tests">How it tests</a><a href="#limits">What it cannot do yet</a><a href="#time">Live conditions and future climate</a><a href="#papers">Papers</a></nav><div>
+<section class="mf-sec" id="short"><h2>In short</h2>
+<ol class="mf-steps"><li><b>Water levels at the coast.</b> Storm-tide return levels from COAST-RP, the only open global dataset that includes tropical cyclone surge as well as winter storm surge. They are moved toward nearby tide gauges.</li><li><b>Common zero.</b> Mean sea level is added at each point, so the sea and the ground are measured from the same height.</li><li><b>Flooding.</b> Water spreads from the sea over 30 m ground (DeltaDTM) and loses height as it crosses towns, fields and forest. Rivers carry it inland with almost no loss.</li><li><b>Defences.</b> A protection level per country removes smaller floods.</li><li><b>Damage and annual loss.</b> JRC depth-damage curves on building values tied to national accounts, then average yearly loss as for river flood. People, homes, other buildings, crops and land stay separate.</li><li><b>Year loss table.</b> One largest coastal water level per point per year, with nearby points linked as tide gauges show.</li></ol></section>
+<section class="mf-sec" id="equations"><h2>Key equations</h2>
+<figure class="mf-eq"><figcaption>How coasts share a stormy year</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0.83</mn><mspace width="0.167em"></mspace><mo>exp</mo><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>d</mi><mn>250</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>0.65</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div><p>ρ is the correlation of yearly highest water at two places d km apart, fitted to tide gauges.</p></figure><figure class="mf-eq"><figcaption>Average yearly loss</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">L</mi></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>p</mi></mrow></semantics></math></div><p>L is the loss at the sea level with yearly chance p.</p></figure></section>
+<section class="mf-sec" id="method"><h2>The method, step by step</h2>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Step</th>
+<th>Global default (the floor)</th>
+<th>Finer data where it exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Storm tide return levels at the coast</td>
+<td>COAST-RP v2 (cyclones from STORM and extratropical surges from ERA5, through GTSM)</td>
+<td>USACE CHS (US Atlantic and Gulf), JRC LISCOAST (Europe, with waves)</td>
+</tr>
+<tr>
+<td>2. Correction to tide gauges</td>
+<td>Weighted median of gauge minus model within 300 km, for the 1- and 10-year levels, held beyond</td>
+<td>Local gauges</td>
+</tr>
+<tr>
+<td>3. Mean sea level above the terrain's geoid</td>
+<td>Global Coastal Characteristics (DTU10) per point, lowered 0.38 m to the EGM2008 grid, as measured at 213 tide gauges</td>
+<td>National datums</td>
+</tr>
+<tr>
+<td>4. Flooding</td>
+<td>Water spreads cell to cell on DeltaDTM v1.1.1 (30 m) and loses height by land cover (Vafeidis et al. 2019; Kasmalkar et al. 2024)</td>
+<td>Lidar from a local check; moving water, with dykes from lidar (off by default)</td>
+</tr>
+<tr>
+<td>5. Defences</td>
+<td>One protection level per country; none by default</td>
+<td>FLOPROS, national dike data</td>
+</tr>
+<tr>
+<td>6. Damage</td>
+<td>JRC depth-damage curves by continent, value per m³ from national produced capital, durable buildings capped at 60%</td>
+<td>National curves; NSI buildings in the US version</td>
+</tr>
+<tr>
+<td>7. Annual loss</td>
+<td>Integral over annual exceedance probability (Ward et al. 2013)</td>
+<td></td>
+</tr>
+<tr>
+<td>8. Year loss table</td>
+<td>Annual maxima linked by a Gaussian copula, 0.83 exp(-(d / 250 km)^0.65), fitted to GESLA-3 gauges</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Where no defence is given, people and buildings are taken to stand at the 2-year level and only water above it counts; ground that floods every other year is reported apart. North American buildings get a first floor of 0.44 m.</p>
+</section>
+<section class="mf-sec" id="maps"><h2>The maps it makes</h2>
+<p>The model maps the hazard itself. It works for any DeltaDTM tile in the world, one or many at a time.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Dimension</th>
+<th>File</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Depth</td>
+<td><code>flood_coastal_depth_rp&lt;years&gt;.tif</code></td>
+<td>m above ground at 1 to 1,000 years; 0 is dry land</td>
+</tr>
+<tr>
+<td>Extent</td>
+<td><code>flood_coastal_extent_rp&lt;years&gt;.tif</code></td>
+<td>1 where deeper than 0.1 m, 0 dry, 255 no data</td>
+</tr>
+<tr>
+<td>Storm tide at the shore</td>
+<td><code>flood_coastal_storm_tide_rp&lt;years&gt;.tif</code></td>
+<td>m above present mean sea level (the satellite mean of <a href="https://www.aviso.altimetry.fr/fileadmin/documents/OSTST/2010/oral/19_Tuesday/ANDERSEN.pdf">1993-2009</a>), on sea cells next to land, no data elsewhere. Tide and surge together, after the tide gauge correction; never wave set-up, even with an option. COAST-RP does not say which years its own zero stands for</td>
+</tr>
+<tr>
+<td>Frequency</td>
+<td><code>flood_coastal_prob_hit.tif</code>, <code>flood_coastal_prob_depth_gt&lt;level&gt;m.tif</code></td>
+<td>chance in any year of passing 0.1 m, and higher depths</td>
+</tr>
+<tr>
+<td>Duration</td>
+<td><code>flood_coastal_duration_rp100.tif</code></td>
+<td>hours above 0.1 m in the 100-year storm tide, from COAST-HG hydrographs</td>
+</tr>
+<tr>
+<td>Severity class</td>
+<td><code>flood_coastal_class.tif</code></td>
+<td>Danger by the 100-year depth with the limits all flood maps share: 0 is dry (0.1 m or less), 1 to 5 change at 0.3, 0.5, 1.2 and 2 m, 255 is no data. Too low where waves or fast water add danger</td>
+</tr>
+<tr>
+<td>Low and high case</td>
+<td><code>flood_coastal_depth_rp100_low.tif</code>, <code>_high.tif</code></td>
+<td>the 100-year depth when water loses three times the usual height over land, and none</td>
+</tr>
+<tr>
+<td>With defences</td>
+<td>same names with <code>_defended</code></td>
+<td>written where a movable barrier or known bank height applies</td>
+</tr>
+<tr>
+<td>30-year outlook</td>
+<td>same names with <code>_y30</code></td>
+<td>written when a sea level rise is given</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Not mapped:</strong> flow speed and arrival time (this method has no moving water) and wave height. The main maps leave out defences. Season does not apply. These maps include cyclones, so never add them to the surge maps.</p>
+<h3>Banks and movable barriers</h3>
+<p>It feeds the losses and the maps with defences; the main maps stay without defences.</p>
+<ul>
+<li><strong>Movable barriers</strong> are on by default: MOSE at Venice, Maeslant and Hartel at Rotterdam, and the Eastern Scheldt. While a barrier holds, water inside starts at no more than the closing level and spreads again from there. Once the sea passes the barrier's limit, it applies in full. The limit of the Eastern Scheldt barrier is not known, so it always holds and rare losses there are understated; the run notes say so.</li>
+<li><strong>Banks</strong> need crest heights from lidar or surveyed crests. A cell floods only when the sea outside tops the crest. Depth is measured from the ground.</li>
+<li><strong>Limits.</strong> The barrier outlines are drawn by hand. The national protection standard still applies on top. Hours under water are mapped without defences only. Heights must be on EGM2008 for the packaged barriers.</li>
+</ul>
+<p>People come from the project's 2025 population map (details), the default since December 23, 2026; do not scale it again by country. Building losses do not depend on it.</p>
+</section>
+<section class="mf-sec" id="data"><h2>Data and versions</h2>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Input</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>COAST-RP coastal water level return periods</td>
+<td>v2 (July 2022)</td>
+</tr>
+<tr>
+<td>DeltaDTM coastal terrain</td>
+<td>v1.1.1 (December 2024), 30 m</td>
+</tr>
+<tr>
+<td>FABDEM terrain (alternative)</td>
+<td>v1.2</td>
+</tr>
+<tr>
+<td>WRI Aqueduct Floods coastal maps (cross-check, futures)</td>
+<td>v2, 1 km</td>
+</tr>
+<tr>
+<td>Deltares Global Flood Maps (cross-check)</td>
+<td>2021, 90 m</td>
+</tr>
+<tr>
+<td>GESLA-3 tide gauges</td>
+<td>v3</td>
+</tr>
+<tr>
+<td>Global Coastal Characteristics (mean sea level, waves)</td>
+<td>v1, 2024</td>
+</tr>
+<tr>
+<td>ESA WorldCover</td>
+<td>2021</td>
+</tr>
+<tr>
+<td>GHSL population and built volume</td>
+<td>R2023A</td>
+</tr>
+<tr>
+<td>World Bank Changing Wealth of Nations</td>
+<td>2024</td>
+</tr>
+<tr>
+<td>FLOPROS</td>
+<td>2016</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each dataset keeps its own licence and terms of use.</p></section>
+<section class="mf-sec" id="regions"><h2>By region and climate zone</h2>
+<p>The method runs anywhere on global data. Where a region has something better, that replaces one step at a time. The first table is the best approach we know of. The last part is what the model does now.</p><h3>The best approach in each region</h3>
+<p><strong>Everywhere, by default:</strong> COAST-RP return levels plus wave set-up, bathtub now, SFINCS later; TC surge from the same STORM tracks as wind.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>Best method or data</th>
+<th>Compared with baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>USACE CHS and FEMA ADCIRC levels on 1 m lidar</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>JRC LISCOAST levels with waves; national defence data</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>Baseline; coupled surge-wave models for the Red Sea</td>
+<td>Global baseline</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>Baseline with a strong wave set-up term (West Africa); TC surge for Mozambique</td>
+<td>Baseline plus regional data</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>Unstructured surge models with embankments (Bangladesh, Khan 2022); Project NOAH (Philippines)</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>South and Central America</td>
+<td>IH Cantabria C3A regional hindcast; SLOSH for Puerto Rico</td>
+<td>Regional method</td>
+</tr>
+</tbody>
+</table></div>
+<p>In the model: USACE Coastal Hazards System levels on 3DEP lidar (US Atlantic and Gulf), JRC LISCOAST with waves (Europe), national lidar (AHN4 in the Netherlands, EA in England) and the IH Cantabria C3A hindcast (Latin America) can each replace one step.</p>
+<h3>What the model does today</h3>
+<p>Regional choices sit on top of the global baseline. The model uses whatever regional inputs are supplied. It records, per point, the source of the water levels, whether wave set-up was added, and where the protection standard came from. Without regional inputs it returns the baseline unchanged.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>Water levels</th>
+<th>Waves</th>
+<th>Defences</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>USACE CHS save points; 3DEP lidar and gauges in the US</td>
+<td>none extra (CHS still water)</td>
+<td>crest heights (USACE NLD)</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>JRC LISCOAST ESL (includes waves)</td>
+<td>already in levels</td>
+<td>national dike crests</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>COAST-RP</td>
+<td>Stockdon set-up (Red Sea coupled surge-wave behaviour, Antony et al. 2021)</td>
+<td>FLOPROS</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>COAST-RP; Mozambique TC surge from <code>storms.surge</code></td>
+<td>Stockdon set-up (West African swell coasts)</td>
+<td>FLOPROS</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>Study return levels at points, e.g. Khan et al. 2022 Bangladesh; Project NOAH as a check</td>
+<td>none extra</td>
+<td>polder and embankment crests</td>
+</tr>
+<tr>
+<td>South and Central America</td>
+<td>IH Cantabria C3A total water levels (includes waves)</td>
+<td>already in levels</td>
+<td>FLOPROS</td>
+</tr>
+</tbody>
+</table></div>
+<p>Regional sets replace the baseline at points within 25 km. Outside a regional set's return-period range, the baseline curve's shape carries the levels on. Wave set-up follows Stockdon et al. (2006) at the return period-matched wave height, scaled by a dependence factor (1 = fully dependent, an upper bound). A crest height becomes a protection standard: the return period whose level reaches the crest.</p>
+<p>Climate zone does not change the method for coastal flood.</p>
+</section>
+<section class="mf-sec" id="once"><h2>Counting each loss once</h2>
+<p>COAST-RP already contains tropical cyclone surge. Where the event-based TC storm surge model runs, give the coastal flood model only the non-cyclone part of the curve, so cyclone surge is counted once, in the surge peril:</p>
+</section>
+<section class="mf-sec" id="tests"><h2>How it tests</h2>
+<div class="mf-test"><p>Both coastal flood and cyclone surge tests are listed here.</p><p>The 10-year water level is off by 9 cm. 38 of 43 cyclone surge checks pass on 12 coasts, and surge maps now include storm waves.</p></div><h3>In more detail</h3>
+<p>Tested on real data in December 2026; all 16 scored checks pass. The 10-year level is within 9 cm (median) at 979 tide gauges the correction had not seen. Mean sea level is set to the terrain's zero at 213 tide gauges. Flood maps share about half their area with the floods of Sandy, Irma, Haiyan and Xynthia, and flood far too much on the Loire coast. On 505 km² surveyed after Xynthia (Gironde to Loire), the default map scores 0.31, the moving water option 0.39, and 0.42 with dykes from lidar; the dykes help in drained marshes and hurt in estuaries. On three surveyed floods never used for tuning, the default map scores 0.64 (New Jersey), 0.59 (New Zealand) and 0.25 (northeast England, a coast with sea banks the map leaves out). The average of 0.49 is just under the limit of 0.50 set beforehand, so the flood map is not marked ready. In Lee and Charlotte Counties, Florida, building losses are about twice a building-by-building estimate once the ground is matched to lidar. Eleven coasts in six world regions were run.</p>
+</section>
+<section class="mf-sec" id="limits"><h2>What it cannot do yet</h2>
+<ul><li>Half a metre of height changes building losses by a factor of about 2, so lidar is better where it exists.</li><li>Defences are one number per country, so protected coasts look worse on the maps than they are.</li><li>Wide marshes and deltas flood too far inland by default.</li><li>Waves, and floods that combine sea, river and rain, are left out by default.</li></ul><h3>In more detail</h3>
+<ul>
+<li>Losses are very sensitive to height. Half a metre changes building losses by a factor of about 2, and global terrain is off by that much or more in some cities. Use lidar where it exists.</li>
+<li>Defences are one number per country. Protected coasts look worse on the maps than they are.</li>
+<li>No moving water by default, so wide marshes and deltas flood too far inland. An option moves the water over a storm tide and can add dykes from lidar. No flow speed or arrival time is mapped.</li>
+<li>Waves are left out by default. They dominate on swell coasts such as West Africa.</li>
+<li>No compound flooding with rivers or rain yet.</li>
+<li>Losses are not calibrated outside the United States.</li>
+</ul>
+</section>
+<section class="mf-sec" id="time"><h2>Live conditions and future climate</h2>
+<p>This page covers the average-year model. The same method can also follow live conditions, or a warmer climate.</p><div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th></th>
+<th>Ready</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Live conditions</strong></td>
+<td>Yes</td>
+<td>Surge from advisory cyclone tracks; operational global surge forecasts</td>
+</tr>
+<tr>
+<td><strong>Future climate</strong></td>
+<td>Yes</td>
+<td>AR6 sea level rise added to water levels</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="mf-sec" id="papers"><h2>Papers</h2>
+<p>The 15 papers and reports the method cites.</p><ul class="mf-refs"><li><a href="https://doi.org/10.1038/s41467-021-24008-9">Almar et al. 2021.</a> A global analysis of extreme coastal water levels with implications for potential coastal overtopping. <em>Nature Communications</em></li><li><a href="https://doi.org/10.1007/s11069-020-04377-y">Antony et al. 2021.</a> Extreme water levels along the central Red Sea coast of Saudi Arabia: processes and frequency analysis. <em>Natural Hazards</em></li><li><a href="https://doi.org/10.5194/nhess-20-489-2020">Couasnon et al. 2020.</a> Measuring compound flood potential from river discharge and storm surge extremes at the global scale. <em>NHESS</em></li><li><span>Storm tide levels</span><a href="https://doi.org/10.1038/s43247-021-00204-9">Dullaart et al. 2021.</a> Accounting for tropical cyclones more than doubles the global population exposed to low-probability coastal flooding. <em>Communications Earth &amp; Environment</em></li><li><a href="https://doi.org/10.5194/nhess-23-823-2023">Eilander et al. 2023.</a> A globally applicable framework for compound flood hazard modeling. <em>NHESS</em></li><li><span>Damage by water depth</span><a href="https://doi.org/10.2760/16510">Huizinga et al. 2017.</a> Global flood depth-damage functions: methodology and the database with guidelines. <em>JRC Technical Report</em></li><li><a href="https://doi.org/10.5194/nhess-22-2359-2022">Khan et al. 2022.</a> Storm surge hazard over Bengal delta: a probabilistic-deterministic modelling approach. <em>NHESS</em></li><li><a href="https://doi.org/10.1038/s41598-020-67736-6">Kirezci et al. 2020.</a> Projections of global-scale extreme sea levels and resulting episodic coastal flooding over the 21st Century. <em>Scientific Reports</em></li><li><a href="https://doi.org/10.1016/j.coastaleng.2020.103796">Leijnse et al. 2021.</a> Modeling compound flooding in coastal systems using a computationally efficient reduced-physics solver (SFINCS). <em>Coastal Engineering</em></li><li><a href="https://doi.org/10.1007/s10236-016-0942-2">Melet, Almar &amp; Meyssignac 2016.</a> What dominates sea level at the coast: a case study for the Gulf of Guinea. <em>Ocean Dynamics</em></li><li><span>Ground height</span><a href="https://doi.org/10.1038/s41597-024-03091-9">Pronk et al. 2024.</a> DeltaDTM: A global coastal digital terrain model. <em>Scientific Data</em></li><li><span>Flood defences</span><a href="https://doi.org/10.5194/nhess-16-1049-2016">Scussolini et al. 2016.</a> FLOPROS: an evolving global database of flood protection standards. <em>Natural Hazards and Earth System Sciences</em></li><li><a href="https://doi.org/10.1016/j.coastaleng.2005.12.005">Stockdon et al. 2006.</a> Empirical parameterization of setup, swash, and runup. <em>Coastal Engineering</em></li><li><a href="https://doi.org/10.5194/nhess-20-1025-2020">Tiggeloven et al. 2020.</a> Global-scale benefit-cost analysis of coastal flood adaptation to different flood risk drivers using structural measures. <em>NHESS</em></li><li><span>Water losing height inland</span><a href="https://doi.org/10.5194/nhess-19-973-2019">Vafeidis et al. 2019.</a> Water-level attenuation in global-scale assessments of exposure to coastal flooding: a sensitivity analysis. <em>NHESS</em></li></ul></section>
+</div></div>
+<nav class="wrap mf-next" aria-label="Other methods"><a href="flash-flood.html"><span>Previous method</span>Flash flood</a><a href="../04-global-risk-methods.html"><span>Front page</span>All methods</a><a href="cyclone-storm-surge.html"><span>Next method</span>Cyclone storm surge</a></nav>
+</main><footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
+<script src="../assets/methods.js?v=072e688b" defer></script>
+</body>
+</html>

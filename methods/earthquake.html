@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Earthquake: full method | SERVIR Platform Inventory</title>
+<meta name="description" content="Average yearly deaths and economic loss for each country and map cell, how hard the ground shakes at a given return period, and the losses of rare years.">
+<link rel="stylesheet" href="../assets/style.css?v=fc2efc4e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/methods.css?v=8ea09455">
+</head>
+<body>
+<header class="servir-header">
+  <img class="servir-header__logo" src="../assets/servir-logo.png" alt="SERVIR — Global Collaborative">
+  <div class="servir-header__rule" aria-hidden="true"></div>
+  <div>
+    <div class="servir-header__domain">Platform Ecosystem &mdash; Engineering Plan</div>
+    <div class="servir-header__scope">Global Risk &middot; Food Security &middot; Natural Resource Management</div>
+  </div>
+</header>
+<nav class="topnav"><div class="topnav-inner">
+<span class="topnav-brand">Platform Inventory</span>
+<a href="../index.html">Overview</a>
+<a href="../01-architecture.html">Build</a>
+<a href="../02-gateway.html">Gateway</a>
+<a href="../03-geoai.html">GeoAI</a>
+<a href="../04-global-risk.html" class="active">Global Risk</a>
+<a href="../05-food-security.html">Food Security</a>
+<a href="../06-nrm.html">NRM</a>
+<a href="../07-shared-infra.html">Shared</a>
+<a href="../08-decisions.html">Decisions</a>
+<a href="../09-services.html">Services</a>
+<a href="../10-nasa.html">NASA</a>
+<a href="../11-appendix.html">Sources</a>
+<a href="../full-plan.html">One page</a>
+</div></nav>
+<main class="mf">
+<header class="mf-hero"><div class="wrap"><div class="mf-hero-t">
+<p class="mf-back"><a href="../04-global-risk.html">Global Risk</a> / <a href="../04-global-risk-methods.html#earthquake">Methods</a></p>
+<h1>Earthquake</h1>
+<p>Average yearly deaths and economic loss for each country and map cell, how hard the ground shakes at a given return period, and the losses of rare years.</p>
+<p class="mf-status"><span class="g4-chip s-live">Checked</span> Tested on real data, not yet approved for decisions. As of 23 December 2026.</p>
+</div><svg class="mf-art" viewBox="0 0 320 150" role="img" aria-label="A fault breaking, with shaking spreading to the surface"><path class="gd" d="M0 150V72H150L142 150zM154 150L162 80H320V150z"/><path class="hl" d="M150 72L142 150"/><path class="wv" d="M134 122a22 22 0 0 1 32 0M122 108a40 40 0 0 1 56 0M110 94a58 58 0 0 1 80 0"/><g transform="translate(60 72) scale(1.2)"><path class="bd" d="M0 0v-15h22V0z"/><path class="rf" d="M-3 -14L11 -25L25 -14z"/><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"/></g><g transform="translate(214 80) scale(1.2)"><path class="bd" d="M0 0v-15h22V0z"/><path class="rf" d="M-3 -14L11 -25L25 -14z"/><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"/></g><path class="ln" d="M10 28H92l6 -12l8 26l8 -34l8 40l8 -28l6 8H310"/></svg></div></header>
+<div class="mf-flowband"><div class="wrap"><h2>From data to loss</h2><ol class="mf-flow"><li><b>Shaking rates</b> GEM or national</li><li><b>Soft soils shake more</b></li><li><b>Shaking to intensity</b></li><li><b>People at each intensity</b></li><li><b>PAGER loss rates</b></li><li><b>Yearly loss</b></li></ol></div></div>
+<div class="wrap mf-body"><nav class="mf-toc" aria-label="On this page"><a href="#short">In short</a><a href="#equations">Key equations</a><a href="#method">The method, step by step</a><a href="#maps">The maps it makes</a><a href="#data">Data and versions</a><a href="#regions">By region and climate zone</a><a href="#tests">How it tests</a><a href="#limits">What it cannot do yet</a><a href="#time">Live conditions and future climate</a><a href="#papers">Papers</a></nav><div>
+<section class="mf-sec" id="short"><h2>In short</h2>
+<ol class="mf-steps"><li><b>Hazard.</b> How often each level of ground shaking occurs at each site, on rock, from the GEM Global Seismic Hazard Model. Finer national models replace it country by country: USGS NSHM 2023 in the US, NRCan 2020 in Canada, ESHM20 in Europe and J-SHIS in Japan.</li><li><b>Site effects.</b> Soft soils shake more. Shaking is adjusted by soil stiffness (Vs30) from the Heath et al. (2020) global hybrid map, which uses finer regional maps where they exist.</li><li><b>Intensity.</b> Ground acceleration is converted to the Modified Mercalli Intensity scale (Worden et al. 2012).</li><li><b>Loss.</b> USGS PAGER country loss rates turn people exposed to each intensity into fatalities and economic loss. Because PAGER is linear in exposure, the average yearly loss is exact. In Europe, building-class vulnerability from ESRM20 replaces PAGER's economic loss where exposure by building class is supplied.</li><li><b>Year loss table.</b> Return-period losses for a country need to know which sites shake together, so they come from an OpenQuake event-based run.</li></ol></section>
+<section class="mf-sec" id="equations"><h2>Key equations</h2>
+<figure class="mf-eq"><figcaption>Average yearly loss</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">L</mi></mrow><mo>=</mo><munder><mo>∑</mo><mi>I</mi></munder><msub><mi>λ</mi><mi>I</mi></msub><mspace width="0.167em"></mspace><mi>E</mi><mspace width="0.167em"></mspace><mi>ν</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></div><p>λ<sub>I</sub> is how often a site is shaken at intensity I, E the people or economic value there and ν(I) the country’s loss rate at that intensity.</p></figure></section>
+<section class="mf-sec" id="method"><h2>The method, step by step</h2>
+<p>PAGER loss is linear in exposure, so pushing the expected annual exposure per MMI bin through a country's loss rates gives the exact expected annual loss. Hazard curves do not tell which sites shake together, so portfolio return-period losses (the 1-in-100-year loss for a country) need the event-based route.</p>
+<h3>Soil, geology and ground failure</h3>
+<p>Soil and geology enter twice.</p>
+<ol type="1">
+<li><strong>Shaking.</strong> Local Vs30 sets the site amplification. The global floor is the USGS hybrid map (Heath et al. 2020), slope-based but geology-based in California, Japan, Taiwan, New Zealand and Australia. Finer regional site models go on top (ESRM20 site-response model in Europe, national geotechnical maps).</li>
+<li><strong>Liquefaction</strong>, two options:
+<ul>
+<li>Zhu et al. (2017) geospatial model, as in USGS Ground Failure and OpenQuake: PGV, Vs30, mean annual precipitation, distance to water and water table depth (Fan et al. 2013). The liquefied share is added up over the hazard curve, or worked out per event for the year loss table. Two limits from Rashidian and Baise (2020): none below 0.1 g PGA, and precipitation capped at 1,700 mm a year, above which the model overpredicts (Costa Rica, Honduras).</li>
+<li>FEMA Hazus: susceptibility classes from surficial geology (Youd and Perkins 1978), magnitude and groundwater corrections, and expected settlement, the route most loss models use to turn liquefaction into damage. Geology units map to classes; with global GLiM lithology only unconsolidated sediments can be flagged, so that is a screening default.</li>
+</ul></li>
+</ol>
+<p>Liquefaction damage takes an explicit damage ratio for assets on liquefied ground, beyond shaking damage, because it still needs calibration (CATDAT, GEER). The Zhu model responds weakly to PGV, so check very wet, soft sites against mapped liquefaction.</p>
+</section>
+<section class="mf-sec" id="maps"><h2>The maps it makes</h2>
+<p>The model writes the hazard itself beside the losses:</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Question</th>
+<th>Layer</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How strong?</td>
+<td><code>earthquake_pga_rp100/475/2475.tif</code>, <code>earthquake_mmi_rp100/475/2475.tif</code></td>
+<td>g, MMI</td>
+</tr>
+<tr>
+<td>How strong for buildings?</td>
+<td><code>earthquake_sa0.3s_rp100/475/2475.tif</code> (low buildings), <code>earthquake_sa1.0s_rp100/475/2475.tif</code> (taller ones)</td>
+<td>g, 5 % damping</td>
+</tr>
+<tr>
+<td>How likely is it that a 1 km square shows liquefaction?</td>
+<td><code>earthquake_liquefaction_chance_rp100/475/2475.tif</code></td>
+<td>chance, 0 to 1</td>
+</tr>
+<tr>
+<td>How much ground liquefies? Optional; shows far too much</td>
+<td><code>earthquake_liquefaction_fraction_rp475/2475.tif</code></td>
+<td>share, 0 to 1</td>
+</tr>
+<tr>
+<td>How far?</td>
+<td><code>earthquake_mmi_extent_rp100/475/2475.tif</code>: MMI 6 or more</td>
+<td>1, 0, 255 no data</td>
+</tr>
+<tr>
+<td>How often?</td>
+<td><code>earthquake_prob_mmi_gt6/7/8.tif</code></td>
+<td>chance per year</td>
+</tr>
+<tr>
+<td>How serious?</td>
+<td><code>earthquake_class.tif</code>, legend in <code>hazard_class_legend.json</code></td>
+<td>1 to 5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Shaking is on local soil where soil stiffness (Vs30) is given, and the maps then take its grid (about 1 km). Water, 600 m/s in the USGS map, is left blank. MMI follows Worden et al. (2012) and is read as "this level or stronger". Duration, arrival time and season do not apply.</p>
+<p><strong>Class.</strong> From the 475-year MMI: below 5, 5 to 6, 6 to 7, 7 to 8, and 8 or more. In the USGS intensity scale damage is very light at V, light at VI, moderate at VII and moderate to heavy at VIII. The breaks are provisional.</p>
+<p><strong>Only the 475-year map is open worldwide</strong>, so the 100- and 2,475-year maps and the yearly chances are estimates from a typical curve shape. The shape comes from 7,354 European rock curves (ESHM20), with flatter slopes below 100 years, where carrying the 100- to 475-year slope on sets frequent shaking too high. <code>_low</code> and <code>_high</code> layers show the 5th to 95th percentile of that shape, not the full uncertainty of the hazard. Average MMI error against each site's own curve:</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Test</th>
+<th>100 years</th>
+<th>2,475 years</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Europe (used for the fit), 4,942 sites</td>
+<td>0.00 (rmse 0.15)</td>
+<td>0.00 (rmse 0.18)</td>
+</tr>
+<tr>
+<td>United States (not used for the fit), 43 sites</td>
+<td>+0.23 (rmse 0.58)</td>
+<td>-0.14 (rmse 0.32)</td>
+</tr>
+<tr>
+<td>United States with the older single slope of 2.4</td>
+<td>+0.58 (rmse 0.79)</td>
+<td>-0.43 (rmse 0.56)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Spectral acceleration.</strong> Only PGA is open worldwide, so SA is rock PGA times the loss model's ratio (1.933 at 0.3 s, 0.566 at 1 s), then moved to local soil with BSSA14. <code>_low</code> and <code>_high</code> are the 5th to 95th percentile of the ratio, combined with the curve shape where that counts too. Ratio to rock PGA in published models at 100, 475 and 2,475 years together:</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Test</th>
+<th>0.3 s: 5 %, median, 95 %</th>
+<th>1 s: 5 %, median, 95 %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Europe, 212 sites</td>
+<td>1.27, 1.94, 2.20</td>
+<td>0.25, 0.58, 1.05</td>
+</tr>
+<tr>
+<td>United States, 58 sites</td>
+<td>1.10, 1.82, 2.17</td>
+<td>0.32, 0.69, 1.23</td>
+</tr>
+<tr>
+<td>Central Asia (World Bank), 1,147 sites</td>
+<td>0.87, 1.12, 1.46</td>
+<td>0.18, 0.25, 0.45</td>
+</tr>
+</tbody>
+</table></div>
+<p>The ratio hardly changes with return period. In Central Asia it is far too high, so a regional model's cells stay blank on the SA maps until its own curves are given. <strong>Liquefaction</strong> is mapped as the chance that a 1 km square shows liquefaction in the shaking of each return period. It keeps the soil and water part of Zhu et al. (2017); the effect of shaking and magnitude is fitted on nine mapped earthquakes. Tested on each with a fit that never saw it, it shows 1.0 to 1.9 times what was seen, by strength of shaking. It is not a share of the ground and not damage, and no loss uses it. Every place is assumed to be shaken by a magnitude 7. <code>_low</code> and <code>_high</code> carry only the range of the shaking.</p>
+<p>An option adds the older map: the share of the ground that liquefies, from the general model of Zhu et al. (2017) with the limits above. It finds the right places but shows far too much ground, above all for weak shaking, so it has no 100-year map.</p>
+<p>Real maps replace the estimates where they exist, and cells near a regional model's sites use its own curves; <code>earthquake_source.tif</code> says which cells do. Yearly chance of MMI 6 at sites above 0.3 g: median 0.92 of the site's own curve in Europe and 1.01 in the United States.</p>
+<p>Losses use the same kind of curve since 22 December 2026. Before that, one slope of 2.4 was used. For the same place, the new curve gives higher losses where shaking is weak (about 1.4 to 1.8 times at a 475-year PGA of 0.1 g) and lower ones where it is strong (about 0.6 to 0.9 times at 0.4 g and above).</p>
+</section>
+<section class="mf-sec" id="data"><h2>Data and versions</h2>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Region</th>
+<th>Hazard source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global floor</td>
+<td>GEM Global Seismic Hazard Model v2026.1; open 475-year rock map at about 6 km</td>
+</tr>
+<tr>
+<td>United States</td>
+<td>USGS NSHM 2023</td>
+</tr>
+<tr>
+<td>Canada</td>
+<td>NRCan 2020 seismic hazard maps</td>
+</tr>
+<tr>
+<td>Europe and Turkey</td>
+<td>ESHM20</td>
+</tr>
+<tr>
+<td>Japan</td>
+<td>J-SHIS surface hazard curves (NIED)</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>EMME24, already inside the GEM mosaic</td>
+</tr>
+<tr>
+<td>Soil stiffness</td>
+<td>Heath et al. (2020) global hybrid Vs30</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each dataset keeps its own licence and terms of use.</p></section>
+<section class="mf-sec" id="regions"><h2>By region and climate zone</h2>
+<p>The method runs anywhere on global data. Where a region has something better, that replaces one step at a time. The first table is the best approach we know of. The last part is what the model does now.</p><h3>The best approach in each region</h3>
+<p><strong>Everywhere, by default:</strong> OpenQuake event-based on GEM regional models, Heath Vs30, PAGER loss rates now and GEM building-class curves later.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>Best method or data</th>
+<th>Compared with baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>USGS NSHM 2023 (US), NRCan (Canada)</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>ESHM20 hazard plus ESRM20 risk</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>EMME24 (GEM, 2026)</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>GEM Sub-Saharan and North Africa models</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>J-SHIS (Japan), World Bank SFRARR (Central Asia); GEM for China and India</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>South and Central America</td>
+<td>GEM South America and Caribbean-Central America models</td>
+<td>Regional method</td>
+</tr>
+</tbody>
+</table></div>
+<p>Earthquakes depend on geology, not climate, so only region applies.</p>
+<h3>What the model does today</h3>
+<p>Hazard, site model and loss model are picked per country. Climate zones are not a switch for earthquake: hazard follows geology.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Setup</th>
+<th>Region</th>
+<th>Hazard</th>
+<th>Loss model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>United States</td>
+<td>North America</td>
+<td>USGS NSHM 2023, 8 site classes</td>
+<td>PAGER</td>
+</tr>
+<tr>
+<td>Canada</td>
+<td>North America</td>
+<td>NRCan 2020, 4 return periods, site class C</td>
+<td>PAGER</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>Europe</td>
+<td>ESHM20 curves</td>
+<td>ESRM20 building classes</td>
+</tr>
+<tr>
+<td>Japan</td>
+<td>Asia</td>
+<td>J-SHIS 250 m surface curves (NIED)</td>
+<td>PAGER</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>Middle East</td>
+<td>EMME24 (GEM MIE)</td>
+<td>PAGER</td>
+</tr>
+<tr>
+<td>Central Asia</td>
+<td>Asia</td>
+<td>World Bank SFRARR mean curves</td>
+<td>PAGER</td>
+</tr>
+<tr>
+<td>Afghanistan, China, South Asia, Southeast Asia</td>
+<td>Asia</td>
+<td>GEM CEA, CHN, IND, SEA models</td>
+<td>PAGER</td>
+</tr>
+<tr>
+<td>North Africa, East African Rift, Stable Africa</td>
+<td>Africa</td>
+<td>GEM NAF and SSA (stable areas use a flatter curve)</td>
+<td>PAGER</td>
+</tr>
+<tr>
+<td>South America, Caribbean and Central America</td>
+<td>South and Central America</td>
+<td>GEM SAM and CCA</td>
+<td>PAGER</td>
+</tr>
+<tr>
+<td>Global</td>
+<td>elsewhere</td>
+<td>GEM mosaic v2026.1</td>
+<td>PAGER</td>
+</tr>
+</tbody>
+</table></div>
+<p>The run lays each set-up's curves over the GEM floor, keeps track of each site's reference Vs30 (760 rock, 450 NRCan, none for J-SHIS surface hazard), and swaps building-class economic loss in where exposure and vulnerability are supplied. The output is one row per ISO3 country with the setup, hazard source and loss method. The year loss table now uses ISO3 regions, like the other perils. The global Vs30 layer is the Heath et al. (2020) hybrid map.</p>
+</section>
+<section class="mf-sec" id="tests"><h2>How it tests</h2>
+<div class="mf-test"><p>19 of 21 checks pass. Europe totals match a published model that uses the same inputs. In 33 past earthquakes outside Europe, the typical loss is 0.68 of the reported one.</p></div></section>
+<section class="mf-sec" id="limits"><h2>What it cannot do yet</h2>
+<ul><li>PAGER loss rates are fitted for whole countries, not for building types.</li><li>What is at risk is worked out from population and national income, not a building inventory.</li><li>Uncertainty in turning ground acceleration into intensity is not yet included.</li></ul></section>
+<section class="mf-sec" id="time"><h2>Live conditions and future climate</h2>
+<p>This page covers the average-year model. The same method can also follow live conditions, or a warmer climate.</p><div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th></th>
+<th>Ready</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Live conditions</strong></td>
+<td>Yes</td>
+<td>USGS ShakeMap through the same loss rates</td>
+</tr>
+<tr>
+<td><strong>Future climate</strong></td>
+<td>No</td>
+<td>Not climate driven</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="mf-sec" id="papers"><h2>Papers</h2>
+<p>The 10 papers and reports the method cites.</p><ul class="mf-refs"><li><a href="https://doi.org/10.3133/ofr20071357">Allen &amp; Wald 2007.</a> Topographic slope as a proxy for seismic site-conditions (VS30) and amplification around the globe. <em>USGS Open-File Report 2007-1357</em></li><li><a href="https://doi.org/10.5281/zenodo.8409646">GEM 2026.</a> Global Seismic Hazard Map v2026.1. <em>GEM Foundation / Zenodo</em></li><li><span>Soil stiffness</span><a href="https://doi.org/10.1177/8755293020911137">Heath et al. 2020.</a> A global hybrid VS30 map with a topographic slope-based default and regional map insets. <em>Earthquake Spectra 36(3)</em></li><li><span>Deaths by intensity</span><a href="https://doi.org/10.1193/1.3480331">Jaiswal and Wald 2010.</a> An Empirical Model for Global Earthquake Fatality Estimation. <em>Earthquake Spectra</em></li><li><span>Economic loss by intensity</span><a href="https://doi.org/10.1193/1.4000104">Jaiswal and Wald 2013.</a> Estimating Economic Losses from Earthquakes Using an Empirical Approach. <em>Earthquake Spectra</em></li><li><span>Global shaking model</span><a href="https://doi.org/10.1177/8755293020931866">Pagani et al. 2020.</a> The 2018 version of the Global Earthquake Model: Hazard component. <em>Earthquake Spectra</em></li><li><a href="https://doi.org/10.5194/nhess-24-3851-2024">Salgado-Galvez et al. 2024.</a> Development of a regionally consistent and fully probabilistic earthquake risk model for Central Asia. <em>NHESS 24</em></li><li><a href="https://doi.org/10.1785/0120060267">Wald &amp; Allen 2007.</a> Topographic slope as a proxy for seismic site conditions and amplification. <em>BSSA 97(5)</em></li><li><span>From shaking to intensity</span><a href="https://doi.org/10.1785/0120110156">Worden et al. 2012.</a> Probabilistic relationships between ground-motion parameters and Modified Mercalli intensity in California. <em>BSSA 102(1)</em></li><li><a href="https://doi.org/10.1177/87552930231194048">Yepes-Estrada et al. 2023.</a> Global building exposure model for earthquake risk assessment. <em>Earthquake Spectra</em></li></ul></section>
+</div></div>
+<nav class="wrap mf-next" aria-label="Other methods"><a href="dust.html"><span>Previous method</span>Dust and sand storm</a><a href="../04-global-risk-methods.html"><span>Front page</span>All methods</a><a href="volcano.html"><span>Next method</span>Volcano</a></nav>
+</main><footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
+<script src="../assets/methods.js?v=072e688b" defer></script>
+</body>
+</html>

@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>River flood: full method | SERVIR Platform Inventory</title>
+<meta name="description" content="Flood depth at the 10- to 500-year flood for any place on Earth, the loss at each of those floods, and the average yearly loss with and without flood defences.">
+<link rel="stylesheet" href="../assets/style.css?v=fc2efc4e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/methods.css?v=8ea09455">
+</head>
+<body>
+<header class="servir-header">
+  <img class="servir-header__logo" src="../assets/servir-logo.png" alt="SERVIR — Global Collaborative">
+  <div class="servir-header__rule" aria-hidden="true"></div>
+  <div>
+    <div class="servir-header__domain">Platform Ecosystem &mdash; Engineering Plan</div>
+    <div class="servir-header__scope">Global Risk &middot; Food Security &middot; Natural Resource Management</div>
+  </div>
+</header>
+<nav class="topnav"><div class="topnav-inner">
+<span class="topnav-brand">Platform Inventory</span>
+<a href="../index.html">Overview</a>
+<a href="../01-architecture.html">Build</a>
+<a href="../02-gateway.html">Gateway</a>
+<a href="../03-geoai.html">GeoAI</a>
+<a href="../04-global-risk.html" class="active">Global Risk</a>
+<a href="../05-food-security.html">Food Security</a>
+<a href="../06-nrm.html">NRM</a>
+<a href="../07-shared-infra.html">Shared</a>
+<a href="../08-decisions.html">Decisions</a>
+<a href="../09-services.html">Services</a>
+<a href="../10-nasa.html">NASA</a>
+<a href="../11-appendix.html">Sources</a>
+<a href="../full-plan.html">One page</a>
+</div></nav>
+<main class="mf">
+<header class="mf-hero"><div class="wrap"><div class="mf-hero-t">
+<p class="mf-back"><a href="../04-global-risk.html">Global Risk</a> / <a href="../04-global-risk-methods.html#river-flood">Methods</a></p>
+<h1>River flood</h1>
+<p>Flood depth at the 10- to 500-year flood for any place on Earth, the loss at each of those floods, and the average yearly loss with and without flood defences.</p>
+<p class="mf-status"><span class="g4-chip s-live">Checked</span> Tested on real data, not yet approved for decisions. As of 23 December 2026.</p>
+</div><svg class="mf-art" viewBox="0 0 320 150" role="img" aria-label="A river above its banks, spreading over the plain"><path class="gd" d="M0 150V84H92C104 84 106 116 120 116H146C158 116 160 88 172 88H320V150z"/><path class="wa" d="M36 84L62 74H252L272 88H172C160 88 158 116 146 116H120C106 116 104 84 92 84z"/><path class="dk" d="M92 90H172"/><g transform="translate(56 84) scale(1)"><path class="bd" d="M0 0v-15h22V0z"/><path class="rf" d="M-3 -14L11 -25L25 -14z"/><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"/></g><g transform="translate(222 88) scale(1)"><path class="bd" d="M0 0v-15h22V0z"/><path class="rf" d="M-3 -14L11 -25L25 -14z"/><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"/></g><g transform="translate(20 84) scale(1)"><path class="ln" d="M0 0V-10"/><path class="tr" d="M0 -32L10 -8H-10z"/></g><g transform="translate(290 88) scale(1)"><path class="ln" d="M0 0V-10"/><path class="tr" d="M0 -32L10 -8H-10z"/></g></svg></div></header>
+<div class="mf-flowband"><div class="wrap"><h2>From data to loss</h2><ol class="mf-flow"><li><b>JRC flood maps</b> 7 return periods, 90 m</li><li><b>Finest map wins</b> (national maps)</li><li><b>Depth-damage</b> JRC curves</li><li><b>Defences</b> FLOPROS</li><li><b>Average yearly loss</b> per cell</li><li><b>Simulated years</b> one flood per basin</li></ol></div></div>
+<div class="wrap mf-body"><nav class="mf-toc" aria-label="On this page"><a href="#short">In short</a><a href="#equations">Key equations</a><a href="#method">The method, step by step</a><a href="#maps">The maps it makes</a><a href="#data">Data and versions</a><a href="#regions">By region and climate zone</a><a href="#tests">How it tests</a><a href="#limits">What it cannot do yet</a><a href="#time">Live conditions and future climate</a><a href="#papers">Papers</a></nav><div>
+<section class="mf-sec" id="short"><h2>In short</h2>
+<ol class="mf-steps"><li><b>Hazard.</b> Flood depth maps for seven return periods from the JRC global river flood maps, at about 90 m. Where a national or regional map exists it replaces the global map inside its coverage.</li><li><b>Damage.</b> JRC global depth-damage curves by asset type and continent turn depth into a damage ratio. Brick and concrete buildings can lose at most 60% of their value; water under 5 cm does no damage.</li><li><b>Annual loss.</b> Losses at each return period are combined into an average yearly loss. Losses start at the flood that just fills the river: about once in 2 years in wet tropical and temperate climates, 3 in cold and 5 in dry ones (Liu et al., 2026).</li><li><b>Defences.</b> Where a place is protected up to, say, the 50-year flood, smaller floods cause no loss. The global source of protection levels is FLOPROS. Where it has no value, a place takes its country's median. Every run gives a low and a high loss next to the central one.</li><li><b>Year loss table.</b> Each river basin gets one largest flood per simulated year; every place in the basin sees the same flood. Basins can be made to flood together, following the spatial-dependence method of Quinn et al. (2019), so a country's bad flood year is realistic.</li></ol></section>
+<section class="mf-sec" id="equations"><h2>Key equations</h2>
+<figure class="mf-eq"><figcaption>Average yearly loss</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">L</mi></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>p</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>p</mi><mo>=</mo><mfrac><mn>1</mn><mi>T</mi></mfrac></mrow></semantics></math></div><p>L is the loss in the flood that comes once in T years, and p its chance per year. Floods smaller than the defence standard, or than the flood that just fills the river, cause no loss.</p></figure></section>
+<section class="mf-sec" id="method"><h2>The method, step by step</h2>
+<ol type="1">
+<li><strong>Hazard.</strong> JRC Global River Flood Hazard Maps v2.1.2 (Baugh et al., 2024), 3 arc-seconds (about 90 m), undefended, land only. Each cell takes the finest source that covers it and puts all sources on one set of return periods (linear in the log of the return period, dry below the smallest mapped return period, held above the largest). Depth is forced to be non-decreasing with return period.</li>
+<li><strong>Vulnerability.</strong> JRC global depth-damage curves (Huizinga et al., 2017) by asset type and continent; a list of curves with an index per cell lets each cell use its own. The curves run to 100 % of value, so the part of a brick or concrete building that floods do not destroy (about 40 %, as the JRC report advises) is taken out. Mud, informal, wood and steel buildings keep the full curve; the report does not name wood or steel. Water shallower than 5 cm does no damage (Chinh et al., 2017).</li>
+<li><strong>average yearly loss.</strong> Loss is integrated over annual exceedance probability p = 1/return period (Ward et al., 2013; Aqueduct Floods). Loss is zero up to the bankfull flood, linear in the log of the return period between points, and held beyond 500 years. The bankfull flood depends on climate (Liu et al., 2026): 2.1 years in tropical, 2.4 in temperate, 3.3 in cold and 4.8 in arid climates, as yearly-maximum return periods. Without a climate map it is 2 years everywhere. The integral is exact for that shape.</li>
+<li><strong>Protection.</strong> With a protection standard P (years) per cell, floods with return period below P cause no loss. FLOPROS (Scussolini et al., 2016) is the global source: its merged layer takes design standards where known, then policy, then modelled. Where it has 0, the area takes the median standard of its own country.</li>
+<li><strong>Year loss table.</strong> Each river basin gets one annual-maximum flood per simulated year; every cell in the basin sees the same return period. Basins are independent unless storm-linked years are used (below), which keep basins hit by one storm flooding together. The year loss table mean matches the analytic average yearly loss; dependence changes the tail, not the mean.</li>
+<li><strong>Low and high loss.</strong> Every run also gives a low and a high expected annual loss. Low: building value x 0.65 and the most protective reading of FLOPROS. High: value x 1.41 and the least protective one, with zeros as no protection. The value factors come from the 90 % range of building-cost errors in Huizinga et al. (2017, Table 4-2), used here for our own building values too. Errors in the flood maps and the damage curves are not in the range.</li>
+</ol>
+<h3>Losses by component</h3>
+<p>Homes, other buildings, the contents of each, crops and people are kept apart, and the total is the sum of the money parts. Contents follow the building curves and cap, at 50 % of the damage to homes and 100 % of the damage to other buildings (Huizinga et al., 2017, Table 3-26). Crops use the agriculture curve. People count when water is at least 0.1 m deep and are never priced. Losses are also given without flood defences, and cells where JRC warns of false depth are marked.</p>
+<h3>Rivers draining 50 to 500 km2</h3>
+<p>The JRC maps start at about 500 km², so in mountains and on islands most rivers people live beside are missing. The model adds them to a copy of the JRC maps, in three steps:</p>
+<ol type="1">
+<li><strong>Flood peaks.</strong> GEOGLOWS v2 yearly peaks on each reach, corrected with 5,143 river gauges without dams on six continents, and with the gauges nearby where there are any. The step from daily mean to true peak comes from US gauges.</li>
+<li><strong>Water level.</strong> The peak above the bankfull flood spreads over the valley of the Copernicus 30 m surface, at the level that valley, its slope and a roughness of 0.10 can carry.</li>
+<li><strong>One map.</strong> The deeper of the two maps holds in each JRC cell. The original files are never changed.</li>
+</ol>
+<p>100-year floods at gauges draining 50 to 500 km², highest daily flow:</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Flows</th>
+<th>Median, model / measured</th>
+<th>Within a factor of 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GEOGLOWS as published</td>
+<td>0.77</td>
+<td>58 %</td>
+</tr>
+<tr>
+<td>corrected, whole region left out of the fit</td>
+<td>1.00</td>
+<td>61 %</td>
+</tr>
+<tr>
+<td>corrected, with gauges more than 25 km away</td>
+<td>0.97</td>
+<td>77 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two in three gauges lie between 0.42 and 2.2 times the corrected flood where no gauge is near. True peaks are harder: 0.80 times measured at 551 gauges, 48 % within a factor of 2, and about a third in the arid US and Puerto Rico without local gauges.</p>
+<p><strong>On everywhere.</strong> Small rivers are on by default in every country, because leaving out rivers that do flood understates the risk.</p>
+<p>Every output marks where a small river sets the depth, and what checks say there:</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Mark</th>
+<th>Meaning</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>no small river</td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td>not checked</td>
+<td>every place not named here</td>
+</tr>
+<tr>
+<td>2</td>
+<td>supported</td>
+<td>Iowa and Puerto Rico (FEMA); southwest and central Panama, south Costa Rica, east Guatemala, south Belize and northwest Honduras (satellites)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>unclear</td>
+<td>Colón coast of Panama, lower Shire (Malawi), Pungwe plain (Mozambique)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>not supported by satellites</strong></td>
+<td>Tajikistan (69-72 E, 36-39 N), northwest Panama and Caribbean Costa Rica, north Belize and Yucatán</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>No stream is counted twice.</strong> River flood takes every reach of 50 km² or more, flash flood 1 to 50 km² and pluvial the rest. Both models use the same limit, and a test checks it. A flat cell can still flood from a large river and from a small side stream; those are two floods, not one counted twice. Limits: no dams, levees or backwater from a larger river, and roofs and trees count as ground.</p>
+<h3>Bare-ground heights, backed-up water and home heights: on by default</h3>
+<p>Two more steps for rivers draining 50 to 500 km²:</p>
+<ul>
+<li><strong>Bare ground.</strong> Ground heights come from FABDEM (Hawker et al., 2022), which removes trees and buildings from the Copernicus surface.</li>
+<li><strong>Backed-up water.</strong> The model holds a small river at least as high as the water in the small river it runs into. Rivers of 500 km² and more do not hold it back, because the JRC maps already cover their plains.</li>
+</ul>
+<p><strong>They map floods better.</strong> Overlap (CSI) of the 100-year map with public flood maps:</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Place</th>
+<th>JRC maps</th>
+<th>With small rivers (default)</th>
+<th>With both options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>England, all, rivers and sea</td>
+<td>0.30</td>
+<td>0.37</td>
+<td><strong>0.44</strong></td>
+</tr>
+<tr>
+<td>England, half not used to choose the method</td>
+<td>0.27</td>
+<td>0.35</td>
+<td><strong>0.44</strong></td>
+</tr>
+<tr>
+<td>England, land that only rivers flood</td>
+<td>0.28</td>
+<td>0.38</td>
+<td><strong>0.41</strong></td>
+</tr>
+<tr>
+<td>Iowa, rivers of 50 to 500 km², three tiles</td>
+<td>0.30 to 0.42</td>
+<td>0.58 to 0.64</td>
+<td><strong>0.69 to 0.72</strong></td>
+</tr>
+<tr>
+<td>Puerto Rico, same rivers, two tiles</td>
+<td>0.00</td>
+<td>0.54, 0.57</td>
+<td>0.54, 0.56</td>
+</tr>
+<tr>
+<td>Shire 2022, main floodplain, best return period</td>
+<td></td>
+<td>0.66</td>
+<td>0.67</td>
+</tr>
+<tr>
+<td>Pungwe 2019, main floodplain, best return period</td>
+<td></td>
+<td>0.59</td>
+<td>0.60</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Home heights explain most of the rise.</strong> A 30 m cell beside a small river holds its channel, its banks and often a house, and the terrain gives them all one height. The model spreads homes over the real heights above the river measured at mapped buildings in five US areas, one table for Copernicus and one for FABDEM. Buildings, contents and people use the spread; crops keep the height of the land.</p>
+<h3>One storm, several basins</h3>
+<p>Basins that flood independently make a country's bad years too mild. The model can simulate years in which one storm floods several of them:</p>
+<p>GEOGLOWS daily flows since 1940 are cut into 9-day storms, and the conditional extremes model learns how high the other basins run when one is extreme (Quinn et al., 2019; Olcese et al., 2024, for Southeast Asia). It draws new storms, also worse than the record. Only the timing and ranking of the flows count, never their size. The average loss does not change, only how basins add up in a year. Events in the year loss table are then storms, not basins.</p>
+<ul>
+<li><strong>Against gauges:</strong> in 30 regions, the year-to-year spread in the share of rivers with a 10-year flood is 0.111 in GEOGLOWS and 0.110 measured (medians).</li>
+<li><strong>Against the record:</strong> in 83 basins of Central America and the Caribbean the simulated spread is 0.083 and the record's 0.088. The worst simulated year floods 63 % of basins, the worst on record 39 %.</li>
+<li>All cells of a basin still see the same return period. In these basins two rivers of one basin share only about half of their worst years, so this overstates bad years somewhat.</li>
+</ul>
+<h3>One damage cap for every flood model</h3>
+<p>Flash, surface water, coastal and surge flood can use the same cap on how much of a building a flood destroys.</p>
+<h3>Correcting JRC's permanent water</h3>
+<p>JRC's permanent water layer is good in Iowa and Italy but marks wide flood plains as water in parts of the tropics. In the Shire 2022 and Pungwe 2019 floods, 98 % and 81 % of it was seen newly flooded, and ESA WorldCover shows 3 % of it as water. With the layer on, the model has no hazard and no loss there.</p>
+<p>A cell stays water when Landsat saw water at least half the time in it or beside it (JRC Global Surface Water; Pekel et al., 2016). Otherwise it is released, but only in patches at least three cells (270 m) wide, so rivers too thin for Landsat stay water. The JRC depths in released cells rise with rarer floods like those on the land around them, so they are used as they are.</p>
+<p>Overlap (CSI) with the two floods, best of seven return periods, main floodplain:</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Flood</th>
+<th>JRC's own layer</th>
+<th>Corrected layer</th>
+<th>No layer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shire 2022</td>
+<td>0.35</td>
+<td>0.75</td>
+<td>0.84</td>
+</tr>
+<tr>
+<td>Pungwe 2019</td>
+<td>0.38</td>
+<td>0.60</td>
+<td>0.64</td>
+</tr>
+</tbody>
+</table></div>
+<p>"No layer" scores higher still, but it also floods real rivers and lakes, which costs river banks a loss every year. Both limits were set before scoring and not changed. The scores against FEMA zones in Iowa do not move.</p>
+</section>
+<section class="mf-sec" id="maps"><h2>The maps it makes</h2>
+<p>The model writes the hazard itself on the JRC 90 m grid:</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Layer</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Depth</td>
+<td><code>flood_river_depth_rp&lt;N&gt;.tif</code></td>
+<td>metres, for the 10, 20, 50, 75, 100, 200 and 500-year floods</td>
+</tr>
+<tr>
+<td>Extent</td>
+<td><code>flood_river_extent_rp&lt;N&gt;.tif</code></td>
+<td>1 where water is deeper than 0.1 m, the shallowest depth JRC maps</td>
+</tr>
+<tr>
+<td>Frequency</td>
+<td><code>flood_river_prob_hit.tif</code>, <code>flood_river_prob_depth_gt50cm.tif</code>, <code>..._gt100cm.tif</code></td>
+<td>chance per year of water deeper than 0.1, 0.5 and 1 m</td>
+</tr>
+<tr>
+<td>Frequency with defences</td>
+<td>the same names with <code>_defended</code></td>
+<td>the chance capped at 1 / FLOPROS standard</td>
+</tr>
+<tr>
+<td>Class</td>
+<td><code>flood_river_class.tif</code></td>
+<td>0 on dry ground (0.1 m or less), 1 to 5 by the 100-year depth: limits at 0.3, 0.5, 1.2 and 2.0 m, a depth on a limit takes the lower class; 255 is no data</td>
+</tr>
+<tr>
+<td>Caution</td>
+<td><code>flood_river_caution.tif</code></td>
+<td>1 where JRC warns its depths may be too high</td>
+</tr>
+<tr>
+<td>Small rivers</td>
+<td><code>flood_river_small.tif</code></td>
+<td>where a river draining 50 to 500 km² sets the depth, and whether checks support it (4: satellites do not)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Depth, extent and class are for undefended rivers. Permanent water is no data.</li>
+<li>The chance per year uses the loss model's curve (dry at the 2-year flood, linear in the log of the return period), so chances above 10 % are read below the smallest JRC map and are less certain.</li>
+<li>The class limits are the same for all five flood maps. They are the still-water limits of the Australian flood hazard curves (Smith et al., 2014; AIDR Guideline 7-3): safe, unsafe for small vehicles, for children and older people, for everyone, and for buildings.</li>
+<li><strong>Not mapped:</strong> duration, flow speed, arrival time and season. The JRC maps hold only the largest depth. Without speed, the class is too low where water is shallow and fast. Season could later come from GEOGLOWS daily flows.</li>
+<li>HydroBASINS separates sea from land only roughly, so some estuaries show as dry land.</li>
+</ul>
+</section>
+<section class="mf-sec" id="data"><h2>Data and versions</h2>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Input</th>
+<th>Version</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JRC global river flood hazard maps</td>
+<td>v2.1.2 (January 2026)</td>
+<td>90 m</td>
+</tr>
+<tr>
+<td>JRC global depth-damage curves</td>
+<td>2017</td>
+<td>by continent</td>
+</tr>
+<tr>
+<td>FLOPROS flood protection standards</td>
+<td>2016</td>
+<td>sub-national</td>
+</tr>
+<tr>
+<td>River basins (HydroBASINS level 6)</td>
+<td>v1c</td>
+<td>basin</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each dataset keeps its own licence and terms of use.</p></section>
+<section class="mf-sec" id="regions"><h2>By region and climate zone</h2>
+<p>The method runs anywhere on global data. Where a region has something better, that replaces one step at a time. The first table is the best approach we know of. The last part is what the model does now.</p><h3>The best approach in each region</h3>
+<p><strong>Everywhere, by default:</strong> Spatially dependent event set (Heffernan-Tawn) over flood maps, JRC damage curves.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>Best method or data</th>
+<th>Compared with baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>FEMA flood maps and 3DEP lidar; the Florida public flood model as the loss template</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>JRC 100 m maps with national Floods Directive maps (defences included)</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>Baseline; wadi floods behave like flash floods</td>
+<td>Global baseline</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>Baseline; CIMA and VU Africa risk profiles for losses</td>
+<td>Global baseline</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>Published Southeast Asia event set (Olcese et al., 2024); national maps in Japan and China</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>South and Central America</td>
+<td>Baseline plus national maps (Brazil, Colombia)</td>
+<td>Baseline plus regional data</td>
+</tr>
+</tbody>
+</table></div>
+<p>In the model, any finer map is added as a source and wins where it covers. Defences make the largest difference in Europe, North America and East Asia, where FLOPROS is best.</p>
+<h3>Climate and ecological zones</h3>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Zone (river and flash flood)</th>
+<th>Method that fits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arid</td>
+<td>Wadi flash floods with channel transmission losses</td>
+</tr>
+<tr>
+<td>Tropical monsoon deltas</td>
+<td>Long-duration floods behind embankments; duration-dependent damage, not depth alone</td>
+</tr>
+<tr>
+<td>Snowmelt and cold</td>
+<td>Rain-on-snow and ice-jam floods, so the event set needs a snow model</td>
+</tr>
+</tbody>
+</table></div>
+<h3>What the model does today</h3>
+<p>Each cell gets the method of its region and climate zone:</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>Hazard</th>
+<th>Damage and calibration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>US: 2D runs or HAND (US version); Canada: JRC baseline</td>
+<td>USACE EGM 04-01 (US), JRC North America</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>JRC Europe 100 m maps, national Floods Directive maps (defended)</td>
+<td>JRC Europe</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>Baseline; arid cells can hand wadi floods to flash flood</td>
+<td>JRC Asia</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>Baseline</td>
+<td>JRC Africa; scaled to published country AAL (CIMA / UNDRR risk profiles)</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>Baseline; national maps (Japan, China) where supplied</td>
+<td>JRC Asia (Oceania for Pacific countries)</td>
+</tr>
+<tr>
+<td>South and Central America</td>
+<td>Baseline; national maps (Brazil, Colombia)</td>
+<td>JRC Central &amp; South America</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Köppen zone</th>
+<th>Switch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arid (B)</td>
+<td>on reach flows avoids double counting with 02</td>
+</tr>
+<tr>
+<td>Monsoon delta (Am, Aw, Cwa, Cwb in a delta mask)</td>
+<td>raises damage for long floods (placeholder slope 3 %/day, cap 50 %, to fit to Mekong and Bangladesh surveys)</td>
+</tr>
+<tr>
+<td>Snow and cold (D, E)</td>
+<td><code>MixedPopulationLP3</code> for snowmelt plus rain peaks; rain-on-snow and ice-jam events still need a snow model</td>
+</tr>
+</tbody>
+</table></div>
+<p>Köppen classes from Beck et al. (2023).</p>
+</section>
+<section class="mf-sec" id="tests"><h2>How it tests</h2>
+<div class="mf-test"><p>Satellites saw floods 6.5 times more often inside the 100-year map than outside, and the map holds 84% of the flooding they saw. 14 of 18 loss and people figures are within a factor of three.</p></div><h3>In more detail</h3>
+<p>Full review done in December 2026. In 15 regions on six continents, satellites saw floods 6.5 times more often inside the 100-year map than outside the 500-year one. In 23 countries and two Iowa counties, losses are typically 0.7 times published figures and people affected 1.5 times, with 13 of 18 figures within a factor of 3. Mountain countries come out far too low on these maps. With small rivers, bare-ground heights and measured home heights (all on by default since December 23, 2026), losses are typically 0.70 times published figures and people 1.6 times, with 14 of 18 figures within a factor of 3; Tajikistan and the Kyrgyz Republic stay low, at 0.35 and 0.20 times a regional model. One storm can now flood several basins, which raises the 100-year loss of ten Central American and Caribbean countries by 14 to 26%. Next: more places without gauges, and loss records such as DesInventar.</p>
+</section>
+<section class="mf-sec" id="limits"><h2>What it cannot do yet</h2>
+<ul><li>Streams draining less than about 50 km² are left to the flash flood and surface water models.</li><li>Each basin gets one flood a year, so years with several floods are undercounted.</li><li>Outside Europe, North America and East Asia, protection levels are mostly modelled, not surveyed.</li></ul><h3>In more detail</h3>
+<ul>
+<li>The JRC maps leave out streams with less than about 500 km² upstream. Those from 50 km² are added by default, from GEOGLOWS flows corrected with river gauges, and can be switched off. Results mark where satellites do not support them (Tajikistan, northwest Panama and Caribbean Costa Rica, north Belize and Yucatán); smaller streams belong to flash and pluvial flood.</li>
+<li>One flood per basin per year undercounts years with several floods in one basin (the usual convention in global studies).</li>
+<li>Outside Europe, North America and East Asia, protection levels are mostly modelled.</li>
+</ul>
+</section>
+<section class="mf-sec" id="time"><h2>Live conditions and future climate</h2>
+<p>This page covers the average-year model. The same method can also follow live conditions, or a warmer climate.</p><div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th></th>
+<th>Ready</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Live conditions</strong></td>
+<td>Yes</td>
+<td>GloFAS forecast flows mapped to event return periods; satellite flood maps (GFM)</td>
+</tr>
+<tr>
+<td><strong>Future climate</strong></td>
+<td>Yes</td>
+<td>Shift flow return periods with CMIP6 or ISIMIP change factors</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="mf-sec" id="papers"><h2>Papers</h2>
+<p>The 9 papers and reports the method cites.</p><ul class="mf-refs"><li><a href="https://doi.org/10.1038/s41597-023-02549-6">Beck et al. 2023.</a> High-resolution (1 km) Koppen-Geiger maps for 1901-2099 based on constrained CMIP6 projections. <em>Scientific Data 10</em></li><li><a href="https://doi.org/10.5194/nhess-25-403-2025">Ceresa, Bussi, Denaro, Coccia, Bazzurro, Martina et al. 2025.</a> Large-scale flood risk assessment in data-scarce areas: an application to Central Asia. <em>Natural Hazards and Earth System Sciences 25:403-428</em></li><li><a href="https://doi.org/10.3390/w9050313">Chinh et al. 2017.</a> Flood Loss Models and Risk Analysis for Private Households in Can Tho City, Vietnam. <em>Water 9(5)</em></li><li><span>Flood depth maps</span><a href="https://doi.org/10.1016/j.advwatres.2016.05.002">Dottori et al. 2016.</a> Development and evaluation of a framework for global flood hazard mapping. <em>Advances in Water Resources</em></li><li><a href="https://econpapers.repec.org/RePEc:ipt:iptwpa:jrc105688">Huizinga, de Moel &amp; Szewczyk 2017.</a> Global flood depth-damage functions (JRC105688). <em>JRC technical report</em></li><li><span>The flood that fills the river</span><a href="https://doi.org/10.1038/s41467-026-76433-3">Liu et al. 2026.</a> Global estimation of bankfull river discharge reveals distinct flood recurrences across climate zones. <em>Nature Communications 17</em></li><li><span>Basins that flood together</span><a href="https://doi.org/10.1029/2018WR024205">Quinn et al. 2019.</a> The spatial dependence of flood hazard and risk in the United States. <em>Water Resources Research</em></li><li><span>Flood defences</span><a href="https://doi.org/10.5194/nhess-16-1049-2016">Scussolini et al. 2016.</a> FLOPROS: an evolving global database of flood protection standards. <em>NHESS</em></li><li><a href="https://doi.org/10.1029/2023WR036460">Wing et al. 2024.</a> A 30 m global flood inundation model for any climate scenario. <em>Water Resources Research 60</em></li></ul></section>
+</div></div>
+<nav class="wrap mf-next" aria-label="Other methods"><a href="avalanche.html"><span>Previous method</span>Snow avalanche</a><a href="../04-global-risk-methods.html"><span>Front page</span>All methods</a><a href="surface-water-flood.html"><span>Next method</span>Surface water flood</a></nav>
+</main><footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
+<script src="../assets/methods.js?v=072e688b" defer></script>
+</body>
+</html>

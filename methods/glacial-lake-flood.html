@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glacial lake outburst flood: full method | SERVIR Platform Inventory</title>
+<meta name="description" content="For every 30 m cell below a glacial lake: the yearly chance of flooding, depth, speed and arrival time, the flood season, and yearly losses to buildings, crops and people.">
+<link rel="stylesheet" href="../assets/style.css?v=fc2efc4e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/methods.css?v=8ea09455">
+</head>
+<body>
+<header class="servir-header">
+  <img class="servir-header__logo" src="../assets/servir-logo.png" alt="SERVIR — Global Collaborative">
+  <div class="servir-header__rule" aria-hidden="true"></div>
+  <div>
+    <div class="servir-header__domain">Platform Ecosystem &mdash; Engineering Plan</div>
+    <div class="servir-header__scope">Global Risk &middot; Food Security &middot; Natural Resource Management</div>
+  </div>
+</header>
+<nav class="topnav"><div class="topnav-inner">
+<span class="topnav-brand">Platform Inventory</span>
+<a href="../index.html">Overview</a>
+<a href="../01-architecture.html">Build</a>
+<a href="../02-gateway.html">Gateway</a>
+<a href="../03-geoai.html">GeoAI</a>
+<a href="../04-global-risk.html" class="active">Global Risk</a>
+<a href="../05-food-security.html">Food Security</a>
+<a href="../06-nrm.html">NRM</a>
+<a href="../07-shared-infra.html">Shared</a>
+<a href="../08-decisions.html">Decisions</a>
+<a href="../09-services.html">Services</a>
+<a href="../10-nasa.html">NASA</a>
+<a href="../11-appendix.html">Sources</a>
+<a href="../full-plan.html">One page</a>
+</div></nav>
+<main class="mf">
+<header class="mf-hero"><div class="wrap"><div class="mf-hero-t">
+<p class="mf-back"><a href="../04-global-risk.html">Global Risk</a> / <a href="../04-global-risk-methods.html#glacial-lake-flood">Methods</a></p>
+<h1>Glacial lake outburst flood</h1>
+<p>For every 30 m cell below a glacial lake: the yearly chance of flooding, depth, speed and arrival time, the flood season, and yearly losses to buildings, crops and people.</p>
+<p class="mf-status"><span class="g4-chip s-live">Checked</span> Tested on real data, not yet approved for decisions. As of 23 December 2026.</p>
+</div><svg class="mf-art" viewBox="0 0 320 150" role="img" aria-label="A lake behind a wall of glacier debris, breaking toward a village"><path class="sn" d="M0 60V8L34 20L74 52L84 70H0z"/><path class="gd" d="M0 150V62C40 66 60 90 96 88C112 86 118 66 132 66C146 66 150 90 170 104C200 120 250 122 320 122V150z"/><path class="wa" d="M62 74H124C116 80 112 88 96 88C82 88 72 82 62 74z"/><path class="wa" d="M122 74C134 62 148 74 160 90C186 112 240 114 292 122C240 122 196 120 170 104C152 92 146 72 136 68z"/><path class="ar" d="M176 84L208 100M204.0 94.3L208 100L201.0 100.3"/><g transform="translate(250 122) scale(1)"><path class="bd" d="M0 0v-15h22V0z"/><path class="rf" d="M-3 -14L11 -25L25 -14z"/><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"/></g></svg></div></header>
+<div class="mf-flowband"><div class="wrap"><h2>From data to loss</h2><ol class="mf-flow"><li><b>Glacial lakes</b> 70,587 in 2020</li><li><b>Rates from recorded floods</b></li><li><b>Nine flood scenarios</b></li><li><b>Route down valley</b> on 30 m terrain</li><li><b>River channel</b> taken off</li><li><b>Chance, damage</b> and people</li></ol></div></div>
+<div class="wrap mf-body"><nav class="mf-toc" aria-label="On this page"><a href="#short">In short</a><a href="#equations">Key equations</a><a href="#method">The method, step by step</a><a href="#data">Data and versions</a><a href="#regions">By region and climate zone</a><a href="#tests">How it tests</a><a href="#limits">What it cannot do yet</a><a href="#time">Live conditions and future climate</a><a href="#papers">Papers</a></nav><div>
+<section class="mf-sec" id="short"><h2>In short</h2>
+<ol class="mf-steps"><li><b>Lakes.</b> 70,587 lakes mapped worldwide in 2020 (Zhang et al. 2024; types from Veh et al. 2026), or any finer national inventory. Volume comes from surveys, or from lake area with fits to 324 surveyed lakes.</li><li><b>Repeating lakes.</b> 279 lakes have drained at least twice since 1986 and make 97 % of ice-dam floods. Each keeps its own rate from the last 15 years. Many are missing from lake maps because they were empty when photographed, so they are added from the record.</li><li><b>All other lakes.</b> Outbursts per year by glacier region and dam type (1990 to 2023) are shared among the region's lakes, with more weight on larger lakes in High Mountain Asia, where the record supports it. A danger score fed by the landslide and avalanche models can refine the shares.</li><li><b>Flood scenarios.</b> Nine per lake: three released volumes by three peak flows, from published dam-break relations checked against recorded floods.</li><li><b>Routing.</b> The flood finds its way down the valley across the false dams of a 30 m terrain model, and a cross-section is filled at every cell. Valley storage lowers the peak. Small floods stay inside the river channel.</li><li><b>Damage and people.</b> Water uses the river flood damage curves, raised where flow is deep and fast; debris flows use Jakob et al. 2012. Deaths use Jonkman et al. 2008 for the share of people still there when the water comes.</li></ol></section>
+<section class="mf-sec" id="equations"><h2>Key equations</h2>
+<figure class="mf-eq"><figcaption>Volume released by a moraine lake</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mn>0.43</mn><mspace width="0.167em"></mspace><msup><mi>A</mi><mn>1.246</mn></msup></mrow></semantics></math></div><p>A is the lake’s area in m² and V the volume in m³.</p></figure><figure class="mf-eq"><figcaption>Yearly chance for a lake that keeps bursting</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mfrac><mrow><mi>n</mi><mo>+</mo><mn>0.3</mn></mrow><mn>16</mn></mfrac></mrow></semantics></math></div><p>n is the number of floods on record.</p></figure><figure class="mf-eq"><figcaption>A flood that shrinks down the valley</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>←</mo><mi>Q</mi><mspace width="0.167em"></mspace><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mfrac><mrow><mn>0.2</mn><mspace width="0.167em"></mspace><mi>a</mi><mspace width="0.167em"></mspace><mi>Δ</mi><mi>x</mi></mrow><mi>V</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></div><p>Q is peak flow, a the flooded cross-section, Δx the distance to the next cell and V the volume of the flood.</p></figure></section>
+<section class="mf-sec" id="method"><h2>The method, step by step</h2>
+<p>A glacial lake outburst flood (GLOF) is the sudden draining of a lake held back by a moraine, by glacier ice or by bedrock. No method gives a defensible yearly chance of outburst for one lake, so regional rates from the event record are shared among lakes, and scenario floods are routed down each valley.</p>
+<ol type="1">
+<li><strong>Lakes.</strong> 70,587 glacial lakes of 2020 (Zhang et al. 2024 outlines, lake types from Veh et al. 2026), or any inventory. Moraine and bedrock dams are one class: the published file assigns those two labels at random. We dropped 154 hydropower reservoirs behind engineered dams, found with GeoDAR; left in, they made up most of the loss in the Alps. Volume from surveys, else from area with fits to 324 surveyed lakes.</li>
+<li><strong>Repeating lakes.</strong> Places with two or more outbursts since 1986 and one in the last 15 years (279 lakes, 138 floods a year, 97 % of ice-dam floods) keep their own rate, and their own recorded flood volume. A quarter or more are missing from lake maps, as the basin was empty on the image date, so they are added from the database. Water pockets inside glaciers with no recorded volume take the recorded median, 70,000 m³.</li>
+<li><strong>All other lakes.</strong> Events per year by RGI region and dam type, 1990-2023, GLOF database 4.2 (Luetzow et al. 2023) plus 17 Asian lakes it lacks, each checked. Shared by lake size (chance grows as area^0.46 in High Mountain Asia, not elsewhere) and, where given, by a Rounce et al. 2016 style score fed by the landslide and avalanche models. No correction for unseen floods, so rates lean low. A factor in the lake table marks a lake that has been drained or given a safe outlet.</li>
+<li><strong>Flood size.</strong> Nine equal scenarios: three released volumes by three peaks. The volume moraine lakes release grows with lake area (fitted to 49 floods); ice-dam lakes release a share of their volume. Peak from Walder &amp; O'Connor 1997 (moraine) and the Walder &amp; Costa 1996 tunnel relation (ice), 3.2 times higher in Central Asia and the Karakoram.</li>
+<li><strong>Routing</strong>. A lowest-first search finds the way down, crossing the false dams of a 30 m surface model. At every cell a cross-section is filled to the level where Manning flow (n = 0.07) equals the peak. Storage in the valley lowers the peak. The flood ends below 20 m³/s, at the sea or at a set distance. Debris flows (moraine dams in Asia, the Andes, Alps and Alaska) carry double volume down to an 11 degree overall slope, then go on as water.</li>
+<li><strong>River channels.</strong> The terrain model shows the river's surface, not its bed. Flow the channel can hold is taken off before land floods: four times the mean flow from HydroRIVERS (the 2-year flood is 6.4 times the mean at 17 gauges on glacier-fed rivers, and the melt season fills about a third of that), and below lakes that drain more often than every 1.5 years, the size of their own 1.5-year flood.</li>
+<li><strong>Buildings and crops.</strong> JRC depth-damage curves, at least 0.5 where depth x velocity passes 3 m²/s and 1 where it passes 7 m²/s at 2 m/s or more (Clausen &amp; Clark 1990). Debris flows: mean loss by class of depth times speed squared from the damage chances in Jakob et al. 2012 (24, 50, 72, 91 and 100 %; 68 buildings, all types pooled).</li>
+<li><strong>People.</strong> Everyone in the water counts as flooded. Deaths use Jonkman et al. 2008 for the people still there when the water comes: 20 % of residents, 1 % below repeating lakes.</li>
+<li><strong>Earthquakes and chains.</strong> Outbursts set off by shaking come from the earthquake model's own events. Lakes in one valley can be chained. Two-dimensional results or official maps replace step 5 where they exist.</li>
+</ol>
+</section>
+<section class="mf-sec" id="data"><h2>Data and versions</h2>
+<ul><li>Global records of outburst floods</li><li>Glacial lakes mapped in 2020 (70,587 lakes)</li><li>Copernicus terrain (30 m)</li><li>HydroRIVERS river network</li><li>Population, building and land cover maps</li></ul><p>GLOF database 4.2; 20 checked Asian floods it lacks, from HMAGLOFDB 1.3.0 and Zhang 2025; 2020 glacial lakes, less the hydropower reservoirs in GeoDAR 1.1; Copernicus GLO-30 terrain; HydroRIVERS 1.0; people in 2025 from our yearly population map; GHSL R2023A buildings; ESA WorldCover 2021; WRI Global Power Plant Database 1.3.</p>
+<p>Each dataset keeps its own licence and terms of use.</p></section>
+<section class="mf-sec" id="regions"><h2>By region and climate zone</h2>
+<p>The method runs anywhere on global data. Where a region has something better, that replaces one step at a time. The first table is the best approach we know of. The last part is what the model does now.</p><h3>The best approach in each region</h3>
+<p><strong>Everywhere, by default:</strong> Lake inventories with regional event rates, scenario floods routed on 30 m terrain.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>Best method or data</th>
+<th>Compared with baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>Alaska and British Columbia inventory (Rick 2022)</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>Swiss practice; Iceland monitoring</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>Screened out</td>
+<td>Not relevant</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>Screened out</td>
+<td>Not relevant</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>Hi-MAG inventory and ICIMOD dangerous lake lists</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>South and Central America</td>
+<td>Peru process-chain hazard maps (official)</td>
+<td>Regional method</td>
+</tr>
+</tbody>
+</table></div>
+<h3>What the model does today</h3>
+<p>Every lake gets the settings of its region.</p>
+<div class="table-scroll" tabindex="0"><table class="w6">
+<thead>
+<tr>
+<th>Region</th>
+<th>Flow type (moraine / ice)</th>
+<th>Ice-dam peak</th>
+<th>Size effect</th>
+<th>Finest data to swap in</th>
+<th>Official maps to swap in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Central Asia (Tien Shan, Pamir)</td>
+<td>debris for every dam type (sel)</td>
+<td>3.2 x tunnel</td>
+<td>area^0.46</td>
+<td>national lake lists</td>
+<td>Kazhydromet sel hazard maps</td>
+</tr>
+<tr>
+<td>High Mountain Asia</td>
+<td>debris / water</td>
+<td>3.2 x tunnel</td>
+<td>area^0.46</td>
+<td>ICIMOD lists, Hi-MAG, Wang 2020</td>
+<td>ICIMOD and national studies</td>
+</tr>
+<tr>
+<td>NW North America</td>
+<td>debris / water</td>
+<td>tunnel</td>
+<td>none</td>
+<td>Rick 2022; 3DEP lidar</td>
+<td>Suicide Basin inundation maps</td>
+</tr>
+<tr>
+<td>Iceland</td>
+<td>water / water</td>
+<td>tunnel</td>
+<td>none</td>
+<td>IslandsDEM 2 m</td>
+<td>Icelandic Met Office zones</td>
+</tr>
+<tr>
+<td>Andes</td>
+<td>debris / water</td>
+<td>tunnel</td>
+<td>none</td>
+<td>ANA/INAIGEM, Wilson 2018; Huaraz lidar</td>
+<td>Peru process-chain maps (Frey 2018)</td>
+</tr>
+<tr>
+<td>Scandinavia, Svalbard</td>
+<td>water / water</td>
+<td>tunnel</td>
+<td>none</td>
+<td>NVE; 1 m lidar, ArcticDEM</td>
+<td></td>
+</tr>
+<tr>
+<td>European Alps</td>
+<td>debris / water</td>
+<td>tunnel</td>
+<td>none</td>
+<td>national inventories; swissALTI3D</td>
+<td>Swiss cantonal hazard maps</td>
+</tr>
+<tr>
+<td>Greenland, Caucasus, New Zealand</td>
+<td>debris / water</td>
+<td>tunnel</td>
+<td>none</td>
+<td>ArcticDEM, GLO-30</td>
+<td></td>
+</tr>
+<tr>
+<td>Africa, Middle East, Central America, Caribbean</td>
+<td>no glacial lakes mapped, no hazard</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Climate zone (Köppen class): ET and EF add a dam-stability point for buried ice; C and D zones use n = 0.08 and halve debris bulking; arid B zones raise bulking to 1.5. These are modelling choices.</p>
+</section>
+<section class="mf-sec" id="tests"><h2>How it tests</h2>
+<div class="mf-test"><p>All eight required checks pass. Ten regions give 36.7 outbursts a year, against 31.1 recorded.</p></div><h3>In more detail</h3>
+<p>Checked against records, all eight required checks passed on December 23, 2026: the rate of Himalayan moraine outbursts, the 100-year Himalayan peak flow, the peak or arrival time of three real floods (South Lhonak 2023, Lugge Tsho 1994, Lemthang Tsho 2015), and the number of people exposed in Bhutan. Pilots ran in ten regions on five continents; Central America and the Caribbean have no glacial lakes.</p>
+</section>
+<section class="mf-sec" id="limits"><h2>What it cannot do yet</h2>
+<ul><li>A lake’s yearly chance is its share of a regional rate, not a forecast for that lake.</li><li>Lakes made safe by drainage works, as in Peru, are not yet marked.</li><li>The 30 m terrain hides levees and narrow river beds.</li><li>Money losses run high. Hydropower plants and bridges get a chance of flooding but no loss.</li></ul><h3>In more detail</h3>
+<p>A lake's yearly chance is a share of a regional rate, not a forecast for that lake. Lakes made safe by drainage works, as in Peru, are not yet marked; the lake table has a column for it. The 30 m terrain hides levees and narrow river beds. Volumes of very large floods are uncertain. Hydropower plants and bridges get a yearly chance of flooding but no money loss (the 2023 South Lhonak flood in Sikkim destroyed the Teesta III dam). Building losses run high: about twice the reported loss for the mapped 2024 flood in Juneau, Alaska. Class breaks, the share of people present and the earthquake fragility of moraine dams are modelling choices. Future lakes are out of scope for the annual product.</p>
+</section>
+<section class="mf-sec" id="time"><h2>Live conditions and future climate</h2>
+<p>This page covers the average-year model. The same method can also follow live conditions, or a warmer climate.</p><div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th></th>
+<th>Ready</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Live conditions</strong></td>
+<td>Partial</td>
+<td>Satellite lake monitoring; no forecasting</td>
+</tr>
+<tr>
+<td><strong>Future climate</strong></td>
+<td>Yes</td>
+<td>Future lake growth inventories</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="mf-sec" id="papers"><h2>Papers</h2>
+<p>The 15 papers and reports the method cites.</p><ul class="mf-refs"><li><a href="https://doi.org/10.3389/feart.2018.00210">Frey et al. 2018.</a> Multi-source glacial lake outburst flood hazard assessment and mapping for Huaraz, Cordillera Blanca, Peru. <em>Frontiers in Earth Science 6:210</em></li><li><a href="https://doi.org/10.5281/zenodo.8409646">GEM 2026.</a> Global Seismic Hazard Map v2026.1. <em>GEM Foundation / Zenodo</em></li><li><a href="https://doi.org/10.5479/si.GVP.VOTW5-2026.5.4">Global Volcanism Program 2026.</a> Volcanoes of the World v5.4.1. <em>Smithsonian Institution</em></li><li><span>Damage from debris flows</span><a href="https://doi.org/10.1007/s11069-011-0007-2">Jakob, Stein &amp; Ulmi 2012.</a> Vulnerability of buildings to debris flow impact. <em>Natural Hazards 60:241</em></li><li><span>Loss of life in floods</span><a href="https://doi.org/10.1007/s11069-008-9227-5">Jonkman, Vrijling &amp; Vrouwenvelder 2008.</a> Methods for the estimation of loss of life due to floods: a literature review and a proposal for a new method. <em>Natural Hazards 46:353</em></li><li><span>Record of outburst floods</span><a href="https://doi.org/10.5194/essd-15-2983-2023">Lützow et al. 2023.</a> A global database of historic glacier lake outburst floods. <em>Earth System Science Data</em></li><li><a href="https://doi.org/10.5194/tc-16-297-2022">Rick et al. 2022.</a> Dam type and lake location characterize ice-marginal lake area change in Alaska and NW Canada between 1984 and 2019. <em>The Cryosphere 16:297</em></li><li><a href="https://doi.org/10.1038/s41558-019-0437-5">Veh et al. 2019.</a> Unchanged frequency of moraine-dammed glacial lake outburst floods in the Himalaya. <em>Nature Climate Change 9:379</em></li><li><span>Lake types and volumes</span><a href="https://doi.org/10.1038/s44221-025-00578-6">Veh et al. 2026.</a> Evolving resource potential of glacial lakes with ongoing deglaciation (data: lake volumes and types, Zenodo 17896427). <em>Nature Water</em></li><li><a href="https://doi.org/10.1073/pnas.1914898117">Veh, Korup &amp; Walz 2020.</a> Hazard from Himalayan glacier lake outburst floods. <em>PNAS</em></li><li><a href="https://doi.org/10.1029/97wr01616">Walder &amp; O'Connor 1997.</a> Methods for predicting peak discharge of floods caused by failure of natural and constructed earthen dams. <em>Water Resources Research 33:2337</em></li><li><a href="https://doi.org/10.5194/essd-12-2169-2020">Wang et al. 2020.</a> Glacial lake inventory of high-mountain Asia in 1990 and 2018 derived from Landsat images. <em>ESSD 12:2169</em></li><li><a href="https://doi.org/10.1016/j.gloplacha.2018.01.004">Wilson et al. 2018.</a> Glacial lakes of the Central and Patagonian Andes. <em>Global and Planetary Change 162:275</em></li><li><a href="https://doi.org/10.1038/s43017-024-00554-w">Zhang et al. 2024.</a> Characteristics and changes of glacial lakes and outburst floods. <em>Nature Reviews Earth &amp; Environment</em></li><li><span>Mapped glacial lakes</span><a href="https://doi.org/10.1038/s43247-024-01544-y">Zhang et al. 2024.</a> Heterogeneous changes in global glacial lakes under coupled climate warming and glacier thinning. <em>Communications Earth &amp; Environment 5</em></li></ul></section>
+</div></div>
+<nav class="wrap mf-next" aria-label="Other methods"><a href="tsunami.html"><span>Previous method</span>Tsunami</a><a href="../04-global-risk-methods.html"><span>Front page</span>All methods</a><a href="water-stress.html"><span>Next method</span>Water stress</a></nav>
+</main><footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
+<script src="../assets/methods.js?v=072e688b" defer></script>
+</body>
+</html>

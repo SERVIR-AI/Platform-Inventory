@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wildfire: full method | SERVIR Platform Inventory</title>
+<meta name="description" content="The yearly chance that each map cell burns, simulated fires that match it, and yearly losses for homes, other buildings, people and land, each kept apart.">
+<link rel="stylesheet" href="../assets/style.css?v=fc2efc4e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/methods.css?v=8ea09455">
+</head>
+<body>
+<header class="servir-header">
+  <img class="servir-header__logo" src="../assets/servir-logo.png" alt="SERVIR — Global Collaborative">
+  <div class="servir-header__rule" aria-hidden="true"></div>
+  <div>
+    <div class="servir-header__domain">Platform Ecosystem &mdash; Engineering Plan</div>
+    <div class="servir-header__scope">Global Risk &middot; Food Security &middot; Natural Resource Management</div>
+  </div>
+</header>
+<nav class="topnav"><div class="topnav-inner">
+<span class="topnav-brand">Platform Inventory</span>
+<a href="../index.html">Overview</a>
+<a href="../01-architecture.html">Build</a>
+<a href="../02-gateway.html">Gateway</a>
+<a href="../03-geoai.html">GeoAI</a>
+<a href="../04-global-risk.html" class="active">Global Risk</a>
+<a href="../05-food-security.html">Food Security</a>
+<a href="../06-nrm.html">NRM</a>
+<a href="../07-shared-infra.html">Shared</a>
+<a href="../08-decisions.html">Decisions</a>
+<a href="../09-services.html">Services</a>
+<a href="../10-nasa.html">NASA</a>
+<a href="../11-appendix.html">Sources</a>
+<a href="../full-plan.html">One page</a>
+</div></nav>
+<main class="mf">
+<header class="mf-hero"><div class="wrap"><div class="mf-hero-t">
+<p class="mf-back"><a href="../04-global-risk.html">Global Risk</a> / <a href="../04-global-risk-methods.html#wildfire">Methods</a></p>
+<h1>Wildfire</h1>
+<p>The yearly chance that each map cell burns, simulated fires that match it, and yearly losses for homes, other buildings, people and land, each kept apart.</p>
+<p class="mf-status"><span class="g4-chip s-live">Checked</span> Tested on real data, not yet approved for decisions. As of 23 December 2026.</p>
+</div><svg class="mf-art" viewBox="0 0 320 150" role="img" aria-label="Fire running through trees toward a house"><path class="gd" d="M0 150V116H320V150z"/><g transform="translate(26 116) scale(1.3)"><path class="ln" d="M0 0V-10"/><path class="tr" d="M0 -32L10 -8H-10z"/></g><g transform="translate(52 116) scale(1.5)"><path class="ln" d="M0 0V-10"/><path class="tr" d="M0 -32L10 -8H-10z"/></g><path class="hz" transform="translate(92 116) scale(1.4)" d="M0 0C-18 -10 -14 -26 -4 -36C-4 -26 2 -26 4 -46C18 -34 22 -12 8 0z"/><path class="hz" transform="translate(124 116) scale(1.8)" d="M0 0C-18 -10 -14 -26 -4 -36C-4 -26 2 -26 4 -46C18 -34 22 -12 8 0z"/><path class="hz" transform="translate(156 116) scale(1.3)" d="M0 0C-18 -10 -14 -26 -4 -36C-4 -26 2 -26 4 -46C18 -34 22 -12 8 0z"/><path class="hy" transform="translate(94 116) scale(0.7)" d="M0 0C-18 -10 -14 -26 -4 -36C-4 -26 2 -26 4 -46C18 -34 22 -12 8 0z"/><path class="hy" transform="translate(126 116) scale(0.9)" d="M0 0C-18 -10 -14 -26 -4 -36C-4 -26 2 -26 4 -46C18 -34 22 -12 8 0z"/><path class="hy" transform="translate(158 116) scale(0.65)" d="M0 0C-18 -10 -14 -26 -4 -36C-4 -26 2 -26 4 -46C18 -34 22 -12 8 0z"/><path class="cl" d="M118 22c14 -14 34 -12 44 -2c18 -8 40 2 46 12c-30 6 -62 4 -90 -10z"/><g transform="translate(196 116) scale(1.2)"><path class="ln" d="M0 0V-10"/><path class="tr" d="M0 -32L10 -8H-10z"/></g><g transform="translate(236 116) scale(1.2)"><path class="bd" d="M0 0v-15h22V0z"/><path class="rf" d="M-3 -14L11 -25L25 -14z"/><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"/></g><path class="ar" d="M180 70L214 70M207.9 66.6L214 70L207.9 73.4"/></svg></div></header>
+<div class="mf-flowband"><div class="wrap"><h2>From data to loss</h2><ol class="mf-flow"><li><b>Burned area</b> MODIS 500 m</li><li><b>Burn probability</b> pooled by region</li><li><b>Fire-weather years</b></li><li><b>Simulated fires</b> Global Fire Atlas sizes</li><li><b>Damage</b> by vegetation burned</li><li><b>Yearly loss</b></li></ol></div></div>
+<div class="wrap mf-body"><nav class="mf-toc" aria-label="On this page"><a href="#short">In short</a><a href="#equations">Key equations</a><a href="#method">The method, step by step</a><a href="#maps">The maps it makes</a><a href="#data">Data and versions</a><a href="#regions">By region and climate zone</a><a href="#tests">How it tests</a><a href="#limits">What it cannot do yet</a><a href="#time">Live conditions and future climate</a><a href="#papers">Papers</a></nav><div>
+<section class="mf-sec" id="short"><h2>In short</h2>
+<ol class="mf-steps"><li><b>Burn probability.</b> Yearly satellite burned-area maps (500 m, 2002 to 2024). A short record is noisy, so each pixel's rate is pulled toward what burns within about 5 km and in places with the same ecoregion, land cover and number of people. People keep fire away, so towns burn less often than the land around them. Where a fire-spread model's burn probability exists (for example FSim in the US), it is used instead.</li><li><b>Fire weather.</b> Each fire region's yearly fire-weather severity (days above the local 95th percentile of the Fire Weather Index) moves fire between years without changing the long-run rate. Where the previous wet season or dry air explains fire better, that is used. A random swing covers what weather does not explain, and nearby regions share part of it.</li><li><b>Fires.</b> Each year, fires start on burnable land and grow to a size drawn from a curve fitted to the region's fires (Global Fire Atlas), so a fire can be larger than any on record. The simulation is tuned until it reproduces the observed burn probability.</li><li><b>Damage.</b> Where forest or shrub burns, 18% of wooden homes and 4% of other homes are destroyed, less in grass and none in crop fires. The shares fit homes reported lost in the US, Canada, Australia, Chile and Greece within a factor of 2. In the tropics most fires are set to clear or manage land and rarely take homes, so the share there is about 28 times smaller, set from national loss records of 16 countries. Those records are thin, so tropical losses could be 2.4 times lower or higher.</li></ol></section>
+<section class="mf-sec" id="equations"><h2>Key equations</h2>
+<figure class="mf-eq"><figcaption>Average yearly loss</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">L</mi></mrow><mo>=</mo><munder><mo>∑</mo><mrow><mi>c</mi><mi>e</mi><mi>l</mi><mi>l</mi><mi>s</mi></mrow></munder><mi>V</mi><mo>⋅</mo><mi>D</mi><mo>⋅</mo><msub><mi>p</mi><mrow><mi>b</mi><mi>u</mi><mi>r</mi><mi>n</mi></mrow></msub></mrow></semantics></math></div><p>V is value, D the share lost if the cell burns and p<sub>burn</sub> the chance it burns in a year.</p></figure><figure class="mf-eq"><figcaption>Fire weather, year by year</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mfrac><msup><mi>e</mi><mrow><mi>b</mi><mi>z</mi></mrow></msup><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>e</mi><mrow><mi>b</mi><mi>z</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mrow></semantics></math></div><p>z is how unusual the year’s fire weather is, and b how strongly burned area follows it.</p></figure><figure class="mf-eq"><figcaption>Flame length from satellites</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mfrac><mrow><mn>1000</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mn>0.17</mn><mo>×</mo><mn>375</mn></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>L</mi><mo>=</mo><mn>0.0775</mn><mspace width="0.167em"></mspace><msup><mi>I</mi><mn>0.46</mn></msup></mrow></semantics></math></div><p>FRP is fire radiative power in MW, I the fireline intensity in kW/m and L the flame length in m.</p></figure></section>
+<section class="mf-sec" id="method"><h2>The method, step by step</h2>
+<ol type="1">
+<li><strong>Burn probability.</strong> Fraction of each cell burned each year from MODIS MCD64A1 v061 (500 m, Nov 2000 onwards; Giglio et al., 2018). FireCCI51 (250 m) or VIIRS VNP64A1 drop in the same way. Twenty-five years is a short record for one cell, so each cell's rate is shrunk toward its fire region's mean (beta-binomial empirical Bayes, prior strength default 10). The preparation step works at the 500 m pixel and shrinks toward what burns within about 5 km and in the same ecoregion, cover and people density, because pooling whole regions put about 3 times too much fire on people and buildings. An option looks up to 20 km around where fire is rare, and holds built land to its burn rate in the last half of the record. Where a spread-model burn probability exists (Wildfire Risk to Communities or FSim in the US, an ELMFIRE run), pass it in instead: everything downstream is the same.</li>
+<li><strong>Fire weather.</strong> A yearly index per fire region, by default days above the local 95th percentile of the Fire Weather Index from the CEMS ERA5 fire danger reanalysis (Vitolo et al., 2020). Log burned area is regressed on the standardised index; the year multiplier averages to one, so it moves fire between years without changing the long-run rate. The part weather leaves unexplained is added as a mean-one lognormal swing, shared between regions a few hundred km apart, and part of a bad year goes to fire size. Slopes are capped at 2 and set to 0 where the fit is weak or negative. A shift in z (for example from NEX-GDDP-CMIP6) is the climate scenario lever.</li>
+<li><strong>Fire events.</strong> Each year, each fire region gets Poisson(rate × multiplier) fires. Ignitions fall on burnable cells by an ignition weight; sizes come from the region's fire size distribution (Global Fire Atlas, Andela et al., 2019, updated through 2024), a left-truncated lognormal. On cells larger than 1 km² a fire may burn part of a cell; the fire burns the nearest burnable cells until it reaches its size. Fires stay inside their region. Given fire-day winds (wind on days above the local 93rd percentile of FWI), "nearest" is measured on an Anderson (1983) ellipse with the ignition at its rear focus, so fires run downwind and stretch with wind speed.</li>
+<li><strong>Calibration.</strong> Rates per region and ignition weights per cell are tuned in a few rounds until the simulated burn probability matches the target, the same pyrome-by-pyrome matching FSim does.</li>
+<li><strong>Damage.</strong> A mean damage ratio given the cell burns, by wildland-urban interface class (Schug et al., 2023): forest intermix highest, then interface, grassland and urban. The default numbers are placeholders that only set the order. Fitted shares are used where they exist: 18% of wooden and 4% of other homes destroyed where forest or shrub burns, 0.3 times that in grass, 0.03 in savanna, none in crop fires. One factor per region can match EM-DAT or DesInventar losses.</li>
+<li><strong>Losses.</strong> average yearly loss = value × damage ratio × burn probability. In the year loss table a cell burned twice in one year is damaged once, so the year loss table mean matches the analytic average yearly loss (tested to within 8%); the year loss table also carries the clustering of losses into bad years.</li>
+</ol>
+</section>
+<section class="mf-sec" id="maps"><h2>The maps it makes</h2>
+<p>The model maps the hazard as well as the losses. Wildfire uses yearly chance, not return periods.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Layer</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frequency</td>
+<td><code>wildfire_prob_hit.tif</code></td>
+<td>Annual burn probability, 0 to 1</td>
+</tr>
+<tr>
+<td>Extent</td>
+<td><code>wildfire_extent.tif</code></td>
+<td>1 where burn probability is above 0.1% a year</td>
+</tr>
+<tr>
+<td>Class</td>
+<td><code>wildfire_class.tif</code></td>
+<td>1-5 on burn probability, breaks in <code>hazard_class_legend.json</code></td>
+</tr>
+<tr>
+<td>Intensity</td>
+<td><code>wildfire_frp.tif</code></td>
+<td>95th percentile radiative power of the fire pixels seen, MW</td>
+</tr>
+<tr>
+<td>Intensity</td>
+<td><code>wildfire_flame_length.tif</code>, <code>_low</code>, <code>_high</code></td>
+<td>Flame length if it burns, m</td>
+</tr>
+<tr>
+<td>Season</td>
+<td><code>wildfire_peak_month.tif</code></td>
+<td>Month with most fire pixels</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td><code>wildfire_spread_speed.tif</code></td>
+<td>Median speed of the region's fires, km a day, when the fire size table has <code>speed_km_day</code> (Global Fire Atlas)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cells off a regular longitude/latitude grid, such as MODIS sinusoidal pixels, are laid on one.</p>
+<p><strong>Intensity worldwide</strong>. The input is NASA FIRMS VIIRS active fires at 375 m. Fire radiative power becomes Byram's fireline intensity, then flame length (see the equations above). The radiative fraction is 0.15 to 0.20 (Johnston et al., 2017). The low and high cases vary it and the length of front in the pixel (530 and 188 m), which is an assumption, not a measurement. Values are pooled in 0.25 degree blocks toward the fire region, so intensity is coarser than burn probability.</p>
+<p><strong>It reads low; use it to compare places.</strong> Satellites pass about 01:30 and 13:30 and see flanks and smouldering ground. Flame length at the 95th percentile, one year per country: Greece 2.3 m, Portugal 2.1, Chile 1.9, Canada 1.7, Zambia 1.3, Indonesia 1.2, Ghana 1.2. The order is sensible, but crown fires in Canada and Greece reach well above these. Damage does not use it.</p>
+<p><strong>Checked on real data:</strong> Guatemala and Honduras at 0.25 degree, GFED5 burned area 2001-2020 and 420,803 VIIRS fire pixels 2018-2023. The peak month is April in 221 of 292 cells. With the first breaks (0.1 to 2% a year) 265 of the 292 cells fell in class 5, which is why the breaks were raised to 0.1, 1, 5 and 10%. Losses from this run mean nothing (made-up values and fire sizes).</p>
+<p><strong>Not mapped:</strong> the 30-year outlook and an uncertainty range for burn probability in the global task.</p>
+</section>
+<section class="mf-sec" id="data"><h2>Data and versions</h2>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Input</th>
+<th>Version</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global Fire Atlas yearly burned maps, from MODIS MCD64A1 v061</td>
+<td>v20250411</td>
+<td>500 m, yearly</td>
+</tr>
+<tr>
+<td>People and building volume (GHSL)</td>
+<td>R2023A</td>
+<td>about 1 km</td>
+</tr>
+<tr>
+<td>Building values, homes and wall materials (GEM)</td>
+<td>v2026.0.0</td>
+<td>by country</td>
+</tr>
+<tr>
+<td>ESA WorldCover land cover</td>
+<td>2021 v200</td>
+<td>read at about 500 m</td>
+</tr>
+<tr>
+<td>DesInventar Sendai, homes and deaths in forest and bush fires</td>
+<td>December 2026</td>
+<td>16 countries</td>
+</tr>
+<tr>
+<td>Global Fire Atlas</td>
+<td>update v20250411</td>
+<td>per fire</td>
+</tr>
+<tr>
+<td>CEMS fire danger indices (FWI)</td>
+<td>cems-fire-historical-v1</td>
+<td>about 28 km, daily</td>
+</tr>
+<tr>
+<td>Global wildland-urban interface</td>
+<td>Schug et al. 2023</td>
+<td>10 m</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each dataset keeps its own licence and terms of use.</p></section>
+<section class="mf-sec" id="regions"><h2>By region and climate zone</h2>
+<p>The method runs anywhere on global data. Where a region has something better, that replaces one step at a time. The first table is the best approach we know of. The last part is what the model does now.</p><h3>The best approach in each region</h3>
+<p><strong>Everywhere, by default:</strong> Burn probability from MODIS burned area with fire-weather years; spread model where available.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>Best method or data</th>
+<th>Compared with baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>FSim burn probability and LANDFIRE 30 m fuels</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>FirEUrisk fuels and EFFIS burned area</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>Baseline (fire mostly in Turkey and the Levant)</td>
+<td>Global baseline</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>Baseline; savanna fires dominate burned area but not loss</td>
+<td>Global baseline</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>Baseline; peat fires in Indonesia need their own treatment</td>
+<td>Global baseline</td>
+</tr>
+<tr>
+<td>South and Central America</td>
+<td>Baseline plus Chile and Brazil fire data</td>
+<td>Baseline plus regional data</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Climate and ecological zones</h3>
+<p>Fire is the hazard where climate and ecosystem matter most.</p>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Zone (wildfire)</th>
+<th>Method that fits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Boreal forest</td>
+<td>Crown fire spread with Canadian fuel types (FBP) and Fire Weather Index; large lightning fires and peat burning</td>
+</tr>
+<tr>
+<td>Mediterranean shrub and woodland</td>
+<td>Wind-driven spread (FSim or ELMFIRE) with foehn and Santa Ana-type wind events; ember exposure for buildings at the wildland edge</td>
+</tr>
+<tr>
+<td>Tropical savanna and grassland</td>
+<td>MODIS burned-area frequency is enough; frequent low-intensity fires, so smoke and livelihood losses matter more than buildings</td>
+</tr>
+<tr>
+<td>Tropical moist forest and peatland</td>
+<td>Ignition comes from land clearing, not weather alone; peat fires (Indonesia) need water table and peat depth</td>
+</tr>
+</tbody>
+</table></div>
+<h3>What the model does today</h3>
+<p>Each cell's method comes from two switches: its region and its fire zone. The fire zone comes from the RESOLVE biome, with the Köppen-Geiger class (Beck et al., 2023) filling gaps and giving future zones. A zone sets the method; the region keeps its data sources.</p>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Region</th>
+<th>Method and data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>United States</td>
+<td>FSim-style spread on LANDFIRE 30 m fuels, FPA FOD ignitions, MTBS, NSI structures</td>
+</tr>
+<tr>
+<td>Rest of North America</td>
+<td>Baseline plus the FWI System; boreal zone adds FBP (Canada's national FBP fuel map)</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>EFFIS burned area (perimeters to cells), FirEUrisk fuels through a crosswalk to standard fuel models (Aragoneses et al., 2023)</td>
+</tr>
+<tr>
+<td>Latin America</td>
+<td>Baseline; Chile adds CONAF fire records (ignitions and sizes), Brazil adds MapBiomas Fogo 30 m burned area and INPE active fires</td>
+</tr>
+<tr>
+<td>Middle East, Africa, Asia</td>
+<td>Global baseline</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Fire zone</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Boreal forest</td>
+<td>Crown fire spread with Canadian FBP fuel types and the FWI System; peat</td>
+</tr>
+<tr>
+<td>Mediterranean shrub and woodland</td>
+<td>Wind-driven spread with downslope wind events and ember exposure</td>
+</tr>
+<tr>
+<td>Tropical savanna and grassland</td>
+<td>Burned-area frequency; livelihood losses</td>
+</tr>
+<tr>
+<td>Tropical moist forest and peatland</td>
+<td>Land-clearing ignitions; peat fires</td>
+</tr>
+</tbody>
+</table></div>
+<p>Defaults that still need regional calibration: the WorldCover and CGLS-LC100 fuel crosswalks, livelihood damage ratios, the land-clearing distance scales, and the Drought Code to water table proxy.</p>
+</section>
+<section class="mf-sec" id="tests"><h2>How it tests</h2>
+<div class="mf-test"><p>104 of 108 checks pass. People in burned areas were 2.9 times too many and are now 1.2 times, on years left out of the fit.</p></div><h3>In more detail</h3>
+<p>Run on real data in 22 regions on six continents; 104 of 108 checks pass. On years the model never saw (2013 to 2024), people inside fires come out at 1.2 times and buildings at 1.5 times the observed number in the middle region. The failures are Butte County, California, whose 2018 Camp Fire the model could not foresee, buildings in Indonesia, and homes in Mexico, which are too high.</p>
+</section>
+<section class="mf-sec" id="limits"><h2>What it cannot do yet</h2>
+<ul><li>Fires follow the wind but ignore terrain and fuel breaks.</li><li>Embers and house-to-house fire are left out, so the worst town fires are too rare.</li><li>Homes lost in the tropics rest on thin records, and could be 2.4 times lower or higher.</li><li>Satellites miss many fires smaller than about 0.2 km².</li></ul><h3>In more detail</h3>
+<p>Simulated fires get size and clustering right, and with fire-day winds they run downwind and stretch with wind speed, but they ignore terrain and fuel breaks; a spread model (ELMFIRE) replaces this where fuels and wind data are good enough. Flame length from satellites is mapped but not used in damage. Embers and house-to-house fire are left out worldwide, so the worst town fires are too rare. US losses per fire have risen since 2012, and one setting scales them. Satellite records miss many fires smaller than about 0.2 km², which matters for agricultural burning in Central America.</p>
+</section>
+<section class="mf-sec" id="time"><h2>Live conditions and future climate</h2>
+<p>This page covers the average-year model. The same method can also follow live conditions, or a warmer climate.</p><div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th></th>
+<th>Ready</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Live conditions</strong></td>
+<td>Yes</td>
+<td>Fire Weather Index forecasts and active-fire detections</td>
+</tr>
+<tr>
+<td><strong>Future climate</strong></td>
+<td>Yes</td>
+<td>Shift fire-weather years by scenario</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="mf-sec" id="papers"><h2>Papers</h2>
+<p>The 20 papers and reports the method cites.</p><ul class="mf-refs"><li><a href="https://doi.org/10.1029/2022EF003471">Abatzoglou et al. 2023.</a> Downslope wind-driven fires in the western United States. <em>Earth's Future 11 e2022EF003471</em></li><li><span>Size and spread of single fires</span><a href="https://doi.org/10.5194/essd-11-529-2019">Andela et al. 2019.</a> The Global Fire Atlas of individual fire size, duration, speed and direction. <em>Earth System Science Data</em></li><li><a href="https://doi.org/10.5194/essd-15-1287-2023">Aragoneses et al. 2023.</a> Classification and mapping of European fuels using a hierarchical, multipurpose fuel classification system. <em>ESSD 15:1287</em></li><li><a href="https://doi.org/10.1038/s41597-023-02549-6">Beck et al. 2023.</a> High-resolution (1 km) Koppen-Geiger maps for 1901-2099 based on constrained CMIP6 projections. <em>Scientific Data 10</em></li><li><a href="https://doi.org/10.5194/essd-15-5227-2023">Chen et al. 2023.</a> Multi-decadal trends and variability in burned area from the fifth version of the Global Fire Emissions Database (GFED5). <em>ESSD 15:5227</em></li><li><a href="https://doi.org/10.1139/x05-085">Cruz, Alexander &amp; Wakimoto 2005.</a> Development and testing of models for predicting crown fire rate of spread. <em>Canadian Journal of Forest Research</em></li><li><a href="https://doi.org/10.2737/rmrs-rp-4">Finney 1998.</a> FARSITE: Fire Area Simulator (RMRS-RP-4). <em>USDA Forest Service</em></li><li><span>Satellite burned area</span><a href="https://doi.org/10.1016/j.rse.2018.08.005">Giglio et al. 2018.</a> The Collection 6 MODIS burned area mapping algorithm and product (MCD64A1). <em>Remote Sensing of Environment</em></li><li><a href="https://doi.org/10.1029/2021GL097131">Juang et al. 2022.</a> Rapid growth of large forest fires drives the exponential response of annual forest-fire area to aridity in the western United States. <em>Geophysical Research Letters</em></li><li><a href="https://doi.org/10.1890/09-1843.1">Krawchuk &amp; Moritz 2011.</a> Constraints on global fire activity vary across a resource gradient. <em>Ecology 92</em></li><li><a href="https://doi.org/10.1038/s43247-023-00881-8">Pais et al. 2023.</a> Global scale coupling of pyromes and fire regimes. <em>Communications Earth &amp; Environment 4:267</em></li><li><a href="https://doi.org/10.2737/int-rp-115">Rothermel 1972.</a> A mathematical model for predicting fire spread in wildland fuels (INT-115). <em>USDA Forest Service</em></li><li><a href="https://doi.org/10.1016/j.combustflame.2008.05.006">Sardoy et al. 2008.</a> Numerical study of ground-level distribution of firebrands. <em>Combustion and Flame</em></li><li><span>Where homes meet wild land</span><a href="https://doi.org/10.1038/s41586-023-06320-0">Schug et al. 2023.</a> The global wildland-urban interface. <em>Nature</em></li><li><a href="https://doi.org/10.2737/rmrs-gtr-153">Scott &amp; Burgan 2005.</a> Standard fire behavior fuel models (RMRS-GTR-153). <em>USDA Forest Service</em></li><li><a href="https://doi.org/10.1177/8755293019899953">Silva et al. 2020.</a> Development of a global seismic risk model. <em>Earthquake Spectra 36(1_suppl)</em></li><li><a href="https://doi.org/10.1139/x77-004">Van Wagner 1977.</a> Conditions for the start and spread of crown fire. <em>Canadian Journal of Forest Research 7:23</em></li><li><a href="https://ostrnrcan-dostrncan.canada.ca/handle/1845/228434">Van Wagner 1987.</a> Development and structure of the Canadian Forest Fire Weather Index System. <em>Canadian Forestry Service, Forestry Technical Report 35</em></li><li><span>Fire weather</span><a href="https://doi.org/10.1038/s41597-020-0554-z">Vitolo et al. 2020.</a> ERA5-based global meteorological wildfire danger maps. <em>Scientific Data</em></li><li><a href="https://doi.org/10.1038/s41467-025-63386-2">Zamanialaei et al. 2025.</a> Fire risk to structures in California's Wildland-Urban Interface. <em>Nature Communications 16</em></li></ul></section>
+</div></div>
+<nav class="wrap mf-next" aria-label="Other methods"><a href="drought.html"><span>Previous method</span>Drought</a><a href="../04-global-risk-methods.html"><span>Front page</span>All methods</a><a href="air-quality.html"><span>Next method</span>Air quality and smoke</a></nav>
+</main><footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
+<script src="../assets/methods.js?v=072e688b" defer></script>
+</body>
+</html>

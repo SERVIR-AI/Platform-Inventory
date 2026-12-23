@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hail, thunderstorm wind and tornado: full method | SERVIR Platform Inventory</title>
+<meta name="description" content="Average yearly loss from large hail (2 cm or more), severe thunderstorm gusts (25 m/s or more) and tornadoes, with maps of hail size, gusts and yearly chance.">
+<link rel="stylesheet" href="../assets/style.css?v=fc2efc4e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/methods.css?v=8ea09455">
+</head>
+<body>
+<header class="servir-header">
+  <img class="servir-header__logo" src="../assets/servir-logo.png" alt="SERVIR — Global Collaborative">
+  <div class="servir-header__rule" aria-hidden="true"></div>
+  <div>
+    <div class="servir-header__domain">Platform Ecosystem &mdash; Engineering Plan</div>
+    <div class="servir-header__scope">Global Risk &middot; Food Security &middot; Natural Resource Management</div>
+  </div>
+</header>
+<nav class="topnav"><div class="topnav-inner">
+<span class="topnav-brand">Platform Inventory</span>
+<a href="../index.html">Overview</a>
+<a href="../01-architecture.html">Build</a>
+<a href="../02-gateway.html">Gateway</a>
+<a href="../03-geoai.html">GeoAI</a>
+<a href="../04-global-risk.html" class="active">Global Risk</a>
+<a href="../05-food-security.html">Food Security</a>
+<a href="../06-nrm.html">NRM</a>
+<a href="../07-shared-infra.html">Shared</a>
+<a href="../08-decisions.html">Decisions</a>
+<a href="../09-services.html">Services</a>
+<a href="../10-nasa.html">NASA</a>
+<a href="../11-appendix.html">Sources</a>
+<a href="../full-plan.html">One page</a>
+</div></nav>
+<main class="mf">
+<header class="mf-hero"><div class="wrap"><div class="mf-hero-t">
+<p class="mf-back"><a href="../04-global-risk.html">Global Risk</a> / <a href="../04-global-risk-methods.html#hail">Methods</a></p>
+<h1>Hail, thunderstorm wind and tornado</h1>
+<p>Average yearly loss from large hail (2 cm or more), severe thunderstorm gusts (25 m/s or more) and tornadoes, with maps of hail size, gusts and yearly chance.</p>
+<p class="mf-status"><span class="g4-chip s-live">Checked</span> Tested on real data, not yet approved for decisions. As of 23 December 2026.</p>
+</div><svg class="mf-art" viewBox="0 0 320 150" role="img" aria-label="Hailstones falling from a storm cloud onto a roof"><path class="cl" transform="translate(98 32) scale(2)" d="M8 24a12 12 0 0 1 2 -23a17 17 0 0 1 32 -3a14 14 0 0 1 14 26z"/><circle class="sn" cx="110" cy="90" r="4"/><circle class="sn" cx="132" cy="98" r="6"/><circle class="sn" cx="152" cy="88" r="4"/><circle class="sn" cx="166" cy="98" r="4"/><circle class="sn" cx="192" cy="90" r="6"/><circle class="sn" cx="210" cy="102" r="4"/><circle class="sn" cx="98" cy="104" r="4"/><path class="hy" d="M226 78l-10 18h9l-5 16l15 -21h-9l7 -13z"/><path class="gd" d="M0 150V130H320V150z"/><g transform="translate(118 130) scale(0.9)"><path class="bd" d="M0 0v-15h22V0z"/><path class="rf" d="M-3 -14L11 -25L25 -14z"/><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"/></g><g transform="translate(168 130) scale(0.9)"><path class="bd" d="M0 0v-15h22V0z"/><path class="rf" d="M-3 -14L11 -25L25 -14z"/><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"/></g><g transform="translate(260 130) scale(0.9)"><path class="bd" d="M0 0v-15h22V0z"/><path class="rf" d="M-3 -14L11 -25L25 -14z"/><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"/></g></svg></div></header>
+<div class="mf-flowband"><div class="wrap"><h2>From data to loss</h2><ol class="mf-flow"><li><b>Storm weather</b> ERA5</li><li><b>Chance of a severe day</b></li><li><b>Satellite anchor</b> report-poor regions</li><li><b>Events</b> hail, wind, tornado</li><li><b>Damage curves</b></li><li><b>Regional calibration</b> yearly loss</li></ol></div></div>
+<div class="wrap mf-body"><nav class="mf-toc" aria-label="On this page"><a href="#short">In short</a><a href="#equations">Key equations</a><a href="#method">The method, step by step</a><a href="#maps">The maps it makes</a><a href="#data">Data and versions</a><a href="#regions">By region and climate zone</a><a href="#tests">How it tests</a><a href="#limits">What it cannot do yet</a><a href="#time">Live conditions and future climate</a><a href="#papers">Papers</a></nav><div>
+<section class="mf-sec" id="short"><h2>In short</h2>
+<ol class="mf-steps"><li><b>Storm environment.</b> From ERA5: instability (CAPE), wind shear, moisture, freezing level, lightning and standard severe-weather indices.</li><li><b>Chance of a severe day.</b> Following the European Severe Storms Laboratory's AR-CHaMo method: the chance of a storm, times the chance that the storm is severe, each learned from storm reports, corrected for more reports where more people live.</li><li><b>Report-poor regions.</b> Rates are rescaled region by region to a satellite hail climatology (passive microwave and GPM). A first set of rates made directly from open microwave data covers Argentina, Paraguay, Uruguay, southern Brazil and South Africa. It allows for moist air, where the same satellite signal brings much less hail. It is within about a factor of two of weather stations and published rates inland, but several times too low on Australia's east coast, so it is not used for losses yet.</li><li><b>Events.</b> Each region-year has an activity level shared by hail, wind and tornado. Each event has an intensity and a footprint (hail swath, tornado path).</li><li><b>Damage.</b> Hail: in North America, the share of buildings hit times the damage per hit building, both fitted to insurance claims in nine Texas regions; in Europe, a curve fitted to Swiss claims (Schmid et al. 2024). Wind: the Emanuel curve fitted to the same claims, with gust frequency measured at weather stations where available. Tornado: damage by EF rating.</li><li><b>Calibration.</b> One factor per region scales losses to observed averages.</li><li><b>Hazard maps.</b> Hail size and gust at return periods of 10 to 500 years, where the 100-year level reaches a damaging value, yearly chances (strong tornadoes of EF2 and EF3 included), tornadoes per square kilometre, a 1 to 5 class and the peak month. In Texas, gust maps follow weather stations, because storm reports follow where people live.</li></ol></section>
+<section class="mf-sec" id="equations"><h2>Key equations</h2>
+<figure class="mf-eq"><figcaption>Chance of severe weather</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">severe</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">storm</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>×</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">severe</mtext><mo>∣</mo><mtext mathvariant="normal">storm</mtext><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></div><p>Each part is a statistical model of the weather that day.</p></figure></section>
+<section class="mf-sec" id="method"><h2>The method, step by step</h2>
+<ol type="1">
+<li><strong>Environment</strong>. ERA5 most-unstable CAPE, 925-500 hPa shear, mixing ratio, lapse rates, freezing level, lightning density and convective precipitation, plus the composites SHIP (Johnson and Sugden 2014), fixed-layer STP and SCP (Thompson et al. 2003, 2012) and WMAXSHEAR (Taszarek et al. 2020). A simple baseline (days with MUCAPE &gt; 2,000 J/kg) is kept to compare against.</li>
+<li><strong>Proxy</strong>. ESSL's AR-CHaMo structure (Rädler et al. 2018; Battaglioli et al. 2023): P(severe) = P(storm) x P(severe | storm), each an additive logistic regression with penalised B-splines. Reporting bias is handled by a population-density smooth that is fixed at a high reference density when predicting. In report-poor regions the rates are rescaled, region by region, to a satellite hail climatology (passive microwave and GPM; Cecil and Blankenship 2012, Bang and Cecil 2019).</li>
+<li><strong>Event generator</strong>. Per region and year, a gamma activity factor (mean 1, shared by hail, wind and tornado) scales Poisson event counts in every cell. Each event draws an intensity (hail diameter or gust from an exponential tail; tornado (E)F from the regional mix) and a footprint (lognormal swath; tornado path area), and hits exposure in proportion to footprint over cell area. Where AR-CHaMo-style &gt;= 5 cm models exist, they set the hail size tail per cell.</li>
+<li><strong>Damage</strong>. Hail in North America: share of buildings hit times damage per hit building, fitted to Texas claims. Europe: the Swiss claims curve (Schmid et al. 2024). Elsewhere, and for vehicles and crops: a provisional logistic in diameter. Wind: the Emanuel (2011) curve on gust converted to 1-minute wind, fitted to Texas claims. Tornado: mean damage ratio along the path by (E)F.</li>
+<li><strong>Calibration.</strong> One factor per region is fitted to the observed mean yearly loss. Swath sizes, tails and damage curves are provisional until this is done.</li>
+</ol>
+</section>
+<section class="mf-sec" id="maps"><h2>The maps it makes</h2>
+<p>The model maps the hazard itself. It uses the same rates and tails as the losses. All values are at a point (one building). <code>0</code> in an intensity layer means the level is below the data's threshold (2.9 cm on radar, 25 m/s).</p>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Layers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intensity</td>
+<td><code>scs_hail_size_rp&lt;T&gt;</code> (cm), <code>scs_gust_rp&lt;T&gt;</code> (m/s), T = 10 to 500 years; <code>scs_tornado_rate</code> (per km² a year)</td>
+</tr>
+<tr>
+<td>Extent</td>
+<td><code>scs_hail_size_extent_rp100</code> (2.5 cm or more), <code>scs_gust_extent_rp100</code> (26 m/s or more)</td>
+</tr>
+<tr>
+<td>Frequency</td>
+<td><code>scs_prob_hail_size_gt2.5cm</code>, <code>_gt5cm</code>, <code>scs_prob_gust_gt26ms</code>, <code>_gt33ms</code>, <code>scs_prob_tornado</code>, <code>scs_prob_tornado_ef2</code>, <code>scs_prob_tornado_ef3</code>, <code>scs_prob_hit</code></td>
+</tr>
+<tr>
+<td>Class</td>
+<td><code>scs_class</code>, 1 to 5: the higher of hail (2.5, 4, 5, 7.5 cm) and gust (26, 33, 39, 45 m/s) at 100 years</td>
+</tr>
+<tr>
+<td>Season</td>
+<td><code>scs_hail_peak_month</code>, <code>scs_gust_peak_month</code>, <code>scs_tornado_peak_month</code></td>
+</tr>
+<tr>
+<td>30-year outlook</td>
+<td>Hail layers with <code>_y30</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Duration and speed do not apply. A return period is written only when the median level was passed on at least 10 storm days.</p>
+<p><strong>Texas test</strong> (radar Oct 2020 to December 2026; 274 weather stations, 3,019 station-years, 2013-2024; tornado reports 2008-2025). Medians over the US part of the box: 100-year hail 5.8 cm, 100-year gust 38 m/s. The gust record supports 100 years, not 250.</p>
+<p>How often the N-year level was really passed, over how often it should be:</p>
+<div class="table-scroll" tabindex="0"><table class="w6">
+<thead>
+<tr>
+<th>Return period</th>
+<th>10</th>
+<th>25</th>
+<th>50</th>
+<th>100</th>
+<th>250</th>
+<th>500</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hail, odd years predict even years</td>
+<td>0.77</td>
+<td>0.78</td>
+<td>0.81</td>
+<td>0.91</td>
+<td>0.90</td>
+<td>0.93</td>
+</tr>
+<tr>
+<td>Hail, even years predict odd years</td>
+<td>1.26</td>
+<td>1.31</td>
+<td>1.30</td>
+<td>1.36</td>
+<td>1.46</td>
+<td>1.51</td>
+</tr>
+<tr>
+<td>Gust, stations left out (5 groups)</td>
+<td>0.97</td>
+<td>0.83</td>
+<td>0.77</td>
+<td>0.82</td>
+<td>0.83</td>
+<td>not tested</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Storm reports do not show where severe gusts are frequent.</strong> Scaled to one Texas-wide mean, the wind report map had no correlation with gust rates at stations left out (r = -0.01). Stations smoothed over 150 km gave r = 0.59, with or without the reports as a pattern. So the gust map uses stations only. Reports follow people: measured rates are 1.57 days a year at a point west of 101 W and 0.36 east of 97 W.</li>
+<li>Hail days are smoothed over 40 km, close to the best width on held-out years (40 to 60 km).</li>
+<li>The exponential tails held in the pooled Texas data to about 8 cm for hail and 41 m/s for gusts. Above that they run low.</li>
+</ul>
+<p><strong>Limits</strong></p>
+<ul>
+<li>Six years of radar: hail levels move by about 0.2 to 0.4 cm between the two halves of the record.</li>
+<li>Tornado rates are reported tornadoes, so they are too low where few people live, such as West Texas.</li>
+<li>At 100 years the gust extent covers all of Texas, so it separates places only outside the plains. The chance layers and the 33 m/s level show more. Extent thresholds and class breaks are provisional.</li>
+<li>The chance of any of the three treats hail, gust and tornado as independent. They come from the same storms, so it is an upper estimate.</li>
+<li><strong>Strong tornadoes.</strong> <code>scs_prob_tornado_ef&lt;k&gt;</code> is the yearly chance that the path of a tornado rated EF<code>k</code> or stronger covers a point. In Texas the map mean for EF2 is 1.1 in 10,000 a year; the lengths and widths of NOAA's Texas tornadoes of 1995-2024 give 1.0. For EF3 it is 0.7 against 0.5. The rating is the worst damage along the path, so most places in it see weaker winds. Every place gets the same US mix of ratings, so the EF2 and EF3 maps have the pattern of all tornadoes. Outside the US, Canada and Europe treat them as indicative. Places without tornado rates are no data.</li>
+<li>No <code>_low</code> or <code>_high</code> layers yet. No <code>_y30</code> gust or tornado layers, because there is no usable climate signal for them.</li>
+<li>The loss run gives every building in the area one station gust rate.</li>
+<li><strong>The hail peak in West Texas is real.</strong> The remade map has a round high near 30.4 N, 102.6 W (100-year hail 6.6 cm), and it could have been a radar fault. It is not: its hail comes from 118 days, 86% of it in April to June, and no day gives more than 8%. In 2020-2025, on 22 of 32 days with 100 km² or more of radar hail within about 40 km, people reported hail within 75 km (84% of the hail area), as at Midland (20 of 23, 85%). The largest reports nearby are 4 and 5 inches (10 and 13 cm).</li>
+</ul>
+</section>
+<section class="mf-sec" id="data"><h2>Data and versions</h2>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Input</th>
+<th>Span</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ERA5 single and pressure levels</td>
+<td>1940 on, 0.25°, hourly</td>
+</tr>
+<tr>
+<td>NOAA SPC Severe Weather Database</td>
+<td>1950-2024</td>
+</tr>
+<tr>
+<td>ESWD</td>
+<td>historic to present</td>
+</tr>
+<tr>
+<td>BoM Severe Storms Archive</td>
+<td>1795 on</td>
+</tr>
+<tr>
+<td>Satellite hail climatology</td>
+<td>GPM 2014 on, TRMM 1998-2014</td>
+</tr>
+<tr>
+<td>NOAA/CSU SSMIS microwave temperatures</td>
+<td>2010 on, 0.25°, daily</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each dataset keeps its own licence and terms of use.</p></section>
+<section class="mf-sec" id="regions"><h2>By region and climate zone</h2>
+<p>The method runs anywhere on global data. Where a region has something better, that replaces one step at a time. The first table is the best approach we know of. The last part is what the model does now.</p><h3>The best approach in each region</h3>
+<p><strong>Everywhere, by default:</strong> Environmental proxy (CAPE and shear) frequencies calibrated to report databases, stochastic event footprints.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>Best method or data</th>
+<th>Compared with baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>SPC reports and radar hail climatology</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>ESWD reports and radar hail climatology</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>Baseline</td>
+<td>Global baseline</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>Baseline (weak data)</td>
+<td>Global baseline</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>Baseline plus national radar (China, Japan)</td>
+<td>Baseline plus regional data</td>
+</tr>
+<tr>
+<td>South and Central America</td>
+<td>Baseline; southeast South America has extreme storms but little data</td>
+<td>Global baseline</td>
+</tr>
+</tbody>
+</table></div>
+<p>Confidence in the model follows the storm reports: high in the United States (SPC) and Europe (ESWD); medium in Canada, Australia and China; low to medium in southern South America and Southern Africa; low in South Asia, Central America, the Caribbean and most of Africa and Southeast Asia, which rely on the satellite anchor.</p>
+<h3>Climate and ecological zones</h3>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Zone (hail and severe convective storm)</th>
+<th>Method that fits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All zones</td>
+<td>Refit the CAPE and shear thresholds by zone; in the tropics, hail is rare at low elevation but common in highlands</td>
+</tr>
+</tbody>
+</table></div>
+<p>In the humid tropics large hail is rare except in highlands, so convective wind dominates losses. Highland hail hotspots (Guatemala, western Kenya, the Andes) rely most on the satellite anchor.</p>
+<h3>What the model does today</h3>
+<p>The method is the same everywhere; what it is trained and checked on is not, because severe-storm reports exist in only a few places:</p>
+<div class="table-scroll" tabindex="0"><table class="w6">
+<thead>
+<tr>
+<th>Region</th>
+<th>Reports</th>
+<th>Training</th>
+<th>Tornado</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>United States</td>
+<td>NOAA SPC 1950/55-2024, MRMS/GridRad MESH radar</td>
+<td>Local; CONUS404 4 km can replace ERA5</td>
+<td>Modelled</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Canada</td>
+<td>Northern Tornadoes Project, ECCC</td>
+<td>US-trained proxy</td>
+<td>Modelled</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>Europe and Turkey</td>
+<td>ESWD, national hail radar</td>
+<td>Match ESSL AR-CHaMo; train wind and tornado on ESWD</td>
+<td>Modelled</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Australia</td>
+<td>BoM Severe Storms Archive</td>
+<td>Local</td>
+<td>Indicative</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>Southern South America</td>
+<td>Few; RELAMPAGO, SINARAME radar</td>
+<td>Transfer + satellite anchor</td>
+<td>Indicative</td>
+<td>Low to medium</td>
+</tr>
+<tr>
+<td>South Asia</td>
+<td>None open</td>
+<td>Transfer + satellite anchor</td>
+<td>Indicative</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>China</td>
+<td>CMA hail-day records (by agreement)</td>
+<td>Transfer, anchor to CMA if obtained</td>
+<td>Indicative</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>Southern Africa</td>
+<td>SAWS, limited</td>
+<td>Transfer + satellite anchor</td>
+<td>Indicative</td>
+<td>Low to medium</td>
+</tr>
+<tr>
+<td>Rest of world (incl. Central America, Caribbean, most of Africa and Southeast Asia)</td>
+<td>None usable</td>
+<td>Transfer + satellite anchor</td>
+<td>Indicative</td>
+<td>Low</td>
+</tr>
+</tbody>
+</table></div>
+<p>In the humid tropics large hail is rare except in highlands (high freezing level), so convective wind dominates losses there; the highland hail hotspots (Guatemala, Kenya's western highlands, the Andes) depend most on the satellite anchor.</p>
+<p>Every cell gets a region (from ISO3) and a hail zone (from Köppen class, elevation and latitude), and these pick the proxy, the anchor and the tornado scope:</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>Proxy family</th>
+<th>Anchor priority</th>
+<th>Tornado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>own fit (SPC / MESH)</td>
+<td>national radar, MRMS/GridRad MESH, satellite</td>
+<td>modelled</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>own fit (ESWD, AR-CHaMo)</td>
+<td>national radar (MeteoSwiss, DWD ...), regional radar, satellite</td>
+<td>modelled</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>pooled transfer</td>
+<td>national radar, satellite</td>
+<td>indicative</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>pooled transfer</td>
+<td>national radar (SAWS where shared), satellite</td>
+<td>indicative</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>pooled transfer</td>
+<td>national radar (CMA, JMA, BoM), satellite</td>
+<td>indicative</td>
+</tr>
+<tr>
+<td>Latin America (South and Central America, Caribbean)</td>
+<td>pooled transfer</td>
+<td>national radar (SINARAME where shared), satellite</td>
+<td>indicative</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Hail zones</strong>: tropical lowland, tropical highland (Köppen A at or above 1,500 m, or Cwb/Cwc/Cfb/Cfc within 30 degree of the equator at that height), arid, temperate, continental, polar. Köppen map: Beck et al. 2023. It comes at 1 km for the present and future.</li>
+<li><strong>Zone refit</strong>: The CAPE and shear thresholds are refitted per zone, with one model per region family and zone, falling back to the family's all-zone fit, then the pooled one.</li>
+<li><strong>Tropical melting gate</strong>: in tropical lowlands, probabilities fall with the height of the freezing level, so hail is rare at low elevation and survives in highlands.</li>
+<li><strong>Anchors</strong>: Each cell uses the first source in its region's list that has data, scaled group by group (country by default) within 0.25-4x.</li>
+</ul>
+</section>
+<section class="mf-sec" id="tests"><h2>How it tests</h2>
+<div class="mf-test"><p>With its own claims left out, each Texas region is predicted from the others: seven of nine are within a factor of two. Hail rates are 1.4 times what observers report in southern Africa and 0.9 in the South Asian spring.</p></div><h3>In more detail</h3>
+<p>Run in full for Harris (Houston), Dallas and Denver counties. Home storm losses plus other causes come within 11 to 27% of paid insurance claims in the three counties (US Treasury, 2018-2022). The hail cost per claim is fitted on 668 central US counties without Colorado; Colorado as a whole is then a third too low, because 2018 and 2019 were severe there and the radar record starts in late 2020. Wind damage starts at gusts that are rare locally, because paid losses do not rise with real gust speeds. Hail losses of apartments and businesses are half those of homes across Texas, close to recorded losses there, but the figure for one such building is not reliable. Outside the US there are hail maps only, no losses. Against hail written down at weather stations, the satellite hail rates are about 1.4 times the estimate in southern Africa, 0.9 in South Asia in spring and 0.4 in Australia; the pattern inside each region is not confirmed. Next: records of large hail by region.</p>
+</section>
+<section class="mf-sec" id="limits"><h2>What it cannot do yet</h2>
+<ul><li>Loss curves come from the United States and Europe only.</li><li>The pattern inside South Asia does not match reports yet.</li><li>One activity level per region and year misses outbreaks that cross regions.</li></ul><h3>In more detail</h3>
+<p>No published loss method exists outside the US and Europe. One activity factor per region-year misses multi-region outbreaks.</p>
+</section>
+<section class="mf-sec" id="time"><h2>Live conditions and future climate</h2>
+<p>This page covers the average-year model. The same method can also follow live conditions, or a warmer climate.</p><div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th></th>
+<th>Ready</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Live conditions</strong></td>
+<td>Partial</td>
+<td>Radar and storm reports where they exist; forecast environments elsewhere</td>
+</tr>
+<tr>
+<td><strong>Future climate</strong></td>
+<td>Partial</td>
+<td>CAPE and shear from CMIP6; low confidence</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="mf-sec" id="papers"><h2>Papers</h2>
+<p>The 21 papers and reports the method cites.</p><ul class="mf-refs"><li><a href="https://doi.org/10.5194/amt-17-407-2024">Ackermann et al. 2024.</a> Radar and environment-based hail damage estimates using machine learning. <em>AMT</em></li><li><span>Hail seen by satellites</span><a href="https://doi.org/10.1175/jamc-d-19-0042.1">Bang &amp; Cecil 2019.</a> Constructing a Multifrequency Passive Microwave Hail Retrieval and Climatology in the GPM Domain. <em>Journal of Applied Meteorology and Climatology</em></li><li><span>Chance of hail from weather</span><a href="https://doi.org/10.1175/JAMC-D-22-0195.1">Battaglioli et al. 2023.</a> Modeled Multidecadal Trends of Lightning and (Very) Large Hail in Europe and North America (1950-2021). <em>JAMC</em></li><li><a href="https://doi.org/10.1038/s41561-025-01868-0">Battaglioli et al. 2025.</a> Contrasting trends in very large hail events and related economic losses across the globe. <em>Nature Geoscience</em></li><li><a href="https://doi.org/10.5194/ecss2025-17">Battaglioli et al. 2025.</a> The Future of (Very) Large Hail Globally: Application of the AR-CHaMo models to the CMIP6 Ensemble. <em>ECSS2025-17</em></li><li><span>Hail and lightning model</span><a href="https://doi.org/10.5194/nhess-23-3651-2023">Battaglioli, Groenemeijer, Tsonevsky &amp; Pucik 2023.</a> Forecasting large hail and lightning using additive logistic regression models and the ECMWF reforecasts. <em>NHESS 23:3651</em></li><li><a href="https://doi.org/10.1038/s41597-023-02549-6">Beck et al. 2023.</a> High-resolution (1 km) Koppen-Geiger maps for 1901-2099 based on constrained CMIP6 projections. <em>Scientific Data 10</em></li><li><a href="https://doi.org/10.1175/mwr-d-23-0130.1">Brook et al. 2024.</a> A Radar-Based Hail Climatology of Australia. <em>Monthly Weather Review</em></li><li><span>Hail seen by satellites</span><a href="https://doi.org/10.1175/jcli-d-11-00130.1">Cecil &amp; Blankenship 2012.</a> Toward a Global Climatology of Severe Hailstorms as Estimated by Satellite Passive Microwave Imagers. <em>Journal of Climate</em></li><li><a href="https://doi.org/10.1038/s44304-024-00052-5">Das &amp; Allen 2024.</a> Bayesian estimation of the likelihood of extreme hail sizes over the United States. <em>npj natural hazards.</em></li><li><a href="https://doi.org/10.5194/nhess-21-393-2021">Eberenz et al. 2021.</a> Regional tropical cyclone impact functions for globally consistent risk assessments. <em>Natural Hazards and Earth System Sciences</em></li><li><a href="https://doi.org/10.1017/asb.2025.7">Gao &amp; Shi 2025.</a> Risk modeling of property insurance claims from weather events. <em>Astin Bulletin</em></li><li><a href="https://doi.org/10.1175/jamc-d-18-0247.1">Murillo &amp; Homeyer 2019.</a> Severe Hail Fall and Hailstorm Detection Using Remote Sensing Observations. <em>Journal of Applied Meteorology and Climatology</em></li><li><a href="https://doi.org/10.5194/nhess-23-1549-2023">Punge et al. 2023.</a> Characteristics of hail hazard in South Africa based on satellite detection of convective storms. <em>Natural hazards and earth system sciences</em></li><li><a href="https://doi.org/10.1038/s43017-020-00133-9">Raupach et al. 2021.</a> The effects of climate change on hailstorms. <em>Nature Reviews Earth &amp; Environment</em></li><li><span>Hail damage</span><a href="https://doi.org/10.5194/nhess-24-847-2024">Schmid et al. 2024.</a> An open-source radar-based hail damage model for buildings and cars. <em>NHESS</em></li><li><a href="https://doi.org/10.1175/jcli-d-20-0484.1">Taszarek et al. 2020.</a> Comparison of Convective Parameters Derived from ERA5 and MERRA-2 with Rawinsonde Data over Europe and North America. <em>Journal of Climate</em></li><li><a href="https://doi.org/10.1175/bams-d-20-0004.1">Taszarek et al. 2020.</a> Differing Trends in United States and European Severe Thunderstorm Environments in a Warming Climate. <em>Bulletin of the American Meteorological Society</em></li><li><a href="https://doi.org/10.1038/ncomms10668">Tippett &amp; Cohen 2016.</a> Tornado outbreak variability follows Taylor’s power law of fluctuation scaling and increases dramatically with severity. <em>Nature Communications</em></li><li><a href="https://doi.org/10.1007/s40641-015-0006-6">Tippett et al. 2015.</a> Climate and Hazardous Convective Weather. <em>Current Climate Change Reports</em></li><li><a href="https://doi.org/10.1175/waf-d-20-0158.1">Wendt &amp; Jirak 2021.</a> An Hourly Climatology of Operational MRMS MESH-Diagnosed Severe and Significant Hail with Comparisons to Storm Data Hail Reports. <em>Weather and Forecasting</em></li></ul></section>
+</div></div>
+<nav class="wrap mf-next" aria-label="Other methods"><a href="windstorm.html"><span>Previous method</span>Non-tropical windstorm</a><a href="../04-global-risk-methods.html"><span>Front page</span>All methods</a><a href="ice-storm.html"><span>Next method</span>Ice storm and freezing rain</a></nav>
+</main><footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
+<script src="../assets/methods.js?v=072e688b" defer></script>
+</body>
+</html>

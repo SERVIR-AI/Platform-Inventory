@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ice storm and freezing rain: full method | SERVIR Platform Inventory</title>
+<meta name="description" content="The type of precipitation each hour, a catalogue of ice storms, the ice expected at return periods of 10 to 500 years, and losses to power lines, buildings and forest.">
+<link rel="stylesheet" href="../assets/style.css?v=fc2efc4e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/methods.css?v=8ea09455">
+</head>
+<body>
+<header class="servir-header">
+  <img class="servir-header__logo" src="../assets/servir-logo.png" alt="SERVIR — Global Collaborative">
+  <div class="servir-header__rule" aria-hidden="true"></div>
+  <div>
+    <div class="servir-header__domain">Platform Ecosystem &mdash; Engineering Plan</div>
+    <div class="servir-header__scope">Global Risk &middot; Food Security &middot; Natural Resource Management</div>
+  </div>
+</header>
+<nav class="topnav"><div class="topnav-inner">
+<span class="topnav-brand">Platform Inventory</span>
+<a href="../index.html">Overview</a>
+<a href="../01-architecture.html">Build</a>
+<a href="../02-gateway.html">Gateway</a>
+<a href="../03-geoai.html">GeoAI</a>
+<a href="../04-global-risk.html" class="active">Global Risk</a>
+<a href="../05-food-security.html">Food Security</a>
+<a href="../06-nrm.html">NRM</a>
+<a href="../07-shared-infra.html">Shared</a>
+<a href="../08-decisions.html">Decisions</a>
+<a href="../09-services.html">Services</a>
+<a href="../10-nasa.html">NASA</a>
+<a href="../11-appendix.html">Sources</a>
+<a href="../full-plan.html">One page</a>
+</div></nav>
+<main class="mf">
+<header class="mf-hero"><div class="wrap"><div class="mf-hero-t">
+<p class="mf-back"><a href="../04-global-risk.html">Global Risk</a> / <a href="../04-global-risk-methods.html#ice-storm">Methods</a></p>
+<h1>Ice storm and freezing rain</h1>
+<p>The type of precipitation each hour, a catalogue of ice storms, the ice expected at return periods of 10 to 500 years, and losses to power lines, buildings and forest.</p>
+<p class="mf-status"><span class="g4-chip s-live">Checked</span> Tested on real data, not yet approved for decisions. As of 23 December 2026.</p>
+</div><svg class="mf-art" viewBox="0 0 320 150" role="img" aria-label="Ice hanging from power lines and branches"><path class="cl" transform="translate(122 24) scale(1.4)" d="M8 24a12 12 0 0 1 2 -23a17 17 0 0 1 32 -3a14 14 0 0 1 14 26z"/><path class="rn" d="M132 60l-4 10"/><path class="rn" d="M150 60l-4 10"/><path class="rn" d="M168 60l-4 10"/><path class="rn" d="M186 60l-4 10"/><path class="gd" d="M0 150V126H320V150z"/><path class="ln" d="M40 126V44M24 54H56M280 126V44M264 54H296"/><path class="ln" d="M28 54C100 96 216 96 268 54"/><path class="sn" d="M52 69L56 83L60 69zM76 77L80 95L84 77zM100 82L104 96L108 82zM124 85L128 105L132 85zM148 85L152 101L156 85zM172 84L176 104L180 84zM196 80L200 94L204 80zM220 74L224 92L228 74zM242 66L246 78L250 66z"/><g transform="translate(140 126) scale(1.1)"><path class="bd" d="M0 0v-15h22V0z"/><path class="rf" d="M-3 -14L11 -25L25 -14z"/><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"/></g></svg></div></header>
+<div class="mf-flowband"><div class="wrap"><h2>From data to loss</h2><ol class="mf-flow"><li><b>Air profiles</b> ERA5, CERRA or CONUS404</li><li><b>Type of precipitation</b> three methods</li><li><b>Ice on wires</b> airport records</li><li><b>Storm catalogue</b> return levels</li><li><b>Damage</b> lines, buildings, forest</li><li><b>Yearly loss</b> shared cold winters</li></ol></div></div>
+<div class="wrap mf-body"><nav class="mf-toc" aria-label="On this page"><a href="#short">In short</a><a href="#equations">Key equations</a><a href="#method">The method, step by step</a><a href="#maps">The maps it makes</a><a href="#data">Data and versions</a><a href="#regions">By region and climate zone</a><a href="#tests">How it tests</a><a href="#limits">What it cannot do yet</a><a href="#time">Live conditions and future climate</a><a href="#papers">Papers</a></nav><div>
+<section class="mf-sec" id="short"><h2>In short</h2>
+<ol class="mf-steps"><li><b>Precipitation type.</b> Three diagnoses on vertical temperature profiles (the Bourgouin method, a simple two-level rule and ERA5's own type); the share that call freezing rain sets the freezing-rain amount, because methods disagree by up to a factor of two.</li><li><b>Finer terrain.</b> Profiles are re-based on a finer elevation model, so hill tops that rise into the warm layer get rain and valley floors stay cold.</li><li><b>Radial ice.</b> A rule fitted to ice measured at US airports (Sanders and Barjenbruch 2016): less of the rain stays as ice when it falls hard or the air is mild, more when it is windy. Wind counts until the ice melts. In the US, 4 km weather replaces ERA5.</li><li><b>Storms and return levels.</b> Storms keep their full footprint; return levels follow the method behind the US ASCE 7 ice maps.</li><li><b>Damage.</b> The Sperry-Piltz Ice Accumulation (SPIA) level from ice and wind; damage ratios for power lines, and placeholder curves for buildings and forests.</li><li><b>Year loss table.</b> Whole historical winters are resampled and shared with the cold model.</li></ol></section>
+<section class="mf-sec" id="equations"><h2>Key equations</h2>
+<figure class="mf-eq"><figcaption>Flat ice from rain rate, humidity and wind</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>f</mi><mi>P</mi></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>0.1395</mn><mspace width="0.167em"></mspace><msup><mi>P</mi><mrow><mo>−</mo><mn>0.541</mn></mrow></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>f</mi><mi>T</mi></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo>−</mo><mn>0.0071</mn><mspace width="0.167em"></mspace><msubsup><mi>T</mi><mi>w</mi><mn>3</mn></msubsup><mo>−</mo><mn>0.1039</mn><mspace width="0.167em"></mspace><msubsup><mi>T</mi><mi>w</mi><mn>2</mn></msubsup><mo>−</mo><mn>0.3904</mn><mspace width="0.167em"></mspace><msub><mi>T</mi><mi>w</mi></msub><mo>+</mo><mn>0.5545</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>f</mi><mi>V</mi></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>0.0014</mn><mspace width="0.167em"></mspace><msup><mi>V</mi><mn>2</mn></msup><mo>+</mo><mn>0.0027</mn><mspace width="0.167em"></mspace><mi>V</mi><mo>+</mo><mn>0.7574</mn></mtd></mtr></mtable></semantics></math></div><p>P is rain in inches an hour, T<sub>w</sub> the wet-bulb temperature in °C and V wind in knots. The three parts are weighted as below.</p></figure><figure class="mf-eq"><figcaption>Ice on a wire if all the rain freezes</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>R</mi><mo>=</mo><mfrac><mrow><mi>d</mi><mi>t</mi></mrow><mrow><mn>0.9</mn><mspace width="0.167em"></mspace><mi>π</mi></mrow></mfrac><msqrt><mrow><msup><mi>P</mi><mn>2</mn></msup><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>3.6</mn><mspace width="0.167em"></mspace><mi>V</mi><mspace width="0.167em"></mspace><mi>W</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow></msqrt><mo>,</mo><mspace width="2.0em"></mspace><mi>W</mi><mo>=</mo><mn>0.067</mn><mspace width="0.167em"></mspace><msup><mi>P</mi><mn>0.846</mn></msup></mrow></semantics></math></div><p>R is ice thickness in mm, P rain in mm an hour, V wind in m/s and W the water in the air in g/m³.</p></figure></section>
+<section class="mf-sec" id="method"><h2>The method, step by step</h2>
+<h3>Precipitation type</h3>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Diagnosis</th>
+<th>Inputs</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bourgouin</td>
+<td>temperature profile from the surface up, level heights</td>
+<td>Bourgouin 2000; thresholds and area formula as in NOAA's <code>CALWXT_BOURG</code> post-processor</td>
+</tr>
+<tr>
+<td>Two levels</td>
+<td>2 m temperature and warmest temperature at 925-700 hPa</td>
+<td>screening rule (warm nose over a freezing surface)</td>
+</tr>
+<tr>
+<td>ERA5 type</td>
+<td>ERA5 hourly <code>ptype</code></td>
+<td>ECMWF GRIB2 code table 4.201 (3 freezing rain, 12 freezing drizzle)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bourgouin thresholds (J/kg): no warm layer aloft if PA &lt; 2; surface warm layer below 5.6 keeps snow, above 13.2 gives rain; ice pellets if NA &gt; 66 + 0.66 PA; freezing rain if NA &lt; 46 + 0.66 PA and the surface is below 0 °C. NOAA's code draws at random in the transition zones; here they are kept as mixed.</p>
+<p>Algorithms disagree by up to a factor of two (McCray et al. 2022), so the model gives the share of diagnoses calling freezing rain, and the freezing-rain rate is precipitation times that share (an expected amount over the ensemble).</p>
+<p><strong>Finer than the profile grid.</strong> The model re-bases a profile on a finer DEM cell: levels below the cell are dropped and the new surface temperature comes from the grid 2 m temperature along a 6.5 K/km lapse rate. Hill tops that rise into the warm nose then get rain, and valley floors stay in the cold pool. This does not create cold-air damming the parent model missed; for that the US and European set-ups use 4-5.5 km data.</p>
+<h3>Radial ice</h3>
+<p><strong>Default: FRAM</strong> (Sanders and Barjenbruch 2016). Flat ice per depth of rain is a weighted sum of a rain-rate, a wet-bulb and a wind part (see the equations above). Weights are 0.70, 0.29, 0.01 with the wet bulb above -0.35 °C; 0.73, 0.01, 0.26 when colder with wind above 12 knots; and 0.79, 0.20, 0.01 otherwise. Radial ice is 0.394 of flat ice, capped at the all-freeze value below, and zero with the wet bulb above 0 °C. Its authors fitted it to US airport ice sensors.</p>
+<p><strong>All water freezes (Jones 1998), an option.</strong> Radial ice grows each hour as in the last equation above, with P the freezing-rain rate, V the wind and W the water in the air (Best). No-wind check: 1 mm of rain gives 0.354 mm of radial ice, as in CRREL Report 96-2. That form freezes all water, an upper bound near 0 °C.</p>
+<p><strong>Heat balance, an option.</strong> This is the heat balance of the CRREL model (Jones 1996, CRREL Report 96-2, section 4): water freezes only as fast as the wire loses the heat of fusion by convection, evaporation and long-wave radiation. It needs temperature, dew point, wind and rain rate, and the wire thickens as ice builds up. Cold, windy hours still freeze everything. Left out: short-wave heating (slightly too much ice by day), line current, and icicles formed from the runoff (slightly too little load).</p>
+<p><strong>Wind on ice.</strong> The storm's wind is the highest from the first freezing rain until the ice is gone: the first dry hour above 1 °C (Jones et al. 2002), the next storm, or 72 hours after the rain (the longest case in Wang et al. 2021 lasted about 77 hours). A thaw inside a storm restarts the ice. Data without temperature keep the old rule (all water freezes, wind in rain hours only).</p>
+<h3>Storms and return levels</h3>
+<p>One storm calendar for the whole domain: hours with freezing rain anywhere, joined across gaps of up to 12 dry hours. Each storm keeps its full footprint, so losses in a region come from one spatially coherent event. Return levels use peaks over 1 mm of storm ice with a GPD fitted by L-moments (the Jones, Thorkildson and Lott 2002 method behind the ASCE 7 maps); cells with fewer than 5 exceedances fall back to the empirical annual maxima.</p>
+<h3>Losses</h3>
+<p>Radial ice and the highest wind on it give the SPIA level 0-5 (ice class plus wind class, capped at 5; checked against the published chart). Damage ratios per level:</p>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Asset class</th>
+<th>Ratios at SPIA 0-5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Power lines</td>
+<td>0, 0.05, 0.15, 0.40, 0.70, 1.00</td>
+</tr>
+<tr>
+<td>Buildings</td>
+<td>0, 0.0002, 0.001, 0.003, 0.008, 0.02</td>
+</tr>
+<tr>
+<td>Forest (ice only)</td>
+<td>0 below 6 mm, 5% at 12 mm, 20% at 25 mm, 50% at 50 mm</td>
+</tr>
+</tbody>
+</table></div>
+<p>Business interruption from outages is not modelled yet, though it is usually the largest economic loss.</p>
+<h3>Year loss table</h3>
+<p>Simulated years resample whole historical years, so a winter's storms stay together. The cold model's years are shared, so ice storms and cold waves of the same winter share a simulated year. Each simulated storm gets a mean-preserving lognormal intensity factor on radial ice (sigma 0.25 by default; 0 replays history), so the tail is not capped at the worst storm on record.</p>
+</section>
+<section class="mf-sec" id="maps"><h2>The maps it makes</h2>
+<h3>Map layers</h3>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Layer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intensity</td>
+<td><code>ice_rp{10,25,50,100,500}.tif</code>, radial ice in mm; <code>wind_concurrent.tif</code>, m/s</td>
+</tr>
+<tr>
+<td>Extent</td>
+<td><code>ice_extent_rp50.tif</code>, <code>ice_extent_rp100.tif</code>: 1 where radial ice is 6 mm or more, 0 elsewhere, 255 no data. 6 mm is a quarter inch, the level where power cuts become common</td>
+</tr>
+<tr>
+<td>Frequency</td>
+<td><code>ice_prob_ge{6,12,25}mm.tif</code>, <code>spia_prob_ge3.tif</code>, chance per season</td>
+</tr>
+<tr>
+<td>Class</td>
+<td><code>ice_class.tif</code>, 1 to 5 on 50-year ice, breaks 2, 4, 6 and 12 mm, in <code>hazard_class_legend.json</code></td>
+</tr>
+<tr>
+<td>Duration</td>
+<td><code>fzra_hours.tif</code>, freezing-rain hours per season</td>
+</tr>
+<tr>
+<td>Season</td>
+<td><code>ice_season_month.tif</code>, the month with most freezing rain</td>
+</tr>
+</tbody>
+</table></div>
+<p>Speed or arrival time does not apply. Return levels are no data where the record is too short to support them.</p>
+</section>
+<section class="mf-sec" id="data"><h2>Data and versions</h2>
+<ul><li>ERA5 weather by height (hourly)</li><li>CERRA weather in Europe</li><li>CONUS404 weather in the United States (4 km)</li><li>Weather station records</li></ul><p>ERA5 hourly profiles and precipitation type; CERRA in Europe; CONUS404 in the US; station records for calibration (Coburn et al. 2024 for the US, SYNOP in Europe, CMA in China).</p>
+<p>Each dataset keeps its own licence and terms of use.</p></section>
+<section class="mf-sec" id="regions"><h2>By region and climate zone</h2>
+<p>The method runs anywhere on global data. Where a region has something better, that replaces one step at a time. The first table is the best approach we know of. The last part is what the model does now.</p><h3>The best approach in each region</h3>
+<p><strong>Everywhere, by default:</strong> Precipitation-type diagnosis on ERA5 with the Jones ice accretion model.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>Best method or data</th>
+<th>Compared with baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>Coburn 2024 station values; ASCE 7 ice maps</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>CERRA 5.5 km refinement of the ERA5 method</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>Baseline (low priority)</td>
+<td>Global baseline</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>Baseline (low priority)</td>
+<td>Global baseline</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>Chinese station climatology (southern China hotspot)</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>South and Central America</td>
+<td>Baseline (low priority)</td>
+<td>Global baseline</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Climate and ecological zones</h3>
+<p>Tropical (A) and arid (B) cells are skipped unless above 3,000 m and 1,500 m; temperate, continental and polar cells run. Maritime temperate cells are flagged for wet snow, which this model does not cover.</p>
+<h3>What the model does today</h3>
+<p>Every cell gets its region, profile dataset, calibration target, calibration group and zone flags.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>Set-up(s)</th>
+<th>Calibration (reader -&gt; factor)</th>
+<th>Benchmark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>United States; Canada</td>
+<td>Coburn et al. 2024 ASOS 50-yr ice; ECCC FZRA hours</td>
+<td>ASCE 7-22 Ch. 10, CSA C22.3, McCray 2022</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>Europe</td>
+<td>SYNOP FZRA reports, as Kämäräinen 2017</td>
+<td>Slovenia 2014; ISO 12494</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>Middle East highlands</td>
+<td>HadISD FZRA where present</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>Africa highlands (Atlas, Lesotho, Ethiopia)</td>
+<td>HadISD FZRA where present</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>China; Russia and Central Asia; Japan and Korea</td>
+<td>CMA station climatology (-&gt; occurrence factor); Groisman 2016</td>
+<td>2008 southern China storm</td>
+</tr>
+<tr>
+<td>South and Central America</td>
+<td>Andes</td>
+<td>HadISD FZRA where present</td>
+<td>national line-failure records</td>
+</tr>
+<tr>
+<td>Elsewhere</td>
+<td>Global baseline</td>
+<td>HadISD FZRA where present</td>
+<td>Cortinas 2004, Groisman 2016</td>
+</tr>
+</tbody>
+</table></div>
+<p>Station factors are inverse-distance means of log ratios within 300 km of stations, and the median ratio of the cell's <strong>calibration group</strong> (set-up plus Köppen main group, since maritime C and continental D freezing rain differ) elsewhere, clipped to 0.25-4. Ice factors rescale radial ice; occurrence factors weight each cell's losses (they fix the average yearly loss, not storm size).</p>
+</section>
+<section class="mf-sec" id="tests"><h2>How it tests</h2>
+<div class="mf-test"><p>Hours of freezing rain are within a factor of two at 69% of stations, up from 61%. Ice amounts are within a factor of three at 56 of 63 airports.</p></div><h3>In more detail</h3>
+<p>Tested on real ERA5 data in December 2026. Five famous storms (eastern Canada 1998, Toronto 2013, Slovenia 2014, southern China 2008, Texas 2021) match all 11 published values within a factor of two; the model runs low in steep valleys such as Slovenia's. Freezing-rain hours match airport reports at 56 of 63 stations worldwide before any tuning, with none where none is reported (the Caribbean and Central America). How often storms happen is now corrected with 1,587 weather stations in Canada, the United States, Europe and Russia; at places left out of the fit, 69% of stations fall within a factor of two, up from 61%. Other regions are not corrected yet. The thickest ice of ten winters matches ice sensors at the typical US airport (1.04 times on 4 km weather, 1.11 on ERA5; 77% of stations within a factor of two), but reaches only a quarter of it at the three stations with 12 mm or more. The class limits of 2, 4 and 6 mm follow US power cut records. People who lose power are now a separate output, counted in people, not money.</p>
+</section>
+<section class="mf-sec" id="limits"><h2>What it cannot do yet</h2>
+<ul><li>Damage curves for buildings and forest are placeholders.</li><li>Losses from power cuts, usually the largest, are not modelled.</li><li>Ice above about 12 mm is close to untested, so the maps are not for designing power lines.</li><li>Wet snow and rime ice are not included.</li></ul><h3>In more detail</h3>
+<p>Building and forest damage curves are placeholders. Business interruption from power cuts, usually the largest loss, is not modelled. Ice above about 12 mm is close to untested and too low in mountain passes, so the maps are not for designing lines. Wet snow and rime icing are not included.</p>
+</section>
+<section class="mf-sec" id="time"><h2>Live conditions and future climate</h2>
+<p>This page covers the average-year model. The same method can also follow live conditions, or a warmer climate.</p><div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th></th>
+<th>Ready</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Live conditions</strong></td>
+<td>Yes</td>
+<td>Forecast precipitation type through the same ice model</td>
+</tr>
+<tr>
+<td><strong>Future climate</strong></td>
+<td>Yes</td>
+<td>Regional climate model runs (Kamarainen 2018)</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="mf-sec" id="papers"><h2>Papers</h2>
+<p>The 20 papers and reports the method cites.</p><ul class="mf-refs"><li><a href="https://doi.org/10.1038/s41597-023-02549-6">Beck et al. 2023.</a> High-resolution (1 km) Koppen-Geiger maps for 1901-2099 based on constrained CMIP6 projections. <em>Scientific Data 10</em></li><li><span>Type of precipitation</span><a href="https://doi.org/10.1175/1520-0434(2000)015&lt;0583:amtdpt&gt;2.0.co;2">Bourgouin 2000.</a> A method to determine precipitation types. <em>Weather and Forecasting 15</em></li><li><a href="https://doi.org/10.1175/1520-0450(2003)042&lt;1302:tasvof&gt;2.0.co;2">Changnon &amp; Karl 2003.</a> Temporal and spatial variations of freezing rain in the contiguous United States: 1948-2000. <em>Journal of Applied Meteorology</em></li><li><a href="https://doi.org/10.1175/1520-0450(2003)042&lt;0630:coisit&gt;2.0.co;2">Changnon 2003.</a> Characteristics of ice storms in the United States. <em>Journal of Applied Meteorology 42</em></li><li><a href="https://doi.org/10.1007/s10584-007-9289-5">Changnon 2007.</a> Catastrophic winter storms: an escalating problem. <em>Climatic Change 84:131</em></li><li><a href="https://doi.org/10.1088/1748-9326/ad30a4">Coburn, Barthelmie &amp; Pryor 2024.</a> Quantifying the compound hazard of freezing rain and wind gusts across CONUS. <em>ERL</em></li><li><a href="https://doi.org/10.1175/1520-0434(2004)019&lt;0377:aaofrf&gt;2.0.co;2">Cortinas et al. 2004.</a> An analysis of freezing rain, freezing drizzle, and ice pellets across the United States and Canada: 1976-90. <em>Weather and Forecasting 19</em></li><li><a href="https://doi.org/10.1093/biosci/bix014">Dinerstein et al. 2017.</a> An Ecoregion-Based Approach to Protecting Half the Terrestrial Realm. <em>BioScience 67(6)</em></li><li><a href="https://doi.org/10.1088/1748-9326/11/4/045007">Groisman et al. 2016.</a> Recent changes in the frequency of freezing precipitation in North America and Northern Eurasia. <em>ERL 11:045007</em></li><li><span>ERA5 weather record</span><a href="https://doi.org/10.1002/qj.3803">Hersbach et al. 2020.</a> The ERA5 global reanalysis. <em>Quarterly Journal of the Royal Meteorological Society</em></li><li><a href="https://doi.org/10.1016/s0048-9697(00)00525-8">Irland 2000.</a> Ice storms and forest impacts. <em>Science of the Total Environment</em></li><li><a href="https://doi.org/10.5194/nhess-19-857-2019">Jeong, Cannon &amp; Zhang 2019.</a> Projected changes to extreme freezing precipitation and design ice loads over North America, based on a large ensemble of Canadian regional climate model simulations. <em>NHESS 19:857</em></li><li><a href="https://doi.org/10.21236/ada310659">Jones 1996.</a> Ice accretion in freezing rain. <em>CRREL Report 96-2</em></li><li><span>Ice load on lines</span><a href="https://doi.org/10.1016/s0169-8095(97)00053-7">Jones 1998.</a> A simple model for freezing rain ice loads. <em>Atmospheric Research 46</em></li><li><a href="https://repository.library.noaa.gov/view/noaa/13832/noaa_13832_DS1.pdf">Jones, Thorkildson &amp; Lott 2002.</a> The development of a U.S. climatology of extreme ice loads. <em>NCDC Technical Report 2002-01</em></li><li><a href="https://doi.org/10.5194/nhess-17-243-2017">Kämäräinen et al. 2017.</a> A method to estimate freezing rain climatology from ERA-Interim reanalysis over Europe. <em>NHESS 17:243</em></li><li><a href="https://doi.org/10.1029/2018JD029131">Kämäräinen et al. 2018.</a> Estimates of present-day and future climatologies of freezing rain in Europe based on CORDEX regional climate models. <em>JGR Atmospheres</em></li><li><a href="https://doi.org/10.1029/2022JD036935">McCray et al. 2022.</a> A multi-algorithm analysis of projected changes to freezing rain over North America in an ensemble of regional climate model simulations. <em>JGR Atmospheres 127</em></li><li><span>How much rain stays as ice</span><a href="https://doi.org/10.1175/WAF-D-15-0118.1">Sanders &amp; Barjenbruch 2016.</a> Analysis of ice-to-liquid ratios during freezing rain and the development of an ice accumulation model. <em>Weather and Forecasting 31:1041</em></li><li><a href="https://doi.org/10.1175/jtech-d-20-0215.1">Wang et al. 2021.</a> Enhancing icing detection and characterization using the New York State Mesonet. <em>JTECH 38</em></li></ul></section>
+</div></div>
+<nav class="wrap mf-next" aria-label="Other methods"><a href="hail.html"><span>Previous method</span>Hail, thunderstorm wind and tornado</a><a href="../04-global-risk-methods.html"><span>Front page</span>All methods</a><a href="extreme-heat.html"><span>Next method</span>Extreme heat, cold and frost, and extreme rain</a></nav>
+</main><footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
+<script src="../assets/methods.js?v=072e688b" defer></script>
+</body>
+</html>

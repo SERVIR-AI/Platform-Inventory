@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Non-tropical windstorm: full method | SERVIR Platform Inventory</title>
+<meta name="description" content="Gusts at each return period for winter storms and mountain winds, the yearly chance of damaging gusts, and yearly losses for buildings, forest and people.">
+<link rel="stylesheet" href="../assets/style.css?v=fc2efc4e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/methods.css?v=8ea09455">
+</head>
+<body>
+<header class="servir-header">
+  <img class="servir-header__logo" src="../assets/servir-logo.png" alt="SERVIR — Global Collaborative">
+  <div class="servir-header__rule" aria-hidden="true"></div>
+  <div>
+    <div class="servir-header__domain">Platform Ecosystem &mdash; Engineering Plan</div>
+    <div class="servir-header__scope">Global Risk &middot; Food Security &middot; Natural Resource Management</div>
+  </div>
+</header>
+<nav class="topnav"><div class="topnav-inner">
+<span class="topnav-brand">Platform Inventory</span>
+<a href="../index.html">Overview</a>
+<a href="../01-architecture.html">Build</a>
+<a href="../02-gateway.html">Gateway</a>
+<a href="../03-geoai.html">GeoAI</a>
+<a href="../04-global-risk.html" class="active">Global Risk</a>
+<a href="../05-food-security.html">Food Security</a>
+<a href="../06-nrm.html">NRM</a>
+<a href="../07-shared-infra.html">Shared</a>
+<a href="../08-decisions.html">Decisions</a>
+<a href="../09-services.html">Services</a>
+<a href="../10-nasa.html">NASA</a>
+<a href="../11-appendix.html">Sources</a>
+<a href="../full-plan.html">One page</a>
+</div></nav>
+<main class="mf">
+<header class="mf-hero"><div class="wrap"><div class="mf-hero-t">
+<p class="mf-back"><a href="../04-global-risk.html">Global Risk</a> / <a href="../04-global-risk-methods.html#windstorm">Methods</a></p>
+<h1>Non-tropical windstorm</h1>
+<p>Gusts at each return period for winter storms and mountain winds, the yearly chance of damaging gusts, and yearly losses for buildings, forest and people.</p>
+<p class="mf-status"><span class="g4-chip s-live">Checked</span> Tested on real data, not yet approved for decisions. As of 23 December 2026.</p>
+</div><svg class="mf-art" viewBox="0 0 320 150" role="img" aria-label="Strong wind bending trees across open country"><path class="wd2" d="M10 34H150a12 12 0 1 0 -12 -14M30 54H206a12 12 0 1 1 -12 14M6 74H110"/><path class="gd" d="M0 150V116C60 108 120 120 180 114S280 116 320 112V150z"/><g transform="translate(150 115) rotate(24)"><path class="ln" d="M0 0V-12"/><path class="tr" d="M0 -40L11 -8H-11z"/></g><g transform="translate(184 115) rotate(24)"><path class="ln" d="M0 0V-12"/><path class="tr" d="M0 -40L11 -8H-11z"/></g><g transform="translate(218 115) rotate(24)"><path class="ln" d="M0 0V-12"/><path class="tr" d="M0 -40L11 -8H-11z"/></g><g transform="translate(264 114) scale(1.2)"><path class="bd" d="M0 0v-15h22V0z"/><path class="rf" d="M-3 -14L11 -25L25 -14z"/><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"/></g></svg></div></header>
+<div class="mf-flowband"><div class="wrap"><h2>From data to loss</h2><ol class="mf-flow"><li><b>Storm footprints</b> ERA5 gusts</li><li><b>Remove cyclones</b> and calm season</li><li><b>Height correction</b> site vs ERA5</li><li><b>Clustered years</b></li><li><b>Damage curves</b> fitted by region</li><li><b>Yearly loss</b></li></ol></div></div>
+<div class="wrap mf-body"><nav class="mf-toc" aria-label="On this page"><a href="#short">In short</a><a href="#equations">Key equations</a><a href="#method">The method, step by step</a><a href="#data">Data and versions</a><a href="#regions">By region and climate zone</a><a href="#tests">How it tests</a><a href="#limits">What it cannot do yet</a><a href="#time">Live conditions and future climate</a><a href="#papers">Papers</a></nav><div>
+<section class="mf-sec" id="short"><h2>In short</h2>
+<ol class="mf-steps"><li><b>Gusts.</b> ERA5 hourly 3-second gusts for 1980 to 2024, read from a public store without an account. Finer footprints (Copernicus C3S at about 1.5 km in Europe) can be swapped in.</li><li><b>No double counting.</b> Gusts within 500 km of a tropical cyclone go to cyclone wind (TC). Only the windiest half year of each place is used, leaving most thunderstorm gusts to severe convective storm (HL).</li><li><b>Local height.</b> Gusts are corrected for the height of the site above the smoothed ERA5 surface. Tests at stations showed that scaling gusts by the Global Wind Atlas makes them worse, so it is almost switched off.</li><li><b>Storms and clustered years.</b> Storms are picked region by region, each with its largest gust over three days. Simulated years resample them, with clustering fitted to the severe storms because they come in groups.</li><li><b>Damage.</b> The Welker et al. (2021) curve shape, with buildings half adapted to their local winds, scaled to the reported losses of 38 European storms and to NOAA loss records in North America. Forest and deaths have their own curves.</li></ol></section>
+<section class="mf-sec" id="equations"><h2>Key equations</h2>
+<figure class="mf-eq"><figcaption>Buildings used to their local wind</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>e</mi><mi>f</mi><mi>f</mi></mrow></msub><mo>=</mo><mi>V</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>21.5</mn><msub><mi>V</mi><mn>98</mn></msub></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>0.5</mn></msup></mrow></semantics></math></div><p>V is the gust in m/s and V<sub>98</sub> the local 98th percentile. Buildings are taken as half adapted to it.</p></figure></section>
+<section class="mf-sec" id="method"><h2>The method, step by step</h2>
+<ol type="1">
+<li><strong>Gusts</strong>. ERA5 hourly 10 m gusts from the public ARCO-ERA5 store, kept as daily maxima (about 0.4 GB a year for the globe).</li>
+<li><strong>No double counting.</strong> Gusts within 500 km of an IBTrACS cyclone are left to the cyclone model. Former cyclones that IBTrACS already calls extratropical near Europe stay windstorms (Ophelia 2017 is a windstorm, Sandy 2012 a cyclone). Only the windiest half year of each cell is used, found from the data, leaving most thunderstorm gusts to the hail and thunderstorm model.</li>
+<li><strong>Height correction</strong>. Where building height above sea level is known, the gust changes by 0.34 per km between the site and the smoothed ERA5 surface; outside Europe only sites more than about 300 m above it change. The Global Wind Atlas mean-wind speed-up is used with a power of 0.05 only: at 741 stations the full speed-up raised the error from 0.16 to 0.48 (log units).</li>
+<li><strong>Storms.</strong> Storm days are picked in tiles of 15 by 25 degrees, so a storm in Portugal does not hide one in Finland. Each footprint is the largest gust in three days.</li>
+<li><strong>Return levels</strong>. Gumbel fit (L-moments) to yearly maxima. A free-shape GEV per cell was exceeded 3.2 times too often at 100 years on held-out years; Gumbel 1.0 times.</li>
+<li><strong>Simulated years</strong>. Yearly storm counts are negative binomial, with clustering fitted to the severe storms. Each year resamples whole footprints and scales each by one of 15 lognormal intensity levels (sd 0.04).</li>
+<li><strong>Building damage</strong>. Shape of the Welker et al. (2021) curve, on gust x (21.5 / local 98th percentile)^0.5: buildings are half adapted to their local wind. The scale (3.5) is fitted to the reported losses of 38 European storms, for total (not only insured) loss.</li>
+<li><strong>Other losses</strong>. Forest: Valta et al. (2019) curve x 3, fitted to five European storms, and capped at half the stand. Deaths: cube of the gust above the local 98th percentile, with a rate per region: 2.8e-6 in Europe, from the full Czech count (Brazdil et al. 2021); 1.2e-6 in North America, from NOAA Storm Events in 48 states; 1.8e-6 elsewhere, the middle of the two and not tested. Each rate was fitted with the people of the years of the deaths, then applied to the people of today. People: population in gusts of 25 m/s or more.</li>
+</ol>
+</section>
+<section class="mf-sec" id="data"><h2>Data and versions</h2>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Input</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ERA5 hourly 10 m gust (public ARCO store)</td>
+<td>1980-2024, 0.25°</td>
+</tr>
+<tr>
+<td>IBTrACS</td>
+<td>v04r01</td>
+</tr>
+<tr>
+<td>C3S windstorm footprints and synthetic set (Europe, optional)</td>
+<td>1940 on, 0.016°; 22,980 events, 4.4 km</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each dataset keeps its own licence and terms of use.</p></section>
+<section class="mf-sec" id="regions"><h2>By region and climate zone</h2>
+<p>The method runs anywhere on global data. Where a region has something better, that replaces one step at a time. The first table is the best approach we know of. The last part is what the model does now.</p><h3>The best approach in each region</h3>
+<p><strong>Everywhere, by default:</strong> Europe: C3S footprint catalogue and synthetic set; elsewhere GEV on ERA5 gusts scaled by Global Wind Atlas.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>Best method or data</th>
+<th>Compared with baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>ASCE 7 maps and mixed-population station extremes; HRRR</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>C3S windstorm catalogue and synthetic set (best region)</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>Baseline; convective gusts and haboobs need a separate layer</td>
+<td>Global baseline</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>Baseline; South Africa code map</td>
+<td>Global baseline</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>National code wind maps (China, India, Japan)</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>South and Central America</td>
+<td>Baseline with WRF for Zonda, Patagonia and gap winds</td>
+<td>Baseline plus regional data</td>
+</tr>
+</tbody>
+</table></div>
+<p>Model confidence: high for Europe as a region and medium for a single storm; medium in North America; elsewhere the gusts are tested at stations but the losses are not calibrated, so read them within a factor of two or more. Climate zone is not used as a switch; the storm belt and terrain hotspots play that role.</p>
+<h3>What the model does today</h3>
+<div class="table-scroll" tabindex="0"><table class="w6">
+<thead>
+<tr>
+<th>Region</th>
+<th>Footprints</th>
+<th>Damage factor on the curve</th>
+<th>Checks</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Europe</td>
+<td>ERA5 with height correction (up and down); C3S 1.5 km and CERRA 5.5 km as swap-ins</td>
+<td>1.0, fitted to 38 storms</td>
+<td>2,818 ECA&amp;D stations, reported losses, deaths</td>
+<td>High for the region, medium for one storm</td>
+</tr>
+<tr>
+<td>North America</td>
+<td>ERA5 with height correction (up only); HRRR 3 km for recent storms</td>
+<td>0.25, fitted to NOAA loss records</td>
+<td>GSOD stations, NOAA Storm Events and billion-dollar events</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>ERA5 with height correction (up only)</td>
+<td>0.25, not calibrated</td>
+<td>GSOD stations</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>Africa (extratropical)</td>
+<td>same</td>
+<td>0.25, not calibrated</td>
+<td>GSOD stations</td>
+<td>Gusts medium, losses low</td>
+</tr>
+<tr>
+<td>Asia (extratropical)</td>
+<td>same</td>
+<td>Japan 0.08, fitted to one storm; elsewhere 0.25, not calibrated</td>
+<td>GSOD stations</td>
+<td>Gusts medium, losses low</td>
+</tr>
+<tr>
+<td>South and Central America</td>
+<td>same; WRF for Zonda, Patagonia and gap winds as swap-in</td>
+<td>0.25, not calibrated</td>
+<td>GSOD stations (ERA5 about 10% low)</td>
+<td>Gusts medium, losses low</td>
+</tr>
+<tr>
+<td>Global baseline</td>
+<td>same</td>
+<td>0.25, not calibrated</td>
+<td>GSOD stations</td>
+<td>Low</td>
+</tr>
+</tbody>
+</table></div>
+<p>Outside Europe, North America and Japan no windstorm loss record was found ready to use, so the factor is the rounded geometric mean of those three. They lie a factor of three to four either side of it, and so may the losses.</p>
+<p>Climate zone is not used as a switch for this hazard; the storm belt and terrain hotspots play that role.</p>
+</section>
+<section class="mf-sec" id="tests"><h2>How it tests</h2>
+<div class="mf-test"><p>12 of 14 scored checks pass. Gusts are 0.90 to 0.99 of stations in all six areas checked.</p></div><h3>In more detail</h3>
+<p>Tested on 45 years of real gusts in eight regions. Gusts match weather stations within 10% in all six regions checked, return levels hold on held-out years, and the sum of twelve famous European storms is within a factor of 1.5 of reported insured losses. Two checks fail, both on US deaths: the Pacific Northwest is about three times too low, and the Northeast just over twice the record. The people come from the shared 2025 population map.</p>
+</section>
+<section class="mf-sec" id="limits"><h2>What it cannot do yet</h2>
+<ul><li>A single storm can be wrong by a factor of three or more, because ERA5 smooths compact storms.</li><li>Losses outside Europe and North America are not calibrated.</li><li>Deaths come out about four times too low in Washington and Oregon, and are untested outside Europe and North America.</li></ul><h3>In more detail</h3>
+<p>Single storms can be wrong by a factor of three or more, because ERA5 smooths compact storms. Losses outside Europe and North America are not calibrated (Japan rests on one storm) and may be off by a factor of three to four. Deaths have one rate for Europe and one for North America; they come out about four times too low in Washington and Oregon, and are untested elsewhere. Storm clustering shows up in core Europe only. Rain is not used, and ERA5 misses the fall in European gusts since the 1990s.</p>
+</section>
+<section class="mf-sec" id="time"><h2>Live conditions and future climate</h2>
+<p>This page covers the average-year model. The same method can also follow live conditions, or a warmer climate.</p><div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th></th>
+<th>Ready</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Live conditions</strong></td>
+<td>Yes</td>
+<td>Forecast gust footprints through the same loss index</td>
+</tr>
+<tr>
+<td><strong>Future climate</strong></td>
+<td>Partial</td>
+<td>Regional climate model change; the signal is uncertain</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="mf-sec" id="papers"><h2>Papers</h2>
+<p>The 6 papers and reports the method cites.</p><ul class="mf-refs"><li><a href="https://doi.org/10.5194/nhess-21-1355-2021">Brazdil et al. 2021.</a> Fatalities associated with the severe weather conditions in the Czech Republic, 2000–2019. <em>Natural hazards and earth system sciences</em></li><li><a href="https://doi.org/10.5463/thesis.1483">Claassen 2026.</a> Multi-Hazard Entanglement: Unraveling Historical and Stochastic Multi-Hazard Events. <em>PhD thesis, Vrije Universiteit Amsterdam</em></li><li><span>Long record of storm losses</span><a href="https://doi.org/10.5194/nhess-23-2841-2023">Cusack 2023.</a> A long record of European windstorm losses and its comparison to standard climate indices. <em>Natural hazards and earth system sciences</em></li><li><span>ERA5 weather record</span><a href="https://doi.org/10.1002/qj.3803">Hersbach et al. 2020.</a> The ERA5 global reanalysis. <em>Quarterly Journal of the Royal Meteorological Society</em></li><li><a href="https://doi.org/10.5194/asr-16-31-2019">Valta et al. 2019.</a> Communicating the amount of windstorm induced forest damage by the maximum wind gust speed in Finland. <em>Advances in science and research</em></li><li><span>Shape of the damage curve</span><a href="https://doi.org/10.5194/nhess-21-279-2021">Welker et al. 2021.</a> Comparing an insurer's perspective on building damages with modelled damages from pan-European winter windstorm event sets. <em>NHESS 21:279</em></li></ul></section>
+</div></div>
+<nav class="wrap mf-next" aria-label="Other methods"><a href="tropical-cyclone-wind.html"><span>Previous method</span>Tropical cyclone wind</a><a href="../04-global-risk-methods.html"><span>Front page</span>All methods</a><a href="hail.html"><span>Next method</span>Hail, thunderstorm wind and tornado</a></nav>
+</main><footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
+<script src="../assets/methods.js?v=072e688b" defer></script>
+</body>
+</html>

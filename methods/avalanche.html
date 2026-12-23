@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snow avalanche: full method | SERVIR Platform Inventory</title>
+<meta name="description" content="On a 30 m grid: where avalanches start, how far they reach, how hard and fast they hit, the yearly chance of being hit, and yearly losses and deaths.">
+<link rel="stylesheet" href="../assets/style.css?v=fc2efc4e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/methods.css?v=8ea09455">
+</head>
+<body>
+<header class="servir-header">
+  <img class="servir-header__logo" src="../assets/servir-logo.png" alt="SERVIR — Global Collaborative">
+  <div class="servir-header__rule" aria-hidden="true"></div>
+  <div>
+    <div class="servir-header__domain">Platform Ecosystem &mdash; Engineering Plan</div>
+    <div class="servir-header__scope">Global Risk &middot; Food Security &middot; Natural Resource Management</div>
+  </div>
+</header>
+<nav class="topnav"><div class="topnav-inner">
+<span class="topnav-brand">Platform Inventory</span>
+<a href="../index.html">Overview</a>
+<a href="../01-architecture.html">Build</a>
+<a href="../02-gateway.html">Gateway</a>
+<a href="../03-geoai.html">GeoAI</a>
+<a href="../04-global-risk.html" class="active">Global Risk</a>
+<a href="../05-food-security.html">Food Security</a>
+<a href="../06-nrm.html">NRM</a>
+<a href="../07-shared-infra.html">Shared</a>
+<a href="../08-decisions.html">Decisions</a>
+<a href="../09-services.html">Services</a>
+<a href="../10-nasa.html">NASA</a>
+<a href="../11-appendix.html">Sources</a>
+<a href="../full-plan.html">One page</a>
+</div></nav>
+<main class="mf">
+<header class="mf-hero"><div class="wrap"><div class="mf-hero-t">
+<p class="mf-back"><a href="../04-global-risk.html">Global Risk</a> / <a href="../04-global-risk-methods.html#avalanche">Methods</a></p>
+<h1>Snow avalanche</h1>
+<p>On a 30 m grid: where avalanches start, how far they reach, how hard and fast they hit, the yearly chance of being hit, and yearly losses and deaths.</p>
+<p class="mf-status"><span class="g4-chip s-live">Checked</span> Tested on real data, not yet approved for decisions. As of 23 December 2026.</p>
+</div><svg class="mf-art" viewBox="0 0 320 150" role="img" aria-label="Snow breaking away high on a mountain and running downhill"><path class="gd" d="M0 150V34L30 14L64 34L150 108C190 122 240 126 320 126V150z"/><path class="sn" d="M0 34L30 14L64 34L74 43L60 44L44 34L28 40L14 36L0 48z"/><path class="sn" d="M84 52L150 108C176 118 206 124 232 125C240 108 214 98 196 104C190 88 166 88 158 92C146 76 116 60 84 52z"/><path class="ar" d="M120 54L156 80M153.0 73.7L156 80L149.1 79.1"/><g transform="translate(262 126) scale(1)"><path class="bd" d="M0 0v-15h22V0z"/><path class="rf" d="M-3 -14L11 -25L25 -14z"/><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"/></g><g transform="translate(302 126) scale(0.9)"><path class="ln" d="M0 0V-10"/><path class="tr" d="M0 -32L10 -8H-10z"/></g></svg></div></header>
+<div class="mf-flowband"><div class="wrap"><h2>From data to loss</h2><ol class="mf-flow"><li><b>Release areas</b> from terrain</li><li><b>Release depth</b> 3-day snow</li><li><b>How often</b> mapped storms</li><li><b>Runout, pressure</b> Flow-Py</li><li><b>Siting and damage curves</b></li><li><b>Yearly loss</b> shared winters</li></ol></div></div>
+<div class="wrap mf-body"><nav class="mf-toc" aria-label="On this page"><a href="#short">In short</a><a href="#equations">Key equations</a><a href="#method">The method, step by step</a><a href="#maps">The maps it makes</a><a href="#data">Data and versions</a><a href="#regions">By region and climate zone</a><a href="#tests">How it tests</a><a href="#limits">What it cannot do yet</a><a href="#time">Live conditions and future climate</a><a href="#papers">Papers</a></nav><div>
+<section class="mf-sec" id="short"><h2>In short</h2>
+<ol class="mf-steps"><li><b>Release areas.</b> Rules on slope (from 25 degrees), roughness, wind shelter and forest, tuned on 23,000 mapped avalanches in western and central Switzerland.</li><li><b>Release depth.</b> Return levels of the largest 3-day rise in snow depth, from stations or ERA5-Land, adjusted for height, wind drift and slope (Swiss guideline).</li><li><b>How often.</b> Even in big storms only some slopes slide. The chance that ground is hit follows 35,898 avalanches mapped after three Swiss storms.</li><li><b>Run-out and pressure.</b> Flow-Py routes each avalanche down the terrain; a speed limit keeps pressure in line with the RAMMS model.</li><li><b>Damage and deaths.</b> Pressure curves for light, masonry and concrete buildings and roads, and for people indoors.</li><li><b>Siting.</b> Buildings stand where avalanches seldom go. A factor by use, from Swiss damage records, lowers how often they are hit.</li><li><b>Swap-in.</b> Official hazard zones or physical model runs (RAMMS, AvaFrame) replace the baseline where finer.</li></ol></section>
+<section class="mf-sec" id="equations"><h2>Key equations</h2>
+<figure class="mf-eq"><figcaption>Pressure on a building</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>ρ</mi><mspace width="0.167em"></mspace><msup><mi>v</mi><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>ρ</mi><mo>=</mo><mn>300</mn><mspace width="0.222em"></mspace><msup><mtext mathvariant="normal">kg/m</mtext><mn>3</mn></msup></mrow></semantics></math></div><p>v is the speed of the flow.</p></figure><figure class="mf-eq"><figcaption>Thickness of the slab that slides</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ψ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>0.291</mn><mrow><mo>sin</mo><mi>ψ</mi><mo>−</mo><mn>0.202</mn><mo>cos</mo><mi>ψ</mi></mrow></mfrac></mrow></semantics></math></div><p>f scales three days of new snow by the slope angle ψ.</p></figure></section>
+<section class="mf-sec" id="method"><h2>The method, step by step</h2>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Step</th>
+<th>Method</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Screen</td>
+<td>Slopes 25-60° and mean annual maximum snow depth ≥ 0.5 m</td>
+<td>Literature review, rebuild step 1</td>
+</tr>
+<tr>
+<td>Release areas</td>
+<td>Fuzzy logic on slope (11/4/43), vector ruggedness, wind shelter and forest; combination; threshold 0.35; from 25°; areas split by 8 aspects and 400 m blocks. Settings chosen on mapped avalanches in western Switzerland at 30 m</td>
+<td>Toft et al. 2024 (AutoATES v2.0); Veitinger et al. 2016; Bühler et al. 2013, 2018; Sappington et al. 2007</td>
+</tr>
+<tr>
+<td>Release depth</td>
+<td>GEV (L-moments) of annual maximum 3-day snow increase; +5 cm per 100 m; wind drift 0.1-0.5 m high up; never more than the snow at the reference point; slope factor 0.291/(sin ψ − 0.202 cos ψ)</td>
+<td>Salm, Burkard and Gubler 1990 (Swiss guideline); Bühler et al. 2022</td>
+</tr>
+<tr>
+<td>Snow climate</td>
+<td>Mock and Birkeland decision rules; flow density only (250-350 kg/m³, assumed); depth factor and angle offset are neutral</td>
+<td>Mock and Birkeland 2000; Haegeli and McClung 2007</td>
+</tr>
+<tr>
+<td>Runout</td>
+<td>Flow-Py energy line (alpha), terrain routing, persistence, flux threshold 3e-4; compiled with numba when installed</td>
+<td>D'Amboise et al. 2022; AvaFrame com4FlowPy</td>
+</tr>
+<tr>
+<td>Pressure</td>
+<td>p = ρv², v from the energy line with a terminal speed, ρ = 300 kg/m³</td>
+<td>Swiss guideline; Flow-Py; limit fitted to RAMMS, west Grisons</td>
+</tr>
+<tr>
+<td>Scenarios</td>
+<td>(default): the angle that storms reach once in the return period, 34.2° (10 y) to 19.7° (300 y), later where snow is thin. <code>"envelope"</code>: every slope slides, 28.4° to 21.8°, like RAMMS::LSHIM</td>
+<td>Storm maps of 1999, 2018 and 2019 (Hafner 2021, Bühler 2019); Bühler et al. 2022</td>
+</tr>
+<tr>
+<td>Swaps</td>
+<td>Official red/blue/yellow zones or LSHIM/com1DFA rasters replace the baseline where finer</td>
+<td>Swiss and Austrian zoning practice</td>
+</tr>
+<tr>
+<td>Loss</td>
+<td>Piecewise pressure curves (light, masonry, RC, road); average yearly loss by exact log-RP integration, times a siting factor by use; indoor deaths by pressure</td>
+<td>Bründl et al. 2019; Wilhelm 1998; Barbolini et al. 2004; Favier et al. 2014, 2018; Ortner et al. 2023</td>
+</tr>
+<tr>
+<td>year loss table</td>
+<td>One annual-maximum avalanche per path; Gaussian copula with zone winter severity <code>rho</code></td>
+<td>Same convention as the river flood year loss table</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why the frequency is observed.</strong> Enough snow is not enough: in three mapped storms only 4 to 9 % of the release terrain slid. The chance that ground is hit depends on its run-out angle and on how rare the snow was, and the return-period maps follow from that chance.</p>
+<p><strong>Correlation.</strong> A correlation of 0.25 ties paths in one range together, and the siting factor pushes building losses into the worst winters. Together they match the Swiss contrast between 1999 (734 damaged buildings) and a normal winter (about 7). Neither changes the average.</p>
+</section>
+<section class="mf-sec" id="maps"><h2>The maps it makes</h2>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Layer</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extent</td>
+<td><code>avalanche_extent_rp10/30/100/300.tif</code></td>
+<td>1 = reached (pressure above 0), 0 = not, 255 = no data</td>
+</tr>
+<tr>
+<td>Intensity</td>
+<td><code>avalanche_pressure_rp&lt;T&gt;.tif</code></td>
+<td>kPa</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td><code>avalanche_speed_rp&lt;T&gt;.tif</code></td>
+<td>m/s</td>
+</tr>
+<tr>
+<td>Slab thickness</td>
+<td><code>avalanche_release_depth_rp&lt;T&gt;.tif</code></td>
+<td>m</td>
+</tr>
+<tr>
+<td>Frequency</td>
+<td><code>avalanche_prob_hit.tif</code>, <code>avalanche_return_period.tif</code></td>
+<td>chance per year; years</td>
+</tr>
+<tr>
+<td>Class</td>
+<td><code>avalanche_class.tif</code> + <code>hazard_class_legend.json</code></td>
+<td>1 to 5</td>
+</tr>
+</tbody>
+</table></div>
+<p>All show today's climate. <strong>Not mapped: flow height, powder clouds and season.</strong> Terrain is shown without dams, fences, galleries or blasting. Class 5 = 30 kPa once in 30 years; 4 = 3 kPa in 30 or 30 kPa in 100; 3 = 3 kPa in 100 or 30 kPa in 300; 2 = reached in 300; 1 = not reached.</p>
+</section>
+<section class="mf-sec" id="data"><h2>Data and versions</h2>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Data</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Copernicus GLO-30 DEM</td>
+<td>2023 release</td>
+</tr>
+<tr>
+<td>ERA5-Land</td>
+<td>hourly, 1950 on</td>
+</tr>
+<tr>
+<td>Snow stations: SLF (Switzerland), SNOTEL (US)</td>
+<td>current</td>
+</tr>
+<tr>
+<td>Hansen Global Forest Change</td>
+<td>v1.11</td>
+</tr>
+<tr>
+<td>Swiss storm outlines 1999, 2018, 2019</td>
+<td>EnviDat</td>
+</tr>
+<tr>
+<td>WorldPop 2020</td>
+<td>constrained, UN adjusted; five test regions</td>
+</tr>
+<tr>
+<td>Project population map 2025</td>
+<td>GHS-POP, UN totals, local counts</td>
+</tr>
+<tr>
+<td>OCHA district counts and Overture outlines</td>
+<td>2027 estimates; December 2026</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each dataset keeps its own licence and terms of use.</p></section>
+<section class="mf-sec" id="regions"><h2>By region and climate zone</h2>
+<p>The method runs anywhere on global data. Where a region has something better, that replaces one step at a time. The first table is the best approach we know of. The last part is what the model does now.</p><h3>The best approach in each region</h3>
+<p><strong>Everywhere, by default:</strong> Automatic release areas, Flow-Py runout, AutoATES terrain class.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>Best method or data</th>
+<th>Compared with baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>AutoATES (Canada); RAMMS::LSHIM (Alaska)</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>Swiss cantonal maps and RAMMS::LSHIM; AvaFrame (Austria)</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>Baseline (Iran, Turkey)</td>
+<td>Global baseline</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>Screened out except Atlas and Lesotho</td>
+<td>Not relevant</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>RAMMS::LSHIM or AvaFrame in priority valleys (Afghanistan, Kashmir, Nepal)</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>South and Central America</td>
+<td>AvaFrame along Andean roads and mines</td>
+<td>Regional method</td>
+</tr>
+</tbody>
+</table></div>
+<p>In the model: official cantonal maps and RAMMS in Switzerland; AvaFrame and zone plans in Austria, Italy, Slovenia and Bavaria; AvaFrame in France and the Pyrenees; NVE maps in the Nordic countries; the baseline on lidar in Canada and the US; RAMMS where shared (Afghanistan, Uzbekistan) and AvaFrame in priority valleys in High Mountain Asia; AvaFrame along Andean roads and mines. Central America and the Caribbean have no avalanche terrain.</p>
+<h3>Climate and ecological zones</h3>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Zone (avalanche)</th>
+<th>Method that fits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Maritime vs continental snow climates</td>
+<td>Different release depths and snowpack behaviour, so calibrate release by snow climate</td>
+</tr>
+</tbody>
+</table></div>
+<h3>What the model does today</h3>
+<p>Every switch applies per cell, and the source used in each cell is recorded:</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Switch</th>
+<th>Layer</th>
+<th>What changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Six regions</td>
+<td>ISO3 per cell, shared <code>core.zones.region_of_country</code></td>
+<td>Hazard route, default ERA5-Land snow factor (1.3; 1.5 in North America; measured in Switzerland and Colorado), which external maps to expect; Africa screened to High Atlas and Lesotho boxes</td>
+</tr>
+<tr>
+<td>Country set-ups (<code>SETUPS</code>)</td>
+<td>ISO3</td>
+<td>Official (CH, Nordics), dynamic (Alps, France, Asia, Andes) or baseline route</td>
+</tr>
+<tr>
+<td>Snow climate</td>
+<td>Mock and Birkeland from winter weather, else Köppen-Geiger prior</td>
+<td>Flow density</td>
+</tr>
+<tr>
+<td>Biome</td>
+<td>RESOLVE Ecoregions 2017 <code>BIOME_NUM</code></td>
+<td>Protective share of tree cover (conifer 1.0, broadleaf 0.6 leaf-off, tundra 0)</td>
+</tr>
+<tr>
+<td>Hemisphere</td>
+<td>Latitude</td>
+<td>Winter labels (July-June north, calendar year south) for annual maxima</td>
+</tr>
+<tr>
+<td>Finest data</td>
+<td>Resolution of each layer</td>
+<td>Official zones, LSHIM and com1DFA rasters replace the baseline cell by cell</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>Hazard route</th>
+<th>Finest data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Switzerland, Liechtenstein</td>
+<td>Official cantonal maps + RAMMS::LSHIM</td>
+<td>swissALTI3D 0.5-2 m, IMIS</td>
+</tr>
+<tr>
+<td>Austria, Italy, Slovenia, Bavaria</td>
+<td>AvaFrame com1DFA, WLV zone plans</td>
+<td>National lidar 1 m</td>
+</tr>
+<tr>
+<td>France, Pyrenees</td>
+<td>AvaFrame, CLPA/EPA check</td>
+<td>RGE ALTI 1-5 m, SAFRAN-Crocus</td>
+</tr>
+<tr>
+<td>Nordic countries</td>
+<td>NVE maps (alpha-beta)</td>
+<td>1 m lidar, seNorge</td>
+</tr>
+<tr>
+<td>Canada, United States</td>
+<td>Baseline on lidar, snow climates by range; LSHIM in Alaska</td>
+<td>HRDEM 1-2 m, 3DEP, SNOTEL, CONUS404</td>
+</tr>
+<tr>
+<td>High Mountain Asia</td>
+<td>LSHIM where shared (AFG, UZB), AvaFrame in priority valleys</td>
+<td>GLO-30 / AW3D30, bias-corrected ERA5-Land</td>
+</tr>
+<tr>
+<td>Andes</td>
+<td>AvaFrame on road and mining corridors</td>
+<td>GLO-30, DGA stations</td>
+</tr>
+<tr>
+<td>Middle East, Caucasus</td>
+<td>Global baseline</td>
+<td>GLO-30, ERA5-Land</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>Screened out except High Atlas and Lesotho</td>
+<td>GLO-30, ERA5-Land</td>
+</tr>
+<tr>
+<td>Central America, Caribbean</td>
+<td>No avalanche terrain</td>
+<td>n/a</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="mf-sec" id="tests"><h2>How it tests</h2>
+<div class="mf-test"><p>All 12 checks pass. Around Davos, the map puts 3.7% of the land in an avalanche in an average year; 15 winters of records say 3.8%.</p></div><h3>In more detail</h3>
+<p>Twelve pass or fail checks on Swiss data, all passing on December 23, 2026; two of them repeat a fit. Release areas match the avalanches of 2018 and 2019 in the Grisons better than the Swiss 30-year maps, and those of 1999 equally well; the best Swiss methods match expert maps near Davos better, but are level with ours on real avalanches there. The land hit in an average year at Davos matches 15 winters of records (3.7 % against 3.8 %). Hits in a storm the model had not seen came out at 0.5 to 1.6 times the observed. All 30 avalanches surveyed in Panjshir, Afghanistan, in 2015 lie in the modelled 100-year reach, but so do 65 % of the people there. Ten test regions.</p>
+</section>
+<section class="mf-sec" id="limits"><h2>What it cannot do yet</h2>
+<ul><li>How far homes stand from avalanche paths is fitted to Switzerland. Elsewhere it is an assumption that can move losses by a factor of hundreds.</li><li>The cost of each building hit is likely too high.</li><li>Powder clouds, wet snow, glacier avalanches, dams, fences and blasting are not modelled.</li><li>Only today’s climate is mapped.</li></ul><h3>In more detail</h3>
+<p>The siting factor is fitted to Switzerland, and to one event in Afghanistan; elsewhere it is an assumption that moves losses by a factor of hundreds. The cost per building hit is likely too high. Powder clouds, flow height, wet-snow and glacier avalanches, the Himalayan monsoon season, dams, fences and blasting are not modelled. Only today's climate is mapped.</p>
+</section>
+<section class="mf-sec" id="time"><h2>Live conditions and future climate</h2>
+<p>This page covers the average-year model. The same method can also follow live conditions, or a warmer climate.</p><div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th></th>
+<th>Ready</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Live conditions</strong></td>
+<td>Partial</td>
+<td>Danger bulletins where they exist</td>
+</tr>
+<tr>
+<td><strong>Future climate</strong></td>
+<td>Partial</td>
+<td>Snowfall change; local</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="mf-sec" id="papers"><h2>Papers</h2>
+<p>The 14 papers and reports the method cites.</p><ul class="mf-refs"><li><a href="https://doi.org/10.5194/nhess-13-1321-2013">Bühler et al. 2013.</a> Automated identification of potential snow avalanche release areas based on digital elevation models. <em>NHESS 13:1321</em></li><li><span>Where avalanches start</span><a href="https://doi.org/10.5194/nhess-18-3235-2018">Bühler et al. 2018.</a> Automated snow avalanche release area delineation: validation of existing algorithms and proposition of a new object-based approach for large-scale hazard indication mapping. <em>NHESS 18:3235</em></li><li><span>Avalanches mapped by satellite</span><a href="https://doi.org/10.5194/tc-13-3225-2019">Bühler et al. 2019.</a> Where are the avalanches? Rapid SPOT6 satellite data acquisition to map an extreme avalanche period over the Swiss Alps. <em>The Cryosphere 13:3225</em></li><li><a href="https://doi.org/10.5194/nhess-22-1825-2022">Bühler et al. 2022.</a> Automated avalanche hazard indication mapping on a statewide scale (RAMMS::LSHIM). <em>NHESS 22:1825</em></li><li><span>How far avalanches run (Flow-Py)</span><a href="https://doi.org/10.5194/gmd-15-2423-2022">D'Amboise et al. 2022.</a> Flow-Py v1.0: a customizable, open-source simulation tool to estimate runout and intensity of gravitational mass flows. <em>GMD 15:2423</em></li><li><a href="https://doi.org/10.5194/nhess-14-689-2014">Favier et al. 2014.</a> A reliability assessment of physical vulnerability of reinforced concrete walls loaded by snow avalanches. <em>NHESS 14:689</em></li><li><a href="https://doi.org/10.5194/nhess-18-2507-2018">Favier et al. 2018.</a> Assessing fragility of a reinforced concrete element to snow avalanches using a non-linear dynamic mass-spring model. <em>NHESS 18:2507</em></li><li><a href="https://doi.org/10.3189/172756507782202801">Haegeli &amp; McClung 2007.</a> Expanding the snow-climate classification with avalanche-relevant information: initial description of avalanche winter regimes for southwestern Canada. <em>Journal of Glaciology 53</em></li><li><span>How complete those maps are</span><a href="https://doi.org/10.5194/tc-15-983-2021">Hafner et al. 2021.</a> Mapping avalanches with satellites: evaluation of performance and completeness. <em>The Cryosphere 15:983</em></li><li><a href="https://doi.org/10.1175/1520-0477(2000)081&lt;2367:sacotw&gt;2.3.co;2">Mock &amp; Birkeland 2000.</a> Snow avalanche climatology of the western United States mountain ranges. <em>BAMS 81</em></li><li><a href="https://doi.org/10.5194/nhess-23-2089-2023">Ortner et al. 2023.</a> Large-scale risk assessment on snow avalanche hazard in alpine regions. <em>NHESS 23:2089</em></li><li><a href="https://doi.org/10.5194/nhess-24-1779-2024">Toft et al. 2024.</a> AutoATES v2.0: Automated Avalanche Terrain Exposure Scale mapping. <em>NHESS 24:1779</em></li><li><a href="https://doi.org/10.5194/nhess-16-2211-2016">Veitinger, Purves &amp; Sovilla 2016.</a> Potential slab avalanche release area identification from estimated winter terrain: a multi-scale, fuzzy logic approach. <em>NHESS 16:2211</em></li><li><a href="https://ngi.brage.unit.no/ngi-xmlui/handle/11250/3082640">Wilhelm 1998.</a> Quantitative risk analysis for evaluation of avalanche protection projects. <em>25 Years of Snow Avalanche Research, Voss, NGI Publication 203, Oslo, pp. 288-293</em></li></ul></section>
+</div></div>
+<nav class="wrap mf-next" aria-label="Other methods"><a href="land-subsidence.html"><span>Previous method</span>Land subsidence</a><a href="../04-global-risk-methods.html"><span>Front page</span>All methods</a><a href="river-flood.html"><span>Next method</span>River flood</a></nav>
+</main><footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
+<script src="../assets/methods.js?v=072e688b" defer></script>
+</body>
+</html>
