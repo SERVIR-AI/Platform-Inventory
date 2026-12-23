@@ -3,7 +3,8 @@
 
     python scripts/build_food_status.py
 
-Edit the JSON when a status changes, then run this. It fills the parts of
+Edit the JSON when a status changes, then run this. The picture takes its
+statuses from the same items as the board. It fills the parts of
 05-food-security.html between "food-status" comments, and copies both Food
 Security sections into full-plan.html with links that stay on that page.
 """
@@ -82,6 +83,65 @@ def board(data: dict) -> str:
             f'<div class="fs-board" id="fs-board">\n' + "\n".join(rows) + "\n</div>")
 
 
+def block_parts(data: dict, block: dict) -> list[dict]:
+    """The parts behind one block: board items by name, crops as "clock:which", or parts written in the block."""
+    items = {i["name"]: i for link in data["links"] for i in link["items"]}
+    parts = []
+    for ref in block["parts"]:
+        if isinstance(ref, dict):
+            parts.append(ref)
+        elif ":" in ref:
+            clock, which = ref.split(":")
+            crops = [c for c in data["crops"] if which in ("all", c["kind"], c["name"]) and c[clock]["state"] != "na"]
+            parts += [{"name": CLOCKS[clock] if which == c["name"] else c["name"], "state": c[clock]["state"],
+                       "note": c[clock]["text"]} for c in crops]
+        else:
+            parts.append(items[ref])
+    return parts
+
+
+def block_state(block: dict, parts: list[dict]) -> tuple[str, str]:
+    """State and wording of a block: its lead part, or what most parts share, with a tie going to the less advanced."""
+    lead = next((p["state"] for p in parts if p["name"] == block.get("lead")), None)
+    tally, order = Counter(p["state"] for p in parts), list(STATES)
+    state = lead or max(tally, key=lambda s: (tally[s], order.index(s)))
+    if lead or len(tally) == 1:
+        return state, STATES[state][0]
+    if tally["passed"]:
+        return state, f'{tally["passed"]} of {len(parts)} passed'
+    return state, f'{tally["runs"]} of {len(parts)} run on real data'
+
+
+def picture(data: dict) -> str:
+    rows, panels = [], []
+
+    def tile(block: dict, climate: dict | None = None) -> str:
+        parts = block_parts(data, block)
+        state, words = block_state(block, parts)
+        cls, slug = STATES[state][1], "fs-b-" + re.sub(r"\W+", "-", block["title"].lower())
+        lines = "".join(f'<span class="{c}">{escape(block[k])}</span>' for k, c in (("example", "fs-ex"), ("scale", "fs-sc")) if block.get(k))
+        squares = "" if len(parts) == 1 or block.get("lead") else '<span class="fs-pips" aria-hidden="true">' + "".join(
+            f'<i class="{STATES[p["state"]][1]}"></i>' for p in parts) + "</span>"
+        rowset = "".join(f'<li><b>{escape(p["name"])}</b><em class="{STATES[p["state"]][1]}">{STATES[p["state"]][0]}</em>'
+                         f'<span>{escape(p["note"].rstrip("."))}.</span></li>' for p in parts)
+        extra = f'<h5>The question for 2050</h5><p>{escape(block["question"])}</p>' if "question" in block else ""
+        if climate:
+            extra = (f'<h5>Examples</h5><p>{escape(block["example"])}.</p>'
+                     f'<h5>As the climate changes</h5><p>{escape(climate["question"])}</p>')
+        panels.append(f'<div class="fs-panel" id="{slug}" popover><button type="button" popovertarget="{slug}" '
+                      f'popovertargetaction="hide">Close</button><h4>{escape(block["title"])}</h4><p>{escape(block["does"])}</p>'
+                      f'<h5>Status</h5><ul>{rowset}</ul>{extra}</div>')
+        return (f'<button type="button" class="fs-tile fs-block {cls}" popovertarget="{slug}"><b>{escape(block["title"])}</b>'
+                f"{lines}<em>{words}</em>{squares}</button>")
+
+    for step, r in enumerate(data["picture"], 1):
+        rows.append(f'<div class="fs-stage"><i>{step}</i><h4>{escape(r["name"])}</h4><p>{escape(r["note"])}</p></div>'
+                    f'<div class="fs-blocks">{"".join(tile(b, r["climate"]) for b in r["blocks"])}</div>'
+                    f'<div class="fs-clim">{tile(r["climate"])}</div>'
+                    + (f'<p class="fs-then">{escape(r["then"])}</p>' if "then" in r else ""))
+    return ('<div class="fs-flow">\n<h4 class="fs-climhead">Climate change</h4>\n' + "\n".join(rows) + "\n</div>\n" + "\n".join(panels))
+
+
 def matrix(data: dict) -> str:
     out = ['<div class="g4-matrix fs-matrix">', '<div class="g4-cols" aria-hidden="true"><span>Crop</span>'
            + "".join(f"<span>{t}</span>" for t in CLOCKS.values()) + "<span>Main result so far</span></div>"]
@@ -118,7 +178,7 @@ def section(path: Path) -> str:
 def main() -> None:
     data = json.loads((ROOT / "data/food-security-status.json").read_text())
     html = PAGE.read_text()
-    for name, body in (("numbers", numbers(data)), ("board", board(data)), ("matrix", matrix(data)),
+    for name, body in (("numbers", numbers(data)), ("picture", picture(data)), ("board", board(data)), ("matrix", matrix(data)),
                        ("date", f'Status on {data["as_of"]}.')):
         html = fill(html, name, body)
     PAGE.write_text(html)
