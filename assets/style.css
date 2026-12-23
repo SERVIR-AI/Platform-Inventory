@@ -886,3 +886,22 @@ section.plan-section.g4{padding:0; border-top:0;}
   .fs-maps, .g4-ucs.five{grid-template-columns:minmax(0,1fr);}
 }
 @media print{.gr-stage, .gr-call, .gr-part{break-inside:avoid;}}
+/* Food Security: strategy, users, climate, Zambia test */
+.pill-none{border:1px dashed var(--ink-faint); color:var(--ink-soft);}
+.fs-five{list-style:none; counter-reset:f; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:28px;}
+.fs-five li{counter-increment:f; border-top:3px solid var(--accent); padding-top:12px; font-size:15px; line-height:1.5; color:var(--ink-soft);}
+.fs-five li::before{content:counter(f); display:block; font-family:var(--font-display); font-weight:600; font-size:30px; line-height:1; color:var(--accent-strong);}
+.fs-five b{display:block; margin:8px 0 6px; font-family:var(--font-display); font-size:20px; line-height:1.2; color:var(--ink);}
+.fs-sub{font-size:24px; line-height:1.2; margin:44px 0 8px;} .g4-head + .fs-sub{margin-top:0;}
+.fs-lead{max-width:82ch; margin:0 0 18px; font-size:16px; line-height:1.6;}
+.fs-gapup{margin-top:44px;}
+.fs-w3 table, .fs-w4 table, .fs-w4e table, .fs-w5 table{table-layout:fixed;}
+.fs-w3 th:first-child{width:26%;} .fs-w4 th:first-child{width:16%;} .fs-w4 th:nth-child(2){width:28%;} .fs-w4 th:last-child{width:15%;} .fs-w4e th:first-child{width:18%;}
+.fs-w5 th:first-child{width:16%;} .fs-w5 th:last-child{width:30%;} .fs-w5 .pill{margin-right:4px;}
+.fs-two{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 56px;} .fs-two h5{font-family:var(--font-display); font-size:19px; margin:0 0 8px;} .fs-two p{margin:0 0 10px; font-size:15px; line-height:1.55;}
+.fs-steps{list-style:none; counter-reset:z; margin:0; padding:0;} .fs-steps li{counter-increment:z; position:relative; padding:12px 0 12px 38px; border-top:1px solid var(--line); font-size:15px; line-height:1.5; color:var(--ink-soft);}
+.fs-steps li::before{content:counter(z); position:absolute; left:0; top:9px; font-family:var(--font-display); font-weight:600; font-size:23px; color:var(--accent-strong);} .fs-steps b{display:block; color:var(--ink);}
+.fs-risks ul{list-style:none; margin:14px 0 0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 56px;} .fs-risks li{padding:12px 0; border-top:1px solid var(--line); font-size:15px; line-height:1.5; color:var(--ink-soft);} .fs-risks b{display:block; color:var(--ink);}
+@media (max-width:1000px){.fs-five{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:760px){.fs-two, .fs-risks ul{grid-template-columns:minmax(0,1fr);}}
+@media (max-width:640px){.fs-five{grid-template-columns:minmax(0,1fr);}}
