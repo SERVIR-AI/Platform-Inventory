@@ -104,3 +104,8 @@ the sandbox, not the script. GitHub Actions runners reach it fine.
 
 Change a status in `data/food-security-status.json`, then run `python scripts/build_food_status.py`.
 It rewrites the board, the crop table and the counts on the page, and in `full-plan.html`.
+
+## After changing a style or script
+
+Run `python scripts/stamp_assets.py`. It puts a new version on the links to `assets/*.css` and `assets/*.js`,
+so a returning visitor's browser fetches the new file with the new page.
