@@ -1720,7 +1720,7 @@ GET  /api/resolve/receipt/{id}   open any receipt, no sign-in</div>
 </div>
 </div></div>
 <div class="g4-band" id="gr-maps"><div class="wrap">
-<header class="g4-head"><h3>Each model draws maps a planner can read</h3><div><p>These are real outputs from five of the models. They show where a hazard is likely and how strong it could be. They are samples for discussion, not official hazard maps. A river flood map, for the hazard with the most use cases, is still to be added.</p></div></header>
+<header class="g4-head"><h3>Each model draws maps a planner can read</h3><div><p>These are real outputs from five of the models. They show where a hazard is likely and how strong it could be. They are samples for discussion, not official hazard maps. The <a href="04-global-risk-methods.html#example-maps">methods pages have an example for every hazard</a>, river flood included.</p></div></header>
 <div class="g4-maps">
 <figure class="gx-map big">
 <img src="assets/maps/coastal-flood-bangladesh.jpg" alt="Map: Coastal flood, Bangladesh. Water depth in a 1-in-100-year storm tide on the Bengal delta around Barisal. Embankments are left out, so real flooding would often be less." width="1200" height="1380" loading="lazy">
@@ -1855,14 +1855,14 @@ GET  /api/resolve/receipt/{id}   open any receipt, no sign-in</div>
 <div class="g4-test">
 <div class="g4-bars">
 <p>Share of scored tests that pass</p>
-<div class="g4-bar"><span><b>On data the model had not seen</b>430 of 641 tests</span><div><i style="width:67%"></i></div><strong>67%</strong></div>
-<div class="g4-bar soft"><span><b>On data used to set the model</b>1,157 of 1,389 tests</span><div><i style="width:83%"></i></div><strong>83%</strong></div>
-<p class="g4-after">The first bar is the honest one. The lower it sits against the second, the more a model leans on the data it was built with. The full record holds 3,430 results for all 25 models, repeat runs included, and 523 of them are fails. Four in ten come from cyclone wind.</p>
+<div class="g4-bar"><span><b>On data the model had not seen</b>442 of 664 tests</span><div><i style="width:67%"></i></div><strong>67%</strong></div>
+<div class="g4-bar soft"><span><b>On data used to set the model</b>1,171 of 1,405 tests</span><div><i style="width:83%"></i></div><strong>83%</strong></div>
+<p class="g4-after">The first bar is the honest one. The lower it sits against the second, the more a model leans on the data it was built with. The full record holds 3,539 results for all 25 models, repeat runs included, and 536 of them are fails. Four in ten come from cyclone wind. <a href="04-global-risk-methods.html#test-results">See the results for each hazard</a>.</p>
 </div>
 <ol class="g4-rules">
 <li><b>Score first, fit second</b>New data tests the model before anyone tunes to it.</li>
 <li><b>Keep something back</b>Part of the best data stays out of development.</li>
-<li><b>Set the limit before the score</b>So far this holds for just over a quarter of the scored tests. Most earlier limits came after a first look.</li>
+<li><b>Set the limit before the score</b>So far this holds for three in ten scored tests. Most earlier limits came after a first look.</li>
 <li><b>Earn the switch</b>A new version takes over only when it beats the old one on the same records.</li>
 <li><b>Keep the failures</b>Failed tests and rejected methods stay in the record, so nobody repeats them.</li>
 </ol>
