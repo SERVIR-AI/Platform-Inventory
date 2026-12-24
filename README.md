@@ -18,7 +18,7 @@ on a specific claude.ai conversation.
 | [`03-geoai.html`](03-geoai.html) | GeoAI strategy alignment |
 | [`04-global-risk.html`](04-global-risk.html) | Global Risk (RiskMap) — 23 hazards × 3 clocks |
 | [`04-global-risk-methods.html`](04-global-risk-methods.html) | Global Risk methods: the front page to the full method of every hazard model |
-| [`methods/`](methods/) | One full page per hazard: method, equations, data, regional rules, tests, limits and papers |
+| [`methods/`](methods/) | One full page per hazard: example map, test results, method, equations, data, regional rules, limits and papers |
 | [`04-global-risk-engineering.html`](04-global-risk-engineering.html) | Global Risk engineering detail, and notes on the use cases |
 | [`05-food-security.html`](05-food-security.html) | Food Security (AgriNexus): status dashboard, 11 crops × 4 questions |
 | [`05-food-security-engineering.html`](05-food-security-engineering.html) | Food Security engineering detail, and notes on the use cases |
