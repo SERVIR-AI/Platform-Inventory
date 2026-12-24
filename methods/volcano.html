@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volcano: full method | SERVIR Platform Inventory</title>
+<meta name="description" content="The yearly chance of ash, fast hot flows, mudflows and lava at every place near or downwind of a volcano, the losses they cause, and how often each volcano erupts by size.">
+<link rel="stylesheet" href="../assets/style.css?v=fc2efc4e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/methods.css?v=8ea09455">
+</head>
+<body>
+<header class="servir-header">
+  <img class="servir-header__logo" src="../assets/servir-logo.png" alt="SERVIR — Global Collaborative">
+  <div class="servir-header__rule" aria-hidden="true"></div>
+  <div>
+    <div class="servir-header__domain">Platform Ecosystem &mdash; Engineering Plan</div>
+    <div class="servir-header__scope">Global Risk &middot; Food Security &middot; Natural Resource Management</div>
+  </div>
+</header>
+<nav class="topnav"><div class="topnav-inner">
+<span class="topnav-brand">Platform Inventory</span>
+<a href="../index.html">Overview</a>
+<a href="../01-architecture.html">Build</a>
+<a href="../02-gateway.html">Gateway</a>
+<a href="../03-geoai.html">GeoAI</a>
+<a href="../04-global-risk.html" class="active">Global Risk</a>
+<a href="../05-food-security.html">Food Security</a>
+<a href="../06-nrm.html">NRM</a>
+<a href="../07-shared-infra.html">Shared</a>
+<a href="../08-decisions.html">Decisions</a>
+<a href="../09-services.html">Services</a>
+<a href="../10-nasa.html">NASA</a>
+<a href="../11-appendix.html">Sources</a>
+<a href="../full-plan.html">One page</a>
+</div></nav>
+<main class="mf">
+<header class="mf-hero"><div class="wrap"><div class="mf-hero-t">
+<p class="mf-back"><a href="../04-global-risk.html">Global Risk</a> / <a href="../04-global-risk-methods.html#volcano">Methods</a></p>
+<h1>Volcano</h1>
+<p>The yearly chance of ash, fast hot flows, mudflows and lava at every place near or downwind of a volcano, the losses they cause, and how often each volcano erupts by size.</p>
+<p class="mf-status"><span class="g4-chip s-live">Checked</span> Tested on real data, not yet approved for decisions. As of 23 December 2026.</p>
+</div><svg class="mf-art" viewBox="0 0 320 150" role="img" aria-label="An erupting volcano, its ash drifting downwind"><path class="cl" d="M150 58C134 40 150 26 146 14C160 2 184 4 194 10C226 2 280 8 314 22C286 32 240 30 200 30C184 34 172 44 172 58z"/><path class="rn" d="M222 38l-4 10"/><path class="rn" d="M240 38l-4 10"/><path class="rn" d="M258 38l-4 10"/><path class="rn" d="M276 38l-4 10"/><path class="rn" d="M294 38l-4 10"/><path class="gd" d="M0 150V128C60 124 110 92 140 58H180C212 92 262 124 320 128V150z"/><path class="hz" d="M148 58H172C172 74 184 86 188 104C178 98 172 92 168 84C164 92 162 96 156 100C158 84 150 72 148 58z"/><g transform="translate(40 126) scale(0.8)"><path class="bd" d="M0 0v-15h22V0z"/><path class="rf" d="M-3 -14L11 -25L25 -14z"/><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"/></g></svg></div></header>
+<div class="mf-flowband"><div class="wrap"><h2>From data to loss</h2><ol class="mf-flow"><li><b>Eruptions per year</b> by volcano and size</li><li><b>Sampled eruptions</b> real wind and rain</li><li><b>Ash, currents, lahars, lava</b></li><li><b>One loss per building</b></li><li><b>Crops, land, people</b></li><li><b>Chance and yearly loss</b></li></ol></div></div>
+<div class="wrap mf-body"><nav class="mf-toc" aria-label="On this page"><a href="#short">In short</a><a href="#equations">Key equations</a><a href="#method">The method, step by step</a><a href="#data">Data and versions</a><a href="#regions">By region and climate zone</a><a href="#tests">How it tests</a><a href="#limits">What it cannot do yet</a><a href="#time">Live conditions and future climate</a><a href="#papers">Papers</a></nav><div>
+<section class="mf-sec" id="short"><h2>In short</h2>
+<p>It follows the regional method of the GAR15 global volcanic assessment, extended beyond ash.</p><ol class="mf-steps"><li><b>How often.</b> Eruptions on record at the Smithsonian Global Volcanism Program (GVP), counted from the year each size is fully recorded (1900 for VEI 4). Each volcano also learns from volcanoes that have been active in a similar way. Volcanoes with frequent large explosions during one long eruption, such as Fuego, get an observed rate.</li><li><b>Sampled eruptions.</b> For each volcano and size: volume, column height, and the wind and rain of real days from ERA5.</li><li><b>Footprints.</b> Ash spreads with a Tephra2-style model. Pyroclastic currents follow the terrain and cover only the area their volume allows. Lahars fill valleys (LAHARZ). Lava runs downhill (DOWNFLOW) and fills craters first. Results of heavier models (FALL3D, Ash3d) or observatory hazard maps can replace any of them.</li><li><b>Damage.</b> Roofs fall in under heavy ash, by roof strength (Spence et al. 2005). Lighter ash costs roof repairs, set on a survey of Kelud 2014 (Williams et al. 2020). Currents take 60 to 100 % of a building, lahars and lava by depth and thickness. A building is lost once per eruption, to the worst hazard that reaches it. Crops are lost by ash load. Deaths allow for the residents who leave in time or live away from the channel.</li></ol></section>
+<section class="mf-sec" id="equations"><h2>Key equations</h2>
+<figure class="mf-eq"><figcaption>How far lava can spread</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>0.42</mn><mspace width="0.167em"></mspace><msup><mi>L</mi><mn>1.34</mn></msup></mrow></semantics></math></div><p>L is the length of the flow in km and A its area in km².</p></figure></section>
+<section class="mf-sec" id="method"><h2>The method, step by step</h2>
+<ol type="1">
+<li><strong>How often</strong>. Eruptions of each VEI are counted from the year the record is complete: 1950 for VEI 1 to 3, 1900 for VEI 4, 1800 for 5, 1500 for 6. Japan, Italy, Iceland, New Zealand and the Canaries start earlier; small eruptions in Africa start in 1980. Each volcano's rate mixes its own count with that of volcanoes alike in how recently and how often they erupt (gamma-Poisson), so none is zero. Smaller eruptions are never rarer than larger ones. Later years of a long eruption count again as a small eruption (VEI 2 at most).</li>
+<li><strong>Repeat explosions.</strong> Fuego switches between active spells (12 large explosions a year) and quiet ones (1.2 a year), so bad years follow each other.</li>
+<li><strong>What each eruption does</strong> (every number with its source). Volume leans to the small end of the class; column height follows volume; wind and rain are those of a real day from 1993 to 2022; half of the larger eruptions come in two phases.</li>
+<li><strong>Ash</strong>. Tephra2-style spreading, followed for 100 km (VEI 2) to 3,500 km (VEI 7).</li>
+<li><strong>Pyroclastic currents</strong>. An energy line falls along the path the current travels, and the current covers only the area its volume allows. Path length and direction come from fast marching, so they do not depend on the grid. Small dense flows fill a valley.</li>
+<li><strong>Lahars.</strong> LAHARZ, with depth, down one to eight valleys. In the steep valleys above the deposit the flow passes at full section and leaves nothing behind. Mount Rainier also gets large lahars that need no eruption, once in about 670 years (USGS).</li>
+<li><strong>Lava.</strong> Many downhill paths (DOWNFLOW), limited to the area of the flow, 0.42 × length^1.34 (km).</li>
+<li><strong>Damage</strong>. Roof collapse by a mix of roof classes (Spence et al. 2005). Under lighter ash, roof repairs follow a survey of Kelud 2014 (Williams et al. 2020): near zero under 30 kg/m², about 5 % of the building at 100 kg/m². Currents 60, 75 or 100 % by pressure. Lahars by depth. Lava by thickness (Meredith et al. 2025). A building is lost once per eruption, to the worst hazard that reaches it.</li>
+<li><strong>Farms.</strong> The year's crop by ash load, and later harvests where a flow buries the land.</li>
+<li><strong>People.</strong> Affected means 10 kg/m² of ash or any flow. Deaths assume that 80 to 95 % of residents are out of the way, by eruption size: they left in time, or a small flow stayed in its channel. The shares are set near the record since 1900 (Brown et al. 2017).</li>
+</ol>
+</section>
+<section class="mf-sec" id="data"><h2>Data and versions</h2>
+<ul><li>Smithsonian volcano and eruption records</li><li>ERA5 wind and rain</li><li>Copernicus terrain (30 m)</li><li>GHSL people and buildings</li><li>ESA WorldCover land cover</li><li>World Bank and FAOSTAT values</li></ul><p>GVP volcanoes and eruptions, ERA5 winds and rain, Copernicus GLO-30 terrain, GHSL people and buildings, ESA WorldCover, World Bank and FAOSTAT values.</p>
+<p>Each dataset keeps its own licence and terms of use.</p></section>
+<section class="mf-sec" id="regions"><h2>By region and climate zone</h2>
+<p>The method runs anywhere on global data. Where a region has something better, that replaces one step at a time. The first table is the best approach we know of. The last part is what the model does now.</p><h3>The best approach in each region</h3>
+<p><strong>Everywhere, by default:</strong> GVP eruption probabilities by VEI, Tephra2 ash, energy cone, LAHARZ, lava path models.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>Best method or data</th>
+<th>Compared with baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>USGS hazard assessments and Ash3d</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>INGV probabilistic tephra (Italy); Iceland catalogue; Canaries</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>Baseline; distributed vent fields (Saudi Arabia) need their own model</td>
+<td>Global baseline</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>Baseline; lava path models for Nyiragongo</td>
+<td>Global baseline</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>Jenkins 2022 maps (Indonesia, Philippines); national maps</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>South and Central America</td>
+<td>National hazard maps (Chile, Colombia, Ecuador, Guatemala and others)</td>
+<td>Regional method</td>
+</tr>
+</tbody>
+</table></div>
+<p>In the model, national observatory maps and rates override one step: INSIVUMEH, MARN, INETER and OVSICORI in Central America; the UWI Seismic Research Centre and Montserrat Volcano Observatory in the Caribbean; SGC, IG-EPN, INGEMMET and SERNAGEOMIN in the Andes; PHIVOLCS and CVGHM in Southeast Asia; the Goma Volcano Observatory for Nyiragongo. Volcanoes depend on geology; climate sets how often ash falls wet, the crop curve and how likely lahars are.</p>
+<h3>What the model does today</h3>
+<p>Volcanoes follow geology, so the switch is by region; climate enters through wet ash, crops and lahars. Each volcano gets a method region from its country (overseas territories follow geography: Pelée is Caribbean, Piton de la Fournaise African, Kamchatka Asian).</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>Replaces the baseline with</th>
+<th>Input it needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>USGS hazard assessments and Ash3d runs</td>
+<td>Ash3d runs from USGS VHP</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>INGV probabilistic tephra (Italy), Iceland catalogue, Canaries</td>
+<td>INGV, IMO, IGN / INVOLCAN outputs</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>Distributed vent fields need their own model</td>
+<td>Past vent locations (Harrat Rahat and others)</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>Lava path models for Nyiragongo</td>
+<td>Goma Volcano Observatory record</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>Jenkins et al. 2022 maps; national maps</td>
+<td>Jenkins 2022 rasters; PHIVOLCS, CVGHM, JMA maps</td>
+</tr>
+<tr>
+<td>South and Central America</td>
+<td>National hazard maps</td>
+<td>INSIVUMEH, MARN, INETER, OVSICORI, SGC, IG-EPN, INGEMMET, SERNAGEOMIN maps; UWI SRC atlas</td>
+</tr>
+</tbody>
+</table></div>
+<p>Where a modelled footprint exists it is used, then an observatory zone map, then our own model.</p>
+</section>
+<section class="mf-sec" id="tests"><h2>How it tests</h2>
+<div class="mf-test"><p>Large eruptions (VEI 4 to 6) come out at 0.95 to 1.29 times the long record. The area under heavy ash is 0.75 to 1.04 times the mapped one.</p></div><h3>In more detail</h3>
+<p>Run on real data in ten regions (Central America, Lesser Antilles, Hawaii, Pierce County, Ecuador, southern Italy, Goma, Java, Tokyo and Fuji, North Island of New Zealand) and at Awu, Indonesia. World eruption rates are within 20 % of the record. Mapped ash areas are within 35 %. Building loss at Awu is about three quarters of a published estimate. Ash in Tokyo and losses at Fuji run high; lava in the centre of Goma runs low. Deaths were set on the world record since 1900 and run above it in these crowded regions.</p>
+</section>
+<section class="mf-sec" id="limits"><h2>What it cannot do yet</h2>
+<ul><li>The rate of a quiet volcano is mostly that of volcanoes like it, so this is not a forecast.</li><li>The chance of each flow, and of vents away from the summit, rests on judgement.</li><li>Building losses in Java are still somewhat high, and highland farm losses are too low.</li><li>Aviation, clean-up, roads, power, water, gas and flank collapse are not modelled.</li></ul><h3>In more detail</h3>
+<p>The rate of a quiet volcano is mostly that of volcanoes like it, so the model is no forecast. VEI 4 eruptions since 1990 ran above the model. Deaths use one share of people leaving everywhere. The chance of each flow and vents away from the summit rest on judgement values. Building losses in Java are still somewhat high: Merapi 2010, run again, comes to about 2.4 times the housing damage reported. Coffee and other tree crops are mapped as forest, so highland farm losses are too low. Not modelled in money: aviation, clean-up, roads, power and water. Not modelled at all: gas, tsunami and flank collapse.</p>
+</section>
+<section class="mf-sec" id="time"><h2>Live conditions and future climate</h2>
+<p>This page covers the average-year model. The same method can also follow live conditions, or a warmer climate.</p><div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th></th>
+<th>Ready</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Live conditions</strong></td>
+<td>Partial</td>
+<td>Ash dispersion forecasts once an eruption starts</td>
+</tr>
+<tr>
+<td><strong>Future climate</strong></td>
+<td>No</td>
+<td>Not climate driven</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="mf-sec" id="papers"><h2>Papers</h2>
+<p>The 14 papers and reports the method cites.</p><ul class="mf-refs"><li><a href="https://doi.org/10.1038/s41597-020-00631-x">Beck et al. 2020.</a> PPDIST, global 0.1 degree daily and 3-hourly precipitation probability distribution climatologies for 1979-2018. <em>Scientific Data</em></li><li><a href="https://doi.org/10.1038/s41597-023-02549-6">Beck et al. 2023.</a> High-resolution (1 km) Koppen-Geiger maps for 1901-2099 based on constrained CMIP6 projections. <em>Scientific Data 10</em></li><li><a href="https://doi.org/10.5194/nhess-21-1639-2021">Bevilacqua et al. 2021.</a> Thematic vent opening probability maps and hazard assessment of small-scale PDCs in San Salvador and Nejapa-Chiltepe. <em>NHESS 21:1639</em></li><li><a href="https://doi.org/10.1186/s13617-017-0067-4">Brown et al. 2017.</a> Volcanic fatalities database: analysis of volcanic threat with distance and victim classification. <em>Journal of Applied Volcanology 6:15</em></li><li><span>Where new vents open</span><a href="https://doi.org/10.1029/95JB01055">Connor &amp; Hill 1995.</a> Three nonhomogeneous Poisson models for the probability of basaltic volcanism: application to the Yucca Mountain region. <em>Journal of Geophysical Research 100(B6)</em></li><li><span>Lava paths</span><a href="https://doi.org/10.1029/2004GL021718">Favalli et al. 2005.</a> Forecasting lava flow paths by a stochastic approach. <em>Geophysical Research Letters</em></li><li><a href="https://doi.org/10.5281/zenodo.8409646">GEM 2026.</a> Global Seismic Hazard Map v2026.1. <em>GEM Foundation / Zenodo</em></li><li><a href="https://doi.org/10.5479/si.GVP.VOTW5-2026.5.4">Global Volcanism Program 2026.</a> Volcanoes of the World v5.4.1. <em>Smithsonian Institution</em></li><li><span>Mudflows</span><a href="https://doi.org/10.1130/0016-7606(1998)110%3C0972:ODOLIH%3E2.3.CO;2">Iverson et al. 1998.</a> Objective delineation of lahar-inundation hazard zones. <em>Geological Society of America Bulletin</em></li><li><span>Regional volcanic hazard method</span><a href="https://doi.org/10.5194/nhess-22-1233-2022">Jenkins et al. 2022.</a> Evaluating and ranking Southeast Asia's exposure to explosive volcanic hazards. <em>NHESS 22:1233</em></li><li><a href="https://doi.org/10.1016/j.ijdrr.2025.105844">Meredith et al. 2025.</a> Developing empirical fragility functions for lava flow building damage. <em>International Journal of Disaster Risk Reduction</em></li><li><span>Roofs failing under ash</span><a href="https://doi.org/10.5194/nhess-5-477-2005">Spence et al. 2005.</a> Residential building and occupant vulnerability to tephra fall. <em>NHESS 5:477</em></li><li><a href="https://doi.org/10.1016/j.ijdrr.2026.106040">Tennant et al. 2026.</a> Forecasting tephra fall building impacts and losses at Awu volcano, Sangihe Island (Indonesia). <em>International Journal of Disaster Risk Reduction</em></li><li><span>Ash damage survey</span><a href="https://doi.org/10.1186/s13617-020-00100-5">Williams et al. 2020.</a> Remotely assessing tephra fall building damage and vulnerability: Kelud Volcano, Indonesia. <em>Journal of Applied Volcanology</em></li></ul></section>
+</div></div>
+<nav class="wrap mf-next" aria-label="Other methods"><a href="earthquake.html"><span>Previous method</span>Earthquake</a><a href="../04-global-risk-methods.html"><span>Front page</span>All methods</a><a href="landslide.html"><span>Next method</span>Landslide</a></nav>
+</main><footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
+<script src="../assets/methods.js?v=072e688b" defer></script>
+</body>
+</html>

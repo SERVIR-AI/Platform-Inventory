@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Extreme heat, cold and frost, and extreme rain: full method | SERVIR Platform Inventory</title>
+<meta name="description" content="For every map cell: days a year past fixed and local limits, the hottest, coldest and wettest days expected in 2 to 100 years, and heat stress that counts humidity.">
+<link rel="stylesheet" href="../assets/style.css?v=fc2efc4e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/methods.css?v=8ea09455">
+</head>
+<body>
+<header class="servir-header">
+  <img class="servir-header__logo" src="../assets/servir-logo.png" alt="SERVIR — Global Collaborative">
+  <div class="servir-header__rule" aria-hidden="true"></div>
+  <div>
+    <div class="servir-header__domain">Platform Ecosystem &mdash; Engineering Plan</div>
+    <div class="servir-header__scope">Global Risk &middot; Food Security &middot; Natural Resource Management</div>
+  </div>
+</header>
+<nav class="topnav"><div class="topnav-inner">
+<span class="topnav-brand">Platform Inventory</span>
+<a href="../index.html">Overview</a>
+<a href="../01-architecture.html">Build</a>
+<a href="../02-gateway.html">Gateway</a>
+<a href="../03-geoai.html">GeoAI</a>
+<a href="../04-global-risk.html" class="active">Global Risk</a>
+<a href="../05-food-security.html">Food Security</a>
+<a href="../06-nrm.html">NRM</a>
+<a href="../07-shared-infra.html">Shared</a>
+<a href="../08-decisions.html">Decisions</a>
+<a href="../09-services.html">Services</a>
+<a href="../10-nasa.html">NASA</a>
+<a href="../11-appendix.html">Sources</a>
+<a href="../full-plan.html">One page</a>
+</div></nav>
+<main class="mf">
+<header class="mf-hero"><div class="wrap"><div class="mf-hero-t">
+<p class="mf-back"><a href="../04-global-risk.html">Global Risk</a> / <a href="../04-global-risk-methods.html#extreme-heat">Methods</a></p>
+<h1>Extreme heat, cold and frost, and extreme rain</h1>
+<p>For every map cell: days a year past fixed and local limits, the hottest, coldest and wettest days expected in 2 to 100 years, and heat stress that counts humidity.</p>
+<p class="mf-status"><span class="g4-chip s-live">Checked</span> Tested on real data, not yet approved for decisions. As of 23 December 2026.</p>
+</div><svg class="mf-art" viewBox="0 0 320 150" role="img" aria-label="A hot sun over a town, with a thermometer near the top"><circle class="hz" cx="84" cy="48" r="24"/><path class="hl" d="M84 12V4M84 92V84M48 48H40M128 48H120M58 22L52 16M116 80L110 74M58 74L52 80M110 22L116 16"/><path class="gd" d="M0 150V118H320V150z"/><g transform="translate(150 118) scale(1.1)"><path class="bd" d="M0 0v-15h22V0z"/><path class="rf" d="M-3 -14L11 -25L25 -14z"/><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"/></g><g transform="translate(188 118) scale(1.4)"><path class="bd" d="M0 0v-15h22V0z"/><path class="rf" d="M-3 -14L11 -25L25 -14z"/><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"/></g><path class="bd" d="M262 26a8 8 0 0 1 16 0v58a14 14 0 1 1 -16 0z"/><path class="hz" d="M266 40h8v48a9 9 0 1 1 -8 0z"/></svg></div></header>
+<div class="mf-flowband"><div class="wrap"><h2>From data to loss</h2><ol class="mf-flow"><li><b>Daily weather</b> ERA5 or finer grid</li><li><b>Indices</b> fixed + local thresholds</li><li><b>Return levels</b> 2 to 100 years</li><li><b>Impact links</b> labour, mortality</li><li><b>Money and deaths</b> kept separate</li></ol></div></div>
+<div class="wrap mf-body"><nav class="mf-toc" aria-label="On this page"><a href="#short">In short</a><a href="#equations">Key equations</a><a href="#method">The method, step by step</a><a href="#maps">The maps it makes</a><a href="#data">Data and versions</a><a href="#regions">By region and climate zone</a><a href="#tests">How it tests</a><a href="#limits">What it cannot do yet</a><a href="#time">Live conditions and future climate</a><a href="#papers">Papers</a></nav><div>
+<section class="mf-sec" id="short"><h2>In short</h2>
+<ol class="mf-steps"><li><b>Weather record.</b> Daily temperature, humidity and rain from ERA5, or a finer national or regional grid where one exists.</li><li><b>Two kinds of limit.</b> Fixed limits follow what people can stand and still work in. Local limits come from the 1991 to 2020 climate, so a hot day in Oslo and in Niamey each means unusual for that place.</li><li><b>Rare days.</b> The hottest, coldest and wettest days expected once in 2 to 100 years are fitted at every cell. Heat and cold are moved to today’s climate where the record supports it, and rain is raised by 7% per °C (range 5 to 15%).</li><li><b>Humid heat.</b> In hot, humid places the wet-bulb temperature and heat stress index matter more than air temperature, so both are mapped.</li><li><b>Deaths.</b> Extra deaths above and below the temperature with the least risk. They are fitted to published regional totals and, in 30 European countries, to published country totals for heat. Deaths are kept in their own table.</li><li><b>Lost work.</b> Lost work hours by how hard the work is, times wages. This step is not tested yet.</li><li><b>Rain.</b> Extreme rain has no damage curve of its own. It feeds the flood and landslide models. Where cyclone tracks are given, cyclone rain is fitted apart from other rain.</li><li><b>Thirty years ahead.</b> Each day is moved by the change that climate models show for days that severe.</li></ol></section>
+<section class="mf-sec" id="equations"><h2>Key equations</h2>
+<figure class="mf-eq"><figcaption>Rare hot, cold and wet days</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>T</mi></msub><mo>=</mo><mi>μ</mi><mo>+</mo><mfrac><mi>σ</mi><mi>ξ</mi></mfrac><mrow><mo stretchy="true" form="prefix">[</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mfrac displaystyle="false"><mn>1</mn><mi>T</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo>−</mo><mi>ξ</mi></mrow></msup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div><p>x<sub>T</sub> is the level reached once in T years; μ, σ and ξ are fitted at each cell to the yearly extremes.</p></figure><figure class="mf-eq"><figcaption>Deaths from heat and cold</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><mrow><mi>R</mi><mi>R</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>N</mi><mn>0</mn></msub></mrow></semantics></math></div><p>RR is the relative risk on that day and N<sub>0</sub> the usual number of deaths.</p></figure></section>
+<section class="mf-sec" id="method"><h2>The method, step by step</h2>
+<ul>
+<li><strong>Thresholds.</strong> Fixed thresholds match common heat-index bands and physiology (WBGT work limits, wet-bulb survivability). Local thresholds come from a 1991 to 2020 baseline, so a "hot day" in Oslo and in Niamey each mean locally unusual.</li>
+<li><strong>Return levels.</strong> GEV fitted by L-moments (Hosking, Wallis and Wood 1985) at every cell. Minima are fitted by negation. A 90% interval comes from resampling years. ERA5 back to 1940 gives about 85 years; shorter regional records get wider intervals.</li>
+<li><strong>Humidity.</strong> Heat index uses Rothfusz with NWS adjustments (kept for comparability with US products). For global use, wet bulb (Stull 2011) and shade WBGT (BoM/ACSM simplified form) matter more in hot, humid regions.</li>
+<li><strong>Years.</strong> Yearly indices use calendar years for all three perils, so they share the year loss table's timeline. Return levels keep each winter (north) and summer (south) whole with July to June years.</li>
+<li><strong>Climate of the return levels.</strong> Today's by default.</li>
+</ul>
+<h3>Data: global floor, regional swap</h3>
+<p>The model picks the finest dataset that covers a place and period. For return levels it prefers the longest record among the finest few.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th></th>
+<th>Temperature</th>
+<th>Rain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global floor</td>
+<td>ERA5 (31 km, 1940 on), ERA5-Land (9 km, 1950 on)</td>
+<td>ERA5, MSWEP (11 km); CHIRPS (5.5 km, 50° S to 50° N) for totals only</td>
+</tr>
+<tr>
+<td>North America</td>
+<td>Daymet (1 km), PRISM (800 m, US)</td>
+<td>Daymet, PRISM</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>E-OBS (11 km, 1950 on), CERRA (5.5 km)</td>
+<td>E-OBS</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>APHRODITE, IMD (India)</td>
+<td>APHRODITE, IMD</td>
+</tr>
+<tr>
+<td>South America</td>
+<td>CR2MET (Chile), BR-DWGD (Brazil), PISCO (Peru)</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>ENACTS (national, ~4 km)</td>
+<td>ENACTS; CHIRPS for totals only</td>
+</tr>
+</tbody>
+</table></div>
+<p>Any of these datasets can be swapped in.</p>
+<h3>Impact links</h3>
+<ul>
+<li><strong>Heat labour loss</strong>: Kjellstrom et al. (2018) work capacity functions by work intensity, as given in Orlov et al. (2020) and used by the ILO. Lost work share × wage bill or value added of exposed workers = economic loss per year. Needs a working-hours WBGT; daily max overstates it.</li>
+<li><strong>Rain</strong> has no direct damage link here. Its return levels feed pluvial flood and landslide.</li>
+</ul>
+</section>
+<section class="mf-sec" id="maps"><h2>The maps it makes</h2>
+<p>For every grid cell, from daily data:</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Output</th>
+<th>Heat</th>
+<th>Cold</th>
+<th>Rain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Days per year over fixed thresholds</td>
+<td>Tmax &gt; 30, 35, 40 °C; tropical nights; WBGT &gt; 28, 31 °C; wet bulb &gt; 31, 35 °C; heat index &gt; 41 °C</td>
+<td>Tmin &lt; 0, −10, −20 °C; ice days; wind chill &lt; −28 °C</td>
+<td>Days &gt; 20, 50, 100 mm</td>
+</tr>
+<tr>
+<td>Days per year over local thresholds</td>
+<td>TX90p (calendar-day 90th percentile, ETCCDI); WSDI; heatwave count and longest heatwave</td>
+<td>TN10p; CSDI; consecutive frost days</td>
+<td>R95p and R99p days, R95pTOT</td>
+</tr>
+<tr>
+<td>Severity relative to local climate</td>
+<td>Excess Heat Factor: severe and extreme days, annual sum (Nairn and Fawcett 2015)</td>
+<td>Excess Cold Factor: severe and extreme days</td>
+<td></td>
+</tr>
+<tr>
+<td>Annual extremes and return levels (2, 5, 10, 20, 50, 100 years)</td>
+<td>TXx, TNx, 3 and 7-day Tmax, heat index max, WBGT max</td>
+<td>TNn, TXn, 1, 2 and 4-day mean cold, wind chill min</td>
+<td>Rx1day, Rx3day, Rx5day</td>
+</tr>
+<tr>
+<td>Degree days</td>
+<td>Cooling</td>
+<td>Heating</td>
+<td>Annual total</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each index is kept per year, as a mean per year, and for annual extremes as GEV return levels.</p>
+<h3>Map layers</h3>
+<p>The three tasks write the standard hazard map dimensions:</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Heat</th>
+<th>Cold</th>
+<th>Rain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intensity</td>
+<td><code>heat_&lt;index&gt;_rp&lt;N&gt;</code></td>
+<td><code>cold_&lt;index&gt;_rp&lt;N&gt;</code></td>
+<td><code>rain_&lt;index&gt;_rp&lt;N&gt;</code></td>
+</tr>
+<tr>
+<td>Extent per return period</td>
+<td>Tmax 40 °C or more; WBGT 31 °C or more</td>
+<td>Tmin -20 °C or less</td>
+<td>150 mm or more in a day</td>
+</tr>
+<tr>
+<td>Extent of the class</td>
+<td>class 4 or 5</td>
+<td>class 4 or 5</td>
+<td>class 4 or 5</td>
+</tr>
+<tr>
+<td>Chance per year</td>
+<td><code>heat_prob_txx_gt40C</code>, <code>heat_prob_wbgt_max_gt31C</code></td>
+<td><code>cold_prob_tnn_lt-20C</code></td>
+<td><code>rain_prob_rx1day_gt150mm</code>, <code>rain_prob_rx24hour_gt150mm</code></td>
+</tr>
+<tr>
+<td>Duration</td>
+<td>warm spells, longest heatwave, 3 and 7-day levels</td>
+<td>cold spells, frost run, 1, 2 and 4-day levels</td>
+<td>wet spells, 3 and 5-day levels</td>
+</tr>
+<tr>
+<td>Season</td>
+<td><code>heat_peak_month</code></td>
+<td><code>cold_peak_month</code></td>
+<td><code>rain_peak_month</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>In extent maps, 1 is reached, 0 not reached, 255 no data. The chance and the per-return-period extents come from the same fit, so they always agree. The levels are fixed across the world: 31 °C WBGT is the heavy-work limit already used here, 40 °C and -20 °C are the top bands of the day counts, and 150 mm is the fourth class break. They are provisional. Places used to severe cold cope at -20 °C, and warm places are harmed well above it, so read the local-percentile indices next to them. Hourly rain is not mapped yet, because it needs hourly input grids.</p>
+</section>
+<section class="mf-sec" id="data"><h2>Data and versions</h2>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>Temperature</th>
+<th>Rain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global floor</td>
+<td>ERA5 (31 km, 1940 on), ERA5-Land (9 km)</td>
+<td>ERA5, MSWEP (11 km); CHIRPS (5.5 km, 50° S to 50° N) for totals only</td>
+</tr>
+<tr>
+<td>North America</td>
+<td>Daymet (1 km), PRISM (800 m, US)</td>
+<td>Daymet, PRISM</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>E-OBS, CERRA (5.5 km)</td>
+<td>E-OBS</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>APHRODITE, IMD (India)</td>
+<td>APHRODITE, IMD</td>
+</tr>
+<tr>
+<td>South America</td>
+<td>CR2MET (Chile), BR-DWGD (Brazil), PISCO (Peru)</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>ENACTS (national, about 4 km)</td>
+<td>ENACTS; CHIRPS for totals only</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each dataset keeps its own licence and terms of use.</p></section>
+<section class="mf-sec" id="regions"><h2>By region and climate zone</h2>
+<p>The method runs anywhere on global data. Where a region has something better, that replaces one step at a time. The first table is the best approach we know of. The last part is what the model does now.</p><h3>The best approach in each region</h3>
+<p><em>Extreme heat</em></p>
+<p><strong>Everywhere, by default:</strong> Indices and GEV return levels on CHIRTS-ERA5 and ERA5, with mortality and labour response curves.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>Best method or data</th>
+<th>Compared with baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>gridMET, Daymet and US mortality curves</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>E-OBS and CERRA; Masselot 854-city mortality curves</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>Baseline with wet-bulb and WBGT emphasis</td>
+<td>Baseline plus regional data</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>ENACTS where available</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>National grids (IMD, CN05.1, APHRODITE)</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>South and Central America</td>
+<td>National grids (CR2MET, BR-DWGD, PISCO)</td>
+<td>Regional method</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Extreme precipitation</em></p>
+<p><strong>Everywhere, by default:</strong> GEV and MEV on MSWEP (GPEX), Clausius-Clapeyron change factors.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>Best method or data</th>
+<th>Compared with baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>NOAA Atlas 14 (Atlas 15 next) and MRMS</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>National atlases (KOSTRA, FEH) and OPERA radar</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>Baseline with national station IDF where obtainable</td>
+<td>Baseline plus regional data</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>ENACTS and CHIRPS v3; CP4-Africa change factors</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>National radar IDF (Japan, China, Korea); APHRODITE and IMD elsewhere</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>South and Central America</td>
+<td>National gauge grids (PISCO, CR2MET, BR-DWGD)</td>
+<td>Regional method</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Cold and frost</em></p>
+<p><strong>Everywhere, by default:</strong> Indices and GEV on ERA5 and CHELSA; crop-timing frost model; mortality curves.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>Best method or data</th>
+<th>Compared with baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>Daymet and PRISM; HRRR for wind chill</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>E-OBS and CERRA; phenology frost models for fruit and vines</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>Baseline with lapse rates (Iranian and Anatolian plateaux)</td>
+<td>Baseline plus regional data</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>ENACTS; MODIS night temperature for highland frost (SERVIR frost tool)</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>National grids; dzud index for Mongolia</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>South and Central America</td>
+<td>National grids for Andean heladas and friaje</td>
+<td>Regional method</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Climate and ecological zones</h3>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Zone (extreme heat)</th>
+<th>Method that fits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Humid tropics and monsoon</td>
+<td>Wet-bulb temperature and WBGT drive health and labour losses</td>
+</tr>
+<tr>
+<td>Hot arid</td>
+<td>Dry-bulb maximum temperature; WBGT adds less</td>
+</tr>
+<tr>
+<td>Temperate and cold</td>
+<td>Thresholds relative to local climate (TX90p, Excess Heat Factor), since people are less acclimatised</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Zone (cold and frost)</th>
+<th>Method that fits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tropical highlands</td>
+<td>Radiation frost mapped from MODIS night land temperature (tea, coffee, potato zones)</td>
+</tr>
+<tr>
+<td>Continental</td>
+<td>Cold waves and wind chill</td>
+</tr>
+<tr>
+<td>Temperate fruit and vine zones</td>
+<td>Late spring frost tied to crop phenology</td>
+</tr>
+</tbody>
+</table></div>
+<h3>What the model does today</h3>
+<p><strong>Region</strong> (six: North America, Europe, Middle East, Africa, Asia, South and Central America) picks the dataset and the mortality curves.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>Heat and cold data</th>
+<th>Rain</th>
+<th>Mortality curves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>gridMET, Daymet, PRISM</td>
+<td>Atlas 14, gauges</td>
+<td>MCC network</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>E-OBS, CERRA</td>
+<td>National IDF atlases</td>
+<td>Masselot et al. 2023</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>Baseline plus lapse-rate downscaling; wet bulb and WBGT emphasis</td>
+<td>Baseline</td>
+<td>Zhao et al. 2021</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>ENACTS, CHIRTS (Tmax only); MODIS night LST for frost</td>
+<td>ENACTS; CHIRPS for totals, MSWEP for return levels</td>
+<td>Zhao et al. 2021</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>IMD, CN05.1, APHRODITE</td>
+<td>APHRODITE, IMD</td>
+<td>MCC network, Zhao et al. 2021</td>
+</tr>
+<tr>
+<td>South and Central America</td>
+<td>CR2MET, BR-DWGD, PISCO</td>
+<td>Same</td>
+<td>MCC network, Zhao et al. 2021</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zone</strong> (Köppen-Geiger, Beck et al.) picks the method and a headline layer for each cell:</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Hazard</th>
+<th>Zone</th>
+<th>Headline and method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Heat</td>
+<td>Humid tropics and monsoon (A, Cwa)</td>
+<td>Days with WBGT above 28 °C; labour loss on WBGT</td>
+</tr>
+<tr>
+<td>Heat</td>
+<td>Hot arid (BWh, BSh)</td>
+<td>Days above 40 °C (dry bulb)</td>
+</tr>
+<tr>
+<td>Heat</td>
+<td>Temperate and cold</td>
+<td>Excess Heat Factor severe days (relative to local climate)</td>
+</tr>
+<tr>
+<td>Cold</td>
+<td>Tropical highlands (|lat| ≤ 23.5 and Cwb/Cwc/Cfb/Cfc or ≥ 1,500 m)</td>
+<td>Radiation-frost nights from MODIS night LST, scaled for cloud gaps</td>
+</tr>
+<tr>
+<td>Cold</td>
+<td>Continental (D, E)</td>
+<td>Days below −10 °C; cold waves and wind chill</td>
+</tr>
+<tr>
+<td>Cold</td>
+<td>Temperate fruit and vine</td>
+<td>Frost after budburst: GDD base 5 °C sets budburst, and bud kill runs between the crop's 10% and 90% critical temperatures on canopy Tmin (screen − 2 °C). Crop parameters are inputs.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A lapse rate of −6.5 °C per km moves coarse temperatures onto a fine DEM. It is used on the Iranian and Anatolian plateaux, the Andes and the Himalaya.</p>
+<p><strong>1, 6 and 24-hour rain</strong>. Annual maxima of sliding totals from hourly gauges, fitted with a GEV per duration, give rain depth by station, duration and return period. For +30 years, depths are scaled by Clausius-Clapeyron at 7%/°C for every duration, as in the pluvial flood model. The super-CC rates (14%/°C for 1 h, 10%/°C for 6 h) are a sensitivity case. A year with more than 30% of its hours missing counts only if its maximum is above the 40th percentile of the well-covered years. Grid-cell depths are turned into point depths before a check against gauges. The pluvial flood model reads this same table.</p>
+<p><strong>Checks.</strong> In the Middle East, ERA5 and CHIRTS indices and change factors are checked against ESCWA RICCAR (2017) bias-corrected CORDEX-MENA extremes for the 22 Arab states. Not built yet: the dzud index for Mongolia, and Andean heladas and friaje as separate livestock-loss methods. Both need their own loss data.</p>
+</section>
+<section class="mf-sec" id="tests"><h2>How it tests</h2>
+<div class="mf-test"><p><b>Extreme precipitation:</b> At gauges left out of the fit, 73% are within 15% for the 1-in-10 wettest day, up from 56%. On 2011 to 2025, a 1-in-10 level was passed in 11% of years. Maps of 1 to 24 hours of rain can now be made.</p><p><b>Extreme heat:</b> At stations left out of the fit, the 1-in-10 hottest day is off by 1.1 °C, down from 2.6. A 1-in-10 hot day was passed in 13% of later years. European heat deaths come out at 1.3 times the count, down from 2.9.</p><p><b>Cold and frost:</b> At stations left out of the fit, the 1-in-10 coldest night is off by 1.9 °C, down from 3.1. A 1-in-10 cold night was passed in 9% of later years.</p></div><h3>In more detail</h3>
+<p>Return levels were checked on 222 long station records in 59 countries (GHCN-Daily). Fits to 1966 to 2010 were tested on 2011 to 2025, where a good 10-year level is passed in 10% of years. For the hottest day it was passed in 27% of years without the move to today's climate and 13% with it; for the coldest night, 4% and 9%. On 310 long gauges near cyclone coasts, the 100-year wettest day was passed in 1.7% of unseen years with one fit and 1.3% with cyclones fitted apart (1% is right). Crop frost is not yet checked against reported losses. Next: an ERA5 run for a pilot country.</p>
+</section>
+<section class="mf-sec" id="limits"><h2>What it cannot do yet</h2>
+<ul><li>Maps for 30 years ahead show the spread between climate models only, so the full uncertainty is wider.</li><li>Daily rain understates short bursts.</li><li>Money losses from lost work and frost are not tested. Crop frost has not been checked against reported losses.</li><li>Heat deaths outside Europe rest on regional totals, not on local records.</li></ul></section>
+<section class="mf-sec" id="time"><h2>Live conditions and future climate</h2>
+<p>This page covers the average-year model. The same method can also follow live conditions, or a warmer climate.</p><div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th></th>
+<th>Ready</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Live conditions</strong> (extreme heat)</td>
+<td>Yes</td>
+<td>Weather forecasts through the same indices</td>
+</tr>
+<tr>
+<td><strong>Future climate</strong> (extreme heat)</td>
+<td>Yes</td>
+<td>Bias-adjusted CMIP6</td>
+</tr>
+<tr>
+<td><strong>Live conditions</strong> (extreme precipitation)</td>
+<td>Yes</td>
+<td>Observed rain compared with return levels</td>
+</tr>
+<tr>
+<td><strong>Future climate</strong> (extreme precipitation)</td>
+<td>Yes</td>
+<td>Temperature scaling of return levels</td>
+</tr>
+<tr>
+<td><strong>Live conditions</strong> (cold and frost)</td>
+<td>Yes</td>
+<td>Weather forecasts through the same indices</td>
+</tr>
+<tr>
+<td><strong>Future climate</strong> (cold and frost)</td>
+<td>Yes</td>
+<td>Bias-adjusted CMIP6</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="mf-sec" id="papers"><h2>Papers</h2>
+<p>The 28 papers and reports the method cites.</p><ul class="mf-refs"><li><a href="https://doi.org/10.1038/s41591-023-02419-z">Ballester et al. 2023.</a> Heat-related mortality in Europe during the summer of 2022. <em>Nature Medicine</em></li><li><a href="https://doi.org/10.1029/2020WR028673">Bates et al. 2021.</a> Combined modeling of US fluvial, pluvial, and coastal flood hazard under current and future climates. <em>Water Resources Research</em></li><li><a href="https://doi.org/10.1029/2022GH000701">Brimicombe et al. 2023.</a> Wet Bulb Globe Temperature: indicating extreme heat risk on a global grid. <em>GeoHealth</em></li><li><a href="https://doi.org/10.1136/bmj.k4306">Chen et al. 2018.</a> Association between ambient temperature and mortality risk and burden: time series study in 272 main Chinese cities. <em>BMJ</em></li><li><a href="https://doi.org/10.5194/essd-15-5227-2023">Chen et al. 2023.</a> Multi-decadal trends and variability in burned area from the fifth version of the Global Fire Emissions Database (GFED5). <em>ESSD 15:5227</em></li><li><a href="https://doi.org/10.1088/1748-9326/ac0278">Doss-Gollin et al. 2021.</a> How unprecedented was the February 2021 Texas cold snap?. <em>ERL 16:064056</em></li><li><a href="https://doi.org/10.1038/s41558-021-01092-9">Fischer et al. 2021.</a> Increasing probability of record-shattering climate extremes. <em>Nature Climate Change</em></li><li><span>Heat deaths by country in Europe</span><a href="https://doi.org/10.1016/S2468-2667(24)00179-8">García-León et al. 2024.</a> Temperature-related mortality burden and projected change in 1368 European regions: a modelling study. <em>The Lancet Public Health</em></li><li><a href="https://doi.org/10.1016/S0140-6736(14)62114-0">Gasparrini et al. 2015.</a> Mortality risk attributable to high and low ambient temperature: a multicountry observational study. <em>The Lancet</em></li><li><span>ERA5 weather record</span><a href="https://doi.org/10.1002/qj.3803">Hersbach et al. 2020.</a> The ERA5 global reanalysis. <em>Quarterly Journal of the Royal Meteorological Society</em></li><li><a href="https://doi.org/10.2307/2669866">Hosking &amp; Wallis 1997.</a> Regional Frequency Analysis: An Approach Based on L-Moments. <em>Cambridge University Press</em></li><li><a href="https://doi.org/10.1038/s41467-023-36499-9">Kendon et al. 2023.</a> Variability conceals emerging trend in 100yr projections of UK local hourly rainfall extremes. <em>Nature Communications</em></li><li><a href="https://doi.org/10.1038/s41591-022-01872-6">Kephart et al. 2022.</a> City-level impact of extreme temperatures and mortality in Latin America. <em>Nature Medicine</em></li><li><a href="https://doi.org/10.1111/nph.70453">Kirchhof et al. 2025.</a> Thresholds for spring freeze: measuring risk to improve predictions in a warming world. <em>New Phytologist</em></li><li><span>Lost work in the heat</span><a href="https://doi.org/10.1007/s00484-017-1407-0">Kjellstrom et al. 2017.</a> Estimating population heat exposure and impacts on working people in conjunction with climate change. <em>International Journal of Biometeorology</em></li><li><a href="https://doi.org/10.1016/S2542-5196(23)00023-2">Masselot et al. 2023.</a> Excess mortality attributed to heat and cold: a health impact assessment study in 854 cities in Europe. <em>Lancet Planetary Health</em></li><li><a href="https://www.cawcr.gov.au/technical-reports/CTR_060.pdf">Nairn &amp; Fawcett 2013.</a> Defining heatwaves: heatwave defined as a heat-impact event servicing all community and business sectors in Australia. <em>CAWCR Technical Report No. 060</em></li><li><span>Moving extremes to today’s climate</span><a href="https://doi.org/10.5194/ascmo-6-177-2020">Philip et al. 2020.</a> A protocol for probabilistic extreme event attribution analyses. <em>Advances in Statistical Climatology, Meteorology and Oceanography</em></li><li><a href="https://doi.org/10.1016/j.envres.2017.11.001">Scovronick et al. 2018.</a> The association between ambient temperature and mortality in South Africa: a time-series analysis. <em>Environmental Research</em></li><li><a href="https://doi.org/10.1038/s41467-023-37554-1">Thompson et al. 2023.</a> The most at-risk regions in the world for high-impact heatwaves. <em>Nature Communications</em></li><li><a href="https://doi.org/10.1097/EE9.0000000000000335">Tobias et al. 2024.</a> Mortality burden and economic loss attributable to cold and heat in Central and South America. <em>Environmental Epidemiology</em></li><li><a href="https://doi.org/10.1152/japplphysiol.00738.2021">Vecellio et al. 2022.</a> Evaluating the 35°C wet-bulb temperature adaptability threshold for young, healthy subjects (PSU HEAT Project). <em>Journal of Applied Physiology</em></li><li><a href="https://doi.org/10.1073/pnas.2305427120">Vecellio et al. 2023.</a> Greatly enhanced risk to humans as a consequence of empirically determined lower moist heat stress tolerance. <em>PNAS</em></li><li><a href="https://www.ceh.ac.uk/sites/default/files/2023-05/FEH22_rainfall_depth-duration_frequency_%28DDF%29_model.pdf">Vesuviano 2022.</a> The FEH22 rainfall depth-duration-frequency (DDF) model. <em>UK Centre for Ecology &amp; Hydrology</em></li><li><a href="https://doi.org/10.1038/s41597-024-03074-w">Williams, Funk, Peterson &amp; Tuholske 2024.</a> High resolution climate change observations and projections for the evaluation of heat-related extremes (CHC-CMIP6). <em>Scientific Data 11:261</em></li><li><a href="https://doi.org/10.3390/cli10030047">Wilson et al. 2022.</a> Property-level extreme heat model. <em>Climate 10(3):47</em></li><li><span>Heat, cold and rain indices</span><a href="https://doi.org/10.1002/wcc.147">Zhang et al. 2011.</a> Indices for monitoring changes in extremes based on daily temperature and precipitation data. <em>WIREs Climate Change</em></li><li><span>Heat and cold deaths by region</span><a href="https://doi.org/10.1016/S2542-5196(21)00081-4">Zhao et al. 2021.</a> Global, regional, and national burden of mortality associated with non-optimal ambient temperatures from 2000 to 2019. <em>Lancet Planetary Health</em></li></ul></section>
+</div></div>
+<nav class="wrap mf-next" aria-label="Other methods"><a href="ice-storm.html"><span>Previous method</span>Ice storm and freezing rain</a><a href="../04-global-risk-methods.html"><span>Front page</span>All methods</a><a href="drought.html"><span>Next method</span>Drought</a></nav>
+</main><footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
+<script src="../assets/methods.js?v=072e688b" defer></script>
+</body>
+</html>

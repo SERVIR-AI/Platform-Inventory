@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tropical cyclone wind: full method | SERVIR Platform Inventory</title>
+<meta name="description" content="Average yearly wind loss anywhere cyclones occur, the loss of rare years for a whole country, and maps of wind speed, extent and yearly chance.">
+<link rel="stylesheet" href="../assets/style.css?v=fc2efc4e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/methods.css?v=8ea09455">
+</head>
+<body>
+<header class="servir-header">
+  <img class="servir-header__logo" src="../assets/servir-logo.png" alt="SERVIR — Global Collaborative">
+  <div class="servir-header__rule" aria-hidden="true"></div>
+  <div>
+    <div class="servir-header__domain">Platform Ecosystem &mdash; Engineering Plan</div>
+    <div class="servir-header__scope">Global Risk &middot; Food Security &middot; Natural Resource Management</div>
+  </div>
+</header>
+<nav class="topnav"><div class="topnav-inner">
+<span class="topnav-brand">Platform Inventory</span>
+<a href="../index.html">Overview</a>
+<a href="../01-architecture.html">Build</a>
+<a href="../02-gateway.html">Gateway</a>
+<a href="../03-geoai.html">GeoAI</a>
+<a href="../04-global-risk.html" class="active">Global Risk</a>
+<a href="../05-food-security.html">Food Security</a>
+<a href="../06-nrm.html">NRM</a>
+<a href="../07-shared-infra.html">Shared</a>
+<a href="../08-decisions.html">Decisions</a>
+<a href="../09-services.html">Services</a>
+<a href="../10-nasa.html">NASA</a>
+<a href="../11-appendix.html">Sources</a>
+<a href="../full-plan.html">One page</a>
+</div></nav>
+<main class="mf">
+<header class="mf-hero"><div class="wrap"><div class="mf-hero-t">
+<p class="mf-back"><a href="../04-global-risk.html">Global Risk</a> / <a href="../04-global-risk-methods.html#tropical-cyclone-wind">Methods</a></p>
+<h1>Tropical cyclone wind</h1>
+<p>Average yearly wind loss anywhere cyclones occur, the loss of rare years for a whole country, and maps of wind speed, extent and yearly chance.</p>
+<p class="mf-status"><span class="g4-chip s-live">Checked</span> Tested on real data, not yet approved for decisions. As of 23 December 2026.</p>
+</div><svg class="mf-art" viewBox="0 0 320 150" role="img" aria-label="A cyclone over a bent palm and a house losing its roof"><g class="sp" transform="translate(92 52) scale(1.8)"><path d="M0 -7C16 -16 30 -4 26 12"/><path d="M0 7C-16 16 -30 4 -26 -12"/><circle r="7"/></g><path class="gd" d="M0 150V118H320V150z"/><path class="ln" d="M196 118C198 94 206 80 222 70"/><path class="ln" d="M222 70c12 -8 22 -6 30 2M222 70c14 0 22 6 26 16M222 70c8 8 10 16 8 24"/><path class="bd" d="M262 118v-18h28v18z"/><path class="rf" d="M268 92l20 -14l16 10z"/><path class="wd2" d="M150 42h54M160 58h36M150 30h70"/></svg></div></header>
+<div class="mf-flowband"><div class="wrap"><h2>From data to loss</h2><ol class="mf-flow"><li><b>STORM maps and synthetic tracks</b></li><li><b>Wind around</b> each storm</li><li><b>Land roughness</b></li><li><b>Damage curve</b> by region</li><li><b>Average yearly loss</b> map</li><li><b>Rare-year losses</b> storm by storm</li></ol></div></div>
+<div class="wrap mf-body"><nav class="mf-toc" aria-label="On this page"><a href="#short">In short</a><a href="#equations">Key equations</a><a href="#method">The method, step by step</a><a href="#maps">The maps it makes</a><a href="#data">Data and versions</a><a href="#regions">By region and climate zone</a><a href="#tests">How it tests</a><a href="#limits">What it cannot do yet</a><a href="#time">Live conditions and future climate</a><a href="#papers">Papers</a></nav><div>
+<section class="mf-sec" id="short"><h2>In short</h2>
+<ol class="mf-steps"><li><b>Hazard.</b> Two routes from the same source. The fast route uses STORM return-period wind maps (10 to 10,000 years, about 10 km) for exact yearly loss maps. The event route runs 10,000 years of STORM synthetic tracks through a wind-field model to fill the table of yearly losses. The two give the same average loss. The same two routes also write hazard maps: wind speed and extent at 10 to 1,000 years, the chance per year of tropical storm, hurricane and major hurricane winds, and a 1 to 5 class. The event route uses the same corrected storms as the losses and adds hours of hurricane-force wind, forward speed, the peak month, and low and high versions with storms coming half and twice as often.</li><li><b>Wind field.</b> Follows STORM's own wind-field steps, so the event set and the maps describe the same hazard.</li><li><b>Land roughness.</b> STORM ignores land friction, so its winds inland are too high. A worldwide factor from ESA WorldCover land cover, about 10 km, cuts them: no change at sea, about half in closed forest. The hazard maps and losses both use it by default.</li><li><b>Damage.</b> The Emanuel (2011) wind damage curve with region-specific parameters from Eberenz et al. (2021), fitted to reported cyclone losses by region. The Philippines, China and the North West Pacific were refitted on this model’s own winds in December 2026.</li></ol></section>
+<section class="mf-sec" id="equations"><h2>Key equations</h2>
+<figure class="mf-eq"><figcaption>Damage from wind</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mfrac><msup><mi>v</mi><mn>3</mn></msup><mrow><mn>1</mn><mo>+</mo><msup><mi>v</mi><mn>3</mn></msup></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>v</mi><mo>=</mo><mfrac><mrow><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>V</mi><mo>−</mo><msub><mi>V</mi><mn>0</mn></msub><mo>,</mo><mspace width="0.167em"></mspace><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><msub><mi>V</mi><mrow><mi>h</mi><mi>a</mi><mi>l</mi><mi>f</mi></mrow></msub><mo>−</mo><msub><mi>V</mi><mn>0</mn></msub></mrow></mfrac></mrow></semantics></math></div><p>V is the 1-minute wind, V<sub>0</sub> the wind where damage starts and V<sub>half</sub> the wind that destroys half the value, set by region.</p></figure></section>
+<section class="mf-sec" id="method"><h2>The method, step by step</h2>
+<h3>Two routes to annual loss</h3>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Route</th>
+<th>Input</th>
+<th>Output</th>
+<th>Use for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hazard curve</td>
+<td>STORM return-period maps, 10 to 10,000 years, 10 km</td>
+<td>Expected annual loss (average yearly loss) per cell and in total</td>
+<td>Global average yearly loss maps, fast</td>
+</tr>
+<tr>
+<td>Event set</td>
+<td>STORM synthetic tracks, 10,000 years per basin</td>
+<td>Year loss table (shared its own rows)</td>
+<td>Portfolio return-period losses, combining with other perils</td>
+</tr>
+</tbody>
+</table></div>
+<p>average yearly loss per cell from the hazard curve is exact, and the portfolio average yearly loss is the sum over cells. Return-period losses for a country or portfolio need the event route, because a single storm hits many cells at once.</p>
+<ol type="1">
+<li><strong>Hazard.</strong> Maximum 10-minute sustained wind at 10 m.
+<ul>
+<li>Global floor: STORM return-period GeoTIFFs (Russell 2024, Zenodo v2, <a href="https://doi.org/10.5281/zenodo.7438145">10.5281/zenodo.7438145</a>, CC0), built from Bloemendaal et al. 2020 (<em>Scientific Data</em> 7:377). One set is for the present climate; four HighResMIP models give 2050.</li>
+<li>Tracks: STORM IBTrACS synthetic tracks, 4TU v4 (2022-07-22), <a href="https://doi.org/10.4121/12706085">10.4121/12706085</a>, run through the Holland (1980) wind field.</li>
+</ul></li>
+<li><strong>Regional swap-in.</strong> Any map can come in with its own return periods, wind averaging and coverage. Sources are laid in order: later, finer ones replace the global floor only where they have data. Each cell records its source.</li>
+<li><strong>Land roughness.</strong> STORM's wind field ignores land, so inland winds are too high (Bloemendaal et al. say so). A ready-made 0.1 degree factor from ESA WorldCover runs from 1.0 at sea to 0.52 in closed forest. The hazard maps and losses both use it by default. 4. <strong>Vulnerability.</strong> Emanuel (2011) curve with the regional v_half of Eberenz et al. 2021 (NHESS 21:393, Table A2), v_thresh 25.7 m/s, on 1-minute winds. STORM winds are converted with 1/0.88, the factor STORM itself used. The default calibration is for wind over local land cover, with damage from 17.2 m/s. For wind over open water, the paper's set that matches total damage in EM-DAT is used, with the Philippines and China refitted here. Country groups follow the paper's Table A1.</li>
+<li><strong>Exposure.</strong> National produced capital without urban land, spread by GHSL built volume, or any gridded value.</li>
+</ol>
+</section>
+<section class="mf-sec" id="maps"><h2>The maps it makes</h2>
+<p>The model maps the wind itself. Winds are 1-minute means at 10 m, in m/s, over the average land cover of each cell; one layer gives 3-second gusts. A second version gives wind over open water, which the checks below use.</p>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Layer</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tc_wind_speed_rp&lt;N&gt;.tif</code></td>
+<td>Wind speed at 10, 50, 100, 500 and 1,000 years</td>
+</tr>
+<tr>
+<td><code>tc_wind_gust3s_rp&lt;N&gt;.tif</code></td>
+<td>Peak 3-second gust at the same return periods, to set beside winter storm and thunderstorm gusts</td>
+</tr>
+<tr>
+<td><code>tc_wind_speed_extent_rp&lt;N&gt;.tif</code></td>
+<td>Where that wind is 33 m/s (hurricane force) or more</td>
+</tr>
+<tr>
+<td><code>tc_wind_prob_speed_gt&lt;V&gt;ms.tif</code></td>
+<td>Chance per year of 18, 33 and 50 m/s: tropical storm, hurricane, major hurricane</td>
+</tr>
+<tr>
+<td><code>tc_wind_class.tif</code></td>
+<td>1 to 5 on the 100-year wind: below 18, 18 to 33, 33 to 43 (category 1), 43 to 58 (2 or 3), 58 or more (4 or 5). Provisional</td>
+</tr>
+<tr>
+<td><code>tc_wind_duration_gt33ms.tif</code></td>
+<td>Mean hours at 33 m/s or more, per storm that reaches it (tracks only)</td>
+</tr>
+<tr>
+<td><code>tc_wind_forward_speed.tif</code></td>
+<td>Mean speed at which those storms move, m/s (tracks only)</td>
+</tr>
+<tr>
+<td><code>tc_wind_peak_month.tif</code></td>
+<td>Month with most such storms (tracks only)</td>
+</tr>
+<tr>
+<td><code>_low</code>, <code>_high</code> of the wind and chance layers</td>
+<td>The same maps with storms half and twice as often (tracks only)</td>
+</tr>
+</tbody>
+</table></div>
+<p>A wind of 0 means below 15 m/s, not calm. The track route now corrects the storms as the loss model does: weakening over land, storm rates by coast, storm size and West Pacific pressure. Each storm counts by its peak wind in a cell, weighted by its rate, and the N-year wind is read from those storms, so nothing is extrapolated. The <code>_low</code> and <code>_high</code> factor of two is a tested margin, not a statistical interval: it holds the recorded frequency of 33 m/s in 85% of 41 countries.</p>
+<p><em>Gusts.</em> The gust is the local 10-minute wind times a gust factor for the cell's roughness, with the formula of the US version (fitted to Durst 1960). That makes it 1.14 times the mapped 1-minute wind over the sea and up to 1.62 times in closed forest. The factor does not depend on the wind, so a 100-year gust is the 100-year wind converted. Extent, chance, class and losses still use the 1-minute wind.</p>
+<p>Against airport and other weather stations (7,474 storm readings of 12 m/s or more, 2000 to 2023), gust over mean wind:</p>
+<div class="table-scroll" tabindex="0"><table class="w6">
+<thead>
+<tr>
+<th>Land factor of the cell</th>
+<th>US and neighbours: recorded</th>
+<th>Ours</th>
+<th>Elsewhere: recorded</th>
+<th>Ours</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.5 to 0.6 (forest)</td>
+<td>1.46</td>
+<td>1.74</td>
+<td>1.52</td>
+<td>1.74</td>
+</tr>
+<tr>
+<td>0.6 to 0.7</td>
+<td>1.44</td>
+<td>1.62</td>
+<td>1.50</td>
+<td>1.61</td>
+</tr>
+<tr>
+<td>0.7 to 0.8</td>
+<td>1.39</td>
+<td>1.52</td>
+<td>1.43</td>
+<td>1.49</td>
+</tr>
+<tr>
+<td>0.8 to 0.9</td>
+<td>1.38</td>
+<td>1.41</td>
+<td>1.40</td>
+<td>1.41</td>
+</tr>
+<tr>
+<td>0.9 to 1.0</td>
+<td>1.28</td>
+<td>1.31</td>
+<td>1.40</td>
+<td>1.32</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ours is over the 10-minute wind. The factor fits on coasts and in open country and is 14 to 19% above stations in forest cells. Most stations stand in clearings, and US ones report 2-minute winds, so part of that gap is expected. Treat gusts in forest and towns as an upper estimate.</p>
+<p>Use the track route: it has the corrections, all layers, and the loss model's own wind field, so maps and losses share one hazard. Worldwide at 0.1 degree and 10,000 years it takes about ten hours of computing, shared between the workers. The fast route maps STORM as published, uncorrected.</p>
+<p><strong>Against recorded storms.</strong> This check compares the land area each wind reaches in an average year with the storms of 1980 to 2023 run through the same wind field. The published STORM maps are set on the same land surface first. Maps over record:</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>33 m/s, ours</th>
+<th>33 m/s, as published</th>
+<th>Hours at 33 m/s, ours</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Caribbean, Central America, Mexico</td>
+<td>1.25</td>
+<td>1.84</td>
+<td>1.13</td>
+</tr>
+<tr>
+<td>United States, Canada</td>
+<td>1.07</td>
+<td>1.19</td>
+<td>0.89</td>
+</tr>
+<tr>
+<td>North Indian Ocean</td>
+<td>1.08</td>
+<td>1.93</td>
+<td>1.05</td>
+</tr>
+<tr>
+<td>Oceania</td>
+<td>0.92</td>
+<td>1.07</td>
+<td>1.30</td>
+</tr>
+<tr>
+<td>South-west Indian Ocean</td>
+<td>0.88</td>
+<td>0.96</td>
+<td>1.23</td>
+</tr>
+<tr>
+<td>South East Asia</td>
+<td>1.72</td>
+<td>2.22</td>
+<td>1.27</td>
+</tr>
+<tr>
+<td>Philippines</td>
+<td>1.28</td>
+<td>1.93</td>
+<td>1.40</td>
+</tr>
+<tr>
+<td>China</td>
+<td>1.40</td>
+<td>3.00</td>
+<td>1.07</td>
+</tr>
+<tr>
+<td>Japan, Korea, Taiwan</td>
+<td>1.05</td>
+<td>2.51</td>
+<td>0.95</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Countries with 5 recorded years or more</th>
+<th>Countries</th>
+<th>Typical miss, ours (published)</th>
+<th>Inside the recorded 5 to 95% range, ours (published)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>18 m/s</td>
+<td>83</td>
+<td>1.41 (1.76)</td>
+<td>59% (33%)</td>
+</tr>
+<tr>
+<td>33 m/s</td>
+<td>41</td>
+<td>1.23 (1.35)</td>
+<td>80% (63%)</td>
+</tr>
+<tr>
+<td>50 m/s</td>
+<td>14</td>
+<td>1.29 (1.56)</td>
+<td>100% (71%)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The storm rates were fitted to these years, so this confirms the corrections, not their skill. <strong>Against codes and another model</strong>, land cover taken out: 50-year gusts are 0.83 of the Indian code (nine cities, 0.56 to 0.89), 500-year gusts 0.76 of the Australian code (nine cities, 0.71 to 0.95; it uses a shorter gust), and 100-year winds 1.00 times CHAZ in six cities (0.78 to 1.12).</p>
+<p>Limits:</p>
+<ul>
+<li>33 m/s is too frequent in Haiti (4.8 times the record), the Solomon Islands (4.1), Bonaire and its sister islands (2.8), the Dominican Republic (2.5) and South Korea (2.0), and too rare in Nicaragua (0.3). All but South Korea rest on five to eight recorded years.</li>
+<li>Do not use the maps in north-west Africa, Spain, Portugal, France or New Zealand: at 18 m/s Spain is 11 times the record, New Zealand 9.</li>
+<li>Forward speed: use it with care poleward of 25 degrees and not at all poleward of 35. Simulated storms move faster there than recorded ones: the median is 1.1 to 1.4 times the record at 25 to 35 degrees, and in the southern Indian Ocean the fastest 1% pass 36 m/s, 28 on record.</li>
+<li>Fast storms raise the wind there, since 55% of the forward speed is added to it. <em>Tested and left out:</em> storms 0.75 times as fast poleward of 28 degrees (1,000 years in four basins). The area reached by 18 m/s falls 34% in Spain, 25% in Portugal and France, 20% in New Zealand, and 7% in Japan and South Korea; by 33 m/s it moves 2% or less in the US, Japan, China and the Philippines and 6% in South Korea. Spain would still be about 7 times the record, so the main cause is too many storms reaching there.</li>
+<li>No speed-up over hills and ridges, where wind can be up to 1.3 times higher.</li>
+<li>STORM has no storms outside each basin's set season.</li>
+<li>Chances above 1 in 10 a year are extrapolated, and high, in the fast route only.</li>
+<li>No <code>_y30</code> layers yet: the published future maps are for 2050 under SSP5-8.5, not our SSP2-4.5 outlook.</li>
+<li>No <code>_low</code> and <code>_high</code> for gusts, extent, class, duration, forward speed or month.</li>
+</ul>
+</section>
+<section class="mf-sec" id="data"><h2>Data and versions</h2>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Input</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>STORM return-period wind maps</td>
+<td>Zenodo v2 (Russell 2024), about 10 km</td>
+</tr>
+<tr>
+<td>STORM synthetic tracks</td>
+<td>4TU v4 (July 2022)</td>
+</tr>
+<tr>
+<td>Regional damage curve parameters</td>
+<td>Eberenz et al. 2021</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each dataset keeps its own licence and terms of use.</p></section>
+<section class="mf-sec" id="regions"><h2>By region and climate zone</h2>
+<p>The method runs anywhere on global data. Where a region has something better, that replaces one step at a time. The first table is the best approach we know of. The last part is what the model does now.</p><h3>The best approach in each region</h3>
+<p><strong>Everywhere, by default:</strong> STORM synthetic tracks, Holland wind field, Eberenz regional curves.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>Best method or data</th>
+<th>Compared with baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>Florida Commission methods; FIU public hurricane model</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>Not exposed (Azores and outermost regions only)</td>
+<td>Not relevant</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>STORM for the Arabian Sea (Oman)</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>STORM for Mozambique and Madagascar</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>Regional curves (Eberenz) and national typhoon data (Japan, Philippines)</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>South and Central America</td>
+<td>STORM plus PCRAFI-style methods for the Caribbean</td>
+<td>Regional method</td>
+</tr>
+</tbody>
+</table></div>
+<p>In the model, any finer wind map is added with its own coverage and replaces the global floor only where it has data.</p>
+<h3>What the model does today</h3>
+<p>Cyclones depend on ocean basin, not climate zone, so only the region switch applies.</p>
+<div class="table-scroll" tabindex="0"><table class="w6">
+<thead>
+<tr>
+<th>Region</th>
+<th>STORM basins</th>
+<th>Roughness</th>
+<th>Curves</th>
+<th>Hindcast agency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>NA, EP</td>
+<td>NLCD</td>
+<td>Eberenz NA2 (NA1 Mexico)</td>
+<td>USA</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>none (not exposed on the mainland)</td>
+<td>WorldCover</td>
+<td>n/a</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>NI</td>
+<td>WorldCover</td>
+<td>Eberenz NI</td>
+<td>New Delhi</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>SI</td>
+<td>WorldCover</td>
+<td>Eberenz SI</td>
+<td>Réunion</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>WP, NI, SP</td>
+<td>WorldCover</td>
+<td>Eberenz WP1-WP4, NI, OC</td>
+<td>JMA (TOKYO)</td>
+</tr>
+<tr>
+<td>South and Central America</td>
+<td>NA, EP</td>
+<td>WorldCover</td>
+<td>Eberenz NA1</td>
+<td>USA</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><p>Land roughness is averaged over the wind's path from ESA WorldCover v200 (10 m) or NLCD.</p></li>
+<li><p>The model reads national best tracks (JMA, CMA, HKO, New Delhi, Réunion, BoM, Nadi, Wellington), converting 2- and 3-minute winds approximately.</p></li>
+<li><p>Still targets rather than built: Florida Commission / FIU public model and Hazus curves (US), PCRAFI-style building curves (Caribbean).</p></li>
+</ul>
+</section>
+<section class="mf-sec" id="tests"><h2>How it tests</h2>
+<div class="mf-test"><p>79 of 91 checks pass, and hazard maps now cover the world. Peak gusts are off by 6.2 m/s in the United States and 6.9 in Japan. The middle country of 27 has 0.63 of its recorded losses.</p></div><h3>In more detail</h3>
+<p>Caribbean and Central America checked against EM-DAT, 1980 to 2023, with losses scaled for growth: of 35 places, 17 are in range, 6 too high and 12 too low. The low ones are mostly in Central America, where rain causes most recorded damage. Winds checked against 11,945 weather station readings in 856 storms worldwide: with land roughness the model is level from coast to inland, and reads about a quarter above the stations, which often miss the peak. There are 91 checks; 79 of the 89 that ran pass with the defaults.</p>
+</section>
+<section class="mf-sec" id="limits"><h2>What it cannot do yet</h2>
+<ul><li>The simulated storms are too few in the US Gulf and weaken too slowly over land. Both are corrected.</li><li>Yearly losses still run too high in China, South Korea, Hawaii and Australia, and far too high in Guadeloupe, Martinique and Réunion.</li><li>Damage curves for the North Indian Ocean and South-East Asia are probably low.</li><li>Wind that speeds up over hills is not included. Surge and cyclone rain are separate models.</li></ul><h3>In more detail</h3>
+<p>STORM brings about half the recorded hurricanes to the US Gulf, and its storms weaken too slowly over land; the two errors nearly cancel in yearly losses there. Losses correct both by default; so do the hazard maps made from the storms. In East Asia STORM has too many strong storms beyond about 35 degrees latitude, and too few in the south. Storm counts there are corrected by coast, but yearly losses in China and South Korea still run 1.9 and 2.0 times higher than real storms of the last 44 years would cause in the same model. The Philippines and Vietnam run 1.2 and 1.6 times too high. STORM's strongest typhoons have too low a central pressure, which widens their wind; it is raised to the record. Storms were also too wide outside the Atlantic, so their eyewall radius is cut to 0.65 to 0.80, as recorded near land. South of the equator strong storms were too few, so their number is raised to the record; losses there are provisional, and Australia still runs 1.9 times too high. On the Pacific side of Mexico the number of hurricanes, about half the record in STORM, is raised as well; Hawaii had three times too many, and its losses are not ready to use. No wind speed-up over hills. Losses for Guadeloupe, Martinique and Réunion are far too high, and the damage curves for the North Indian Ocean and South East Asia are probably low. Surge and cyclone rain are separate perils.</p>
+</section>
+<section class="mf-sec" id="time"><h2>Live conditions and future climate</h2>
+<p>This page covers the average-year model. The same method can also follow live conditions, or a warmer climate.</p><div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th></th>
+<th>Ready</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Live conditions</strong></td>
+<td>Yes</td>
+<td>Advisory tracks through the same wind field and curves</td>
+</tr>
+<tr>
+<td><strong>Future climate</strong></td>
+<td>Yes</td>
+<td>STORM future-climate track sets</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="mf-sec" id="papers"><h2>Papers</h2>
+<p>The 8 papers and reports the method cites.</p><ul class="mf-refs"><li><a href="https://doi.org/10.5772/intechopen.96961">Al-Manji, Mitchell &amp; Al Ruheili 2021.</a> Arabian Sea tropical cyclones: a spatio-temporal analysis in support of natural hazard risk appraisal in Oman. <em>IntechOpen (Agrometeorology)</em></li><li><span>Simulated storms</span><a href="https://doi.org/10.1038/s41597-020-0381-2">Bloemendaal et al. 2020.</a> Generation of a global synthetic tropical cyclone hazard dataset using STORM. <em>Scientific Data</em></li><li><a href="https://doi.org/10.48550/arXiv.2207.07154">Chen &amp; Chavas 2022.</a> A Model for the Tropical Cyclone Wind Field Response to Idealized Landfall. <em>arXiv</em></li><li><span>Damage curves by region</span><a href="https://doi.org/10.5194/nhess-21-393-2021">Eberenz et al. 2021.</a> Regional tropical cyclone impact functions for globally consistent risk assessments. <em>Natural Hazards and Earth System Sciences</em></li><li><span>Shape of the damage curve</span><a href="https://doi.org/10.1175/WCAS-D-11-00007.1">Emanuel 2011.</a> Global Warming Effects on U.S. Hurricane Damage. <em>Weather, Climate, and Society</em></li><li><span>Wind around a storm</span><a href="https://doi.org/10.1175/1520-0493(1980)108%3C1212:AAMOTW%3E2.0.CO;2">Holland 1980.</a> An Analytic Model of the Wind and Pressure Profiles in Hurricanes. <em>Monthly Weather Review</em></li><li><a href="https://doi.org/10.63024/wnbk-07j1">Mani et al. 2026.</a> Reask Metryc: A Probabilistic Wind Gust Model for Tropical Cyclone Event Response with Global Coverage. <em>Journal of Catastrophe Risk and Resilience</em></li><li><a href="https://doi.org/10.1038/s41597-024-03250-y">Sparks &amp; Toumi 2024.</a> The Imperial College Storm Model (IRIS) Dataset. <em>Scientific Data</em></li></ul></section>
+</div></div>
+<nav class="wrap mf-next" aria-label="Other methods"><a href="water-stress.html"><span>Previous method</span>Water stress</a><a href="../04-global-risk-methods.html"><span>Front page</span>All methods</a><a href="windstorm.html"><span>Next method</span>Non-tropical windstorm</a></nav>
+</main><footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
+<script src="../assets/methods.js?v=072e688b" defer></script>
+</body>
+</html>

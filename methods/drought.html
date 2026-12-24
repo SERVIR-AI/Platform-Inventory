@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drought: full method | SERVIR Platform Inventory</title>
+<meta name="description" content="Drought indices for any place, the US Drought Monitor category (D0 to D4) of every month, the yearly chance of each category, and a first link from drought to crop losses.">
+<link rel="stylesheet" href="../assets/style.css?v=fc2efc4e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/methods.css?v=8ea09455">
+</head>
+<body>
+<header class="servir-header">
+  <img class="servir-header__logo" src="../assets/servir-logo.png" alt="SERVIR — Global Collaborative">
+  <div class="servir-header__rule" aria-hidden="true"></div>
+  <div>
+    <div class="servir-header__domain">Platform Ecosystem &mdash; Engineering Plan</div>
+    <div class="servir-header__scope">Global Risk &middot; Food Security &middot; Natural Resource Management</div>
+  </div>
+</header>
+<nav class="topnav"><div class="topnav-inner">
+<span class="topnav-brand">Platform Inventory</span>
+<a href="../index.html">Overview</a>
+<a href="../01-architecture.html">Build</a>
+<a href="../02-gateway.html">Gateway</a>
+<a href="../03-geoai.html">GeoAI</a>
+<a href="../04-global-risk.html" class="active">Global Risk</a>
+<a href="../05-food-security.html">Food Security</a>
+<a href="../06-nrm.html">NRM</a>
+<a href="../07-shared-infra.html">Shared</a>
+<a href="../08-decisions.html">Decisions</a>
+<a href="../09-services.html">Services</a>
+<a href="../10-nasa.html">NASA</a>
+<a href="../11-appendix.html">Sources</a>
+<a href="../full-plan.html">One page</a>
+</div></nav>
+<main class="mf">
+<header class="mf-hero"><div class="wrap"><div class="mf-hero-t">
+<p class="mf-back"><a href="../04-global-risk.html">Global Risk</a> / <a href="../04-global-risk-methods.html#drought">Methods</a></p>
+<h1>Drought</h1>
+<p>Drought indices for any place, the US Drought Monitor category (D0 to D4) of every month, the yearly chance of each category, and a first link from drought to crop losses.</p>
+<p class="mf-status"><span class="g4-chip s-live">Checked</span> Tested on real data, not yet approved for decisions. As of 23 December 2026.</p>
+</div><svg class="mf-art" viewBox="0 0 320 150" role="img" aria-label="Cracked, dry ground under the sun"><circle class="hz" cx="250" cy="38" r="20"/><path class="gd" d="M0 150V92H320V150z"/><path class="ln" d="M30 92l10 18l-14 14l10 26M40 110l34 6l8 -24M74 116l10 34M130 92l-8 22l22 10l-6 26M144 124l36 -8l6 -24M180 116l12 34M236 92l-6 20l24 12l-8 26M254 124l34 -10l-4 -22M288 114l12 36"/><path class="ln" d="M104 92C104 74 100 66 92 62M104 80c6 -8 12 -8 18 -4M98 68c-10 -2 -14 4 -16 10"/></svg></div></header>
+<div class="mf-flowband"><div class="wrap"><h2>From data to loss</h2><ol class="mf-flow"><li><b>Rain and evaporation</b> CHIRPS, ERA5</li><li><b>SPI and SPEI</b> 1 to 48 months</li><li><b>D0 to D4</b> categories</li><li><b>Season index</b> per crop</li><li><b>Yield-loss link</b> FAOSTAT fit</li><li><b>Simulated seasons</b> yearly loss</li></ol></div></div>
+<div class="wrap mf-body"><nav class="mf-toc" aria-label="On this page"><a href="#short">In short</a><a href="#equations">Key equations</a><a href="#method">The method, step by step</a><a href="#maps">The maps it makes</a><a href="#data">Data and versions</a><a href="#regions">By region and climate zone</a><a href="#once">Counting each loss once</a><a href="#tests">How it tests</a><a href="#limits">What it cannot do yet</a><a href="#time">Live conditions and future climate</a><a href="#papers">Papers</a></nav><div>
+<section class="mf-sec" id="short"><h2>In short</h2>
+<ol class="mf-steps"><li><b>Evaporation demand.</b> FAO-56 Penman-Monteith from ERA5 temperature, humidity, wind and sunshine; Hargreaves when only temperature exists.</li><li><b>Indices.</b> SPI (rain only) and SPEI (rain minus evaporation demand), fitted per calendar month on 1991-2020 and applied to all years, so a drying trend shows up.</li><li><b>Categories.</b> The US Drought Monitor percentile bands, so the same D0 to D4 categories work where no drought monitor exists.</li><li><b>Crop link.</b> For each crop, season and region, the share of production value lost rises once growing-season SPEI falls below a threshold. The slope is fitted on FAOSTAT yield shortfalls. A link that has not been fitted is not used. Where counties, districts or provinces report yields, a fuller model also counts heat and drought in the flowering months, moisture before the season and too much rain. It keeps drought, heat and excess water losses apart, so no loss is counted twice.</li><li><b>Simulated seasons.</b> 10,000 simulated seasons keep the observed correlation between regions, so a region-wide drought year is realistic and can be worse than any on record.</li></ol></section>
+<section class="mf-sec" id="equations"><h2>Key equations</h2>
+<figure class="mf-eq"><figcaption>Drought to crop loss</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mo>=</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>,</mo><mspace width="0.278em"></mspace><mi>s</mi><mo>⋅</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>−</mo><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">I</mi></mrow><mo>,</mo><mspace width="0.167em"></mspace><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></div><p>ℓ is the share of production value lost, x<sub>0</sub> the onset (about −0.5), s the fitted slope and c a cap.</p></figure></section>
+<section class="mf-sec" id="method"><h2>The method, step by step</h2>
+<ol type="1">
+<li><strong>PET.</strong> FAO-56 Penman-Monteith (Allen et al. 1998, eq. 6) with monthly soil heat flux, from Tmax, Tmin, dewpoint, 10 m wind (converted to 2 m) and solar radiation, all available from ERA5. Reproduces FAO-56 example 17 (5.72 mm/day). Hargreaves (eq. 52) is the fallback with only Tmax/Tmin. Thornthwaite is used for comparison only, because it overstates drying under warming (Milly &amp; Dunne 2016).</li>
+<li><strong>Indices.</strong> SPI: gamma with a point mass at zero, Thom (1958) maximum-likelihood approximation (McKee et al. 1993); a dry month sits in the middle of the zero mass (Stagge et al. 2015). SPEI: generalised logistic fitted by unbiased L-moments (Hosking 1990), which is the log-logistic of Vicente-Serrano et al. (2010) with the unbiased moments of Beguería et al. (2014) and also fits a negatively skewed balance. A generalised extreme value fit was tried too; on the Spanish, Australian and Indian test units normality is rejected for under 3 % of fits with either, so the default stays. Both are fitted per calendar month on the reference period (default 1991-2020) and applied to all years, so a drying trend or a future run shows as negative values. Fits are closed form and run on a whole grid at once. z is capped at ±3.09. An index averaged over a region is divided by its own standard deviation over the reference years (Spinoni et al. 2019). Arid cells (P/PET below 0.05), cold cells (PET below 365 mm a year) and mostly rainless cells (over 25 % dry months) get no hazard class.</li>
+<li><strong>Categories.</strong> US Drought Monitor percentile bands (Svoboda et al. 2002): D0 ≤ 30th, D1 ≤ 20th, D2 ≤ 10th, D3 ≤ 5th, D4 ≤ 2nd. These are fixed thresholds instead of a classifier trained on US Drought Monitor labels.</li>
+<li><strong>Annual statistics.</strong> Calendar, water or agricultural years. Drought weeks = months at D2+ × 52/12. Return levels use Weibull plotting positions and are held at the record minimum beyond the record length.</li>
+<li><strong>Crop link.</strong> The share of production value lost grows in a straight line once the season's SPEI falls below an onset value, up to a cap. Onset defaults to −0.5 (about the D0 boundary). The slope is fitted per region on FAOSTAT yield shortfall below trend by non-negative least squares. <strong>No default slope is given</strong>: an unfitted link is not used. Lesk et al. (2016), 10.1 % national cereal production loss in drought years, is a sanity check only. Other perils also cause shortfalls, so a drought-only fit is an upper bound; where sub-national yields exist, the fuller crop model in the summary is used instead.</li>
+<li><strong>Stochastic seasons.</strong> Regional seasonal SPEI is close to standard normal, so the default simulator is a multivariate normal with each region's observed mean, standard deviation and correlation. It reaches beyond the worst observed season. An option resamples whole historical years instead. Each (crop, season, region) gives at most one event per simulated year.</li>
+</ol>
+</section>
+<section class="mf-sec" id="maps"><h2>The maps it makes</h2>
+<p>The model writes these maps. The index is SPI or SPEI over 12 months by default.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Layer</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intensity</td>
+<td><code>drought_index_rp2/5/10/20/50.tif</code></td>
+<td>lowest index of the year at each return period, in standard deviations</td>
+</tr>
+<tr>
+<td>Extent</td>
+<td><code>drought_extent.tif</code></td>
+<td>1 where the yearly chance of severe drought (D2 or worse) is 20 % or more</td>
+</tr>
+<tr>
+<td>Extent</td>
+<td><code>drought_extent_rp&lt;years&gt;.tif</code></td>
+<td>footprint of the 1-in-N-year widest drought, a real month from the record</td>
+</tr>
+<tr>
+<td>Frequency</td>
+<td><code>drought_prob_D0.tif</code> to <code>drought_prob_D4.tif</code></td>
+<td>yearly chance of a month in each category or worse</td>
+</tr>
+<tr>
+<td>Intensity</td>
+<td><code>drought_shortfall_rp2/5/10/20/50.tif</code></td>
+<td>rain missing in the 1-in-N-year driest calendar year, % of mean yearly rain</td>
+</tr>
+<tr>
+<td>Class</td>
+<td><code>drought_class.tif</code>, <code>hazard_class_legend.json</code></td>
+<td>1 to 5 on the 1-in-10-year rain shortfall, breaks 10, 20, 30, 40 %</td>
+</tr>
+<tr>
+<td>Duration</td>
+<td><code>drought_weeks_D2.tif</code>, <code>drought_longest_event.tif</code></td>
+<td>mean weeks a year in D2; months of the longest event</td>
+</tr>
+<tr>
+<td>Severity</td>
+<td><code>drought_severity_max.tif</code></td>
+<td>summed index deficit of the most severe event</td>
+</tr>
+</tbody>
+</table></div>
+<p>A table lists the widest drought of every year, with its month, share of land and return period. An event is a run at or below -1 (McKee et al. 1993), also across New Year.</p>
+<ul>
+<li><strong>Levels describe 1982-2025.</strong> In drying regions older levels are passed 3 to 5 times as often as their name says (Morocco, Spain, South Africa), so do not read them as levels of an unchanging climate.</li>
+<li><strong>The class ranks how much rain can fail, not harm.</strong> The earlier class, on the chance of D2, did no better than unrelated maps between two halves of the record and was replaced.</li>
+<li><strong>The chance map is nearly flat by design.</strong> SPI and SPEI compare a place with its own past, so severe drought is about equally common everywhere: 81 to 98 % of four African test boxes pass the 20 % threshold. Use the footprints to see where a drought of a given size reaches.</li>
+<li><strong>Footprints depend on the box.</strong> Return periods rank the droughts of the mapped area, so a country and a region give different ones. One long drought can count in two calendar years.</li>
+<li><strong>Return periods stop at the record.</strong> 40-odd years of CHIRPS support 20 years, not 50.</li>
+<li><strong>No season layer.</strong> The index is fitted per calendar month, which removes the season. The crop season is in the crop link.</li>
+<li><strong>No data</strong> where rain is missing or the index is unreliable (arid, cold or mostly rainless cells).</li>
+</ul>
+</section>
+<section class="mf-sec" id="data"><h2>Data and versions</h2>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Input</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CHIRPS v2.0 monthly rain</td>
+<td>0.05°, 50° S to 50° N, 1981 on</td>
+</tr>
+<tr>
+<td>ERA5 monthly means</td>
+<td>0.25°, 1940 on</td>
+</tr>
+<tr>
+<td>MapSPAM 2020 crop areas</td>
+<td>5 arc-minutes</td>
+</tr>
+<tr>
+<td>FAOSTAT yields and production value</td>
+<td>country</td>
+</tr>
+<tr>
+<td>Crop calendars (GEOGLAM, Sacks et al. 2010)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Each dataset keeps its own licence and terms of use.</p></section>
+<section class="mf-sec" id="regions"><h2>By region and climate zone</h2>
+<p>The method runs anywhere on global data. Where a region has something better, that replaces one step at a time. The first table is the best approach we know of. The last part is what the model does now.</p><h3>The best approach in each region</h3>
+<p><strong>Everywhere, by default:</strong> SPI and SPEI with Penman-Monteith PET; crop-yield link calibrated on FAOSTAT.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>Best method or data</th>
+<th>Compared with baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>US Drought Monitor classes and USDA crop data</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>European Drought Observatory indices</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>Baseline with groundwater depletion from GRACE</td>
+<td>Baseline plus regional data</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>Africa RiskView WRSI; CIMA and VU risk profiles</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>National monsoon rainfall grids (IMD)</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>South and Central America</td>
+<td>CHIRPS with national grids; Dry Corridor crop links</td>
+<td>Regional method</td>
+</tr>
+</tbody>
+</table></div>
+<p>In the model, station-based regional grids come first (PRISM, Daymet, E-OBS, CR2MET, BR-DWGD, PISCO, IMD, ENACTS), then station-blended global products (CHIRPS, MSWEP), then reanalysis.</p>
+<h3>Climate and ecological zones</h3>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Zone (drought)</th>
+<th>Method that fits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arid and semi-arid</td>
+<td>SPI is unstable with many dry months, so use SPEI at long accumulations, vegetation health (NDVI, VHI) and GRACE groundwater; losses through livestock and pasture</td>
+</tr>
+<tr>
+<td>Monsoon and seasonal tropics</td>
+<td>Growing-season rainfall deficit and crop water balance (WRSI), tied to monsoon onset and failure</td>
+</tr>
+<tr>
+<td>Humid tropics</td>
+<td>Short dry spells, soil moisture and streamflow indices (SSFI), with losses mainly through hydropower and water supply</td>
+</tr>
+<tr>
+<td>Snow-dominated and cold</td>
+<td>Snow drought from snow water equivalent and spring streamflow</td>
+</tr>
+</tbody>
+</table></div>
+<h3>What the model does today</h3>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Region</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>US Drought Monitor classifier; USDA NASS county yields for calibration</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>EDO Combined Drought Indicator: watch, warning, alert, recovery from SPI, soil moisture and fAPAR</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>Baseline plus GRACE storage drought index and groundwater depletion trend</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>WRSI crop water balance with FAO-33 yield response (Africa RiskView style); ICPAC CDI in the Greater Horn</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>Monsoon season departure from the long-period average (IMD classes) on national grids</td>
+</tr>
+<tr>
+<td>Latin America</td>
+<td>CHIRPS and national grids; Dry Corridor primera (May-Aug) and postrera (Sep-Nov) crop links</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Zone (Köppen)</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arid (B)</td>
+<td>SPEI 12 and 24 months, VHI (Kogan), GRACE; pasture and livestock losses via seasonal NDVI z (IBLI)</td>
+</tr>
+<tr>
+<td>Monsoon and seasonal tropics (Am, Aw, Cw)</td>
+<td>Growing-season deficit, onset and onset delay, WRSI</td>
+</tr>
+<tr>
+<td>Humid tropics (Af)</td>
+<td>SPEI 1 and 3, soil moisture, SSFI; hydropower losses (water-supply losses go to water stress, water stress, since 21 December 2026)</td>
+</tr>
+<tr>
+<td>Snow and cold (D, E)</td>
+<td>SWEI, dry versus warm snow drought, melt-season flow index</td>
+</tr>
+<tr>
+<td>Temperate (Cf, Cs)</td>
+<td>Global baseline</td>
+</tr>
+</tbody>
+</table></div>
+<p>Benchmarks and regional data: CIMA/UNDRR Africa drought risk profiles as the Africa benchmark, FAO 2023 global agricultural disaster losses, NASA MENA LDAS with GRACE for Middle East groundwater drought, ESCWA RICCAR change factors, GEOGLOWS streamflow for SSFI.</p>
+<p>Defaults: FAO-56 crop coefficients (Table 12), depletion fractions (Table 22) and FAO-33 Ky values are checked against the tables in December 2026. Winter wheat (1.05) and spring wheat (1.15) take Ky from FAO-56 Table 24. Rice and millet have no published Ky there: ours are assumed. FAO-33 tested the straight-line loss up to about a 50 % water deficit, so lower WRSI raises a warning. The Europe CDI follows version 1 (Sepulcre-Canto et al. 2012), not the version 2 EDO runs now (Cammalleri et al. 2021). No default is given for the hydropower elasticity or the livestock link: calibrate them.</p>
+</section>
+<section class="mf-sec" id="once"><h2>Counting each loss once</h2>
+<p>Drought keeps rain-fed crop losses and hydropower; water stress takes irrigated crops and all water-supply losses. When both run, drought covers rain-fed production only and both use the same simulated years. A check enforces this.</p>
+</section>
+<section class="mf-sec" id="tests"><h2>How it tests</h2>
+<div class="mf-test"><p>Crop yields pass in six of seven regions on years the model had not seen. All five map checks against the US Drought Monitor pass.</p></div><h3>In more detail</h3>
+<p>Checked in 11 test regions on real rain. The crop loss model, scored on years it had not seen, passes in six of the seven regions with local yields (Spain, Murray-Darling, South Africa, Maharashtra, Northeast Brazil, Iowa) and fails in Ethiopia. Next: a run for the Caribbean and Central America, checking SPEI against published global SPEI products; a US check against the Drought Monitor record; crop links validated against EM-DAT and FEWS NET drought years.</p>
+</section>
+<section class="mf-sec" id="limits"><h2>What it cannot do yet</h2>
+<ul><li>A fit on drought alone is an upper limit, because frost, heat and floods also cut yields.</li><li>The fuller fit needs reported local yields, and its simulated years are never worse than the worst on record.</li><li>Soil moisture and groundwater drought are not yet included.</li></ul><h3>In more detail</h3>
+<p>A drought-only crop fit is an upper bound, since frost, heat and floods also cut yields. The joint fit with heat and excess water needs reported local yields and still leaves out frost; its simulated years are never worse than the worst one on record. Agricultural and flash drought (soil moisture) and groundwater drought are not yet included.</p>
+</section>
+<section class="mf-sec" id="time"><h2>Live conditions and future climate</h2>
+<p>This page covers the average-year model. The same method can also follow live conditions, or a warmer climate.</p><div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th></th>
+<th>Ready</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Live conditions</strong></td>
+<td>Yes</td>
+<td>Monthly SPI and SPEI updates from preliminary CHIRPS and ERA5</td>
+</tr>
+<tr>
+<td><strong>Future climate</strong></td>
+<td>Yes</td>
+<td>CMIP6 change factors on rain and PET</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="mf-sec" id="papers"><h2>Papers</h2>
+<p>The 6 papers and reports the method cites.</p><ul class="mf-refs"><li><span>CHIRPS rain</span><a href="https://doi.org/10.1038/sdata.2015.66">Funk et al. 2015.</a> The climate hazards infrared precipitation with stations—a new environmental record for monitoring extremes. <em>Scientific Data</em></li><li><a href="https://doi.org/10.5194/essd-15-5449-2023">Gebrechorkos et al. 2023.</a> Global high-resolution drought indices for 1981-2022. <em>ESSD 15:5449</em></li><li><span>ERA5 weather record</span><a href="https://doi.org/10.1002/qj.3803">Hersbach et al. 2020.</a> The ERA5 global reanalysis. <em>Quarterly Journal of the Royal Meteorological Society</em></li><li><span>Crop calendars</span><a href="https://doi.org/10.1111/j.1466-8238.2010.00551.x">Sacks et al. 2010.</a> Crop planting dates: an analysis of global patterns. <em>Global Ecology and Biogeography 19</em></li><li><span>SPEI drought index</span><a href="https://doi.org/10.1175/2009JCLI2909.1">Vicente-Serrano et al. 2010.</a> A Multiscalar Drought Index Sensitive to Global Warming: The Standardized Precipitation Evapotranspiration Index. <em>Journal of Climate</em></li><li><a href="https://doi.org/10.1126/science.abn6301">Yuan et al. 2023.</a> A global transition to flash droughts under climate change. <em>Science</em></li></ul></section>
+</div></div>
+<nav class="wrap mf-next" aria-label="Other methods"><a href="extreme-heat.html"><span>Previous method</span>Extreme heat, cold and frost, and extreme rain</a><a href="../04-global-risk-methods.html"><span>Front page</span>All methods</a><a href="wildfire.html"><span>Next method</span>Wildfire</a></nav>
+</main><footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
+<script src="../assets/methods.js?v=072e688b" defer></script>
+</body>
+</html>

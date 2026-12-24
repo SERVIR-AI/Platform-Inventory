@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dust and sand storm: full method | SERVIR Platform Inventory</title>
+<meta name="description" content="Dust days a year above set limits, the worst dust day at each return period, and first estimates of deaths and of losses from disruption, solar power and clean-up.">
+<link rel="stylesheet" href="../assets/style.css?v=fc2efc4e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/methods.css?v=8ea09455">
+</head>
+<body>
+<header class="servir-header">
+  <img class="servir-header__logo" src="../assets/servir-logo.png" alt="SERVIR — Global Collaborative">
+  <div class="servir-header__rule" aria-hidden="true"></div>
+  <div>
+    <div class="servir-header__domain">Platform Ecosystem &mdash; Engineering Plan</div>
+    <div class="servir-header__scope">Global Risk &middot; Food Security &middot; Natural Resource Management</div>
+  </div>
+</header>
+<nav class="topnav"><div class="topnav-inner">
+<span class="topnav-brand">Platform Inventory</span>
+<a href="../index.html">Overview</a>
+<a href="../01-architecture.html">Build</a>
+<a href="../02-gateway.html">Gateway</a>
+<a href="../03-geoai.html">GeoAI</a>
+<a href="../04-global-risk.html" class="active">Global Risk</a>
+<a href="../05-food-security.html">Food Security</a>
+<a href="../06-nrm.html">NRM</a>
+<a href="../07-shared-infra.html">Shared</a>
+<a href="../08-decisions.html">Decisions</a>
+<a href="../09-services.html">Services</a>
+<a href="../10-nasa.html">NASA</a>
+<a href="../11-appendix.html">Sources</a>
+<a href="../full-plan.html">One page</a>
+</div></nav>
+<main class="mf">
+<header class="mf-hero"><div class="wrap"><div class="mf-hero-t">
+<p class="mf-back"><a href="../04-global-risk.html">Global Risk</a> / <a href="../04-global-risk-methods.html#dust">Methods</a></p>
+<h1>Dust and sand storm</h1>
+<p>Dust days a year above set limits, the worst dust day at each return period, and first estimates of deaths and of losses from disruption, solar power and clean-up.</p>
+<p class="mf-status"><span class="g4-chip s-build">First real runs</span> Tested on real data, not yet approved for decisions. As of 23 December 2026.</p>
+</div><svg class="mf-art" viewBox="0 0 320 150" role="img" aria-label="A wall of dust moving over dry land"><path class="du" d="M0 126V30C20 14 44 24 52 34C74 18 104 26 110 44C134 40 152 56 146 74C164 82 164 104 150 126z"/><path class="d2" d="M0 126V66C20 54 42 62 48 74C70 64 92 76 92 92C106 98 106 114 98 126z"/><path class="gd" d="M0 150V124C60 116 100 130 160 124S270 118 320 124V150z"/><path class="ar" d="M166 78L206 78M199.9 74.6L206 78L199.9 81.4"/><g transform="translate(226 123) scale(1.1)"><path class="bd" d="M0 0v-15h22V0z"/><path class="rf" d="M-3 -14L11 -25L25 -14z"/><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"/></g><g transform="translate(286 122) scale(1)"><path class="ln" d="M0 0V-10"/><path class="tr" d="M0 -32L10 -8H-10z"/></g></svg></div></header>
+<div class="mf-flowband"><div class="wrap"><h2>From data to loss</h2><ol class="mf-flow"><li><b>Dust records</b> MERRA-2 + CAMS</li><li><b>Regional swap</b> MONARCH</li><li><b>Finer pattern</b> MIDAS, about 10 km</li><li><b>Local dust storms</b></li><li><b>Impacts: health, disruption, solar</b></li><li><b>Outbreaks</b> yearly loss</li></ol></div></div>
+<div class="wrap mf-body"><nav class="mf-toc" aria-label="On this page"><a href="#short">In short</a><a href="#equations">Key equations</a><a href="#method">The method, step by step</a><a href="#maps">The maps it makes</a><a href="#data">Data and versions</a><a href="#regions">By region and climate zone</a><a href="#tests">How it tests</a><a href="#limits">What it cannot do yet</a><a href="#time">Live conditions and future climate</a><a href="#papers">Papers</a></nav><div>
+<section class="mf-sec" id="short"><h2>In short</h2>
+<ol class="mf-steps"><li><b>Blend.</b> NASA MERRA-2 (1980 on) and Copernicus CAMS (2003 on) dust are blended; their disagreement, often large, is shown with every map.</li><li><b>Regional swap.</b> Where the finer MONARCH dust reanalysis exists (North Africa, Middle East, Europe), the long record is mapped onto its distribution, keeping the long timeline with MONARCH's intensities.</li><li><b>Downscale.</b> To 0.1° with the MIDAS dust pattern, so dry lakes, wadis and plumes appear.</li><li><b>Sub-grid storms.</b> Haboobs are a few kilometres wide and an hour long, so they are added per cell from station counts or climate-zone defaults.</li><li><b>Impacts.</b> Health: deaths from a published dust-mortality curve (Stafoggia et al. 2016) valued by a value of statistical life. Disruption, solar losses and clean-up: provisional curves to calibrate.</li><li><b>Year loss table.</b> Outbreaks per region; simulated years resample whole historical years for all regions together.</li></ol></section>
+<section class="mf-sec" id="equations"><h2>Key equations</h2>
+<figure class="mf-eq"><figcaption>Deaths from a dusty day</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>F</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>R</mi><msup><mi>R</mi><mrow><mo>−</mo><mi>Δ</mi><mi>x</mi><mi>/</mi><mn>10</mn></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>R</mi><mi>R</mi><mo>=</mo><mn>1.0065</mn></mrow></semantics></math></div><p>Δx is dust PM10 above the usual level of the past 30 days, in µg/m³, held at 300.</p></figure><figure class="mf-eq"><figcaption>Sunlight lost to dust</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>0.25</mn><mspace width="0.167em"></mspace><mi>D</mi><mi>O</mi><mi>D</mi></mrow></msup></mrow></semantics></math></div><p>DOD is dust optical depth.</p></figure></section>
+<section class="mf-sec" id="method"><h2>The method, step by step</h2>
+<h3>Data (global, with regional swaps)</h3>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Dataset</th>
+<th>Resolution</th>
+<th>Period</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MERRA-2 aerosol (M2T1NXAER, v5.12.4): DUSMASS, DUSMASS25, DUEXTTAU</td>
+<td>0.5 x 0.625 degree, hourly</td>
+<td>1980-</td>
+<td>long global record</td>
+</tr>
+<tr>
+<td>CAMS EAC4: duaod550, aermr04-06</td>
+<td>0.75 degree, 3-hourly</td>
+<td>2003-2025</td>
+<td>second global record, blended with MERRA-2</td>
+</tr>
+<tr>
+<td>MONARCH dust reanalysis (Di Tomaso et al. 2022)</td>
+<td>0.1 degree, 3-hourly</td>
+<td>2007-2016</td>
+<td>regional reference for N Africa, Middle East, Europe</td>
+</tr>
+<tr>
+<td>MIDAS DOD (Gkikas et al. 2021)</td>
+<td>0.1 degree, daily</td>
+<td>2003-2017</td>
+<td>fine spatial pattern for downscaling</td>
+</tr>
+<tr>
+<td>Ginoux et al. 2012 source frequency</td>
+<td>0.1 degree</td>
+<td>2003-2009</td>
+<td>source check</td>
+</tr>
+<tr>
+<td>Synoptic visibility (ISD, national)</td>
+<td>stations</td>
+<td>decades</td>
+<td>sub-grid events via visibility-to-PM10</td>
+</tr>
+<tr>
+<td>Köppen-Geiger (Beck et al. 2018)</td>
+<td>1 km</td>
+<td>1980-2016</td>
+<td>climate-zone switch</td>
+</tr>
+</tbody>
+</table></div>
+<p>MERRA-2 DUSMASS sums all five dust bins (to about 20 um), so dust PM10 is 0.87 of it, the ratio Ukhov et al. 2020 give for a Jeddah storm (bins 1 to 3 plus 0.74 of bin 4); the CAMS coarse bin (0.9-20 um) counts at a 0.4 share, which the same paper confirms. Both are corrected by the quantile mapping to the reference.</p>
+<h3>Hazard</h3>
+<p>Before the blend, MERRA-2 ground dust is scaled to measured PM10 around stations. Its fine part is then held within the mean of all PM2.5.</p>
+<ol type="1">
+<li><strong>Blend</strong> MERRA-2 and CAMS, keeping max minus min as the disagreement map. Models disagree on dust by large factors (Huneeus et al. 2011; Zhao et al. 2022), so this is shown with every map.</li>
+<li><strong>Regional swap by quantile mapping</strong>: over the years both cover, the long record is mapped onto the finer reference's distribution per cell; the long record keeps its dates, so the 1980-present timeline survives while the intensities come from MONARCH (0.1 degree, assimilates MODIS Deep Blue). Cells with no reference keep the global record.</li>
+<li><strong>Downscale</strong> to 0.1 degree with the MIDAS DOD climatology: each fine cell is the coarse value times its share of the block's pattern, so coarse means are kept and dry lakes, wadis and plumes appear.</li>
+<li><strong>Sub-grid storms</strong>: haboobs are a few km wide and an hour long, and 50 km reanalyses miss them (Lei and Wang 2014). Each cell gets a Poisson number per year (station count where one exists, else the climate-zone default) adding peak x hours / 24 to the daily mean.</li>
+<li><strong>Summaries</strong>: dust days, GEV return levels (L-moments, shared with the heat model), source flag.</li>
+</ol>
+<p><strong>Map layers</strong>:</p>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Layer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intensity</td>
+<td><code>dust_pm10_rp&lt;years&gt;.tif</code> (2 to 100 years, µg/m³) and <code>dust_visibility_km_rp&lt;years&gt;.tif</code></td>
+</tr>
+<tr>
+<td>Extent</td>
+<td><code>dust_extent.tif</code> (at least one day above 150 µg/m³ in an average year) and <code>dust_extent_rp&lt;years&gt;.tif</code> (that level reaches 150)</td>
+</tr>
+<tr>
+<td>Frequency</td>
+<td><code>dust_prob_pm10_gt&lt;level&gt;.tif</code>, <code>dust_days_pm10_gt&lt;level&gt;.tif</code>, <code>dust_storm_days.tif</code></td>
+</tr>
+<tr>
+<td>Class</td>
+<td><code>dust_class.tif</code>, 1 to 5, with breaks in <code>hazard_class_legend.json</code></td>
+</tr>
+<tr>
+<td>Duration</td>
+<td><code>dust_duration_days.tif</code>, mean length of a dusty spell. Storm hours are not mapped, because the record is daily</td>
+</tr>
+<tr>
+<td>Season</td>
+<td><code>dust_season_peak_month.tif</code>. Sub-grid storms are left out, because the model places them on random dates</td>
+</tr>
+</tbody>
+</table></div>
+<p>150 µg/m³ is the US 24-hour PM10 standard. Return levels need at least 10 years of data; shorter runs give no-data maps.</p>
+<h3>Impacts</h3>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Channel</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Health</td>
+<td>Stafoggia et al. 2016 (EHP 124, Table 3); VSL = 160 x US GNI per capita, moved to each country with income elasticity 1.5 on purchasing-power income, never below 20 x its own GNI per capita, then converted to market dollars (Robinson, Hammitt and O'Keeffe 2019)</td>
+</tr>
+<tr>
+<td>Disruption</td>
+<td>Middleton 2017; visibility from D'Almeida 1986</td>
+</tr>
+<tr>
+<td>Solar</td>
+<td>Kosmopoulos et al. 2017; Ilse et al. 2019</td>
+</tr>
+<tr>
+<td>Clean-up</td>
+<td>none</td>
+</tr>
+</tbody>
+</table></div>
+<p>Deaths are always reported in their own table. With no VSL, health stays out of the money year loss table. Agricultural losses go through the agriculture module.</p>
+<h3>Events and year loss table</h3>
+<p>Per region (any label per cell: admin-2, admin-1, country or cell), the days where any cell exceeds 150 ug/m³ form outbreaks, declustered with one quiet day allowed inside an outbreak. Each outbreak is an event; the rest of the year's losses form one background event, so event losses add up exactly to the cell totals. The simulated timeline resamples whole historical years for all regions together (keeping season and spatial coherence); An option adds a lognormal year factor to widen the tail, and years can be weighted for climate-adjusted runs. One factor per region can be fitted to observed losses.</p>
+</section>
+<section class="mf-sec" id="maps"><h2>The maps it makes</h2>
+<p>For every cell of the hazard grid (0.1 degree after downscaling, or finer when exposure is finer):</p>
+<ul>
+<li><strong>dust days per year</strong> with daily dust PM10 above 50, 150 and 500 ug/m³ and DOD above 0.2 and 0.5;</li>
+<li><strong>return levels</strong> (2 to 100 years) of the annual maximum daily dust PM10, GEV fitted by L-moments;</li>
+<li>a <strong>source flag</strong> in the style of Ginoux et al. 2012 (share of days with DOD &gt; 0.2);</li>
+<li>a <strong>confidence field</strong> from the disagreement between MERRA-2 and CAMS;</li>
+<li><strong>average annual loss</strong> per cell for four channels (health, disruption, solar, clean-up) and <strong>deaths per year</strong>;</li>
+<li>a <strong>year loss table</strong> with one row per outbreak per region and year plus one "background" row, on the shared timeline.</li>
+</ul>
+</section>
+<section class="mf-sec" id="data"><h2>Data and versions</h2>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Dataset</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MERRA-2 aerosol (v5.12.4)</td>
+<td>0.5 x 0.625°, hourly, 1980 on</td>
+</tr>
+<tr>
+<td>CAMS EAC4</td>
+<td>0.75°, 3-hourly, 2003-2025</td>
+</tr>
+<tr>
+<td>MONARCH dust reanalysis</td>
+<td>0.1°, 2007-2016</td>
+</tr>
+<tr>
+<td>MIDAS dust optical depth</td>
+<td>0.1°, daily, 2003-2017</td>
+</tr>
+<tr>
+<td>Köppen-Geiger (Beck et al. 2018)</td>
+<td>1 km</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each dataset keeps its own licence and terms of use.</p></section>
+<section class="mf-sec" id="regions"><h2>By region and climate zone</h2>
+<p>The method runs anywhere on global data. Where a region has something better, that replaces one step at a time. The first table is the best approach we know of. The last part is what the model does now.</p><h3>The best approach in each region</h3>
+<p><strong>Everywhere, by default:</strong> GEV on MERRA-2 and CAMS dust, downscaled with MIDAS.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>Best method or data</th>
+<th>Compared with baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>Station haboob climatology</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>MONARCH reanalysis</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>MONARCH reanalysis with station visibility</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>MONARCH (north); MERRA-2 elsewhere</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>Chinese station dust records; MIDAS for South Asia</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>South and Central America</td>
+<td>Baseline; CAMS for Saharan dust in the Caribbean</td>
+<td>Global baseline</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Climate and ecological zones</h3>
+<p>The arid Köppen subtypes set haboob frequency and size, solar panel soiling and rain cleaning. A cell gets its data from its country and its physics from its zone.</p>
+<h3>What the model does today</h3>
+<p><strong>Six regional methods, all built.</strong> Each cell takes its method from its country, and a table records the method and confidence of every cell.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>Method</th>
+<th>What the code does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>Station haboob climatology</td>
+<td>Blended baseline; storms the grid misses from NOAA Storm Events "Dust Storm" reports per forecast zone, averaged over each cell</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>MONARCH reanalysis</td>
+<td>Quantile-map the long record to MONARCH 0.1 degree</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>MONARCH with station visibility</td>
+<td>MONARCH mapping, plus missed-storm rates from synoptic dust codes (ww 09, 30-35, 98) where the grid stays below 150 ug/m³</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>MONARCH (north); MERRA-2 elsewhere</td>
+<td>MONARCH mapping in North Africa and the Sahel; blended baseline south of it</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>Chinese station dust records; MIDAS for South Asia</td>
+<td>China: quantile-map to station PM10 from visibility (CMA dust codes); South Asia: map to MIDAS DOD x MERRA-2 surface/column ratio; elsewhere baseline</td>
+</tr>
+<tr>
+<td>South and Central America</td>
+<td>Baseline; CAMS for Caribbean Saharan dust</td>
+<td>Caribbean islands blend at 0.75 CAMS, 0.25 MERRA-2; mainland equal weights</td>
+</tr>
+</tbody>
+</table></div>
+<p>A reference swaps in only in its own region's cells and only where it covers at least 80 % of the overlap days, so the global baseline stays everywhere else.</p>
+<p><strong>Zone switches</strong>: Köppen-Geiger sets haboob rate, size and PV soiling; the RESOLVE Ecoregions 2017 biome multiplies the haboob rate by a lift factor (0 under closed forest, 1 on desert and grassland), sets the source type (natural, anthropogenic, hydrologic; Ginoux et al. 2012) and the source-flag cut (lower for patchy dry-lake and farmland sources). Oceania counts as Asia there, so Australia runs the Asian baseline.</p>
+<p><strong>Sub-regional data setups</strong>:</p>
+</section>
+<section class="mf-sec" id="tests"><h2>How it tests</h2>
+<div class="mf-test"><p>First real runs in 13 regions. The model puts stations in the right order of dustiness (0.83, where 0.7 is needed).</p></div></section>
+<section class="mf-sec" id="limits"><h2>What it cannot do yet</h2>
+<ul><li>Rates of short local dust storms, the disruption and clean-up curves, and the health curve on extreme days are placeholders.</li><li>The two global records often disagree, and every map shows by how much.</li><li>Visibility in the thickest storms is extrapolated.</li></ul><h3>In more detail</h3>
+<p>Haboob rates by zone, the disruption and clean-up curves and the health curve above 300 µg/m³ are placeholders. Visibility equations were fitted below storm levels, so their storm values are extrapolated.</p>
+</section>
+<section class="mf-sec" id="time"><h2>Live conditions and future climate</h2>
+<p>This page covers the average-year model. The same method can also follow live conditions, or a warmer climate.</p><div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th></th>
+<th>Ready</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Live conditions</strong></td>
+<td>Yes</td>
+<td>CAMS and WMO dust forecasts</td>
+</tr>
+<tr>
+<td><strong>Future climate</strong></td>
+<td>Partial</td>
+<td>Climate models simulate dust poorly</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="mf-sec" id="papers"><h2>Papers</h2>
+<p>The 20 papers and reports the method cites.</p><ul class="mf-refs"><li><a href="https://doi.org/10.1038/sdata.2018.214">Beck et al. 2018.</a> Present and future Koppen-Geiger climate classification maps at 1-km resolution. <em>Scientific Data 5</em></li><li><a href="https://doi.org/10.1016/j.aeolia.2014.11.002">Camino et al. 2015.</a> An empirical equation to estimate mineral dust concentrations from visibility observations in Northern Africa. <em>Aeolian Research</em></li><li><a href="https://doi.org/10.1175/1520-0450(1986)025&lt;0903:AMFSDT&gt;2.0.CO;2">D'Almeida 1986.</a> A model for Saharan dust transport. <em>Journal of Climate and Applied Meteorology 25(7)</em></li><li><a href="https://doi.org/10.5194/essd-14-2785-2022">Di Tomaso et al. 2022.</a> The MONARCH high-resolution reanalysis of desert dust aerosol over Northern Africa, the Middle East and Europe (2007-2016). <em>Earth System Science Data</em></li><li><span>MERRA-2 dust</span><a href="https://doi.org/10.1175/JCLI-D-16-0758.1">Gelaro et al. 2017.</a> The Modern-Era Retrospective Analysis for Research and Applications, Version 2 (MERRA-2). <em>Journal of Climate</em></li><li><a href="https://doi.org/10.1029/2012rg000388">Ginoux et al. 2012.</a> Global-scale attribution of anthropogenic and natural dust sources and their emission rates based on MODIS Deep Blue aerosol products. <em>Reviews of Geophysics</em></li><li><span>Finer dust pattern</span><a href="https://doi.org/10.5194/amt-14-309-2021">Gkikas et al. 2021.</a> ModIs Dust AeroSol (MIDAS): a global fine-resolution dust optical depth data set. <em>Atmospheric Measurement Techniques</em></li><li><a href="https://doi.org/10.5194/acp-11-7781-2011">Huneeus et al. 2011.</a> Global dust model intercomparison in AeroCom phase I. <em>Atmospheric Chemistry and Physics</em></li><li><a href="https://doi.org/10.1016/j.joule.2019.08.019">Ilse et al. 2019.</a> Techno-economic assessment of soiling losses and mitigation strategies for solar power generation. <em>Joule</em></li><li><span>CAMS dust</span><a href="https://doi.org/10.5194/acp-19-3515-2019">Inness et al. 2019.</a> The CAMS reanalysis of atmospheric composition. <em>Atmospheric Chemistry and Physics</em></li><li><span>MONARCH dust model</span><a href="https://doi.org/10.5194/gmd-14-6403-2021">Klose et al. 2021.</a> Mineral dust cycle in the Multiscale Online Nonhydrostatic AtmospheRe CHemistry model (MONARCH) Version 2.0. <em>Geoscientific Model Development</em></li><li><a href="https://doi.org/10.5194/amt-10-2435-2017">Kosmopoulos et al. 2017.</a> Dust impact on surface solar irradiance assessed with model simulations, satellite observations and ground-based measurements. <em>Atmospheric Measurement Techniques</em></li><li><a href="https://doi.org/10.5194/acp-14-7847-2014">Lei &amp; Wang 2014.</a> Observed characteristics of dust storm events over the western United States using meteorological, satellite, and air quality measurements. <em>Atmospheric Chemistry and Physics</em></li><li><a href="https://doi.org/10.3390/su9061053">Middleton &amp; Kang 2017.</a> Sand and dust storms: impact mitigation. <em>Sustainability</em></li><li><a href="https://doi.org/10.1016/j.aeolia.2016.12.001">Middleton 2017.</a> Desert dust hazards: a global review. <em>Aeolian Research</em></li><li><a href="https://doi.org/10.1038/s41598-017-05431-9">Pu &amp; Ginoux 2017.</a> Projection of American dustiness in the late 21st century due to climate change. <em>Scientific Reports</em></li><li><a href="https://doi.org/10.1029/2003JD003667">Shao et al. 2003.</a> Northeast Asian dust storms: real-time numerical prediction and validation. <em>Journal of Geophysical Research 108(D22)</em></li><li><span>Deaths on dust days</span><a href="https://doi.org/10.1289/ehp.1409164">Stafoggia et al. 2016.</a> Desert dust outbreaks in Southern Europe: contribution to daily PM10 concentrations and short-term associations with mortality and hospital admissions. <em>Environmental Health Perspectives</em></li><li><a href="https://doi.org/10.1029/2021rg000763">Tong et al. 2023.</a> Health and safety effects of airborne soil dust in the Americas and beyond. <em>Reviews of Geophysics</em></li><li><a href="https://doi.org/10.5194/acp-22-2095-2022">Zhao, Ryder &amp; Wilcox 2022.</a> How well do the CMIP6 models simulate dust aerosols?. <em>Atmospheric Chemistry and Physics</em></li></ul></section>
+</div></div>
+<nav class="wrap mf-next" aria-label="Other methods"><a href="air-quality.html"><span>Previous method</span>Air quality and smoke</a><a href="../04-global-risk-methods.html"><span>Front page</span>All methods</a><a href="earthquake.html"><span>Next method</span>Earthquake</a></nav>
+</main><footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
+<script src="../assets/methods.js?v=072e688b" defer></script>
+</body>
+</html>

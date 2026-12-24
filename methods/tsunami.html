@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tsunami: full method | SERVIR Platform Inventory</title>
+<meta name="description" content="Tsunami depth, extent and yearly chance, the people affected and the average yearly loss.">
+<link rel="stylesheet" href="../assets/style.css?v=fc2efc4e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/methods.css?v=8ea09455">
+</head>
+<body>
+<header class="servir-header">
+  <img class="servir-header__logo" src="../assets/servir-logo.png" alt="SERVIR — Global Collaborative">
+  <div class="servir-header__rule" aria-hidden="true"></div>
+  <div>
+    <div class="servir-header__domain">Platform Ecosystem &mdash; Engineering Plan</div>
+    <div class="servir-header__scope">Global Risk &middot; Food Security &middot; Natural Resource Management</div>
+  </div>
+</header>
+<nav class="topnav"><div class="topnav-inner">
+<span class="topnav-brand">Platform Inventory</span>
+<a href="../index.html">Overview</a>
+<a href="../01-architecture.html">Build</a>
+<a href="../02-gateway.html">Gateway</a>
+<a href="../03-geoai.html">GeoAI</a>
+<a href="../04-global-risk.html" class="active">Global Risk</a>
+<a href="../05-food-security.html">Food Security</a>
+<a href="../06-nrm.html">NRM</a>
+<a href="../07-shared-infra.html">Shared</a>
+<a href="../08-decisions.html">Decisions</a>
+<a href="../09-services.html">Services</a>
+<a href="../10-nasa.html">NASA</a>
+<a href="../11-appendix.html">Sources</a>
+<a href="../full-plan.html">One page</a>
+</div></nav>
+<main class="mf">
+<header class="mf-hero"><div class="wrap"><div class="mf-hero-t">
+<p class="mf-back"><a href="../04-global-risk.html">Global Risk</a> / <a href="../04-global-risk-methods.html#tsunami">Methods</a></p>
+<h1>Tsunami</h1>
+<p>Tsunami depth, extent and yearly chance, the people affected and the average yearly loss.</p>
+<p class="mf-status"><span class="g4-chip s-live">Checked</span> Tested on real data, not yet approved for decisions. As of 23 December 2026.</p>
+</div><svg class="mf-art" viewBox="0 0 320 150" role="img" aria-label="A long wave running up the shore after the sea floor moves"><path class="gd" d="M0 150V126H58L70 116H120C170 114 196 100 226 94H320V150z"/><path class="wa" d="M0 78H88C120 78 128 58 156 48C178 42 194 50 192 62C184 56 174 60 178 74C184 90 200 96 226 94C196 100 170 114 120 116H70L58 126H0z"/><path class="hl" d="M58 126L70 150"/><path class="dk" d="M88 78H196"/><path class="ar" d="M96 98L130 92M123.4 89.8L130 92L124.5 96.4"/><g transform="translate(250 94) scale(1)"><path class="bd" d="M0 0v-15h22V0z"/><path class="rf" d="M-3 -14L11 -25L25 -14z"/><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"/></g><g transform="translate(300 94) scale(1)"><path class="ln" d="M0 0V-10"/><path class="tr" d="M0 -32L10 -8H-10z"/></g></svg></div></header>
+<div class="mf-flowband"><div class="wrap"><h2>From data to loss</h2><ol class="mf-flow"><li><b>Wave height</b> PTHA18, NEAMTHM18</li><li><b>Where maps are missing</b> simulated earthquakes</li><li><b>To the shore</b> waves grow</li><li><b>Spread inland</b> DeltaDTM 30 m</li><li><b>Damage</b> by region</li><li><b>Yearly loss</b> same years as earthquakes</li></ol></div></div>
+<div class="wrap mf-body"><nav class="mf-toc" aria-label="On this page"><a href="#short">In short</a><a href="#equations">Key equations</a><a href="#method">The method, step by step</a><a href="#maps">The maps it makes</a><a href="#data">Data and versions</a><a href="#regions">By region and climate zone</a><a href="#tests">How it tests</a><a href="#limits">What it cannot do yet</a><a href="#time">Live conditions and future climate</a><a href="#papers">Papers</a></nav><div>
+<section class="mf-sec" id="short"><h2>In short</h2>
+<ol class="mf-steps"><li><b>Wave height offshore.</b> Geoscience Australia's global tsunami hazard (PTHA18) gives wave heights for set return periods. It leaves out sources that do not matter for Australia: <b>the Caribbean, the Mediterranean, the Manila trench and western Japan</b>. The model flags these gaps.</li><li><b>Where PTHA18 has gaps.</b> NEAMTHM18 covers the Mediterranean and north-east Atlantic. Elsewhere, simulated earthquakes give heights at the shore from a published rule (Abe 1989), adjusted to recorded heights.</li><li><b>To the shore.</b> Waves grow as the water gets shallower, until their height equals the water depth. An uncertainty range covers bays and headlands.</li><li><b>Inland.</b> Water spreads from the sea over 30 m ground (DeltaDTM). Its height falls to 37% every 2 km, and half as fast along rivers. Low and high maps show 1 and 5 km.</li><li><b>Damage.</b> The chance that a building is destroyed, from surveys of past tsunamis in each region, plus water damage to buildings left standing.</li><li><b>Losses.</b> People, deaths if nobody leaves, homes, other buildings, crops and land, each kept separate.</li></ol></section>
+<section class="mf-sec" id="equations"><h2>Key equations</h2>
+<figure class="mf-eq"><figcaption>Wave height at the shore</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>10</mn></msub><mi>H</mi><mo>=</mo><msub><mi>M</mi><mi>w</mi></msub><mo>−</mo><msub><mo>log</mo><mn>10</mn></msub><mi>D</mi><mo>−</mo><mn>5.55</mn><mo>−</mo><mn>0.20</mn></mrow></semantics></math></div><p>M<sub>w</sub> is the earthquake’s magnitude and D the distance to it in km.</p></figure><figure class="mf-eq"><figcaption>Building loss</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mo>=</mo><msub><mi>P</mi><mi>d</mi></msub><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>P</mi><mi>d</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><msub><mi>D</mi><mrow><mi>w</mi><mi>a</mi><mi>t</mi><mi>e</mi><mi>r</mi></mrow></msub></mrow></semantics></math></div><p>P<sub>d</sub> is the chance the building is destroyed and D<sub>water</sub> the water damage if it isn’t.</p></figure></section>
+<section class="mf-sec" id="method"><h2>The method, step by step</h2>
+<ol type="1">
+<li><strong>Hazard source</strong>, one per run:
+<ul>
+<li>PTHA18 offshore curves. It leaves out sources that do not matter for Australia: the Caribbean, the Mediterranean, the Manila trench and western Japan. The run warns there and writes no data.</li>
+<li>NEAMTHM18 shore heights for the Mediterranean and north-east Atlantic.</li>
+<li>Earthquake events. Shore height from Abe (1989), as in the first equation above, capped near the source. The -0.20 and the scatter (0.6 shared by one event, 0.5 from place to place) come from recorded heights. Rows keep the earthquake's year and event.</li>
+</ul></li>
+<li><strong>Offshore to shore</strong>. Green's law, held where wave height equals water depth, with a lognormal scatter of 0.6. Skipped for heights already at the shore.</li>
+<li><strong>Inland</strong>. Water spreads cell to cell from the sea. Its height above mean sea level falls to 37% every 2 km (low and high maps 1 and 5 km) and half as fast along rivers and lakes. Depth is water height minus ground.</li>
+<li><strong>Damage</strong>. Loss = P(destroyed) + (1 - P(destroyed)) x JRC water damage, on the part of a building that can be damaged.</li>
+<li><strong>Losses</strong>, each component apart: people, deaths low and high, residential, non-residential, crops, land, cropland. Building value per m³ comes from national produced capital. Expected annual loss, loss by return period, and a year loss table.</li>
+</ol>
+<p>Deaths count people who stay in the water's way. Warning and evacuation are left out, so they are not forecasts.</p>
+</section>
+<section class="mf-sec" id="maps"><h2>The maps it makes</h2>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Layer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Depth, m above ground</td>
+<td><code>tsunami_depth_rp&lt;years&gt;.tif</code>, with <code>_low</code> and <code>_high</code> for inland reach</td>
+</tr>
+<tr>
+<td>Extent</td>
+<td><code>tsunami_extent_rp&lt;years&gt;.tif</code>, depth above 0.1 m</td>
+</tr>
+<tr>
+<td>Run-up height, m above present mean sea level</td>
+<td><code>tsunami_runup_rp&lt;years&gt;.tif</code>, with <code>_low</code> and <code>_high</code>: ground height at the inland edge of the flood; no data where there is no edge</td>
+</tr>
+<tr>
+<td>Frequency</td>
+<td><code>tsunami_prob_hit.tif</code>, <code>tsunami_prob_depth_gt&lt;level&gt;m.tif</code> (0.5, 1, 2, 5 m)</td>
+</tr>
+<tr>
+<td>Class</td>
+<td><code>tsunami_class.tif</code>, 500-year depth, breaks 0.3, 1, 2 and 5 m (provisional), <code>hazard_class_legend.json</code></td>
+</tr>
+<tr>
+<td>Arrival time, minutes</td>
+<td><code>tsunami_arrival_time.tif</code>, with earthquake events and sea-floor depth only</td>
+</tr>
+<tr>
+<td>Yearly people and building loss</td>
+<td><code>tsunami_annual_people.tif</code>, <code>tsunami_annual_buildings.tif</code></td>
+</tr>
+<tr>
+<td>In 30 years</td>
+<td>the same names with <code>_y30</code>, for a given sea level rise</td>
+</tr>
+</tbody>
+</table></div>
+<p>Return periods are 100, 500, 1,000 and 2,500 years. A level the source cannot support is left out, with a note in the run record. Duration and season do not apply. Run-up depends on the terrain data: it is the height of the last wet 30 m cell, so it reads about 25 to 40% low against surveys and misses steep shores. On ground below mean sea level it can be negative. The band description names the terrain data. It is for display and checks; losses use depth. Flow speed is not computed. Depth is the intensity measure.</p>
+</section>
+<section class="mf-sec" id="data"><h2>Data and versions</h2>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Input</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PTHA18</td>
+<td>revised1</td>
+</tr>
+<tr>
+<td>NEAMTHM18</td>
+<td>2018</td>
+</tr>
+<tr>
+<td>GEM OpenQuake event set</td>
+<td>as in the earthquake model</td>
+</tr>
+<tr>
+<td>DeltaDTM</td>
+<td>v1.1.1</td>
+</tr>
+<tr>
+<td>GHSL population and built volume</td>
+<td>R2023A</td>
+</tr>
+<tr>
+<td>World Bank produced capital</td>
+<td>as in the coastal flood model</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each dataset keeps its own licence and terms of use.</p></section>
+<section class="mf-sec" id="regions"><h2>By region and climate zone</h2>
+<p>The method runs anywhere on global data. Where a region has something better, that replaces one step at a time. The first table is the best approach we know of. The last part is what the model does now.</p><h3>The best approach in each region</h3>
+<p><strong>Everywhere, by default:</strong> PTHA18 offshore curves, amplification to coast, Monte Carlo inundation at priority sites.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>Best method or data</th>
+<th>Compared with baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>NOAA and NTHMP inundation maps on 3 m DEMs</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>NEAMTHM18 hazard curves</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>Makran model plus PTHA18; NEAMTHM18 for the Levant</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>NEAMTHM18 (north); PTHA18 elsewhere</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>Japan Cabinet Office 10 m maps; Indonesia national PTHA</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>South and Central America</td>
+<td>Chile SHOA and Peru DHN inundation maps</td>
+<td>Regional method</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tsunamis depend on ocean basins and geology, not climate zones.</p>
+<h3>What the model does today</h3>
+<p>Tsunami follows ocean basins and plate boundaries, so <strong>only the region switch applies; there is no climate-zone (Köppen or biome) switch</strong>. Climate enters through sea-level rise, a static offset on the water level (Li et al. 2018).</p>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Region</th>
+<th>Best product</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>NOAA/NTHMP inundation maps on 3 m DEMs; PTHA18</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>NEAMTHM18 hazard curves</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>Makran model plus PTHA18; NEAMTHM18 for the Levant</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>NEAMTHM18 (north); PTHA18 elsewhere</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>Japan Cabinet Office 10 m maps; Indonesia national PTHA; PCRAFI (Pacific)</td>
+</tr>
+<tr>
+<td>South and Central America</td>
+<td>Chile SHOA and Peru DHN maps; PTHA18; Caribbean by earthquake events</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each cell gets one source, first match wins: depth maps, then the curve products in the order given (regional before PTHA18), PTHA18 outside its gap regions. Cells nothing covers are flagged. In the year loss table each cell also gets exactly one event source (scenario maps, then PTHA scenarios, then earthquake-catalogue events), so one earthquake is never counted twice.</p>
+<p>Regional destruction fragility (median and scatter as mu, sigma of ln depth): Japan, Suppasri et al. 2013, 2011 tsunami, all buildings; North America, the same survey, wood frame; South and Central America, Dichato 2010, Mas et al. 2012 (0.092, 1.272); Pacific islands, American Samoa 2009 (1.170, 0.691); elsewhere Suppasri et al. 2011, Thailand 2004. Water damage uses the JRC curve of the matching continent.</p>
+<p>Still to check: whether PTHA18 includes the Makran zone.</p>
+</section>
+<section class="mf-sec" id="tests"><h2>How it tests</h2>
+<div class="mf-test"><p>All eight required checks pass. Heights are typically within a factor of 1.4. Against official maps, Iwate, Miyazaki and south-west Washington pass.</p></div><h3>In more detail</h3>
+<p>Tested on real data in December 2026; all eight required checks pass. The limits were set after the first scores, so they guard against getting worse and are not independent proof. Surveyed inland heights are matched within a factor of 1.4. Heights since 1900 match in Japan (45 expected, 38 recorded) and Hawaii (3 and 3). The 2011 flood in Miyagi comes out a third too small. For rare tsunamis, Honolulu's building loss is 1.9 times the US national assessment.</p>
+</section>
+<section class="mf-sec" id="limits"><h2>What it cannot do yet</h2>
+<ul><li>Sheltered bays and shores are overstated.</li><li>Where records are thin, such as Peru and Central America, the model expects 2 to 4 times more tsunami heights than recorded.</li><li>Losses are an order of magnitude at best.</li><li>Landslide, volcanic and weather tsunamis are not modelled, nor are flow speed and debris.</li></ul><h3>In more detail</h3>
+<ul>
+<li>Sheltered bays and shores are overstated. Honolulu's total yearly loss is too high to use, and Talcahuano 2010 floods three times the mapped area.</li>
+<li>Where records are thin, such as Peru and Central America, the model expects 2 to 4 times more tsunami heights than recorded.</li>
+<li>Losses are an order of magnitude at best.</li>
+<li>No flow speed or debris, and sea walls count only when a height is given.</li>
+<li>Landslide, volcanic and weather tsunamis are not modelled.</li>
+<li>Earthquake plus tsunami is an upper estimate where earthquake loss rates already include tsunami losses.</li>
+</ul>
+</section>
+<section class="mf-sec" id="time"><h2>Live conditions and future climate</h2>
+<p>This page covers the average-year model. The same method can also follow live conditions, or a warmer climate.</p><div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th></th>
+<th>Ready</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Live conditions</strong></td>
+<td>Yes</td>
+<td>Scenario lookup from the hazard model’s sources after an earthquake</td>
+</tr>
+<tr>
+<td><strong>Future climate</strong></td>
+<td>Partial</td>
+<td>Only through sea level rise at the coast</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="mf-sec" id="papers"><h2>Papers</h2>
+<p>The 6 papers and reports the method cites.</p><ul class="mf-refs"><li><span>Height at the shore</span><a href="https://doi.org/10.1016/0040-1951(89)90202-3">Abe 1989.</a> Quantification of tsunamigenic earthquakes by the Mt scale. <em>Tectonophysics</em></li><li><span>Mediterranean and Atlantic waves</span><a href="https://doi.org/10.3389/feart.2020.616594">Basili et al. 2021.</a> The Making of the NEAM Tsunami Hazard Model 2018 (NEAMTHM18). <em>Frontiers in Earth Science</em></li><li><span>Offshore wave heights</span><a href="https://doi.org/10.11636/record.2018.041">Davies and Griffin 2018.</a> The 2018 Australian probabilistic tsunami hazard assessment: hazard from earthquake generated tsunamis. <em>Geoscience Australia</em></li><li><a href="https://doi.org/10.1126/sciadv.aat1180">Li et al. 2018.</a> A modest 0.5-m rise in sea level will double the tsunami hazard in Macau. <em>Science Advances 4</em></li><li><span>Building damage, Chile</span><a href="https://doi.org/10.5194/nhess-12-2689-2012">Mas et al. 2012.</a> Developing tsunami fragility curves using remote sensing and survey data of the 2010 Chilean tsunami in Dichato. <em>NHESS 12</em></li><li><span>Building damage, Thailand</span><a href="https://doi.org/10.5194/nhess-11-173-2011">Suppasri et al. 2011.</a> Developing tsunami fragility curves based on the satellite remote sensing and the numerical modeling of the 2004 Indian Ocean tsunami in Thailand. <em>NHESS 11</em></li></ul></section>
+</div></div>
+<nav class="wrap mf-next" aria-label="Other methods"><a href="sea-level-rise.html"><span>Previous method</span>Sea level rise</a><a href="../04-global-risk-methods.html"><span>Front page</span>All methods</a><a href="glacial-lake-flood.html"><span>Next method</span>Glacial lake outburst flood</a></nav>
+</main><footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
+<script src="../assets/methods.js?v=072e688b" defer></script>
+</body>
+</html>

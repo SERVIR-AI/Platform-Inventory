@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flash flood: full method | SERVIR Platform Inventory</title>
+<meta name="description" content="Depth and speed of flash floods on small streams at each return period, the losses they cause, and the amount of rain that fills a channel, which is what flash flood warning systems use.">
+<link rel="stylesheet" href="../assets/style.css?v=fc2efc4e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/methods.css?v=8ea09455">
+</head>
+<body>
+<header class="servir-header">
+  <img class="servir-header__logo" src="../assets/servir-logo.png" alt="SERVIR — Global Collaborative">
+  <div class="servir-header__rule" aria-hidden="true"></div>
+  <div>
+    <div class="servir-header__domain">Platform Ecosystem &mdash; Engineering Plan</div>
+    <div class="servir-header__scope">Global Risk &middot; Food Security &middot; Natural Resource Management</div>
+  </div>
+</header>
+<nav class="topnav"><div class="topnav-inner">
+<span class="topnav-brand">Platform Inventory</span>
+<a href="../index.html">Overview</a>
+<a href="../01-architecture.html">Build</a>
+<a href="../02-gateway.html">Gateway</a>
+<a href="../03-geoai.html">GeoAI</a>
+<a href="../04-global-risk.html" class="active">Global Risk</a>
+<a href="../05-food-security.html">Food Security</a>
+<a href="../06-nrm.html">NRM</a>
+<a href="../07-shared-infra.html">Shared</a>
+<a href="../08-decisions.html">Decisions</a>
+<a href="../09-services.html">Services</a>
+<a href="../10-nasa.html">NASA</a>
+<a href="../11-appendix.html">Sources</a>
+<a href="../full-plan.html">One page</a>
+</div></nav>
+<main class="mf">
+<header class="mf-hero"><div class="wrap"><div class="mf-hero-t">
+<p class="mf-back"><a href="../04-global-risk.html">Global Risk</a> / <a href="../04-global-risk-methods.html#flash-flood">Methods</a></p>
+<h1>Flash flood</h1>
+<p>Depth and speed of flash floods on small streams at each return period, the losses they cause, and the amount of rain that fills a channel, which is what flash flood warning systems use.</p>
+<p class="mf-status"><span class="g4-chip s-live">Checked</span> Tested on real data, not yet approved for decisions. As of 23 December 2026.</p>
+</div><svg class="mf-art" viewBox="0 0 320 150" role="img" aria-label="Water rushing down a steep valley to a house"><path class="cl" transform="translate(96 26) scale(1.2)" d="M8 24a12 12 0 0 1 2 -23a17 17 0 0 1 32 -3a14 14 0 0 1 14 26z"/><path class="rn" d="M110 72l-4 12"/><path class="rn" d="M126 62l-4 12"/><path class="rn" d="M142 67l-4 12"/><path class="gd" d="M0 150V60L60 74C110 90 150 118 210 120H320V150z"/><path class="wa" d="M0 60V52L62 66C114 82 154 108 212 109C250 109 282 112 306 120H210C150 118 110 90 60 74z"/><path class="ar" d="M86 68L128 86M123.7 80.5L128 86L121.0 86.7"/><g transform="translate(238 120) scale(1)"><path class="bd" d="M0 0v-15h22V0z"/><path class="rf" d="M-3 -14L11 -25L25 -14z"/><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"/></g><g transform="translate(292 120) scale(0.9)"><path class="ln" d="M0 0V-10"/><path class="tr" d="M0 -32L10 -8H-10z"/></g></svg></div></header>
+<div class="mf-flowband"><div class="wrap"><h2>From data to loss</h2><ol class="mf-flow"><li><b>Flood domain</b> river / flash / pluvial</li><li><b>Response time</b> of the catchment</li><li><b>Heavy rain</b> GPEX or national curves</li><li><b>Runoff and peak</b> curve number</li><li><b>Depth and speed</b> from valley shape</li><li><b>Damage and collapse</b> yearly loss</li></ol></div></div>
+<div class="wrap mf-body"><nav class="mf-toc" aria-label="On this page"><a href="#short">In short</a><a href="#equations">Key equations</a><a href="#method">The method, step by step</a><a href="#maps">The maps it makes</a><a href="#data">Data and versions</a><a href="#regions">By region and climate zone</a><a href="#once">Counting each loss once</a><a href="#tests">How it tests</a><a href="#limits">What it cannot do yet</a><a href="#time">Live conditions and future climate</a><a href="#papers">Papers</a></nav><div>
+<section class="mf-sec" id="short"><h2>In short</h2>
+<ol class="mf-steps"><li><b>Flood domain.</b> Every cell is river (upstream area of 50 km² or more, which river flood maps by default), flash (1 km² up to that, responding within 6 hours) or pluvial (the rest). Only flash cells are damaged here.</li><li><b>Preferred route.</b> Return-period depth maps from rain-on-grid models at 30 m (LISFLOOD-FP or SFINCS), where they exist.</li><li><b>Global screening route.</b> Response time of each catchment (Kirpich); design rain at that duration (GPEX or national rainfall curves); runoff and peak flow (curve number and unit hydrograph, with soil storage fitted to river gauges by rain climate); depth from the shape of the valley and the cell's height above the stream (HAND). Peaks from 0.3 to 2.4 times the central value give a low and a high map.</li><li><b>Damage.</b> JRC depth-damage curves, raised towards total loss where depth times velocity exceeds structural limits (lower for timber and informal buildings).</li><li><b>Year loss table.</b> One largest flash flood per catchment per year; catchments share storm years by distance, as measured at 1,452 rain stations.</li></ol></section>
+<section class="mf-sec" id="equations"><h2>Key equations</h2>
+<figure class="mf-eq"><figcaption>Peak flow of a catchment</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mn>0.208</mn><mspace width="0.167em"></mspace><mi>A</mi><mspace width="0.167em"></mspace><mi>Q</mi></mrow><msub><mi>T</mi><mi>p</mi></msub></mfrac></mrow></semantics></math></div><p>A is the catchment area in km², Q the runoff in mm and T<sub>p</sub> the time to peak in hours.</p></figure><figure class="mf-eq"><figcaption>Runoff from a storm (curve number)</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>−</mo><mn>0.05</mn><mspace width="0.167em"></mspace><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mrow><mi>P</mi><mo>+</mo><mn>0.95</mn><mspace width="0.167em"></mspace><mi>S</mi></mrow></mfrac></mrow></semantics></math></div><p>P is the storm rain and S the water the soil can store, both in mm. S is scaled by rain climate.</p></figure><figure class="mf-eq"><figcaption>Soil storage by rain climate</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>T</mi></msub><mo>=</mo><mi>S</mi><mo>⋅</mo><mi>f</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>T</mi><mn>10</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>k</mi></msup></mrow></semantics></math></div><p>f and k are the factor and power in the rain climate table below; T is the return period.</p></figure></section>
+<section class="mf-sec" id="method"><h2>The method, step by step</h2>
+<p>Two hazard routes; each cell uses the best one that covers it.</p>
+<ol type="1">
+<li><strong>Rain-on-grid maps (preferred).</strong> Return-period depth (and, if written, velocity) maps from LISFLOOD-FP or SFINCS runs driven by design storms at 30 m; see Bates et al. (2021) and Sampson et al. (2015). Velocity falls back to Manning's equation on the local slope.</li>
+<li><strong>Design-storm screening (global floor).</strong>
+<ul>
+<li>Response time: Kirpich (1940) time of concentration with Hack's (1957) channel length.</li>
+<li>Rain: design depth over that response time, at least 1 hour, from GPEX (Gruendemann et al. 2023) corrected to rain gauges (Green et al. 2026), or national IDF curves where better; a power law between durations; areal reduction by Leclerc and Schaake (1972) from point rain. The area each source already averages over is recorded, so nothing is reduced twice.</li>
+<li>Runoff: SCS curve number (USDA NRCS TR-55) from GCN250 (Jaafar et al. 2019), with 5 % of the soil storage S lost before runoff starts, and S multiplied by a factor fitted per rain climate (table below), so that the T-year storm makes the T-year flood (Viglione et al. 2009).</li>
+<li>Peak flow: SCS triangular unit hydrograph.</li>
+<li>Channel: carries the 2-year flood (Leopold 1994), or the flash flood guidance rain where it is given.</li>
+<li>Depth: the flow above that, put through the rating curve of the stream reach (1.5 km of valley, from height above the channel; Nobre et al. 2011, Zheng et al. 2018) with Manning's n of 0.10 for the whole section, less the cell's height above the channel.</li>
+<li>Speed: Manning's equation on the floodplain, at most 6 m/s.</li>
+<li>Range: 0.3 and 2.4 times the central peak, which holds about two in three gauged peaks.</li>
+</ul></li>
+<li><strong>Vulnerability.</strong> JRC depth-damage curves (Huizinga et al. 2017), raised towards total loss where depth times velocity exceeds structural thresholds: 3 to 7 m²/s for masonry and concrete (Clausen and Clark 1990, with velocity above 2 m/s), 1 to 3 m²/s for timber and informal buildings (assumed from Black 1975 and the Kelman and Spence 2004 review; to calibrate). Homes near a stream get the spread of heights measured at mapped buildings with the same 30 m terrain height (the default), and the damage is averaged over that spread. 30 m terrain puts 4 % of buildings on the stream itself, 10 m elevation about 1 %. The flood maps don't change. This is turned off on lidar. Slow water takes at most 60 % of a concrete or brick building (Huizinga et al. 2017), as in the other flood models, from the building's own construction type or the country's usual mix. Water fast enough to bring a building down still takes all of it.</li>
+<li><strong>average yearly loss.</strong> Loss integrated over exceedance probability, zero at the 2-year flood, as for river flood.</li>
+<li><strong>Year loss table.</strong> One annual-maximum flash flood per catchment per year. Catchments share storm years by distance: their yearly heaviest storms correlate by 0.43 at the same spot, falling by a factor of e every 110 km, as measured at 1,452 rain stations.</li>
+</ol>
+</section>
+<section class="mf-sec" id="maps"><h2>The maps it makes</h2>
+<p>The model maps the hazard on every cell of an elevation model:</p>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Layer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Depth (m) by return period</td>
+<td><code>flood_flash_depth_rp&lt;N&gt;.tif</code></td>
+</tr>
+<tr>
+<td>Extent, depth above 0.1 m</td>
+<td><code>flood_flash_extent_rp&lt;N&gt;.tif</code></td>
+</tr>
+<tr>
+<td>Chance per year</td>
+<td><code>flood_flash_prob_*.tif</code></td>
+</tr>
+<tr>
+<td>Class, 0 dry, 1 to 5, 255 no data</td>
+<td><code>flood_flash_class.tif</code>, limits 0.3, 0.5, 1.2 and 2.0 m in <code>hazard_class_legend.json</code></td>
+</tr>
+<tr>
+<td>Speed (m/s) by return period</td>
+<td><code>flood_flash_speed_rp&lt;N&gt;.tif</code></td>
+</tr>
+<tr>
+<td>Depth times speed (m²/s) by return period</td>
+<td><code>flood_flash_depth_speed_rp&lt;N&gt;.tif</code>, the peak of the product; it shows where people and buildings can't stand</td>
+</tr>
+<tr>
+<td>Duration, hours above bankfull</td>
+<td><code>flood_flash_duration_rp&lt;N&gt;.tif</code></td>
+</tr>
+<tr>
+<td>Arrival, hours from rain to peak</td>
+<td><code>flood_flash_response_time.tif</code></td>
+</tr>
+<tr>
+<td>Season</td>
+<td>not mapped: design rainfall has no month</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Terrain</strong> comes from the DEM alone: a least-cost flow path search that cuts through false dams (Metz et al. 2011), D8 flow direction (O'Callaghan and Mark 1984), channels from 1 km², height above the channel, slope over 1 km of channel, and Kirpich response time over the longest flow path instead of Hack's law.</li>
+<li><strong>Rain</strong> is GPEX corrected to gauges (the default; its plain grid means can be used instead) or any table of stations, read at the nearest point. An OPeNDAP address for GPEX reads only the cells needed.</li>
+<li><strong>Range.</strong> The 100-year depth and the losses each have a low and a high version.</li>
+<li><strong>Empty is not dry.</strong> Depth has no data where the river or pluvial model owns the cell, and where a catchment runs off the DEM read (0.2 degrees by default). A DEM tile that is not listed reads as sea.</li>
+<li><strong>Losses</strong> come with it: expected loss per cell and the year loss table, one flood per tributary basin per year.</li>
+</ul>
+</section>
+<section class="mf-sec" id="data"><h2>Data and versions</h2>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Input</th>
+<th>Version</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPEX precipitation return levels</td>
+<td>v4 (2021)</td>
+<td>0.1°</td>
+</tr>
+<tr>
+<td>GCN250 curve numbers</td>
+<td>2019</td>
+<td>250 m</td>
+</tr>
+<tr>
+<td>MERIT Hydro (upstream area, flow direction)</td>
+<td>v1.0.1</td>
+<td>90 m</td>
+</tr>
+<tr>
+<td>FABDEM (for 30 m HAND)</td>
+<td>v1-2</td>
+<td>30 m</td>
+</tr>
+<tr>
+<td>NOAA Atlas 14, NLCD, gNATSGO, 3DEP (US)</td>
+<td>current</td>
+<td>10-30 m</td>
+</tr>
+<tr>
+<td>JRC depth-damage curves</td>
+<td>2017</td>
+<td>n/a</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each dataset keeps its own licence and terms of use.</p></section>
+<section class="mf-sec" id="regions"><h2>By region and climate zone</h2>
+<p>The method runs anywhere on global data. Where a region has something better, that replaces one step at a time. The first table is the best approach we know of. The last part is what the model does now.</p><h3>The best approach in each region</h3>
+<p><strong>Everywhere, by default:</strong> Rain-on-grid at 30 m (LISFLOOD-FP or SFINCS) driven by GPEX design storms, with a drainage allowance.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>Best method or data</th>
+<th>Compared with baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>Bates 2021 rain-on-grid with Atlas 14; FLASH and MRMS for flash flood</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>Rain-on-grid on national lidar; UK surface water maps; KOSTRA (Germany)</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>Rain-on-grid with wadi transmission losses</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>Baseline plus Southern Africa FFGS thresholds</td>
+<td>Baseline plus regional data</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>National systems (Japan, China); Mekong and South Asia FFGS</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>South and Central America</td>
+<td>Central America FFGS (first regional system) plus baseline</td>
+<td>Regional method</td>
+</tr>
+</tbody>
+</table></div>
+<p>In the model: national rainfall curves and the Central America Flash Flood Guidance System (CAFFG) for checks in Central America; NOAA Atlas 14 in Puerto Rico and the USVI; FEMA base-level engineering maps and NOAA Atlas 14 in the US; KOSTRA and national surface water maps in Europe; regional flash flood guidance systems elsewhere for validation.</p>
+<h3>Climate and ecological zones</h3>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Köppen class</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rain all year in the tropics (Af, Am)</td>
+<td>Soil storage 0.16 of the standard value: storms fall on wet soils</td>
+</tr>
+<tr>
+<td>Dry winters (Aw, Cw, Dw)</td>
+<td>Storage 2.7 times the standard value: deep soils that dry out</td>
+</tr>
+<tr>
+<td>B arid</td>
+<td>Storage near the standard value, less for rare floods; smoother floodplain (wadi floods)</td>
+</tr>
+<tr>
+<td>D snow</td>
+<td>Rain-on-snow melt when snow data are given</td>
+</tr>
+<tr>
+<td>E polar and alpine</td>
+<td>Flash floods there are mostly glacial lake outbursts</td>
+</tr>
+</tbody>
+</table></div>
+<h3>What the model does today</h3>
+<p>The model combines a regional set-up with a Köppen-Geiger class (Beck et al. 2023).</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>Rainfall, best first</th>
+<th>Maps</th>
+<th>Validation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global</td>
+<td>GPEX</td>
+<td>none</td>
+<td>EM-DAT, DesInventar</td>
+</tr>
+<tr>
+<td>Central America (pilot)</td>
+<td>national IDF curves, GPEX</td>
+<td>none yet</td>
+<td>CAFFG flash flood guidance (HRC), DesInventar</td>
+</tr>
+<tr>
+<td>Caribbean (pilot)</td>
+<td>NOAA Atlas 14 vol. 3 (PR, USVI), national IDF, GPEX</td>
+<td>none yet</td>
+<td>Caribbean FFGS, DesInventar</td>
+</tr>
+<tr>
+<td>North America</td>
+<td>NOAA Atlas 14/15, MRMS</td>
+<td>FEMA BLE</td>
+<td>NOAA Storm Events, NSSL FLASH</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>KOSTRA-DWD, national IDF</td>
+<td>national surface water maps</td>
+<td>HANZE, EFAS</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>JMA, CMA national IDF</td>
+<td>none</td>
+<td>Mekong and South Asia FFGS</td>
+</tr>
+<tr>
+<td>Africa, Middle East, South America</td>
+<td>GPEX</td>
+<td>none</td>
+<td>regional FFGS, EM-DAT</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Köppen class</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B arid</td>
+<td>smoother floodplain</td>
+</tr>
+<tr>
+<td>Am, Aw</td>
+<td>long-flood damage uplift</td>
+</tr>
+<tr>
+<td>D, E</td>
+<td>rain-on-snow melt when snow data are given; polar and alpine flash floods are mostly glacial lake outbursts</td>
+</tr>
+</tbody>
+</table></div>
+<p>Soil storage follows the rainy season: S is multiplied by <em>factor</em> x (T/10)^<em>power</em>, T held to 2 to 100 years.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Rain climate</th>
+<th>Köppen classes</th>
+<th>Factor</th>
+<th>Power</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wet tropics</td>
+<td>Af, Am</td>
+<td>0.16</td>
+<td>-0.30</td>
+</tr>
+<tr>
+<td>Dry winter</td>
+<td>Aw, Cw, Dw</td>
+<td>2.7</td>
+<td>-0.05</td>
+</tr>
+<tr>
+<td>Arid</td>
+<td>B</td>
+<td>0.95</td>
+<td>-0.29</td>
+</tr>
+<tr>
+<td>Dry summer</td>
+<td>Cs, Ds</td>
+<td>1.2</td>
+<td>0.06</td>
+</tr>
+<tr>
+<td>Humid temperate</td>
+<td>Cf</td>
+<td>0.67</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Cold</td>
+<td>Df, ET, EF</td>
+<td>1.15</td>
+<td>0.11</td>
+</tr>
+<tr>
+<td>No class given</td>
+<td></td>
+<td>1.0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>One run can span regions and zones: Precedence: region, then Köppen class, then RESOLVE biome.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Switch</th>
+<th>What changes</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Köppen class</td>
+<td>soil storage by rain climate; long-flood damage uplift for Am, Aw</td>
+<td>fit to 1,033 gauges</td>
+</tr>
+<tr>
+<td>Dry channels</td>
+<td>extra loss along dry channels, off by default because the fitted storage includes it</td>
+<td>Lane 1983; Walters 1990</td>
+</tr>
+<tr>
+<td>Köppen D, E</td>
+<td>rain-on-snow melt added to storm rain when SWE and air temperature are given</td>
+<td>USACE 1956; Marks et al. 1998</td>
+</tr>
+<tr>
+<td>RESOLVE biome</td>
+<td>floodplain roughness (Chow 1959); fallback curve number where GCN250 is missing; flooded grasslands and mangroves switch on long-flood damage</td>
+<td>Dinerstein et al. 2017</td>
+</tr>
+<tr>
+<td>FFGS thresholds</td>
+<td>from CAFFG, SARFFG, MRCFFG, SAsiaFFG sets bankfull flow per basin</td>
+<td>Georgakakos 2006</td>
+</tr>
+</tbody>
+</table></div>
+<p>Long floods raise damage by a factor (1 + 0.1 ln(T/12 h), capped at 1.3; Penning-Rowsell et al. 2005, Dang et al. 2011; to calibrate). Near real time:</p>
+</section>
+<section class="mf-sec" id="once"><h2>Counting each loss once</h2>
+<p>Every cell belongs to exactly one flood model:</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Domain</th>
+<th>Rule</th>
+<th>Model that damages it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>river</td>
+<td>channel upstream area at or above the river map threshold (50 km², because river flood maps small rivers by default everywhere; 500 km² where small rivers are switched off)</td>
+<td>01 river flood</td>
+</tr>
+<tr>
+<td>flash</td>
+<td>upstream area from 1 km² up to that threshold, and time of concentration within 6 hours (NWS flash flood definition)</td>
+<td>this module</td>
+</tr>
+<tr>
+<td>pluvial</td>
+<td>everything else: flat or urban ground, sheet flow, small slow catchments</td>
+<td>pluvial module</td>
+</tr>
+</tbody>
+</table></div>
+<p>The JRC GloFAS v2.1 maps alone leave out basins under about 500 km²; river flood adds those from 50 km². Results made with the old 500 km² line must not be added to river losses that have small rivers on.</p>
+</section>
+<section class="mf-sec" id="tests"><h2>How it tests</h2>
+<div class="mf-test"><p>Both surface water and flash flood tests are listed here.</p><p>Typical 100-year flash flood is 1.04 times the measured one; 48% of gauges are within a factor of two. Surface water maps match official ones in 8 of 12 European cities, by 1 km square.</p></div><h3>In more detail</h3>
+<p>Tested December 22, 2026 on 1,033 river gauges on six continents, each region scored without its own gauges: the typical 100-year flood is 1.04 times the measured one, and 48 % of gauges are within a factor of 2. The water covers about half of the official flood zones on mapped streams in Puerto Rico, Vermont, Texas, Arizona and England. Weakest in deserts, Brazil and Asia. Losses are not ready to use: with home heights measured at real buildings the model gives 1.6 times the recorded home losses in Guatemala and 2.2 in El Salvador, but 9.2 times in Costa Rica. After two more fixes a new country, Honduras, comes out at 1.3 times, yet the model loses about the same every year while most of the recorded loss fell in one hurricane year.</p>
+</section>
+<section class="mf-sec" id="limits"><h2>What it cannot do yet</h2>
+<ul><li>Depth comes from the shape of each stream reach, not from a full flood simulation. A single stream can be off by a factor of 2 to 3.</li><li>Each catchment gets one flood a year.</li><li>Debris flows and sediment, which matter in Central America, are not included.</li><li>Losses are not ready to use.</li></ul><h3>In more detail</h3>
+<p>Depths come from a rating curve per stream reach, not a 2D flood model, and a single stream can be off by a factor of 2 to 3. One flood per catchment per year. Debris flows and sediment bulking, large in Central America, are not included.</p>
+</section>
+<section class="mf-sec" id="time"><h2>Live conditions and future climate</h2>
+<p>This page covers the average-year model. The same method can also follow live conditions, or a warmer climate.</p><div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th></th>
+<th>Ready</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Live conditions</strong></td>
+<td>Yes</td>
+<td>IMERG or radar rain against the design-storm return periods; FFGS where shared</td>
+</tr>
+<tr>
+<td><strong>Future climate</strong></td>
+<td>Yes</td>
+<td>Scale the rainfall IDF by temperature (7% per degree daily, more hourly)</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="mf-sec" id="papers"><h2>Papers</h2>
+<p>The 18 papers and reports the method cites.</p><ul class="mf-refs"><li><a href="https://doi.org/10.1029/2020WR028673">Bates et al. 2021.</a> Combined modeling of US fluvial, pluvial, and coastal flood hazard under current and future climates. <em>Water Resources Research</em></li><li><a href="https://doi.org/10.1038/s41597-023-02549-6">Beck et al. 2023.</a> High-resolution (1 km) Koppen-Geiger maps for 1901-2099 based on constrained CMIP6 projections. <em>Scientific Data 10</em></li><li>Chow 1959. Open-channel hydraulics. <em>McGraw-Hill</em></li><li><a href="https://doi.org/10.1007/s11069-010-9558-x">Dang, Babel &amp; Luong 2011.</a> Evaluation of flood risk parameters in the Day River Flood Diversion Area, Red River Delta, Vietnam. <em>Natural Hazards 56</em></li><li><a href="https://doi.org/10.1093/biosci/bix014">Dinerstein et al. 2017.</a> An Ecoregion-Based Approach to Protecting Half the Terrestrial Realm. <em>BioScience 67(6)</em></li><li><span>Flash flood guidance</span><a href="https://doi.org/10.1016/j.jhydrol.2005.05.009">Georgakakos 2006.</a> Analytical results for operational flash flood guidance. <em>Journal of Hydrology</em></li><li><a href="https://doi.org/10.1038/s41597-026-06858-4">Green et al. 2026.</a> Global Intensity-Duration-Frequency curves based on observed sub-daily rainfall (GSDR-IDF). <em>Scientific Data</em></li><li><span>Water that soaks in</span><a href="https://doi.org/10.1038/s41597-019-0155-x">Jaafar et al. 2019.</a> GCN250, new global gridded curve numbers for hydrologic modeling and design. <em>Scientific Data</em></li><li><a href="https://doi.org/10.5194/nhess-19-2405-2019">Johnson et al. 2019.</a> An integrated evaluation of the National Water Model (NWM) Height Above Nearest Drainage (HAND) flood mapping methodology. <em>NHESS</em></li><li><span>Damage from depth and speed</span><a href="https://doi.org/10.1016/j.enggeo.2004.01.010">Kelman &amp; Spence 2004.</a> An overview of flood actions on buildings. <em>Engineering Geology</em></li><li><a href="https://mail.irrigationtoolbox.com/NEH/Part630_Hydrology/H_210_630_19.pdf">Lane 1983.</a> Chapter 19: Transmission losses (SCS National Engineering Handbook, Section 4 Hydrology). <em>USDA Soil Conservation Service</em></li><li><a href="https://doi.org/10.1038/ngeo262">Lenderink &amp; van Meijgaard 2008.</a> Increase in hourly precipitation extremes beyond expectations from temperature changes. <em>Nature Geoscience</em></li><li><a href="https://doi.org/10.1002/(SICI)1099-1085(199808/09)12:10/11&lt;1569::AID-HYP682&gt;3.0.CO;2-L">Marks, Kimball, Tingey &amp; Link 1998.</a> The sensitivity of snowmelt processes to climate conditions and forest cover during rain-on-snow: a case study of the 1996 Pacific Northwest flood. <em>Hydrological Processes 12(10-11):1569-1587</em></li><li><span>Height above the nearest stream</span><a href="https://doi.org/10.1016/j.jhydrol.2011.03.051">Nobre et al. 2011.</a> Height Above the Nearest Drainage: a hydrologically relevant new terrain model. <em>Journal of Hydrology</em></li><li>Penning-Rowsell et al. 2005. The benefits of flood and coastal risk management: a manual of assessment techniques (Multi-Coloured Manual). <em>Middlesex University Press</em></li><li><a href="https://doi.org/10.1002/2015WR016954">Sampson et al. 2015.</a> A high-resolution global flood hazard model. <em>Water Resources Research</em></li><li><a href="https://doi.org/10.1061/(ASCE)0733-9429(1990)116:1(129)">Walters 1990.</a> Transmission losses in arid region. <em>Journal of Hydraulic Engineering 116(1)</em></li><li><span>Depth from valley shape</span><a href="https://doi.org/10.1111/1752-1688.12661">Zheng et al. 2018.</a> River channel geometry and rating curve estimation using height above the nearest drainage. <em>JAWRA</em></li></ul></section>
+</div></div>
+<nav class="wrap mf-next" aria-label="Other methods"><a href="surface-water-flood.html"><span>Previous method</span>Surface water flood</a><a href="../04-global-risk-methods.html"><span>Front page</span>All methods</a><a href="coastal-flood.html"><span>Next method</span>Coastal flood</a></nav>
+</main><footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
+<script src="../assets/methods.js?v=072e688b" defer></script>
+</body>
+</html>

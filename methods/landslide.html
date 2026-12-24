@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Landslide: full method | SERVIR Platform Inventory</title>
+<meta name="description" content="At about 1 km anywhere on Earth: how often landslides happen, how large they get, how much ground they cover, and the deaths, homes and land lost in an average year.">
+<link rel="stylesheet" href="../assets/style.css?v=fc2efc4e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/methods.css?v=8ea09455">
+</head>
+<body>
+<header class="servir-header">
+  <img class="servir-header__logo" src="../assets/servir-logo.png" alt="SERVIR — Global Collaborative">
+  <div class="servir-header__rule" aria-hidden="true"></div>
+  <div>
+    <div class="servir-header__domain">Platform Ecosystem &mdash; Engineering Plan</div>
+    <div class="servir-header__scope">Global Risk &middot; Food Security &middot; Natural Resource Management</div>
+  </div>
+</header>
+<nav class="topnav"><div class="topnav-inner">
+<span class="topnav-brand">Platform Inventory</span>
+<a href="../index.html">Overview</a>
+<a href="../01-architecture.html">Build</a>
+<a href="../02-gateway.html">Gateway</a>
+<a href="../03-geoai.html">GeoAI</a>
+<a href="../04-global-risk.html" class="active">Global Risk</a>
+<a href="../05-food-security.html">Food Security</a>
+<a href="../06-nrm.html">NRM</a>
+<a href="../07-shared-infra.html">Shared</a>
+<a href="../08-decisions.html">Decisions</a>
+<a href="../09-services.html">Services</a>
+<a href="../10-nasa.html">NASA</a>
+<a href="../11-appendix.html">Sources</a>
+<a href="../full-plan.html">One page</a>
+</div></nav>
+<main class="mf">
+<header class="mf-hero"><div class="wrap"><div class="mf-hero-t">
+<p class="mf-back"><a href="../04-global-risk.html">Global Risk</a> / <a href="../04-global-risk-methods.html#landslide">Methods</a></p>
+<h1>Landslide</h1>
+<p>At about 1 km anywhere on Earth: how often landslides happen, how large they get, how much ground they cover, and the deaths, homes and land lost in an average year.</p>
+<p class="mf-status"><span class="g4-chip s-live">Checked</span> Tested on real data, not yet approved for decisions. As of 23 December 2026.</p>
+</div><svg class="mf-art" viewBox="0 0 320 150" role="img" aria-label="A slope that has slipped, with debris at its foot"><path class="gd" d="M0 150V34L50 38C84 44 92 88 132 100C170 112 190 118 320 118V150z"/><path class="dk" d="M50 38C88 38 116 62 150 104"/><path class="br" d="M116 96C140 88 176 96 214 118C180 118 150 108 116 96z"/><circle class="br" cx="196" cy="108" r="6"/><circle class="br" cx="222" cy="112" r="5"/><path class="ar" d="M94 54L122 80M119.8 73.4L122 80L115.2 78.3"/><g transform="translate(20 35) scale(0.9)"><path class="ln" d="M0 0V-10"/><path class="tr" d="M0 -32L10 -8H-10z"/></g><g transform="translate(250 118) scale(1)"><path class="bd" d="M0 0v-15h22V0z"/><path class="rf" d="M-3 -14L11 -25L25 -14z"/><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"/></g></svg></div></header>
+<div class="mf-flowband"><div class="wrap"><h2>From data to loss</h2><ol class="mf-flow"><li><b>Where</b> NASA 1 km map</li><li><b>How many</b> World Bank rates</li><li><b>Earthquakes</b> shaking and slope</li><li><b>Size</b> area, volume, reach</li><li><b>Losses</b> fitted to records</li><li><b>Clustered years</b> yearly loss</li></ol></div></div>
+<div class="wrap mf-body"><nav class="mf-toc" aria-label="On this page"><a href="#short">In short</a><a href="#equations">Key equations</a><a href="#method">The method, step by step</a><a href="#maps">The maps it makes</a><a href="#data">Data and versions</a><a href="#regions">By region and climate zone</a><a href="#tests">How it tests</a><a href="#limits">What it cannot do yet</a><a href="#time">Live conditions and future climate</a><a href="#papers">Papers</a></nav><div>
+<section class="mf-sec" id="short"><h2>In short</h2>
+<ol class="mf-steps"><li><b>From "where" to "how often".</b> NASA's susceptibility map says where landslides happen, but not how often. A World Bank map gives yearly numbers, but places them less well. The model joins the two. Together they predict deaths better than either one alone.</li><li><b>Finer detail.</b> In the United States and Puerto Rico a 90 m map from the USGS can replace the 1 km classes.</li><li><b>Earthquake trigger.</b> The yearly average comes from the World Bank map. For a single earthquake, the USGS ground-failure equation (Nowicki Jessee et al. 2018) turns shaking, slope, rock type and land cover into the share of ground covered.</li><li><b>Size.</b> Landslides of all regions share one size distribution (Malamud et al. 2004). It gives the area, volume, thickness and reach of the landslide met once in 10 to 1,000 years.</li><li><b>Losses.</b> Each landslide counts for a small effective area in which people die or homes are lost. That area is fitted to records: deaths in 51 countries, and homes in 16. Deaths per landslide fall as income rises.</li><li><b>Good and bad years.</b> Landslides come in storms and in wet years, so losses cluster.</li></ol></section>
+<section class="mf-sec" id="equations"><h2>Key equations</h2>
+<figure class="mf-eq"><figcaption>Volume from area</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mn>0.074</mn><mspace width="0.167em"></mspace><msup><mi>A</mi><mn>1.45</mn></msup></mrow></semantics></math></div><p>A is the area of a landslide in m² and V its volume in m³.</p></figure><figure class="mf-eq"><figcaption>Yearly loss</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mo>=</mo><mi>r</mi><mo>⋅</mo><mi>E</mi><mo>⋅</mo><mi>a</mi></mrow></semantics></math></div><p>r is landslides per km² a year, E the people or value per km² and a the effective area one landslide affects.</p></figure></section>
+<section class="mf-sec" id="method"><h2>The method, step by step</h2>
+<ol type="1">
+<li><p><strong>Rate, rain</strong>. The mean World Bank / Arup rate in each NASA class, times a regional factor. The factor is the ratio of the two maps, smoothed over 2 degrees, to the power 0.5.</p>
+<div class="table-scroll" tabindex="0"><table class="w6">
+<thead>
+<tr>
+<th>NASA class</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Landslides per km² per year</td>
+<td>0.0000386</td>
+<td>0.000785</td>
+<td>0.00324</td>
+<td>0.00998</td>
+<td>0.0261</td>
+</tr>
+</tbody>
+</table></div></li>
+<li><p><strong>United States and Puerto Rico.</strong> The USGS 90 m map is used, weighted by the density of 507,671 mapped landslides.</p></li>
+<li><p><strong>Rate, earthquakes.</strong> The World Bank / Arup yearly map. For a single earthquake, the model gives the share of ground covered (Nowicki Jessee et al. 2018), now with rock type and land cover. For loose sediment it uses the USGS software's value (-1.36), not the paper's (-3.22). The USGS maps of ten earthquakes confirm that choice.</p></li>
+<li><p><strong>Size</strong>. Inverse gamma distribution (Malamud et al. 2004) from 0.001 to 10 km²; volume = 0.074 × area^1.45 (Guzzetti et al. 2009); runout from the angle of reach (Corominas 1996), limited by the relief around the cell.</p></li>
+<li><p><strong>Losses</strong>. Rate × people or value × an effective area per landslide.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Loss</th>
+<th>Effective area</th>
+<th>Country factor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deaths</td>
+<td>0.00032 km² at a national income of 5,000 US dollars a person, falling with income (power -0.48)</td>
+<td>from NASA's catalogue, or for rain in 11 Latin American countries the national count of deadly landslides, pulled to 1 where events are few</td>
+</tr>
+<tr>
+<td>Homes</td>
+<td>0.0206 km²</td>
+<td>from DesInventar in 16 countries, 1 elsewhere</td>
+</tr>
+<tr>
+<td>People affected</td>
+<td>0.045 km²</td>
+<td>as homes</td>
+</tr>
+<tr>
+<td>Buildings (value)</td>
+<td>as homes</td>
+<td>as homes</td>
+</tr>
+</tbody>
+</table></div>
+<ol start="6" type="1">
+<li><strong>Years.</strong> Rain landslides come in storms (about two damaging spells a year per one-degree block) and in wet or dry years shared by a country. Earthquake landslides come in rare disasters. Deaths per event have a long tail.</li>
+</ol></li>
+</ol>
+</section>
+<section class="mf-sec" id="maps"><h2>The maps it makes</h2>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Layer</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frequency</td>
+<td><code>landslide_prob_hit.tif</code></td>
+<td>chance per year of at least one landslide in 1 km²</td>
+</tr>
+<tr>
+<td>Frequency</td>
+<td><code>landslide_rate.tif</code>, <code>_rate_rain.tif</code>, <code>_rate_earthquake.tif</code></td>
+<td>landslides per km² per year</td>
+</tr>
+<tr>
+<td>Extent</td>
+<td><code>landslide_area_fraction.tif</code></td>
+<td>share of the ground covered per year</td>
+</tr>
+<tr>
+<td>Intensity</td>
+<td><code>landslide_area_rp&lt;years&gt;.tif</code>, <code>landslide_volume_rp&lt;years&gt;.tif</code>, <code>landslide_thickness_rp&lt;years&gt;.tif</code></td>
+<td>m², m³, m</td>
+</tr>
+<tr>
+<td>Reach</td>
+<td><code>landslide_runout_rp&lt;years&gt;.tif</code></td>
+<td>m, horizontal distance from the top</td>
+</tr>
+<tr>
+<td>Class</td>
+<td><code>landslide_class.tif</code>, <code>hazard_class_legend.json</code></td>
+<td>1 to 5; limits 0.0001, 0.001, 0.005 and 0.02 landslides per km² per year (provisional)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Return periods are 10, 50, 100, 500 and 1,000 years. The value is the largest landslide met in the cell that often, and 0 where no landslide of 1,000 m² comes that often.</li>
+<li><strong>Extent.</strong> A 1 km cell is far larger than a landslide, so a yes or no map would mislead. The share of ground covered stands in for it.</li>
+<li><strong>Duration</strong> does not apply. <strong>Speed and season are left out:</strong> no open global data support them.</li>
+<li>In Southeast Alaska and central-eastern Nepal the hazard maps match the mapped yearly number of landslides; losses keep the usual rates.</li>
+<li>With an outlook factor the rate, chance, share and class are also written for 30 years ahead, with the ending <code>_y30</code>. Only the rain part changes. The factor is the user's: a regional one is still to be built.</li>
+</ul>
+<h3>Losses</h3>
+<p>Each loss is kept separate, by trigger: deaths, people affected, homes destroyed (a damaged home counts 0.2), building value, cropland and forest covered in hectares.</p>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>File</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>eal_by_country.csv</code></td>
+<td>average per year with a low and a high value</td>
+</tr>
+<tr>
+<td><code>eal_by_cell.parquet</code></td>
+<td>average per year by cell</td>
+</tr>
+<tr>
+<td><code>ylt.parquet</code>, <code>ylt_deaths.parquet</code>, <code>ylt_homes.parquet</code></td>
+<td>10,000 simulated years by country and one-degree block</td>
+</tr>
+<tr>
+<td><code>summary.json</code></td>
+<td>headline numbers, including the number of deadly landslides a year</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Counting once.</strong> Losses from earthquake-triggered landslides belong to this peril. Leave them out of the earthquake model's total when the two are added. PAGER's death rates come from whole earthquakes, landslides included, so the sum of the two is an upper estimate.</p>
+</section>
+<section class="mf-sec" id="data"><h2>Data and versions</h2>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Input</th>
+<th>Version</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NASA global landslide susceptibility</td>
+<td>file of 27 Feb 2023</td>
+<td>1 km</td>
+</tr>
+<tr>
+<td>World Bank / Arup global landslide hazard map, rain and earthquake</td>
+<td>2020</td>
+<td>1 km</td>
+</tr>
+<tr>
+<td>USGS slope-relief susceptibility (US and Puerto Rico)</td>
+<td>2024</td>
+<td>90 m</td>
+</tr>
+<tr>
+<td>SERVIR population map 2025; GHS building volume</td>
+<td>2025; R2023A</td>
+<td>1 km</td>
+</tr>
+<tr>
+<td>ESA CCI Land Cover</td>
+<td>2015</td>
+<td>300 m</td>
+</tr>
+<tr>
+<td>Copernicus GLO-90 terrain</td>
+<td>2021</td>
+<td>90 m</td>
+</tr>
+<tr>
+<td>NASA Global Landslide Catalog, DesInventar</td>
+<td>2007-2017; December 2026</td>
+<td>records</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each dataset keeps its own licence and terms of use.</p></section>
+<section class="mf-sec" id="regions"><h2>By region and climate zone</h2>
+<p>The method runs anywhere on global data. Where a region has something better, that replaces one step at a time. The first table is the best approach we know of. The last part is what the model does now.</p><h3>The best approach in each region</h3>
+<p><strong>Everywhere, by default:</strong> LHASA 2 frequency plus Nowicki Jessee earthquake trigger, Fuchs vulnerability.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region</th>
+<th>Best method or data</th>
+<th>Compared with baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>USGS Mirus 2024 susceptibility at 90 m; post-fire debris flow (Staley 2017)</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>ELSUS v2 at 200 m and national inventories</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>Baseline; earthquake triggering dominates (Turkey, Iran)</td>
+<td>Global baseline</td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>Broeckx 2018 continental model</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>National susceptibility (India GSI, Japan NIED); LHASA High Mountain Asia variant</td>
+<td>Regional method</td>
+</tr>
+<tr>
+<td>South and Central America</td>
+<td>National maps (Brazil SGB, Colombia SGC)</td>
+<td>Regional method</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Climate and ecological zones</h3>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Zone (landslide)</th>
+<th>Method that fits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Humid tropics</td>
+<td>Deep weathered soils; rainfall thresholds from tropical studies, with long antecedent rain windows</td>
+</tr>
+<tr>
+<td>Alpine and high mountain</td>
+<td>Rockfall and debris flows; snowmelt and permafrost thaw triggers; Flow-Py runout</td>
+</tr>
+<tr>
+<td>Mediterranean and semi-arid after fire</td>
+<td>Post-fire debris flows (Staley 2017 model)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>What the model does today</h3>
+<p>These set-ups are for studies that have finer regional data. The global run uses only the USGS map from this list.</p>
+<p>Two switches pick the method per cell: the <strong>region</strong> (and country, where a national map exists) picks the susceptibility layer and route, and the <strong>climate zone</strong> (Köppen-Geiger, Beck et al. 2023) picks the trigger window, runout and post-fire model.</p>
+<div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th>Region (code)</th>
+<th>Setup in</th>
+<th>Route</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td>USA and Puerto Rico: USGS slope-relief susceptibility (Mirus et al. 2024, 90 m) + USGS inventory v3; Staley 2017 post-fire. Elsewhere baseline</td>
+<td></td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>ELSUS v2 (200 m, classes by climate-physiographic zone) + national inventories</td>
+<td><code>classes</code></td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td>Baseline; <strong>earthquake trigger required</strong> (warning if missing), driven by EMME shaking (Danciu et al. 2018) from the earthquake module</td>
+<td><code>classes</code></td>
+</tr>
+<tr>
+<td>Africa</td>
+<td>Broeckx et al. 2018 continental probability map</td>
+<td><code>score</code> (Poisson on logit)</td>
+</tr>
+<tr>
+<td>Asia</td>
+<td>India GSI and Japan NIED national maps; LHASA High Mountain Asia nowcast (Afghanistan to China); Central Asia (five countries) LHASA rates calibrated to Tacconi Stefanelli et al. 2024 (8,910 landslides; landslide dams link to the GLOF chain); baseline elsewhere</td>
+<td><code>classes</code> / <code>nowcast</code></td>
+</tr>
+<tr>
+<td>Latin America</td>
+<td>Brazil SGB, Colombia SGC national maps; baseline + AlphaEarth/Prithvi downscaling elsewhere; earthquake trigger required</td>
+<td><code>classes</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" tabindex="0"><table class="w3">
+<thead>
+<tr>
+<th>Zone (from Köppen)</th>
+<th>What changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Humid tropics (Af, Am, Aw)</td>
+<td>30-day antecedent rain window (decay 0.93) instead of 7 days</td>
+</tr>
+<tr>
+<td>Alpine (ET, EF, or above the latitude treeline)</td>
+<td>Snowmelt added to rain; reach-angle runout footprint (15° travel angle) from local relief</td>
+</tr>
+<tr>
+<td>Mediterranean and semi-arid (Cs, BS), arid</td>
+<td>Staley 2017 post-fire debris flows for 2 years after a burn, driven by the wildfire model's burn probability; Gartner 2014 volumes set the footprint</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><p><strong>Per-layer calibration</strong>: each layer is calibrated to the inventory inside its own coverage, so a 3-class national map and the 5-class global map both reproduce the inventory count where they apply. Then the finest layer wins per cell.</p></li>
+<li><p><strong>Storm counts from rainfall</strong>: wet spells above the zone's antecedent threshold give storms per year and year-by-year multipliers for the year loss table. Resampling whole observed years keeps wet years shared across zones, and a climate-adjusted rain series shifts them.</p></li>
+<li><p><strong>Still to check:</strong> the Staley M1 and Gartner coefficients, and the treeline fit (a placeholder for a treeline map), should be confirmed against the papers. Mirus 2024 thresholds per physiographic region come from the USGS data release.</p></li>
+</ul>
+</section>
+<section class="mf-sec" id="tests"><h2>How it tests</h2>
+<div class="mf-test"><p>With each country's own reports left out, deaths are within a factor of three in 9 of 11. The map ranks landslide ground well in all eight countries tested.</p></div><h3>In more detail</h3>
+<p>Deaths are within a factor of three of the national record in 9 of the 11 countries scored; Peru and Uganda just miss (three times too low). This is not an independent test: in 11 Latin American countries, five of them scored here, the national count of deadly landslides sets the rain factor, because news-based lists hold only about half of the deaths recorded in Peru, Colombia and Ecuador. With each country's own reports taken out it is 9 of 11, and Uganda and Peru miss. World deaths from earthquake-triggered landslides come out at 1,322 a year with the people of 2025, against 1,089 recorded since 1900. In eight US states the model gives 6 to 7 times more landslides than dated records hold; records miss small slides, but how much of that gap is real is unknown.</p>
+</section>
+<section class="mf-sec" id="limits"><h2>What it cannot do yet</h2>
+<ul><li>Yearly deaths in a country are known to about a factor of 2.7 when rain is the trigger, and about a factor of ten for earthquakes.</li><li>The maps show where landslides start, not who lives below.</li><li>Speed, season, roads and slow, deep landslides are left out.</li><li>It is not meant for a single slope or building.</li></ul><h3>In more detail</h3>
+<p>A country's yearly deaths are known to about a factor of 2.7, and homes and buildings to about 2.2, when rain is the trigger. For earthquakes it is about a factor of ten, because four events caused 92% of the deaths since 1950: use a scenario there. The maps show where landslides start, not who lives below. Speed, season, roads and slow deep landslides are left out. Rates do not yet rise in the years after a large earthquake. The model is not meant for a single slope or building.</p>
+</section>
+<section class="mf-sec" id="time"><h2>Live conditions and future climate</h2>
+<p>This page covers the average-year model. The same method can also follow live conditions, or a warmer climate.</p><div class="table-scroll" tabindex="0"><table class="w4">
+<thead>
+<tr>
+<th></th>
+<th>Ready</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Live conditions</strong></td>
+<td>Yes</td>
+<td>LHASA daily nowcast, the same base as the annual model</td>
+</tr>
+<tr>
+<td><strong>Future climate</strong></td>
+<td>Partial</td>
+<td>Rainfall change on triggers; low confidence</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="mf-sec" id="papers"><h2>Papers</h2>
+<p>The 11 papers and reports the method cites.</p><ul class="mf-refs"><li><a href="https://doi.org/10.1016/j.earscirev.2018.05.002">Broeckx et al. 2018.</a> A data-based landslide susceptibility map of Africa. <em>Earth-Science Reviews 185:102</em></li><li><a href="https://doi.org/10.1139/t96-005">Corominas 1996.</a> The angle of reach as a mobility index for small and large landslides. <em>Canadian Geotechnical Journal 33:260</em></li><li><a href="https://doi.org/10.1007/s10518-017-0096-8">Danciu et al. 2018.</a> The 2014 Earthquake Model of the Middle East: seismogenic sources. <em>Bulletin of Earthquake Engineering 16(8)</em></li><li><a href="https://doi.org/10.1016/j.enggeo.2014.04.008">Gartner, Cannon &amp; Santi 2014.</a> Empirical models for predicting volumes of sediment deposited by debris flows and sediment-laden floods in the transverse ranges of southern California. <em>Engineering Geology 176</em></li><li><a href="https://doi.org/10.1016/j.epsl.2009.01.005">Guzzetti et al. 2009.</a> Landslide volumes and landslide mobilization rates in Umbria, central Italy. <em>Earth and Planetary Science Letters 279:222</em></li><li><span>How large landslides get</span><a href="https://doi.org/10.1002/esp.1064">Malamud et al. 2004.</a> Landslide inventories and their statistical properties. <em>Earth Surface Processes and Landforms 29:687</em></li><li><span>Finer map for the United States</span><a href="https://doi.org/10.1029/2024AV001214">Mirus et al. 2024.</a> Parsimonious high-resolution landslide susceptibility modeling at continental scales. <em>AGU Advances 5</em></li><li><span>Landslides set off by earthquakes</span><a href="https://doi.org/10.1029/2017JF004494">Nowicki Jessee et al. 2018.</a> A global empirical model for near-real-time assessment of seismically induced landslides. <em>JGR Earth Surface 123</em></li><li><a href="https://doi.org/10.1016/j.geomorph.2016.10.019">Staley et al. 2017.</a> Prediction of spatially explicit rainfall intensity-duration thresholds for post-fire debris-flow generation in the western United States. <em>Geomorphology 278:149</em></li><li><span>Where landslides happen</span><a href="https://doi.org/10.1007/s11069-017-2757-y">Stanley and Kirschbaum 2017.</a> A heuristic approach to global landslide susceptibility mapping. <em>Natural Hazards</em></li><li><a href="https://doi.org/10.5194/nhess-24-1697-2024">Tacconi Stefanelli et al. 2024.</a> Assessing landslide damming susceptibility in Central Asia. <em>NHESS 24</em></li></ul></section>
+</div></div>
+<nav class="wrap mf-next" aria-label="Other methods"><a href="volcano.html"><span>Previous method</span>Volcano</a><a href="../04-global-risk-methods.html"><span>Front page</span>All methods</a><a href="land-subsidence.html"><span>Next method</span>Land subsidence</a></nav>
+</main><footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
+<script src="../assets/methods.js?v=072e688b" defer></script>
+</body>
+</html>
