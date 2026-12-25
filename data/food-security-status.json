@@ -1,5 +1,5 @@
 {
-  "as_of": "24 December 2026",
+  "as_of": "25 December 2026",
   "links": [
     {
       "name": "The field",
@@ -13,8 +13,8 @@
             "regional"
           ],
           "where": "Maize, rice, wheat, sorghum and millet in 83 countries",
-          "works": "Covers every season of the year, including East Africa's long rains. 71 of 96 African country seasons start near a planting month the country reports.",
-          "limit": "Big producers such as India, China, Brazil and the United States are missing, and so is soy. Dates show the earliest planting, and wheat looks early. Not checked against field records."
+          "works": "Covers every season of the year, including East Africa's long rains. 71 of 96 African country seasons start near a planting month the country reports. On real maize fields in seven African countries, our first planting day plus a month is about 13 days off.",
+          "limit": "Big producers such as India, China, Brazil and the United States are missing, and so is soy. Dates show the earliest planting, and wheat looks early. The harvest stage is no better than one month for the whole country. Only maize was checked on real fields."
         },
         {
           "name": "Field boundaries",
@@ -43,18 +43,18 @@
           ],
           "where": "Kenya and all six local places",
           "works": "Finds fields that stay green in the dry season, at 10-meter detail.",
-          "limit": "Tested on 9,293 fields in Africa. In random samples from Kenya and Tanzania, only 5 to 7 percent of the fields it calls irrigated are. A published map does better, and passes in Tanzania only."
+          "limit": "It passes on none of eight sets of field records from Africa. In random samples from Kenya and Tanzania, only 5 to 7 percent of the fields it calls irrigated are. A published map does better, but passes in Tanzania only, and barely."
         },
         {
           "name": "Fertilizer",
-          "state": "runs",
-          "note": "National figures for 18 countries",
+          "state": "passed",
+          "note": "18 countries. Earlier farm surveys beat national figures in all six tested",
           "scale": [
             "regional"
           ],
-          "where": "National figures for 18 countries",
-          "works": "Carries survey and national figures, and says when a national figure stands in for a smaller place.",
-          "limit": "No satellite can see how much is used. These are averages over all crops."
+          "where": "National figures for 18 countries, farm surveys in six",
+          "works": "A region's earlier farm survey comes closer than the national figure in all six countries tested.",
+          "limit": "No satellite can see how much is used. The national figure alone may be no better than assuming none."
         },
         {
           "name": "Crop residue",
@@ -65,7 +65,7 @@
           ],
           "where": "Africa only",
           "works": "Dry plant cover left between harvest and planting.",
-          "limit": "A stand-in, and not a substitute for a tillage map."
+          "limit": "Not tested on the ground, and not a substitute for a tillage map."
         },
         {
           "name": "Disease weather",
@@ -263,14 +263,14 @@
         {
           "name": "Crop growth model",
           "state": "passed",
-          "note": "Six crops worldwide. Good for some crops in some countries",
+          "note": "Six crops worldwide. Only wheat clearly beats plain rain",
           "scale": [
             "global",
             "regional"
           ],
           "where": "Six crops worldwide by province, and in 1,056 African districts, by about 2050",
           "works": "Its good and bad years follow national harvests well for soy in Brazil and wheat in Kazakhstan, and fairly well for maize in the United States, Argentina and South Africa.",
-          "limit": "Weak in African districts, and no match for rice. It assumes enough fertilizer and fresh soil every year, and leaves out pests and floods. Planting dates alone can move one country by 10 points or more."
+          "limit": "Against plain rain, only wheat by country clearly passes. Maize and rice do not, and no crop does in African districts. It assumes enough fertilizer and fresh soil every year, and leaves out pests and floods. Planting dates alone can move one country by 10 points or more."
         },
         {
           "name": "Shifted seasons",
@@ -282,7 +282,7 @@
           ],
           "where": "Maize worldwide, and maize and wheat in African districts, by about 2050",
           "works": "Seasons get shorter almost everywhere, across the full range of 12 climate models.",
-          "limit": "Planting moves only a few days and models often disagree on the direction. Not checked against real planting dates. No result where maize grows outside the main rains."
+          "limit": "Planting moves only a few days and models often disagree on the direction. On real maize fields, late rains delayed planting by only a third as much as we had assumed. No result where maize grows outside the main rains."
         },
         {
           "name": "Climate and farm care",
@@ -430,14 +430,25 @@
         },
         {
           "name": "Deforestation-free supply records",
-          "state": "runs",
-          "note": "Checks plots for tree loss after 2020. No real farms yet",
+          "state": "held",
+          "note": "Finds most clearing, but flags too many plots without any",
           "scale": [
             "local"
           ],
           "where": "Real forest map of Ghana, made-up plots",
           "works": "Checks plots for tree loss after 2020 and keeps an encrypted record.",
-          "limit": "It gives no verdict. No real farms until legal review. Tree loss alone is not proof of deforestation."
+          "limit": "Tried on made-up plots in the Brazilian Amazon, it found 93 to 96 percent of cleared plots, and also flagged 12 to 21 percent of plots with no official clearing. The limit set beforehand was 10. A flag is not proof of deforestation, it gives no verdict, and no real farm has been checked."
+        },
+        {
+          "name": "Whisp plot screening",
+          "state": "started",
+          "note": "FAO's open tool, beside our own check. Not run on real maps yet",
+          "scale": [
+            "local"
+          ],
+          "where": "Made-up maps only",
+          "works": "Asks FAO's Whisp about each plot and keeps its answer beside ours.",
+          "limit": "Not run on real maps yet, so nobody here knows whether it does better than our own check."
         },
         {
           "name": "AI agents",
@@ -453,27 +464,27 @@
       "items": [
         {
           "name": "One shared results table",
-          "state": "started",
-          "note": "Every model writes the same kind of row",
+          "state": "passed",
+          "note": "Stops 20 kinds of broken row. Misses some wrong values",
           "scale": [
             "global",
             "regional",
             "local"
           ],
           "works": "Every block writes the same table. Rows with no licence, a wrong unit or an impossible value are refused.",
-          "limit": "The base itself is tested on made-up data only. The blocks built on it bring the real data."
+          "limit": "It does not stop a yield that is ten times too high. Some results share rows with others, so they cannot all be added up. About half of the saved results can be traced to their exact inputs."
         },
         {
           "name": "Shared weather and harvest data",
-          "state": "runs",
-          "note": "Weather for 4,594 provinces, harvests for 1,128 African districts",
+          "state": "passed",
+          "note": "Rain passes at gauges in 52 countries. Temperature is weaker in Africa",
           "scale": [
             "global",
             "regional"
           ],
           "where": "33 African countries, and weather for 4,594 provinces worldwide",
-          "works": "Harvest records, rain and temperature by district in Africa, and rain and temperature by province worldwide.",
-          "limit": "Fewer than half of the African harvest records are long enough to test a yield estimate. Outside Africa the only harvests so far are Afghanistan's."
+          "works": "Harvest records, rain and temperature by district in Africa, and rain and temperature by province worldwide. Rain beats simple guesses at gauges in all 52 countries judged, nearly all outside sub-Saharan Africa. Temperature does in 107 of 120.",
+          "limit": "Temperature fails in 8 of 20 countries in sub-Saharan Africa. Half of the districts have no harvest after 2017, and fewer than half of the records are long enough to test a yield estimate. Outside Africa the only harvests so far are Afghanistan's."
         }
       ]
     }
@@ -489,7 +500,7 @@
         ],
         "where": "Kenya, Zambia",
         "works": "Uses the open WorldCereal map, which finds most of Zambia's reported maize area.",
-        "limit": "It finds less than half of Kenya's."
+        "limit": "It finds less than half of Kenya's, and only a third of maize fields picked at random in Kenya, Uganda and Tanzania. It shows where maize is denser, not which field is maize."
       },
       "now": {
         "state": "passed",
@@ -530,18 +541,18 @@
         "scale": [
           "local"
         ],
-        "where": "Niono, Mali",
+        "where": "Mali, Ghana, Rwanda",
         "works": "A map of flooded rice from radar.",
         "limit": "Checked on 723 surveyed fields in Mali, Ghana and Rwanda, it found 21 of 134 rice fields. The area it gives is probably far too small."
       },
       "now": {
-        "state": "runs",
+        "state": "held",
         "scale": [
           "local"
         ],
         "where": "Niono, Mali",
         "works": "Shows how green the rice is against other years.",
-        "limit": "One irrigation scheme so far, not checked on the ground."
+        "limit": "The score climbs every year and we don't know why, so it cannot carry a warning."
       },
       "season": {
         "state": "held",
@@ -561,7 +572,7 @@
         "works": "Rice ripens about 10 days sooner around 2055.",
         "limit": "The direction depends on what is assumed above 31 °C."
       },
-      "result": "The radar map and the yield estimate both failed",
+      "result": "The map, the condition score and the yield estimate all failed",
       "weak": "The map finds one rice field in six. The climate result changes sign with the heat rule used.",
       "next": "Replace the map rule with one that reads the whole season."
     },
@@ -608,16 +619,16 @@
       "kind": "staple",
       "map": {
         "state": "none",
-        "limit": "No open map of sorghum or millet exists."
+        "limit": "No open map of sorghum or millet exists. The cropland map used instead finds only half of the crop fields surveyed in Senegal."
       },
       "now": {
-        "state": "runs",
+        "state": "held",
         "scale": [
           "local"
         ],
         "where": "25 places in southern Niger",
         "works": "Shows how green the cropland is against other years.",
-        "limit": "It covers all cropland, not sorghum and millet alone."
+        "limit": "It follows past harvests no better than plain rain does. It covers all cropland, not sorghum and millet alone."
       },
       "season": {
         "state": "held",
@@ -637,7 +648,7 @@
         "works": "Seasons are 3 to 11 days shorter by 2050 for varieties that ignore day length.",
         "limit": "Almost unchanged for varieties that flower by day length."
       },
-      "result": "Runs in the Sahel. The yield test failed",
+      "result": "Runs in the Sahel. Condition and yield both failed",
       "weak": "There is no open map that separates sorghum and millet from other crops.",
       "next": "Get a crop map for the Sahel."
     },
@@ -645,17 +656,22 @@
       "name": "Cassava",
       "kind": "staple",
       "map": {
-        "state": "none",
-        "limit": "No open cassava map covers several countries."
+        "state": "held",
+        "scale": [
+          "regional"
+        ],
+        "where": "Uganda, Kenya, Tanzania",
+        "works": "Open maps show which regions grow more cassava.",
+        "limit": "On all six field samples they did no better than a blurred copy of the same map, so they cannot point to a field."
       },
       "now": {
-        "state": "runs",
+        "state": "held",
         "scale": [
           "regional"
         ],
         "where": "Six African countries",
         "works": "Rain since planting, compared with other years. Nine of 18 places in Angola are dry.",
-        "limit": "A stand-in. It looks at rain and not at the crop."
+        "limit": "Early rain does not follow yields at all. It looks at rain and not at the crop."
       },
       "season": {
         "state": "held",
@@ -664,7 +680,7 @@
         ],
         "where": "Tested in eight African countries",
         "works": "The records are long enough to test, and the test runs.",
-        "limit": "Reported yields barely follow the weather. The missing piece may be the age of the crop at harvest."
+        "limit": "Reported yields barely follow the weather. On trial fields the age of the crop at harvest matters more, and no official record gives it."
       },
       "climate": {
         "state": "runs",
@@ -675,25 +691,30 @@
         "works": "Suitable climate grows in Malawi and Madagascar and is flat elsewhere.",
         "limit": "The score tops out, so it can miss harm."
       },
-      "result": "Half of the places checked in Angola are dry",
-      "weak": "Land suitability and rain are stand-ins. Neither measures the crop itself.",
+      "result": "The maps, the rain watch and the yield estimate all failed",
+      "weak": "Land suitability and rain are stand-ins. Neither measures the crop itself, and early rain does not follow yields.",
       "next": "Look for a better sign of a poor harvest than rain."
     },
     {
       "name": "Soy",
       "kind": "staple",
       "map": {
-        "state": "none",
-        "limit": "No soy map is in use yet."
-      },
-      "now": {
-        "state": "runs",
+        "state": "passed",
         "scale": [
           "local"
         ],
-        "where": "Sorriso, Brazil",
-        "works": "Greenness around one major soy town.",
-        "limit": "Low trust, because there is no soy map."
+        "where": "Brazil",
+        "works": "An open yearly map comes close to the official soy area in most Brazilian states.",
+        "limit": "By municipality it falls just short. Other countries are untested."
+      },
+      "now": {
+        "state": "passed",
+        "scale": [
+          "local"
+        ],
+        "where": "Southern Brazil",
+        "works": "A satellite stress index follows yields in the four southern states.",
+        "limit": "Plain rain does as well. Our own greenness score runs only around one soy town."
       },
       "season": {
         "state": "passed",
@@ -761,12 +782,13 @@
       "name": "Cocoa",
       "kind": "tree",
       "map": {
-        "state": "started",
+        "state": "held",
         "scale": [
-          "global"
+          "local"
         ],
-        "works": "The reader for the Forest Data Partnership map is built. SERVIR was involved in building that map, and SERVIR Amazonia cocoa polygons from Peru are in its training data.",
-        "limit": "Not run on a real place yet. The map has to be read in Google Earth Engine."
+        "where": "Ghana",
+        "works": "An older open map shows the cocoa belt. SERVIR was involved in building the newer Forest Data Partnership map, and SERVIR Amazonia cocoa polygons from Peru are in its training data.",
+        "limit": "On known cocoa places in Ghana, the older map did no better than a blurred copy of itself. The Forest Data Partnership map is still being checked."
       },
       "now": {
         "state": "na",
@@ -777,28 +799,29 @@
         "limit": "Trees stand for decades, so the question is where they grow and not how one season goes."
       },
       "climate": {
-        "state": "passed",
+        "state": "held",
         "scale": [
           "regional"
         ],
         "where": "Six countries in West and Central Africa",
-        "works": "Suitable climate shrinks by mid-century. The score ranks places well in Côte d'Ivoire and Togo.",
-        "limit": "How much it shrinks depends on the heat limit used, so no single number should be quoted. Its lead over a simple rule could be zero in all six countries."
+        "works": "It runs now and for mid-century, when suitable climate shrinks.",
+        "limit": "In none of the six countries does the score clearly beat a simple rule. How much land is lost depends on the heat limit used, so no single number should be quoted."
       },
-      "result": "Model finds today's cocoa areas well in Côte d'Ivoire (0.94) and Ghana (0.91)",
+      "result": "The climate score does not clearly beat a simple rule in any of six countries",
       "weak": "The size of the fall depends too much on the settings to quote one number.",
-      "next": "Load the tree crop map."
+      "next": "Finish checking the newer tree crop map."
     },
     {
       "name": "Coffee",
       "kind": "tree",
       "map": {
-        "state": "started",
+        "state": "held",
         "scale": [
           "global"
         ],
-        "works": "The reader for the Forest Data Partnership map is built. SERVIR was involved in building that map.",
-        "limit": "Not run on a real place yet. The map has to be read in Google Earth Engine."
+        "where": "Recorded coffee places worldwide",
+        "works": "An older open map picks out coffee country. SERVIR was involved in building the newer Forest Data Partnership map, and our reader for it is ready.",
+        "limit": "Blurred, the older map does better, so its detail cannot be trusted. The Forest Data Partnership map is not run yet."
       },
       "now": {
         "state": "na",
@@ -825,12 +848,13 @@
       "name": "Rubber",
       "kind": "tree",
       "map": {
-        "state": "started",
+        "state": "passed",
         "scale": [
-          "global"
+          "regional"
         ],
-        "works": "The reader for the Forest Data Partnership map is built. SERVIR was involved in building that map, and a rubber sample drawn from SERVIR Mekong maps is in its training data.",
-        "limit": "Not run on a real place yet. The map has to be read in Google Earth Engine."
+        "where": "Southeast Asia",
+        "works": "A new open rubber map agrees with the official area in Thailand and Vietnam. SERVIR was involved in building the newer Forest Data Partnership map, and our reader for it is ready. A rubber sample drawn from SERVIR Mekong maps is in its training data.",
+        "limit": "The new map misses two thirds of Indonesia's rubber. The Forest Data Partnership map is not run yet."
       },
       "now": {
         "state": "na",
@@ -857,12 +881,13 @@
       "name": "Palm oil",
       "kind": "tree",
       "map": {
-        "state": "started",
+        "state": "passed",
         "scale": [
           "global"
         ],
-        "works": "The reader for the Forest Data Partnership map is built. SERVIR was involved in building that map.",
-        "limit": "Not run on a real place yet. The map has to be read in Google Earth Engine."
+        "where": "Asia, the Americas and Africa",
+        "works": "An open palm map is good in Asia and the Americas. SERVIR was involved in building the newer Forest Data Partnership map, and our reader for it is ready.",
+        "limit": "In Africa it finds only 28 of 47 checked palm points. The Forest Data Partnership map is not run yet."
       },
       "now": {
         "state": "na",
@@ -875,7 +900,7 @@
         ],
         "where": "Tested in Malaysia, Brazil and Colombia",
         "works": "30 settings were tried and all are recorded.",
-        "limit": "None beats the best simple guess, so this stays off."
+        "limit": "None beats the best simple guess, so this stays off. Rain did not help a national yield estimate either, in 57 tests."
       },
       "climate": {
         "state": "held",
@@ -1559,7 +1584,8 @@
           "name": "EU deforestation rules",
           "does": "Evidence about tree loss on farm plots, kept apart and restricted.",
           "parts": [
-            "Deforestation-free supply records"
+            "Deforestation-free supply records",
+            "Whisp plot screening"
           ]
         }
       ]
