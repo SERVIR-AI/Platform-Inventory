@@ -1,5 +1,5 @@
 {
- "as_of": "24 December 2026",
+ "as_of": "25 December 2026",
  "themes": [
   {"id": "land", "n": "01", "name": "Land cover and change", "group": "account", "result": "A working answer today, for mapped years only", "from": "The regional system (RLCMS) and Nepal's own system", "first": "Nepal",
    "weak": "Several hub land cover services overlap, each with its own classes and years.", "next": "Agree one set of classes with the Nepal and regional systems.",
@@ -46,7 +46,7 @@
    "alert": {"state": "tool", "where": "Cambodia", "works": "Alerts of forest change inside protected areas help Cambodia plan patrols.", "limit": "It follows the forest, not the animals."},
    "annual": {"state": "partner", "where": "Global", "works": "Two routes: IBAT, which is paid, or open GBIF records with maps of intact habitat.", "limit": "Nobody has chosen yet. The choice also affects Global Risk."},
    "ahead": {"state": "gap", "short": "Where species will move", "limit": "The science is still research, and not ready to guide a decision."}},
-  {"id": "services", "n": "10", "name": "Ecosystem services", "group": "nature", "result": "One strong example of looking ahead", "from": "InVEST and the Acre and Ucayali scenarios", "first": "Peru (Ucayali)",
+  {"id": "services", "n": "10", "name": "Ecosystem services and valuation", "group": "nature", "result": "One strong example of looking ahead", "from": "InVEST, Peru's valuation guide, and the Acre and Ucayali scenarios", "first": "Peru (Ucayali)",
    "weak": "Values depend heavily on the assumptions put in.", "next": "Confirm what is left of the Acre and Ucayali work.",
    "alert": {"state": "na", "limit": "A value is worked out, not watched."},
    "annual": {"state": "partner", "where": "Any place with a land cover map", "works": "InVEST, from the Natural Capital Project, estimates services such as clean water and carbon.", "limit": "It has to be run on SERVIR's own land cover."},
@@ -56,11 +56,11 @@
    "alert": {"state": "partner", "where": "Where camera traps are set", "works": "MegaDetector sorts camera trap photos, so rangers look only at the ones that matter.", "limit": "It finds animals and people, not a crime."},
    "annual": {"state": "partner", "where": "Where SMART is in use", "works": "SMART keeps patrol records and cases.", "limit": "The records belong to park authorities, who decide what is shared."},
    "ahead": {"state": "na", "limit": "Not a question that maps can answer."}},
-  {"id": "restore", "n": "12", "name": "Restoration", "group": "nature", "result": "The newest theme. Everything is still to build", "from": "New build, on the same change maps", "first": "Peru or Nepal",
+  {"id": "restore", "n": "12", "name": "Restoration", "group": "nature", "result": "A planning tool exists. Tracking what survives is still to build", "from": "se.plan for choosing places, and a new build to track them", "first": "Peru or Nepal",
    "weak": "Young trees are hard to tell from grass and shrubs for several years.", "next": "Collect outlines and planting dates of real sites.",
    "alert": {"state": "none", "short": "Sites that start to fail or recover", "limit": "It would use the same change maps, looking for gains instead of losses."},
    "annual": {"state": "none", "short": "Area restored, and what survived", "limit": "It needs site outlines and planting dates."},
-   "ahead": {"state": "none", "short": "What a site will give back", "limit": "Expected carbon and wildlife gains have to be built."}}
+   "ahead": {"state": "partner", "short": "What a site will give back", "where": "139 low- and middle-income countries", "works": "FAO's se.plan maps suitable places, with their expected benefits and costs.", "limit": "Its cells are about 1 km wide, and it does not follow a site after planting."}}
  ],
  "layers": {
   "Regional land cover system": {"state": "tool", "note": "RLCMS: yearly maps made with national agencies", "where": "Hindu Kush Himalaya and Lower Mekong", "works": "Countries share the same building blocks, and each one sets its own rules for its map.", "limit": "The other regions have their own land cover maps, which do not match it yet."},
@@ -72,7 +72,7 @@
   "Community territories": {"state": "partner", "note": "Strong in the Amazon, thin elsewhere", "where": "Amazon", "works": "RAISG maps Indigenous territories in the Amazon. TerraOnTrack already uses territories to warn communities in Brazil.", "limit": "No global map exists. Communities have to agree on how their boundaries are used."},
   "Mining and logging permits": {"state": "gap", "note": "No global source, and not public in several countries", "limit": "The biggest gap in the platform. Without permits, an alert cannot say if a change was allowed. They have to be collected country by country, starting with Peru."},
   "Patrol records": {"state": "gap", "note": "Held by park authorities", "limit": "Not openly published. Each park authority has to agree."},
-  "Where to act first": {"state": "none", "note": "The best places for a fixed budget", "limit": "Every theme says what is happening. None says where money does the most good. Planscape, built for US wildfire work, is a possible start, and the choice is open as Decision #23."},
+  "Where to act first": {"state": "none", "note": "The best places for a fixed budget", "limit": "Every theme says what is happening. None says where money does the most good. We propose to test Planscape, which was built for US wildfire work. Adopting it is still open as Decision #23."},
   "One shared change record": {"state": "none", "note": "Every theme will write the same kind of row"},
   "Reference samples": {"state": "tool", "note": "Collect Earth Online, which our team built"},
   "Boundaries and run records": {"state": "none", "note": "One copy, with source, date and licence"},
