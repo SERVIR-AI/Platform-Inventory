@@ -1,8 +1,6 @@
-/* Food Security picture: choose a status to pick out its parts. */
-(() => {
-  const board = document.getElementById("fs-board");
-  const buttons = [...document.querySelectorAll(".fs-key button")];
-  if (!board) return;
+/* Food Security and NRM pictures: choose a status to pick out its parts. */
+for (const board of document.querySelectorAll(".fs-board")) {
+  const buttons = [...board.parentElement.querySelectorAll(".fs-key button")];
   for (const button of buttons) {
     button.addEventListener("click", () => {
       const state = button.getAttribute("aria-pressed") === "true" ? "" : button.dataset.f;
@@ -11,4 +9,4 @@
       board.querySelectorAll("[data-s]").forEach((el) => el.classList.toggle("on", el.dataset.s === state));
     });
   }
-})();
+}

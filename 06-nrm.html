@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>06 Natural Resource Management Platform — Engineering Detail — SERVIR Platform Inventory</title>
+<title>06 Natural Resource Management Platform — SERVIR Platform Inventory</title>
 <meta name="description" content="SERVIR Platform Ecosystem — engineering plan, hub service inventory and capability register.">
 <link rel="stylesheet" href="assets/style.css?v=fc2efc4e">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -33,447 +33,314 @@
 <a href="11-appendix.html">Sources</a>
 <a href="full-plan.html">One page</a>
 </div></nav>
-<main><section class="plan-section" id="nrm">
-<div class="wrap">
-<div class="section-head"><span class="section-num">06</span><h2>Natural Resource Management Platform — Engineering Detail</h2></div>
-<p class="section-dek"><b>Land Cover and Environmental Monitoring (LCEM).</b> Five PDD components — Land Cover &amp; Change, Carbon Estimation, Ecosystem Intelligence, NbS Monitoring, Decision Support — which resolve, in build terms, into twelve monitoring themes on the same three-clock structure: a change alert now, an annual accounting number, and a scenario projection. South Asia is the starting hub. Firm guardrail throughout: <b>the platform provides underlying MRV data — it does not issue, register or guarantee carbon credits.</b></p>
-<div class="note">
-<strong>What runs today.</strong> The live SERVIR Global Platform (§02) has a land cover pack. It reports the area of each land cover class in a district, park or country for a mapped year, and the change between years. Coverage includes the Hindu Kush Himalaya (2000–2022), and places in Costa Rica, Ecuador, Brazil, Guatemala, Kenya, Indonesia, Thailand, Vietnam and Senegal, many of them focused on mangroves. Alerts and scenarios in the matrix below are still to build.
-    </div>
-<h3 class="subhead">Fig. 6 — The build matrix</h3>
-<div class="mx-wrap">
-<div class="mx mx-4">
-<div class="mx-corner"></div>
-<div class="mx-colhead"><b>Clock 1 · Change alerts</b>Something changed — days to weeks latency, routed to enforcement</div>
-<div class="mx-colhead"><b>Clock 2 · Annual accounting</b>The official number — area, stock, emission, reported once a year</div>
-<div class="mx-colhead"><b>Clock 3 · Scenario &amp; climate</b>What happens under a policy or climate path</div>
-<div class="mx-rowhead">Land cover &amp; change<span>the backbone</span></div>
-<div class="mx-cell s-live"><span class="lab">Built — reuse</span>RLCMS + UMD GLAD / GFW alert stack</div>
-<div class="mx-cell s-live"><span class="lab">Built — reuse</span>RLCMS annual maps + CEO sample-based accuracy assessment</div>
-<div class="mx-cell s-build"><span class="lab">New build</span>Land-use change scenarios — the TerraClass/InVEST pattern, generalised</div>
-<div class="mx-rowhead">Deforestation &amp; logging<span>near-global coverage</span></div>
-<div class="mx-cell s-partner"><span class="lab">Partner</span>GFW integrated alerts — GLAD-L/S2, RADD, DIST-ALERT</div>
-<div class="mx-cell s-partner"><span class="lab">Partner</span>Annual forest-loss area, reconciled to each country's own forest definition</div>
-<div class="mx-cell s-build"><span class="lab">New build</span>Driver-based deforestation scenarios (road, commodity, price)</div>
-<div class="mx-rowhead">Illegal gold mining<span>SERVIR's own asset</span></div>
-<div class="mx-cell s-live"><span class="lab">Built — reuse</span>CoMiMo (Colombia) + RAMI (Peru), SAR through cloud; <code>mining-detector</code> elsewhere</div>
-<div class="mx-cell s-build"><span class="lab">New build</span>Annual mined-area accounting and rehabilitation tracking</div>
-<div class="mx-cell s-na"><span class="lab">Different driver</span>Driven by gold price and enforcement, not by climate</div>
-<div class="mx-rowhead">Charcoal &amp; fuelwood<span>West Africa</span></div>
-<div class="mx-cell s-live"><span class="lab">Built — regional</span>Ghana Charcoal Production Site Monitoring portal (CERSGIS)</div>
-<div class="mx-cell s-build"><span class="lab">New build</span>Degradation-area accounting — distinct from outright forest loss</div>
-<div class="mx-cell s-gap"><span class="lab">Gap</span>Fuelwood demand projection needs household-energy data the platform lacks</div>
-<div class="mx-rowhead">Forest carbon stock<span>biomass</span></div>
-<div class="mx-cell s-na"><span class="lab">Out of scope</span>Biomass is a stock, not an event — nothing to alert on</div>
-<div class="mx-cell s-partner"><span class="lab">Partner</span>ESA CCI Biomass + NASA GEDI, combined — underused in official FREL submissions</div>
-<div class="mx-cell s-build"><span class="lab">New build</span>Growth and regrowth projection under climate</div>
-<div class="mx-rowhead">REDD+ activity data<span>MRV reporting</span></div>
-<div class="mx-cell s-na"><span class="lab">Out of scope</span>MRV is an annual reporting cycle by construction</div>
-<div class="mx-cell s-partner"><span class="lab">Partner</span>SEPAL (FAO / Open Foris) — the standard tool, already in use across hubs</div>
-<div class="mx-cell s-partner"><span class="lab">Partner</span>Forest reference emission level setting, per GFOI/OpenMRV methodology</div>
-<div class="mx-rowhead">Mangroves &amp; coastal<span>two hubs live</span></div>
-<div class="mx-cell s-build"><span class="lab">New build</span>SAR-based mangrove-loss alerting — the annual products exist, the alert path does not</div>
-<div class="mx-cell s-live"><span class="lab">Built — regional</span>MANGLEE (Ecuador) and GuyMIS (Guyana) — generalise, don't rebuild</div>
-<div class="mx-cell s-build"><span class="lab">Partner + build</span>Mangrove migration under sea level rise — joins §04's SLR layer directly</div>
-<div class="mx-rowhead">Wetlands &amp; inland water<span>shared with §04</span></div>
-<div class="mx-cell s-live"><span class="lab">Built — reuse</span>Surface-water extent from HydraFloods — the same pipeline as flood monitoring</div>
-<div class="mx-cell s-live"><span class="lab">Built — regional</span>Annual water extent + iSWIM water-quality indicators</div>
-<div class="mx-cell s-build"><span class="lab">Partner + build</span>Water availability under CMIP6, via GEOGloWS climate runs</div>
-<div class="mx-rowhead">Biodiversity<span>licence-vs-build</span></div>
-<div class="mx-cell s-live"><span class="lab">Built — regional</span>Cambodia Protected Area Alerts — the working pattern for PA-scoped alerting</div>
-<div class="mx-cell s-partner"><span class="lab">Partner</span>IUCN STAR via IBAT (paid) <em>or</em> open GBIF + Planetary Computer intactness</div>
-<div class="mx-cell s-gap"><span class="lab">Gap</span>Species-range shift under climate is research-grade, not decision-grade</div>
-<div class="mx-rowhead">Ecosystem services<span>valuation</span></div>
-<div class="mx-cell s-na"><span class="lab">Out of scope</span>Valuation is an analysis, not a monitoring signal</div>
-<div class="mx-cell s-partner"><span class="lab">Partner</span>InVEST (Natural Capital Project) run against SERVIR's own land cover</div>
-<div class="mx-cell s-live"><span class="lab">Built — regional</span>Acre/Ucayali forest-change scenario service — the precedent to generalise</div>
-<div class="mx-rowhead">Wildlife trafficking<span>architecturally distinct</span></div>
-<div class="mx-cell s-partner"><span class="lab">Partner</span>MegaDetector camera-trap triage feeding SMART patrol case management</div>
-<div class="mx-cell s-partner"><span class="lab">Partner</span>SMART case aggregation and patrol-effort reporting</div>
-<div class="mx-cell s-na"><span class="lab">Not remote sensing</span>Remote sensing cannot detect the trade or movement of wildlife products</div>
-<div class="mx-rowhead">NbS &amp; restoration<span>the newest component</span></div>
-<div class="mx-cell s-build"><span class="lab">New build</span>Restoration-site change detection — same pipeline, opposite sign</div>
-<div class="mx-cell s-build"><span class="lab">New build</span>Restoration area and survival accounting</div>
-<div class="mx-cell s-build"><span class="lab">New build</span>Projected carbon and biodiversity benefit — the NbS business case</div>
+<main><section class="plan-section g4" id="nrm">
+<div class="g4-hero"><div class="wrap">
+<div class="g4-intro">
+<h2>Natural Resource Management Platform</h2>
+<p class="g4-dek">What is changing on the land, was it allowed, and what should happen next?</p>
+<p>SERVIR hubs already watch forests, gold mines and mangroves, one country at a time. This work, called SERVIR-NRM, joins those tools into one tested system. The same change on the ground can then guide a patrol, feed a national carbon report, or show whether a restored site is recovering.</p>
+<!-- nrm-status:numbers -->
+<dl class="g4-nums"><div><dt>12</dt><dd>themes, all being built side by side</dd></div><div><dt>43</dt><dd>parts in the plan</dd></div><div><dt>19</dt><dd>can start from a tool or data that exists</dd></div><div><dt>0</dt><dd>tested by this project so far</dd></div></dl>
+<!-- /nrm-status:numbers -->
+</div>
+<figure><img src="assets/maps/nrm-forest-loss-madre-de-dios.jpg" alt="Map of tree loss in Madre de Dios, Peru, from 2001 to 2025. Loss follows the rivers and roads, with large solid patches in the gold mining areas. The forest to the north and south is mostly intact." width="1500" height="1140"><figcaption>Tree loss in Madre de Dios, Peru, 2001 to 2025. Brown is loss up to 2010, orange up to 2020 and pale yellow since. Gold mining, farming and shifting rivers all show up, and the map cannot say which loss was allowed.</figcaption></figure>
+</div></div>
+<p class="g4-status"><span class="wrap"><b>A plan with a first live piece, not ready for decisions.</b> Only the land cover answers are live. No theme has been tested by this project, and no local expert has reviewed a result. <!-- nrm-status:date -->
+Status on 24 December 2026.
+<!-- /nrm-status:date --></span></p>
+<nav class="g4-nav" aria-label="On this page"><div class="wrap"><a href="#nrm-dashboard">Dashboard</a><a href="#nrm-strategy">Strategy</a><a href="#nrm-users">Who needs it</a><a href="#nrm-themes">Themes</a><a href="#nrm-rights">Rights</a><a href="#nrm-maps">What you get</a><a href="#nrm-tests">Tests</a><a href="#nrm-places">First places</a><a href="#nrm-compare">Reuse</a><a href="#nrm-architecture">How it fits</a><a href="#nrm-next">Next</a><a href="06-nrm-engineering.html">Engineering detail</a></div></nav>
+<div class="g4-band" id="nrm-dashboard"><div class="wrap">
+<header class="g4-head"><h3>Following a change on the land, from the first alert to recovery</h3><div><p>A change runs down through six steps, and each theme also looks ahead. Most steps can start from a tool that already works somewhere. Choose a status to pick out its parts, or select a block to see where it works and what is missing.</p></div></header>
+<!-- nrm-status:bar -->
+<div class="fs-bar" role="img" aria-label="Status of 43 parts"><span class="fs-live" style="flex-grow:1">1</span><span class="s-live" style="flex-grow:6">6</span><span class="s-partner" style="flex-grow:12">12</span><span class="s-build" style="flex-grow:2">2</span><span class="s-gap" style="flex-grow:4">4</span><span class="fs-none" style="flex-grow:18">18</span></div>
+<ul class="fs-key"><li><button type="button" data-f="live" aria-pressed="false"><i class="fs-live"></i><b>1</b> Live</button><span>in use on the public platform</span></li><li><button type="button" data-f="tool" aria-pressed="false"><i class="s-live"></i><b>6</b> SERVIR tool exists</button><span>works in some countries, and has to be joined to the platform</span></li><li><button type="button" data-f="partner" aria-pressed="false"><i class="s-partner"></i><b>12</b> Partner has it</button><span>a tool or data set from others, ready to connect</span></li><li><button type="button" data-f="check" aria-pressed="false"><i class="s-build"></i><b>2</b> Needs checking</button><span>a SERVIR tool was built, and we have to confirm that it still runs</span></li><li><button type="button" data-f="gap" aria-pressed="false"><i class="s-gap"></i><b>4</b> Data missing</button><span>the data or the science is not there yet</span></li><li><button type="button" data-f="none" aria-pressed="false"><i class="fs-none"></i><b>18</b> Not built yet</button><span>planned, no code yet</span></li></ul>
+<!-- /nrm-status:bar -->
+<!-- nrm-status:picture -->
+<style>@media (max-width:1000px){#nrm-board .fs-clim .fs-block::before{content:"Looking ahead";}} #nrm .g4-chip.fs-live :is(i, span){color:inherit;}</style>
+<div class="fs-board" id="nrm-board">
+<div class="fs-flow">
+<h4 class="fs-climhead">Looking ahead</h4>
+<div class="fs-stage"><i>1</i><h4>The land</h4><p>What covers it, and what changed</p></div><div class="fs-blocks"><button type="button" class="fs-block" popovertarget="nrm-b-land-cover-and-change"><b>Land cover and change</b><span class="fs-ex">Regional and Nepal land cover systems</span><span class="fs-parts"><span class="fs-part s-partner" data-s="partner"><b>Alerts</b><em>Partner has it</em><span>Tree loss, near-global</span></span><span class="fs-part fs-live" data-s="live"><b>Each year</b><em>Live</em><span>Hindu Kush Himalaya, and places in nine other countries</span></span></span></button></div><div class="fs-clim"><button type="button" class="fs-block" popovertarget="nrm-b-land-use-to-come"><b>Land use to come</b><span class="fs-parts"><span class="fs-part fs-none" data-s="none"><b>Land cover and change</b><em>Not built yet</em><span>What the land becomes under different plans</span></span></span></button></div><p class="fs-then">Something is clearing it</p>
+<div class="fs-stage"><i>2</i><h4>The threats</h4><p>What is doing the damage</p></div><div class="fs-blocks"><button type="button" class="fs-block" popovertarget="nrm-b-deforestation-and-logging"><b>Deforestation and logging</b><span class="fs-ex">Global Forest Watch alerts</span><span class="fs-parts"><span class="fs-part s-partner" data-s="partner"><b>Alerts</b><em>Partner has it</em><span>Near-global</span></span><span class="fs-part s-partner" data-s="partner"><b>Each year</b><em>Partner has it</em><span>Near-global</span></span></span></button><button type="button" class="fs-block" popovertarget="nrm-b-illegal-gold-mining"><b>Illegal gold mining</b><span class="fs-ex">RAMI, CoMiMo and an open mining detector</span><span class="fs-parts"><span class="fs-part s-live" data-s="tool"><b>Alerts</b><em>SERVIR tool exists</em><span>Peru, Colombia</span></span><span class="fs-part fs-none" data-s="none"><b>Each year</b><em>Not built yet</em><span>Mined area, and what is recovering</span></span></span></button><button type="button" class="fs-block" popovertarget="nrm-b-charcoal-and-fuelwood"><b>Charcoal and fuelwood</b><span class="fs-ex">Ghana charcoal monitoring</span><span class="fs-parts"><span class="fs-part s-build" data-s="check"><b>Alerts</b><em>Needs checking</em><span>Ghana</span></span><span class="fs-part fs-none" data-s="none"><b>Each year</b><em>Not built yet</em><span>Thinned forest, kept apart from cleared forest</span></span></span></button><button type="button" class="fs-block" popovertarget="nrm-b-wildlife-trafficking"><b>Wildlife trafficking</b><span class="fs-ex">SMART patrol records and camera traps</span><span class="fs-parts"><span class="fs-part s-partner" data-s="partner"><b>Alerts</b><em>Partner has it</em><span>Where camera traps are set</span></span><span class="fs-part s-partner" data-s="partner"><b>Each year</b><em>Partner has it</em><span>Where SMART is in use</span></span></span></button></div><div class="fs-clim"><button type="button" class="fs-block" popovertarget="nrm-b-where-pressure-moves"><b>Where pressure moves</b><span class="fs-parts"><span class="fs-part fs-none" data-s="none"><b>Deforestation and logging</b><em>Not built yet</em><span>Pressure from roads, crops and prices</span></span><span class="fs-part s-gap" data-s="gap"><b>Charcoal and fuelwood</b><em>Data missing</em><span>Future demand for fuelwood</span></span></span></button></div><p class="fs-then">Was it allowed?</p>
+<div class="fs-stage"><i>3</i><h4>The rights</h4><p>Whose land it is, and who may change it</p></div><div class="fs-blocks"><button type="button" class="fs-block fs-part s-partner" data-s="partner" popovertarget="nrm-b-protected-areas"><b>Protected areas</b><em>Partner has it</em><span>World database, updated every quarter</span></button><button type="button" class="fs-block fs-part s-partner" data-s="partner" popovertarget="nrm-b-community-territories"><b>Community territories</b><em>Partner has it</em><span>Strong in the Amazon, thin elsewhere</span></button><button type="button" class="fs-block fs-part s-gap" data-s="gap" popovertarget="nrm-b-mining-and-logging-permits"><b>Mining and logging permits</b><em>Data missing</em><span>No global source, and not public in several countries</span></button><button type="button" class="fs-block fs-part s-gap" data-s="gap" popovertarget="nrm-b-patrol-records"><b>Patrol records</b><em>Data missing</em><span>Held by park authorities</span></button></div><p class="fs-then">Allowed or not, the change is counted</p>
+<div class="fs-stage"><i>4</i><h4>The carbon</h4><p>What was lost, for official reports</p></div><div class="fs-blocks"><button type="button" class="fs-block" popovertarget="nrm-b-forest-carbon-stock"><b>Forest carbon stock</b><span class="fs-ex">ESA CCI Biomass and NASA GEDI</span><span class="fs-parts"><span class="fs-part s-partner" data-s="partner"><b>Each year</b><em>Partner has it</em><span>Near-global</span></span></span></button><button type="button" class="fs-block" popovertarget="nrm-b-redd-activity-data"><b>REDD+ activity data</b><span class="fs-ex">SEPAL, from FAO</span><span class="fs-parts"><span class="fs-part s-partner" data-s="partner"><b>Each year</b><em>Partner has it</em><span>Any country</span></span></span></button></div><div class="fs-clim"><button type="button" class="fs-block" popovertarget="nrm-b-growth-and-baselines"><b>Growth and baselines</b><span class="fs-parts"><span class="fs-part fs-none" data-s="none"><b>Forest carbon stock</b><em>Not built yet</em><span>Growth and regrowth as it warms</span></span><span class="fs-part s-partner" data-s="partner"><b>REDD+ activity data</b><em>Partner has it</em><span>The baseline that a country is judged against</span></span></span></button></div><p class="fs-then">Forests do more than hold carbon</p>
+<div class="fs-stage"><i>5</i><h4>Nature and water</h4><p>What else depends on the land</p></div><div class="fs-blocks"><button type="button" class="fs-block" popovertarget="nrm-b-mangroves-and-coast"><b>Mangroves and coast</b><span class="fs-ex">MANGLEE and GuyMIS</span><span class="fs-parts"><span class="fs-part fs-none" data-s="none"><b>Alerts</b><em>Not built yet</em><span>Radar alerts for lost mangrove</span></span><span class="fs-part s-live" data-s="tool"><b>Each year</b><em>SERVIR tool exists</em><span>Ecuador, Guyana</span></span></span></button><button type="button" class="fs-block" popovertarget="nrm-b-wetlands-and-inland-water"><b>Wetlands and inland water</b><span class="fs-ex">HYDRAFloods and iSWIM</span><span class="fs-parts"><span class="fs-part s-live" data-s="tool"><b>Alerts</b><em>SERVIR tool exists</em><span>Southeast Asia</span></span><span class="fs-part s-live" data-s="tool"><b>Each year</b><em>SERVIR tool exists</em><span>Large lakes in eastern Africa</span></span></span></button><button type="button" class="fs-block" popovertarget="nrm-b-biodiversity"><b>Biodiversity</b><span class="fs-ex">Cambodia alerts and open species records</span><span class="fs-parts"><span class="fs-part s-live" data-s="tool"><b>Alerts</b><em>SERVIR tool exists</em><span>Cambodia</span></span><span class="fs-part s-partner" data-s="partner"><b>Each year</b><em>Partner has it</em><span>Global</span></span></span></button><button type="button" class="fs-block" popovertarget="nrm-b-ecosystem-services"><b>Ecosystem services</b><span class="fs-ex">InVEST and the Acre and Ucayali scenarios</span><span class="fs-parts"><span class="fs-part s-partner" data-s="partner"><b>Each year</b><em>Partner has it</em><span>Any place with a land cover map</span></span></span></button></div><div class="fs-clim"><button type="button" class="fs-block" popovertarget="nrm-b-nature-as-it-warms"><b>Nature as it warms</b><span class="fs-parts"><span class="fs-part fs-none" data-s="none"><b>Mangroves and coast</b><em>Not built yet</em><span>Where mangroves can move as seas rise</span></span><span class="fs-part fs-none" data-s="none"><b>Wetlands and inland water</b><em>Not built yet</em><span>How much water there will be</span></span><span class="fs-part s-gap" data-s="gap"><b>Biodiversity</b><em>Data missing</em><span>Where species will move</span></span><span class="fs-part s-build" data-s="check"><b>Ecosystem services</b><em>Needs checking</em><span>What a road or a clearing would cost</span></span></span></button></div><p class="fs-then">What was lost can come back</p>
+<div class="fs-stage"><i>6</i><h4>Recovery</h4><p>Where to repair, and whether it works</p></div><div class="fs-blocks"><button type="button" class="fs-block" popovertarget="nrm-b-restoration"><b>Restoration</b><span class="fs-ex">New build, on the same change maps</span><span class="fs-parts"><span class="fs-part fs-none" data-s="none"><b>Alerts</b><em>Not built yet</em><span>Sites that start to fail or recover</span></span><span class="fs-part fs-none" data-s="none"><b>Each year</b><em>Not built yet</em><span>Area restored, and what survived</span></span></span></button><button type="button" class="fs-block fs-part fs-none" data-s="none" popovertarget="nrm-b-where-to-act-first"><b>Where to act first</b><em>Not built yet</em><span>The best places for a fixed budget</span></button></div><div class="fs-clim"><button type="button" class="fs-block" popovertarget="nrm-b-what-repair-gives-back"><b>What repair gives back</b><span class="fs-parts"><span class="fs-part fs-none" data-s="none"><b>Restoration</b><em>Not built yet</em><span>What a site will give back</span></span></span></button></div>
+</div>
+<div class="fs-under">
+<div class="fs-row"><div class="fs-link"><h4>Getting it used</h4><p>How does an agency see the answer?</p></div><div class="fs-tiles"><span class="fs-part fs-none" data-s="none"><b>Results on the live platform</b><em>Not built yet</em><span>New results, once they pass</span></span><span class="fs-part fs-none" data-s="none"><b>Alerts sent to agencies</b><em>Not built yet</em><span>A person approves each one</span></span><span class="fs-part fs-none" data-s="none"><b>Reports for REDD+</b><em>Not built yet</em><span>Evidence only. Never a carbon credit</span></span><span class="fs-part fs-none" data-s="none"><b>AI agents</b><em>Not built yet</em><span>Seven designed</span></span></div></div>
+<div class="fs-row"><div class="fs-link"><h4>Shared base</h4><p>What does every theme rely on?</p></div><div class="fs-tiles"><span class="fs-part fs-none" data-s="none"><b>One shared change record</b><em>Not built yet</em><span>Every theme will write the same kind of row</span></span><span class="fs-part s-live" data-s="tool"><b>Reference samples</b><em>SERVIR tool exists</em><span>Collect Earth Online, in use in several countries</span></span><span class="fs-part fs-none" data-s="none"><b>Boundaries and run records</b><em>Not built yet</em><span>One copy, with source, date and licence</span></span></div></div>
 </div>
 </div>
-<div class="legend">
-<span><i class="lg-live"></i>Built inside SERVIR — reuse, do not rebuild</span>
-<span><i class="lg-partner"></i>Adopt an external open tool or dataset</span>
-<span><i class="lg-build"></i>New build work, on top of an open foundation</span>
-<span><i class="lg-gap"></i>Genuine gap — ship with an explicit confidence flag</span>
-<span><i class="lg-na"></i>Deliberately out of scope for this clock</span>
-</div>
-<div class="note">
-<strong>What the matrix says at a glance.</strong> This is the strongest of the three platforms on Clock 1 — SERVIR owns working alerting assets for land cover, mining, charcoal, water and protected areas. <b>The weakness is Clock 3</b>: nine of twelve scenario cells are build-or-gap, and scenario projection is precisely what a REDD+ or TFFF conversation asks for. The second pattern worth naming: five of the "built" cells are <em>regional</em> — Ecuador, Guyana, Ghana, Cambodia, Acre/Ucayali. Generalising five regional tools is a different, and easier, job than building five new ones.
-    </div>
-<h3 class="subhead">Fig. 7 — How the elements interact</h3>
-<div class="diagram-wrap">
-<svg aria-label="Interaction diagram: EO sources feed ingestion, a land-cover backbone drives twelve theme modules that emit one change-event schema, which forks into an enforcement path and an accounting path, then to agents, an orchestrator, and finally to open access and a registry-grade MRV output that explicitly never issues credits." height="auto" role="img" viewbox="0 0 1060 700" width="100%">
-<defs>
-<marker id="ar6" markerheight="9" markerwidth="9" orient="auto" refx="7" refy="4.5">
-<path class="dg-arrow" d="M0,1 L7,4.5 L0,8 Z"></path>
-</marker>
-</defs>
-<style>.dg-arrow{fill:var(--ink-faint);}</style>
-<g>
-<rect class="dg-chip" height="32" rx="6" width="160" x="20" y="14"></rect>
-<text class="dg-chip-text" text-anchor="middle" x="100" y="34">Sentinel-1 / -2 · Landsat</text>
-<rect class="dg-chip" height="32" rx="6" width="160" x="192" y="14"></rect>
-<text class="dg-chip-text" text-anchor="middle" x="272" y="34">UMD GLAD · GFW alerts</text>
-<rect class="dg-chip" height="32" rx="6" width="160" x="364" y="14"></rect>
-<text class="dg-chip-text" text-anchor="middle" x="444" y="34">NASA GEDI · ESA CCI Biomass</text>
-<rect class="dg-chip" height="32" rx="6" width="160" x="536" y="14"></rect>
-<text class="dg-chip-text" text-anchor="middle" x="616" y="34">AlphaEarth · Planetary Computer</text>
-<rect class="dg-chip" height="32" rx="6" width="160" x="708" y="14"></rect>
-<text class="dg-chip-text" text-anchor="middle" x="788" y="34">Camera traps · SMART</text>
-<rect class="dg-chip" height="32" rx="6" width="160" x="880" y="14"></rect>
-<text class="dg-chip-text" text-anchor="middle" x="960" y="34">WDPA · IBAT · GBIF</text>
-</g>
-<line class="dg-line" marker-end="url(#ar6)" x1="530" x2="530" y1="46" y2="74"></line>
-<rect class="dg-box-space" height="42" rx="8" width="1020" x="20" y="76"></rect>
-<text class="dg-title" x="40" y="102">Ingestion → common staging, every product cataloged as a STAC item</text>
-<text class="dg-label" text-anchor="end" x="1020" y="102">§07 SHARED LAYER</text>
-<line class="dg-line" marker-end="url(#ar6)" x1="530" x2="530" y1="118" y2="140"></line>
-<rect class="dg-box-gold" height="48" rx="8" width="1020" x="20" y="142"></rect>
-<text class="dg-title" text-anchor="middle" x="530" y="163">Land-cover backbone — RLCMS, validated against Collect Earth Online reference samples</text>
-<text class="dg-label" text-anchor="middle" x="530" y="181">ONE CHANGE-DETECTION PIPELINE — READ TWO WAYS (N2)</text>
-<line class="dg-line" marker-end="url(#ar6)" x1="530" x2="530" y1="190" y2="212"></line>
-<rect class="dg-box-accent" height="78" rx="8" width="1020" x="20" y="214"></rect>
-<text class="dg-title" x="40" y="238">Theme modules — twelve themes, three clocks each</text>
-<g>
-<rect class="dg-chip" height="24" rx="5" width="76" x="40" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="78" y="268">LANDCOVER</text>
-<rect class="dg-chip" height="24" rx="5" width="76" x="124" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="162" y="268">DEFOREST</text>
-<rect class="dg-chip" height="24" rx="5" width="76" x="208" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="246" y="268">MINING</text>
-<rect class="dg-chip" height="24" rx="5" width="76" x="292" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="330" y="268">CHARCOAL</text>
-<rect class="dg-chip" height="24" rx="5" width="76" x="376" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="414" y="268">BIOMASS</text>
-<rect class="dg-chip" height="24" rx="5" width="76" x="460" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="498" y="268">REDD+</text>
-<rect class="dg-chip" height="24" rx="5" width="76" x="544" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="582" y="268">MANGROVE</text>
-<rect class="dg-chip" height="24" rx="5" width="76" x="628" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="666" y="268">WETLAND</text>
-<rect class="dg-chip" height="24" rx="5" width="76" x="712" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="750" y="268">BIODIV</text>
-<rect class="dg-chip" height="24" rx="5" width="76" x="796" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="834" y="268">ECOSERV</text>
-<rect class="dg-chip" height="24" rx="5" width="76" x="880" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="918" y="268">WILDLIFE</text>
-<rect class="dg-chip" height="24" rx="5" width="56" x="964" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="992" y="268">NBS</text>
-</g>
-<text class="dg-label-accent" text-anchor="middle" x="530" y="310">every module emits the same object — LandCoverChange (N1)</text>
-<line class="dg-line" marker-end="url(#ar6)" x1="530" x2="530" y1="316" y2="332"></line>
-<!-- the fork -->
-<line class="dg-line" x1="530" x2="280" y1="332" y2="332"></line>
-<line class="dg-line" x1="530" x2="790" y1="332" y2="332"></line>
-<line class="dg-line" marker-end="url(#ar6)" x1="280" x2="280" y1="332" y2="356"></line>
-<line class="dg-line" marker-end="url(#ar6)" x1="790" x2="790" y1="332" y2="356"></line>
-<rect class="dg-box" height="86" rx="8" width="500" x="20" y="358"></rect>
-<text class="dg-title" x="40" y="382">Read 1 — Protect Nature</text>
-<text class="dg-sub" x="40" y="402">Is this change unauthorised? Cross-reference protected-area</text>
-<text class="dg-sub" x="40" y="419">and concession boundaries, and community territory.</text>
-<text class="dg-label" x="40" y="437">→ ROUTE TO ENFORCEMENT</text>
-<rect class="dg-box" height="86" rx="8" width="500" x="540" y="358"></rect>
-<text class="dg-title" x="560" y="382">Read 2 — Nature-Based Solutions &amp; MRV</text>
-<text class="dg-sub" x="560" y="402">Is this change authorised? Compute activity data against</text>
-<text class="dg-sub" x="560" y="419">the national forest monitoring system methodology.</text>
-<text class="dg-label" x="560" y="437">→ ROUTE TO ACCOUNTING (N5)</text>
-<text class="dg-label-accent" text-anchor="middle" x="530" y="462">an illegal-mining alert and a REDD+ activity-data update are the same signal, read for two purposes</text>
-<line class="dg-line" marker-end="url(#ar6)" x1="530" x2="530" y1="468" y2="490"></line>
-<rect class="dg-box-accent" height="76" rx="8" width="1020" x="20" y="492"></rect>
-<text class="dg-title" x="40" y="516">Domain agents, MCP-wrapped (N4) — registered in the Agent2Agent registry (§02)</text>
-<g>
-<rect class="dg-chip" height="26" rx="5" width="188" x="40" y="528"></rect><text class="dg-chip-text" text-anchor="middle" x="134" y="545">Land Cover &amp; Change</text>
-<rect class="dg-chip" height="26" rx="5" width="188" x="238" y="528"></rect><text class="dg-chip-text" text-anchor="middle" x="332" y="545">Illegal Mining</text>
-<rect class="dg-chip" height="26" rx="5" width="188" x="436" y="528"></rect><text class="dg-chip-text" text-anchor="middle" x="530" y="545">Logging / Deforestation</text>
-<rect class="dg-chip" height="26" rx="5" width="188" x="634" y="528"></rect><text class="dg-chip-text" text-anchor="middle" x="728" y="545">REDD+ / MRV</text>
-<rect class="dg-chip" height="26" rx="5" width="188" x="832" y="528"></rect><text class="dg-chip-text" text-anchor="middle" x="926" y="545">Biodiversity &amp; InVEST</text>
-</g>
-<line class="dg-line" marker-end="url(#ar6)" x1="530" x2="530" y1="568" y2="590"></line>
-<rect class="dg-box-space" height="48" rx="8" width="600" x="230" y="592"></rect>
-<text class="dg-title" text-anchor="middle" x="530" y="613">LCEM Orchestrator Agent — routes by PDD component</text>
-<text class="dg-label" text-anchor="middle" x="530" y="631">HUMAN-APPROVAL CHECKPOINT · NEVER AUTONOMOUS PUBLICATION</text>
-<line class="dg-line" marker-end="url(#ar6)" x1="380" x2="380" y1="640" y2="660"></line>
-<line class="dg-line" marker-end="url(#ar6)" x1="680" x2="680" y1="640" y2="660"></line>
-<rect class="dg-box" height="36" rx="6" width="640" x="20" y="662"></rect>
-<text class="dg-label-accent" text-anchor="middle" x="340" y="684">OPEN ACCESS — OGC API · STAC · enforcement and planning portals</text>
-<rect class="dg-box-gold" height="36" rx="6" width="364" x="676" y="662"></rect>
-<text class="dg-label-accent" text-anchor="middle" x="858" y="680">MRV DATA TO A REGISTRY — NEVER A CREDIT (N6)</text>
-</svg>
-<p class="diagram-caption">Fig. 7 — One pipeline, one fork. The right-hand output stops at MRV data; issuing or guaranteeing a credit is outside the platform boundary by design.</p>
-</div>
-<h3 class="subhead">The rights and accounting layers</h3>
-<p>Global Risk asks <em>who is exposed</em>; NRM asks a harder question — <em>whose land is this, who is allowed to change it, and what was the change worth</em>. Those are the companion layers, and two of them are the weakest data in the whole ecosystem.</p>
-<div class="table-scroll">
-<table>
-<thead><tr><th>Stack</th><th>Layer</th><th>Source &amp; licence</th><th>Resolution / currency</th><th>Open question</th></tr></thead>
+<div class="fs-panel" id="nrm-b-land-cover-and-change" popover><button type="button" popovertarget="nrm-b-land-cover-and-change" popovertargetaction="hide">Close</button><h4>Land cover and change</h4><p>A working answer today, for mapped years only.</p><h5>Status</h5><ul><li><b>Alerts</b><em class="s-partner">Partner has it</em><dl class="fs-facts"><div><dt>Where</dt><dd>Tree loss, near-global</dd></div><div><dt>Works</dt><dd>Global Forest Watch alerts pick up tree loss within days to weeks.</dd></div><div><dt>Limit</dt><dd>They cover trees only. No alert covers other land changes yet.</dd></div></dl></li><li><b>Each year</b><em class="fs-live">Live</em><dl class="fs-facts"><div><dt>Where</dt><dd>Hindu Kush Himalaya, and places in nine other countries</dd></div><div><dt>Works</dt><dd>The live land cover pack gives the area of each class in a district, park or country, and the change between mapped years. The Himalaya runs from 2000 to 2022.</dd></div><div><dt>Limit</dt><dd>Mapped years only, and many of the places outside the Himalaya cover mangroves.</dd></div></dl></li><li><b>Looking ahead</b><em class="fs-none">Not built yet</em><dl class="fs-facts"><div><dt>Limit</dt><dd>Land use scenarios have to be built. TerraClass and InVEST show the pattern.</dd></div></dl></li></ul><h5>SERVIR examples</h5><ul class="fs-ex-list"><li><a href="https://servir.icimod.org/science-applications/national-land-cover-monitoring-system-nepal/">Nepal land cover system</a>: How Nepal meets its climate pledge</li><li><a href="https://servirglobal.net/services/land-cover-monitoring-forest-protection-and-healthy-ecosystems">Regional land cover, Mekong</a>: What to report on forest carbon</li><li><a href="https://www.climatelinks.org/blog/rcmrd-servir-partnership-supports-rwandas-leadership-sustainable-land-management">Rwanda land cover</a>: How to report stored carbon</li><li><a href="https://cgspace.cgiar.org/items/cab97980-8655-447c-943e-7051cf1c1b9a">Collect Earth Online, Ecuador</a>: Whether national forest maps can be trusted</li></ul><h5>Where it starts</h5><p>Nepal</p><h5>Next step</h5><p>Agree one set of classes with the Nepal and regional systems.</p></div>
+<div class="fs-panel" id="nrm-b-land-use-to-come" popover><button type="button" popovertarget="nrm-b-land-use-to-come" popovertargetaction="hide">Close</button><h4>Land use to come</h4><p>What will the land look like under different plans?</p><h5>Status</h5><ul><li><b>Land cover and change</b><em class="fs-none">Not built yet</em><dl class="fs-facts"><div><dt>Limit</dt><dd>Land use scenarios have to be built. TerraClass and InVEST show the pattern.</dd></div></dl></li></ul></div>
+<div class="fs-panel" id="nrm-b-deforestation-and-logging" popover><button type="button" popovertarget="nrm-b-deforestation-and-logging" popovertargetaction="hide">Close</button><h4>Deforestation and logging</h4><p>Strong alerts exist. The legal answer does not.</p><h5>Status</h5><ul><li><b>Alerts</b><em class="s-partner">Partner has it</em><dl class="fs-facts"><div><dt>Where</dt><dd>Near-global</dd></div><div><dt>Works</dt><dd>Global Forest Watch combines the GLAD, RADD and DIST-ALERT systems. RADD uses radar, so it sees through cloud.</dd></div><div><dt>Limit</dt><dd>An alert says that trees went. It does not say who cleared them, or if they were allowed to.</dd></div></dl></li><li><b>Each year</b><em class="s-partner">Partner has it</em><dl class="fs-facts"><div><dt>Where</dt><dd>Near-global</dd></div><div><dt>Works</dt><dd>Yearly tree loss maps cover the world from 2001.</dd></div><div><dt>Limit</dt><dd>Each country defines forest its own way, so the area has to be matched to the national definition.</dd></div></dl></li><li><b>Looking ahead</b><em class="fs-none">Not built yet</em><dl class="fs-facts"><div><dt>Limit</dt><dd>Scenarios driven by roads, crops and prices have to be built.</dd></div></dl></li></ul><h5>SERVIR examples</h5><ul class="fs-ex-list"><li><a href="https://servir.adpc.net/tools/protected_alert_detail.html">Cambodia protected area alerts</a>: Where rangers patrol</li></ul><h5>Where it starts</h5><p>Peru</p><h5>Next step</h5><p>Connect the alerts and compare them with Peru&#x27;s own forest records.</p></div>
+<div class="fs-panel" id="nrm-b-illegal-gold-mining" popover><button type="button" popovertarget="nrm-b-illegal-gold-mining" popovertargetaction="hide">Close</button><h4>Illegal gold mining</h4><p>SERVIR&#x27;s own tools watch Peru and Colombia.</p><h5>Status</h5><ul><li><b>Alerts</b><em class="s-live">SERVIR tool exists</em><dl class="fs-facts"><div><dt>Where</dt><dd>Peru, Colombia</dd></div><div><dt>Works</dt><dd>RAMI uses radar to find new mining in Peru through cloud, all year. CoMiMo sends monthly predictions for Colombia, and communities check them.</dd></div><div><dt>Limit</dt><dd>Each covers one country. South Asia needs a separate open detector, which is not set up.</dd></div></dl></li><li><b>Each year</b><em class="fs-none">Not built yet</em><dl class="fs-facts"><div><dt>Limit</dt><dd>No yearly figure for mined area or recovery.</dd></div></dl></li><li><b>Looking ahead</b><em class="s-na">Not planned</em><dl class="fs-facts"><div><dt>Limit</dt><dd>Gold prices and enforcement drive mining, and not the climate.</dd></div></dl></li></ul><h5>SERVIR examples</h5><ul class="fs-ex-list"><li><a href="https://www.nasa.gov/missions/servir/teaming-up-to-track-illegal-amazon-gold-mines-in-peru/">RAMI, Peru</a>: Where to act on illegal mining</li><li><a href="https://appcenter.servirglobal.net/detail/35">CoMiMo, Colombia</a>: Which sites to investigate</li><li><a href="https://servir.icrisat.org/artisanal-mining-galamsey-monitoring/">Galamsey monitoring, Ghana</a>: Which mined land to restore first</li></ul><h5>Where it starts</h5><p>Peru, with South Asia alongside</p><h5>Next step</h5><p>Put RAMI results in the shared change record, then add CoMiMo.</p></div>
+<div class="fs-panel" id="nrm-b-charcoal-and-fuelwood" popover><button type="button" popovertarget="nrm-b-charcoal-and-fuelwood" popovertargetaction="hide">Close</button><h4>Charcoal and fuelwood</h4><p>One portal in Ghana, and its status needs checking.</p><h5>Status</h5><ul><li><b>Alerts</b><em class="s-build">Needs checking</em><dl class="fs-facts"><div><dt>Where</dt><dd>Ghana</dd></div><div><dt>Works</dt><dd>A portal maps charcoal production sites.</dd></div><div><dt>Limit</dt><dd>The hub inventory lists it as in development, so we have to confirm that it runs.</dd></div></dl></li><li><b>Each year</b><em class="fs-none">Not built yet</em><dl class="fs-facts"><div><dt>Limit</dt><dd>No method yet for the area of thinned forest.</dd></div></dl></li><li><b>Looking ahead</b><em class="s-gap">Data missing</em><dl class="fs-facts"><div><dt>Limit</dt><dd>It needs household energy data that the platform does not have.</dd></div></dl></li></ul><h5>SERVIR examples</h5><p>No documented use case yet.</p><h5>Where it starts</h5><p>Ghana</p><h5>Next step</h5><p>Confirm with the West Africa hub what runs today.</p></div>
+<div class="fs-panel" id="nrm-b-wildlife-trafficking" popover><button type="button" popovertarget="nrm-b-wildlife-trafficking" popovertargetaction="hide">Close</button><h4>Wildlife trafficking</h4><p>Lower priority. Links ranger systems, not satellites.</p><h5>Status</h5><ul><li><b>Alerts</b><em class="s-partner">Partner has it</em><dl class="fs-facts"><div><dt>Where</dt><dd>Where camera traps are set</dd></div><div><dt>Works</dt><dd>MegaDetector sorts camera trap photos, so rangers look only at the ones that matter.</dd></div><div><dt>Limit</dt><dd>It finds animals and people, not a crime.</dd></div></dl></li><li><b>Each year</b><em class="s-partner">Partner has it</em><dl class="fs-facts"><div><dt>Where</dt><dd>Where SMART is in use</dd></div><div><dt>Works</dt><dd>SMART keeps patrol records and cases.</dd></div><div><dt>Limit</dt><dd>The records belong to park authorities, who decide what is shared.</dd></div></dl></li><li><b>Looking ahead</b><em class="s-na">Not planned</em><dl class="fs-facts"><div><dt>Limit</dt><dd>Not a question that maps can answer.</dd></div></dl></li></ul><h5>SERVIR examples</h5><p>No documented use case yet.</p><h5>Where it starts</h5><p>To be chosen with a park authority</p><h5>Next step</h5><p>Find a park authority that wants to share patrol data.</p></div>
+<div class="fs-panel" id="nrm-b-where-pressure-moves" popover><button type="button" popovertarget="nrm-b-where-pressure-moves" popovertargetaction="hide">Close</button><h4>Where pressure moves</h4><p>Which forests come under pressure next?</p><h5>Status</h5><ul><li><b>Deforestation and logging</b><em class="fs-none">Not built yet</em><dl class="fs-facts"><div><dt>Limit</dt><dd>Scenarios driven by roads, crops and prices have to be built.</dd></div></dl></li><li><b>Charcoal and fuelwood</b><em class="s-gap">Data missing</em><dl class="fs-facts"><div><dt>Limit</dt><dd>It needs household energy data that the platform does not have.</dd></div></dl></li></ul></div>
+<div class="fs-panel" id="nrm-b-protected-areas" popover><button type="button" popovertarget="nrm-b-protected-areas" popovertargetaction="hide">Close</button><h4>Protected areas</h4><h5>Status</h5><ul><li><b>Protected areas</b><em class="s-partner">Partner has it</em><dl class="fs-facts"><div><dt>Where</dt><dd>Global</dd></div><div><dt>Works</dt><dd>The world database of protected areas gives park outlines. Global Risk uses the same layer.</dd></div><div><dt>Limit</dt><dd>One licence decision covers both platforms.</dd></div></dl></li></ul></div>
+<div class="fs-panel" id="nrm-b-community-territories" popover><button type="button" popovertarget="nrm-b-community-territories" popovertargetaction="hide">Close</button><h4>Community territories</h4><h5>Status</h5><ul><li><b>Community territories</b><em class="s-partner">Partner has it</em><dl class="fs-facts"><div><dt>Where</dt><dd>Amazon</dd></div><div><dt>Works</dt><dd>RAISG maps Indigenous territories in the Amazon. TerraOnTrack already uses territories to warn communities in Brazil.</dd></div><div><dt>Limit</dt><dd>No global map exists. Communities have to agree on how their boundaries are used.</dd></div></dl></li></ul></div>
+<div class="fs-panel" id="nrm-b-mining-and-logging-permits" popover><button type="button" popovertarget="nrm-b-mining-and-logging-permits" popovertargetaction="hide">Close</button><h4>Mining and logging permits</h4><h5>Status</h5><ul><li><b>Mining and logging permits</b><em class="s-gap">Data missing</em><dl class="fs-facts"><div><dt>Limit</dt><dd>The biggest gap in the platform. Without permits, an alert cannot say if a change was allowed. They have to be collected country by country, starting with Peru.</dd></div></dl></li></ul></div>
+<div class="fs-panel" id="nrm-b-patrol-records" popover><button type="button" popovertarget="nrm-b-patrol-records" popovertargetaction="hide">Close</button><h4>Patrol records</h4><h5>Status</h5><ul><li><b>Patrol records</b><em class="s-gap">Data missing</em><dl class="fs-facts"><div><dt>Limit</dt><dd>Not openly published. Each park authority has to agree.</dd></div></dl></li></ul></div>
+<div class="fs-panel" id="nrm-b-forest-carbon-stock" popover><button type="button" popovertarget="nrm-b-forest-carbon-stock" popovertargetaction="hide">Close</button><h4>Forest carbon stock</h4><p>Good open maps, rarely used in official reports.</p><h5>Status</h5><ul><li><b>Alerts</b><em class="s-na">Not planned</em><dl class="fs-facts"><div><dt>Limit</dt><dd>Carbon stock changes slowly, so there is nothing to alert on.</dd></div></dl></li><li><b>Each year</b><em class="s-partner">Partner has it</em><dl class="fs-facts"><div><dt>Where</dt><dd>Near-global</dd></div><div><dt>Works</dt><dd>ESA maps biomass, and NASA&#x27;s GEDI laser measures forest height from the space station.</dd></div><div><dt>Limit</dt><dd>Detail is about 100 m to 1 km, and the maps come out from time to time, not every year.</dd></div></dl></li><li><b>Looking ahead</b><em class="fs-none">Not built yet</em><dl class="fs-facts"><div><dt>Limit</dt><dd>Growth under a warmer climate has to be built.</dd></div></dl></li></ul><h5>SERVIR examples</h5><ul class="fs-ex-list"><li><a href="https://www.climatelinks.org/blog/rcmrd-servir-partnership-supports-rwandas-leadership-sustainable-land-management">Rwanda land cover</a>: How to report stored carbon</li></ul><h5>Where it starts</h5><p>Peru and Nepal</p><h5>Next step</h5><p>Ask both national forest teams what plot data can be used.</p></div>
+<div class="fs-panel" id="nrm-b-redd-activity-data" popover><button type="button" popovertarget="nrm-b-redd-activity-data" popovertargetaction="hide">Close</button><h4>REDD+ activity data</h4><p>A standard tool exists, and hubs already use it.</p><h5>Status</h5><ul><li><b>Alerts</b><em class="s-na">Not planned</em><dl class="fs-facts"><div><dt>Limit</dt><dd>REDD+ reporting runs on a yearly cycle.</dd></div></dl></li><li><b>Each year</b><em class="s-partner">Partner has it</em><dl class="fs-facts"><div><dt>Where</dt><dd>Any country</dd></div><div><dt>Works</dt><dd>FAO&#x27;s SEPAL is the standard tool, already in use across hubs.</dd></div><div><dt>Limit</dt><dd>It has to be joined to the shared record, so that one change feeds both alerts and reports.</dd></div></dl></li><li><b>Looking ahead</b><em class="s-partner">Partner has it</em><dl class="fs-facts"><div><dt>Where</dt><dd>Any country</dd></div><div><dt>Works</dt><dd>Published methods from GFOI and OpenMRV set forest reference levels.</dd></div><div><dt>Limit</dt><dd>The country sets its reference level, not the platform.</dd></div></dl></li></ul><h5>SERVIR examples</h5><ul class="fs-ex-list"><li><a href="https://servirglobal.net/services/land-cover-monitoring-forest-protection-and-healthy-ecosystems">Regional land cover, Mekong</a>: What to report on forest carbon</li><li><a href="https://cgspace.cgiar.org/items/cab97980-8655-447c-943e-7051cf1c1b9a">Collect Earth Online, Ecuador</a>: Whether national forest maps can be trusted</li></ul><h5>Where it starts</h5><p>Peru and Nepal</p><h5>Next step</h5><p>Open a conversation with FAO before building anything here.</p></div>
+<div class="fs-panel" id="nrm-b-growth-and-baselines" popover><button type="button" popovertarget="nrm-b-growth-and-baselines" popovertargetaction="hide">Close</button><h4>Growth and baselines</h4><p>How much carbon will forests hold, and against what baseline?</p><h5>Status</h5><ul><li><b>Forest carbon stock</b><em class="fs-none">Not built yet</em><dl class="fs-facts"><div><dt>Limit</dt><dd>Growth under a warmer climate has to be built.</dd></div></dl></li><li><b>REDD+ activity data</b><em class="s-partner">Partner has it</em><dl class="fs-facts"><div><dt>Where</dt><dd>Any country</dd></div><div><dt>Works</dt><dd>Published methods from GFOI and OpenMRV set forest reference levels.</dd></div><div><dt>Limit</dt><dd>The country sets its reference level, not the platform.</dd></div></dl></li></ul></div>
+<div class="fs-panel" id="nrm-b-mangroves-and-coast" popover><button type="button" popovertarget="nrm-b-mangroves-and-coast" popovertargetaction="hide">Close</button><h4>Mangroves and coast</h4><p>Two national tools to join up.</p><h5>Status</h5><ul><li><b>Alerts</b><em class="fs-none">Not built yet</em><dl class="fs-facts"><div><dt>Limit</dt><dd>The yearly maps exist. The alert does not.</dd></div></dl></li><li><b>Each year</b><em class="s-live">SERVIR tool exists</em><dl class="fs-facts"><div><dt>Where</dt><dd>Ecuador, Guyana</dd></div><div><dt>Works</dt><dd>MANGLEE maps Ecuador&#x27;s mangroves for 2018, 2020 and 2022. GuyMIS follows Guyana&#x27;s.</dd></div><div><dt>Limit</dt><dd>Two tools with two methods.</dd></div></dl></li><li><b>Looking ahead</b><em class="fs-none">Not built yet</em><dl class="fs-facts"><div><dt>Limit</dt><dd>First step: join the mangrove maps to the sea level maps from Global Risk.</dd></div></dl></li></ul><h5>SERVIR examples</h5><ul class="fs-ex-list"><li><a href="https://servirglobal.net/services/monitoring-mangroves-ecuador">MANGLEE, Ecuador</a>: Which mangroves to protect</li><li><a href="https://guy-mangroves.servirglobal.net/about/">GuyMIS, Guyana</a>: Where mangrove loss needs action</li></ul><h5>Where it starts</h5><p>Ecuador or Guyana</p><h5>Next step</h5><p>Run one method in both countries and compare it with each tool.</p></div>
+<div class="fs-panel" id="nrm-b-wetlands-and-inland-water" popover><button type="button" popovertarget="nrm-b-wetlands-and-inland-water" popovertargetaction="hide">Close</button><h4>Wetlands and inland water</h4><p>Shares its water maps with Global Risk.</p><h5>Status</h5><ul><li><b>Alerts</b><em class="s-live">SERVIR tool exists</em><dl class="fs-facts"><div><dt>Where</dt><dd>Southeast Asia</dd></div><div><dt>Works</dt><dd>HYDRAFloods maps surface water from radar, through cloud.</dd></div><div><dt>Limit</dt><dd>Built for floods. It has to be checked on wetlands.</dd></div></dl></li><li><b>Each year</b><em class="s-live">SERVIR tool exists</em><dl class="fs-facts"><div><dt>Where</dt><dd>Large lakes in eastern Africa</dd></div><div><dt>Works</dt><dd>iSWIM follows water quality in Lakes Victoria, Malawi and Tanganyika.</dd></div><div><dt>Limit</dt><dd>Built for large lakes. Yearly water extent still needs a run.</dd></div></dl></li><li><b>Looking ahead</b><em class="fs-none">Not built yet</em><dl class="fs-facts"><div><dt>Limit</dt><dd>It needs GEOGloWS climate runs. SWARM did this job in Vietnam and is retired, so restarting it is an option.</dd></div></dl></li></ul><h5>SERVIR examples</h5><ul class="fs-ex-list"><li><a href="https://appcenter.servirglobal.net/detail/77">SWARM, Vietnam (retired)</a>: How to share water in a basin</li></ul><h5>Where it starts</h5><p>Peru or Nepal</p><h5>Next step</h5><p>Reuse the flood pipeline, and test it on one wetland.</p></div>
+<div class="fs-panel" id="nrm-b-biodiversity" popover><button type="button" popovertarget="nrm-b-biodiversity" popovertargetaction="hide">Close</button><h4>Biodiversity</h4><p>A working pattern in Cambodia, and a data choice to make.</p><h5>Status</h5><ul><li><b>Alerts</b><em class="s-live">SERVIR tool exists</em><dl class="fs-facts"><div><dt>Where</dt><dd>Cambodia</dd></div><div><dt>Works</dt><dd>Alerts of forest change inside protected areas help Cambodia plan patrols.</dd></div><div><dt>Limit</dt><dd>It follows the forest, not the animals.</dd></div></dl></li><li><b>Each year</b><em class="s-partner">Partner has it</em><dl class="fs-facts"><div><dt>Where</dt><dd>Global</dd></div><div><dt>Works</dt><dd>Two routes: IBAT, which is paid, or open GBIF records with maps of intact habitat.</dd></div><div><dt>Limit</dt><dd>Nobody has chosen yet. The choice also affects Global Risk.</dd></div></dl></li><li><b>Looking ahead</b><em class="s-gap">Data missing</em><dl class="fs-facts"><div><dt>Limit</dt><dd>The science is still research, and not ready to guide a decision.</dd></div></dl></li></ul><h5>SERVIR examples</h5><ul class="fs-ex-list"><li><a href="https://servir.adpc.net/tools/protected_alert_detail.html">Cambodia protected area alerts</a>: Where rangers patrol</li></ul><h5>Where it starts</h5><p>Peru or Nepal</p><h5>Next step</h5><p>Choose between the paid IBAT data and open records.</p></div>
+<div class="fs-panel" id="nrm-b-ecosystem-services" popover><button type="button" popovertarget="nrm-b-ecosystem-services" popovertargetaction="hide">Close</button><h4>Ecosystem services</h4><p>One strong example of looking ahead.</p><h5>Status</h5><ul><li><b>Alerts</b><em class="s-na">Not planned</em><dl class="fs-facts"><div><dt>Limit</dt><dd>A value is worked out, not watched.</dd></div></dl></li><li><b>Each year</b><em class="s-partner">Partner has it</em><dl class="fs-facts"><div><dt>Where</dt><dd>Any place with a land cover map</dd></div><div><dt>Works</dt><dd>InVEST, from the Natural Capital Project, estimates services such as clean water and carbon.</dd></div><div><dt>Limit</dt><dd>It has to be run on SERVIR&#x27;s own land cover.</dd></div></dl></li><li><b>Looking ahead</b><em class="s-build">Needs checking</em><dl class="fs-facts"><div><dt>Where</dt><dd>Acre in Brazil, Ucayali in Peru</dd></div><div><dt>Works</dt><dd>Weighed a planned transport corridor against forest and water.</dd></div><div><dt>Limit</dt><dd>The hub inventory lists its status as unclear.</dd></div></dl></li></ul><h5>SERVIR examples</h5><ul class="fs-ex-list"><li><a href="https://servirglobal.net/services/quantifying-effects-forest-changes-provisioning-and-regulating-ecosystem-services">Acre and Ucayali scenarios</a>: What a transport corridor would cost</li></ul><h5>Where it starts</h5><p>Peru (Ucayali)</p><h5>Next step</h5><p>Confirm what is left of the Acre and Ucayali work.</p></div>
+<div class="fs-panel" id="nrm-b-nature-as-it-warms" popover><button type="button" popovertarget="nrm-b-nature-as-it-warms" popovertargetaction="hide">Close</button><h4>Nature as it warms</h4><p>What will coasts, rivers and species lose as it warms?</p><h5>Status</h5><ul><li><b>Mangroves and coast</b><em class="fs-none">Not built yet</em><dl class="fs-facts"><div><dt>Limit</dt><dd>First step: join the mangrove maps to the sea level maps from Global Risk.</dd></div></dl></li><li><b>Wetlands and inland water</b><em class="fs-none">Not built yet</em><dl class="fs-facts"><div><dt>Limit</dt><dd>It needs GEOGloWS climate runs. SWARM did this job in Vietnam and is retired, so restarting it is an option.</dd></div></dl></li><li><b>Biodiversity</b><em class="s-gap">Data missing</em><dl class="fs-facts"><div><dt>Limit</dt><dd>The science is still research, and not ready to guide a decision.</dd></div></dl></li><li><b>Ecosystem services</b><em class="s-build">Needs checking</em><dl class="fs-facts"><div><dt>Where</dt><dd>Acre in Brazil, Ucayali in Peru</dd></div><div><dt>Works</dt><dd>Weighed a planned transport corridor against forest and water.</dd></div><div><dt>Limit</dt><dd>The hub inventory lists its status as unclear.</dd></div></dl></li></ul></div>
+<div class="fs-panel" id="nrm-b-restoration" popover><button type="button" popovertarget="nrm-b-restoration" popovertargetaction="hide">Close</button><h4>Restoration</h4><p>The newest theme. Everything is still to build.</p><h5>Status</h5><ul><li><b>Alerts</b><em class="fs-none">Not built yet</em><dl class="fs-facts"><div><dt>Limit</dt><dd>It would use the same change maps, looking for gains instead of losses.</dd></div></dl></li><li><b>Each year</b><em class="fs-none">Not built yet</em><dl class="fs-facts"><div><dt>Limit</dt><dd>It needs site outlines and planting dates.</dd></div></dl></li><li><b>Looking ahead</b><em class="fs-none">Not built yet</em><dl class="fs-facts"><div><dt>Limit</dt><dd>Expected carbon and wildlife gains have to be built.</dd></div></dl></li></ul><h5>SERVIR examples</h5><ul class="fs-ex-list"><li><a href="https://servir.icrisat.org/artisanal-mining-galamsey-monitoring/">Galamsey monitoring, Ghana</a>: Which mined land to restore first</li></ul><h5>Where it starts</h5><p>Peru or Nepal</p><h5>Next step</h5><p>Collect outlines and planting dates of real sites.</p></div>
+<div class="fs-panel" id="nrm-b-where-to-act-first" popover><button type="button" popovertarget="nrm-b-where-to-act-first" popovertargetaction="hide">Close</button><h4>Where to act first</h4><h5>Status</h5><ul><li><b>Where to act first</b><em class="fs-none">Not built yet</em><dl class="fs-facts"><div><dt>Limit</dt><dd>Every theme says what is happening. None says where money does the most good. Planscape, built for US wildfire work, is a possible start, and the choice is open as Decision #23.</dd></div></dl></li></ul></div>
+<div class="fs-panel" id="nrm-b-what-repair-gives-back" popover><button type="button" popovertarget="nrm-b-what-repair-gives-back" popovertargetaction="hide">Close</button><h4>What repair gives back</h4><p>What will a restored site be worth?</p><h5>Status</h5><ul><li><b>Restoration</b><em class="fs-none">Not built yet</em><dl class="fs-facts"><div><dt>Limit</dt><dd>Expected carbon and wildlife gains have to be built.</dd></div></dl></li></ul></div>
+<!-- /nrm-status:picture -->
+<p class="g4-after">Each colored tile is one part. The names under a block's title are the tools or data it starts from. Parts that are not planned appear only when you open a block.</p>
+<div class="fs-checkbox"><h4>Four checks before anyone relies on a result</h4><p>These are the same four checks that Food Security uses. A tool that works in a hub still has to pass them here.</p>
+<!-- nrm-status:checks -->
+<ol class="fs-checks"><li><strong>0 <small>of 43</small></strong><span class="fs-meter"><i style="width:0.0%"></i></span><h5>It runs in the shared record</h5><p>On real data, in at least one place. The record itself is the first thing to build.</p></li><li><strong>1 <small>of 43</small></strong><span class="fs-meter"><i style="width:2.3%"></i></span><h5>It runs inside SERVIR</h5><p>Only the land cover answers. Hub and partner tools run on their own sites for now.</p></li><li><strong>0 <small>of 43</small></strong><span class="fs-meter"><i style="width:0.0%"></i></span><h5>It passes its own test</h5><p>Pass marks are set before scoring, and some data is held back. No test has been run.</p></li><li><strong>1 <small>of 43</small></strong><span class="fs-meter"><i style="width:2.3%"></i></span><h5>It goes live</h5><p>A local reviewer has to see each new result first. None has been sent yet.</p></li></ol>
+<!-- /nrm-status:checks --></div>
+</div></div>
+<div class="g4-band alt" id="nrm-strategy"><div class="wrap">
+<header class="g4-head"><h3>The strategy in five choices</h3><div><p>Working tools exist, but each one serves one place, and the same land cover map has been built many times. SERVIR is strongest at spotting change. It is weakest at saying whether the change was allowed, and what comes next.</p></div></header>
+<ol class="fs-five">
+<li><b>Reuse before building</b>Take the tools that work in one country and make them work in more. Build new only where nothing exists.</li>
+<li><b>Build all 12 themes at once</b>Every theme gets a first version, then a full review. The shared change record comes first, so the themes fit together.</li>
+<li><b>Prove it in Peru and Nepal</b>Peru has live mining alerts. Nepal has a national land cover system in use.</li>
+<li><b>Report change, not guilt</b>Every alert says "allowed: unknown" unless a dated official boundary settles it. A person approves anything that is sent out.</li>
+<li><b>Stop at the evidence</b>The platform measures. It never issues, registers or guarantees a carbon credit.</li>
+</ol>
+<h4 class="fs-sub">One change, read two ways</h4>
+<p class="fs-lead">A mining alert and a forest carbon figure start from the same signal, which is a change on the land. Finding it is the expensive part, so it is done once and then read for two purposes.</p>
+<div class="table-scroll g4-table fs-tests fs-w3"><table>
+<thead><tr><th>What differs</th><th>Protecting nature</th><th>Counting for reports</th></tr></thead>
 <tbody>
-<tr><td><b>Backbone</b><br/><span style="font-size:0.85em;color:var(--ink-faint);">the base map</span></td><td>Land cover &amp; change</td><td><b>RLCMS</b> + <b>Collect Earth Online</b>, harmonised with ESA CCI / Esri LULC</td><td>10–30 m, annual from 2000</td><td>None — SERVIR's strongest existing asset</td></tr>
-<tr><td rowspan="2"><b>People</b><br/><span style="font-size:0.85em;color:var(--ink-faint);">whose land, whose capacity</span></td><td>Indigenous &amp; community territories</td><td><b>RAISG</b> (Amazon) + national cadastres — the TerraOnTrack precedent</td><td>Vector, irregular update</td><td>No global layer exists; coverage is Amazon-strong, elsewhere thin</td></tr>
-<tr><td>Enforcement footprint</td><td><b>SMART</b> patrol coverage and effort data</td><td>Site-level, continuous where deployed</td><td>Held by protected-area authorities, not openly published</td></tr>
-<tr><td rowspan="2"><b>Environment</b><br/><span style="font-size:0.85em;color:var(--ink-faint);">what is protected</span></td><td>Protected areas</td><td><b>WDPA / IUCN</b> — the same layer §04 joins as its Nature stack</td><td>Vector, quarterly</td><td>None — one licence decision covers both platforms (Decision #17)</td></tr>
-<tr><td>Biodiversity &amp; species range</td><td><b>IBAT</b> (paid, STAR metric) <em>or</em> <b>GBIF + Planetary Computer</b> MoBI/Intactness (open)</td><td>Varies</td><td>Genuine build-vs-licence decision, still open</td></tr>
-<tr><td rowspan="2"><b>Assets</b><br/><span style="font-size:0.85em;color:var(--ink-faint);">stock and entitlement</span></td><td>Carbon stock</td><td><b>ESA CCI Biomass</b> + <b>NASA GEDI</b></td><td>~100 m – 1 km, periodic</td><td>Usable today, and underused in official FREL submissions</td></tr>
-<tr><td>Concessions &amp; licences</td><td>National mining and forestry concession registries</td><td>Vector, national, highly variable</td><td><b>The weakest layer in the platform</b> — and the Illegal Logging Agent cannot separate authorised from unauthorised change without it</td></tr>
-</tbody>
-</table>
-</div>
-<div class="note open">
-<strong>The concession-boundary problem is the one to name out loud.</strong> Every enforcement claim this platform makes — "this logging is illegal", "this mine is outside its licence" — rests on a concession layer that is national, inconsistently published, and in several countries not public at all. The platform can detect change with high confidence and still be unable to say whether it was permitted. Until that layer is sourced country by country, Protect Nature outputs should read as <em>unattributed change detected</em>, not as an allegation.
-    </div>
-<h3 class="subhead">Build detail — the six seams</h3>
-<div class="elem accent">
-<h4><span class="eid">N1</span> The LandCoverChange contract</h4>
-<p>The third of the three platform contracts, and the same discipline as <code>HazardFootprint</code> and <code>FieldObservation</code>. A mining alert, a mangrove loss and a REDD+ activity-data update are all one object: a polygon, a from-class, a to-class, a date range and a confidence.</p>
-<div class="contract">LandCoverChange
-  geometry       polygon, STAC-catalogued
-  theme          enum(12)                # the matrix row
-  clock          enum(alert|annual|scenario)
-  from_class     to_class                # the change itself
-  detected       date | period | scenario+horizon
-  authorised     enum(yes|no|unknown)    # requires the concession layer
-  provenance     sensor, model, version, reference samples
-  confidence     enum(detection|estimation|proxy) + accuracy figure
-</div>
-<p><b><code>authorised: unknown</code> is the honest default</b>, and it should be the value most of the time until concession data is sourced. A pipeline that defaults to <code>no</code> is producing allegations.</p>
-</div>
-<div class="elem accent">
-<h4><span class="eid">N2</span> One change-detection pipeline, two consumption modes</h4>
-<p>Protect Nature and Nature-Based Solutions are not two systems. An illegal-mining alert and a REDD+ activity-data update are the same kind of signal — a change in land cover — read for two different purposes. Building them separately duplicates the expensive part (detection) to avoid duplicating the cheap part (routing).</p>
-<div class="contract">detect(change) → LandCoverChange
-    ├─ read as ENFORCEMENT   : cross-reference PA, concession, territory
-    │                          → unauthorised? → route to enforcement
-    └─ read as ACCOUNTING    : authorised change → activity data
-                               → NFMS methodology → MRV report (N5)
-</div>
-</div>
-<div class="elem accent">
-<h4><span class="eid">N3</span> The rights-and-accounting join</h4>
-<p>Structurally the same service as §04's E3 and §05's F3 — a footprint goes in, an annotated bundle comes out with provenance attached. What differs is the stacks: territory, enforcement coverage, protected-area status, carbon stock and concession status. It is also where the <code>authorised</code> field of N1 is actually resolved, which is why the concession gap above is an engineering blocker and not just a data wish.</p>
-</div>
-<div class="elem accent">
-<h4><span class="eid">N4</span> The agent contract, and the one architecturally different agent</h4>
-<p>Five of the six agents follow the standard pattern. The <b>Wildlife Trafficking Signal Agent</b> does not, and it is worth being explicit about why: remote sensing cannot meaningfully detect the trade or movement of wildlife products. That module is a data-integration layer over ground-based systems — MegaDetector inference on camera-trap imagery, SMART for case management — providing aggregation and decision support rather than new detection technology. Scoping it as if it were another EO detector is the mistake to avoid (Decision #4 sequences it behind mining and logging for exactly this reason).</p>
-</div>
-<div class="elem accent">
-<h4><span class="eid">N5</span> The MRV evidentiary envelope</h4>
-<p>The counterpart to Food Security's EUDR channel. An MRV report is submitted to a registry or under a UNFCCC commitment, which makes it an evidentiary record with a defined methodology, a stated uncertainty and a reproducible chain back to reference samples. SEPAL and the FAO Open Foris methodology are the standard; Open Foris Arena's schema and the GFOI/OpenMRV methodology library are what the decision-support report should be built against, since no finished tool for that last step exists.</p>
-<div class="contract">authorised change → activity data (area, from/to class)
-  × emission factor (GEDI + CCI Biomass)
-  → emission estimate + uncertainty
-  → formatted to the receiving registry's standard
-  → reproducible: reference samples, method version, analyst of record
-</div>
-</div>
-<div class="elem accent">
-<h4><span class="eid">N6</span> The credibility guardrail</h4>
-<p>A 2023 investigation (The Guardian, Die Zeit, SourceMaterial) found more than 90% of Verra's rainforest REDD+ offset credits likely did not represent genuine emissions reductions, largely due to inflated deforestation baselines. Verra disputed the findings but substantially overhauled its methodology afterwards, and its CEO resigned shortly after. That history is the direct reason for the boundary drawn in Fig. 7: the platform supplies rigorous MRV data into a contested downstream market, and does not issue, register or guarantee credits. The guardrail is architectural, not editorial — the MRV output path terminates at a report, and no agent in the system has a tool that mints a credit.</p>
-</div>
-<div class="elem accent">
-<h4><span class="eid">N7</span>The layer this plan does not have — intervention prioritisation</h4>
-<p>Every capability specified across §04–06 answers a <b>monitoring</b> question: what is happening now,
-      what the annualised baseline is, how that baseline shifts under climate. That is the three-clock grammar,
-      and it is deliberate. But it stops one step short of the question a land manager actually arrives with —
-      <b>given a fixed budget, where do we intervene, and what do we get for it?</b> No element in this plan
-      answers that, and the omission is easy to miss because it is hidden in plain sight: three of the use cases
-      below already imply it. Where rangers patrol in Prey Lang. Which degraded mining sites in Ghana get
-      remediated first. Which stretches of Vietnamese coast get mangrove protection against shrimp aquaculture.
-      Each is the same constrained-optimisation problem, currently answered ad hoc, per use case, by hand.</p>
-<p><b>The reference implementation already exists and is SIG's own.</b>
-<code>github.com/OurPlanscape/Planscape</code> — a wildfire-resilience treatment planner built by SIG for
-      the US Forest Service, ~7,200 commits, Angular + Django + PostGIS, wrapping <b>ForSys</b> (Ager, Day and
-      Evers, USFS) for the optimisation itself alongside FVS, GridFire, TreeMap and PROMOTe. Its licence is
-      <b>CC0</b> — public domain, no attribution obligation, strictly more permissive than anything else in this
-      plan's dependency set.</p>
-<p><b>And it carries the same constraint as <code>pyretechnics</code>, which is now a pattern rather than a
-      coincidence.</b> Planscape runs on California Regional Resource Kits — ten resilience pillars at 30 m,
-      California-only, with custom dataset upload still unbuilt. <code>pyretechnics</code> runs on LANDFIRE fuel
-      models, US-only. In both cases the <i>method</i> transfers and the <i>data pipeline</i> does not. SIG's fire
-      and land-treatment stack is portable in code and locked in data, and the recurring cost of adopting any of it
-      into SERVIR is the same line item every time: <b>build the regional input layer</b>. That is one procurement
-      question, not two, and it should be scoped as one.</p>
-<p>What to do with this is a scoping decision, not an engineering one, so it is logged as Decision #23
-      rather than specified here. The architectural point stands regardless of that outcome: <b>if the platform
-      only ever tells governments what is happening, it stops exactly where their actual decision begins.</b></p>
-</div>
-<h3 class="subhead">Already built</h3>
-<div class="card-grid">
-<div class="card"><span class="tag">Backbone</span><h4>RLCMS + CEO</h4><p>SERVIR's own land-cover product, plus Collect Earth Online for sample-based labeling and accuracy assessment. Repos: <code class="mono" style="font-size:0.85em;">SERVIR/RLCMS</code>, <code class="mono" style="font-size:0.85em;">Servir-Mekong/rlcms</code>.</p></div>
-<div class="card"><span class="tag">Mining</span><h4>CoMiMo + RAMI</h4><p>Live illegal-gold-mining detection, SIG-GIS-led. <code class="mono" style="font-size:0.85em;">SERVIR-Amazonia/comimo</code> is the most recently updated repo across the four hub orgs (July 2026).</p></div>
-<div class="card"><span class="tag">West Africa</span><h4>Galamsey &amp; Charcoal portals</h4><p>Ghana — active mining- and illegal-charcoal-monitoring geoportals with public repos (<code class="mono" style="font-size:0.85em;">SERVIR/galamsey</code>).</p></div>
-<div class="card"><span class="tag">Partners</span><h4>WRI, UMD, Google, FAO, ESRI</h4><p>Already named PDD contributors, plus Sentinel-1/2, Landsat, AlphaEarth, GEDI, GLAD, GFW and SEPAL in the working Nepal prototype.</p></div>
-</div>
-<h3 class="subhead">Where to partner, what to build</h3>
-<div class="table-scroll">
-<table>
-<thead><tr><th>Gap</th><th>Status</th><th>Partner</th></tr></thead>
+<tr><td data-l="What differs"><b>Question</b></td><td data-l="Protecting nature">Was this change allowed?</td><td data-l="Counting for reports">How much changed this year, and how sure are we?</td></tr>
+<tr><td data-l="What differs"><b>Speed</b></td><td data-l="Protecting nature">Days to weeks</td><td data-l="Counting for reports">Once a year</td></tr>
+<tr><td data-l="What differs"><b>Joined to</b></td><td data-l="Protecting nature">Parks, community territories and permits</td><td data-l="Counting for reports">Carbon per hectare and national forest definitions</td></tr>
+<tr><td data-l="What differs"><b>Who uses it</b></td><td data-l="Protecting nature">Inspectors, rangers and communities</td><td data-l="Counting for reports">National forest monitoring teams</td></tr>
+<tr><td data-l="What differs"><b>Where it stops</b></td><td data-l="Protecting nature">A person approves the alert before it is sent</td><td data-l="Counting for reports">A report with its uncertainty, and never a credit</td></tr>
+</tbody></table></div>
+</div></div>
+<div class="g4-band" id="nrm-users"><div class="wrap">
+<header class="g4-head"><h3>Twelve services show what agencies need</h3><div><p>Each service below has a named institution and a named decision. The table shows which steps they cover. The cards show who decides, what we can start from, and what is still missing.</p></div></header>
+<h4 class="fs-sub">Four groups we want to serve</h4>
+<p class="fs-lead">These are proposed users. None has confirmed yet.</p>
+<div class="table-scroll g4-table fs-tests fs-w3"><table>
+<thead><tr><th>Who</th><th>The decision they face</th><th>What we want to give them</th></tr></thead>
 <tbody>
-<tr><td>Illegal deforestation/logging alerts</td><td><span class="pill pill-partner">Partner</span></td><td><b>WRI (Global Forest Watch)</b> — GLAD-L/S2, RADD, DIST-ALERT — shared with Food Security's EUDR module, not built twice.</td></tr>
-<tr><td>Illegal gold mining</td><td><span class="pill pill-build">Reactivate / Scale</span></td><td>SERVIR's own <b>CoMiMo</b>/<b>RAMI</b> (Amazon); <b>earthrise-media/mining-detector</b> (Earth Genome, open) for South Asia expansion — dual-track per Decision #4.</td></tr>
-<tr><td>Concession &amp; licence boundaries</td><td><span class="pill pill-new">New build</span></td><td>No global source — country-by-country sourcing. <b>Blocks the <code>authorised</code> field in N1.</b></td></tr>
-<tr><td>REDD+ MRV / TFFF NFMS harmonization</td><td><span class="pill pill-partner">Partner</span></td><td><b>FAO (Open Foris / SEPAL team)</b> — also coordinating TFFF's cross-country harmonization.</td></tr>
-<tr><td>Biodiversity data / STAR metric</td><td><span class="pill pill-build">Partner + Build</span></td><td><b>IBAT Alliance</b> (paid) or open <b>GBIF + Planetary Computer</b> stack — genuine build-vs-license decision.</td></tr>
-<tr><td>Ecosystem service valuation</td><td><span class="pill pill-build">Partner + Build</span></td><td><b>InVEST</b> (Stanford Natural Capital Project) — light-touch adoption; running it against SERVIR's own land cover is the integration work.</td></tr>
-<tr><td>Wildlife trafficking</td><td><span class="pill pill-partner">Adopt</span></td><td><b>MegaDetector</b> (Microsoft AI for Good, self-hostable) + <b>SMART</b> (WCS consortium) — sequenced behind mining/logging per Decision #4.</td></tr>
-<tr><td>Land-cover-to-MRV/NbS decision-support report</td><td><span class="pill pill-new">New build</span></td><td>No finished tool exists — build against <b>Open Foris Arena</b>'s schema and the <b>GFOI/OpenMRV</b> methodology library.</td></tr>
-</tbody>
-</table>
+<tr><td data-l="Who"><b>Environment and forest agencies</b></td><td data-l="The decision they face">Where to send inspectors first</td><td data-l="What we want to give them">Alerts with a place, a date, how sure we are, and what is known about permits</td></tr>
+<tr><td data-l="Who"><b>National forest monitoring teams</b></td><td data-l="The decision they face">What to report for REDD+ and climate pledges</td><td data-l="What we want to give them">Yearly area of change with its uncertainty, traced back to samples</td></tr>
+<tr><td data-l="Who"><b>Park managers and Indigenous communities</b></td><td data-l="The decision they face">Which threats are inside their territory</td><td data-l="What we want to give them">Alerts cut to their boundaries, under rules they agree to</td></tr>
+<tr><td data-l="Who"><b>Development partners and nature funds</b></td><td data-l="The decision they face">Whether protection or restoration is working</td><td data-l="What we want to give them">Yearly results that can be compared between countries</td></tr>
+</tbody></table></div>
+<div class="fs-coverbox fs-gapup"><h4>Services cover nature, land cover and threats. Few look ahead or help with recovery</h4>
+<!-- nrm-status:coverage -->
+<table class="fs-cover"><thead><tr><th scope="col">Service, and what it helps decide</th><th scope="col">Land cover</th><th scope="col">Threats</th><th scope="col">Rights</th><th scope="col">Carbon</th><th scope="col">Nature, water</th><th scope="col">Recovery</th><th scope="col">Looking ahead</th></tr></thead><tbody><tr><th scope="row">Nepal land cover system<span>How Nepal meets its climate pledge</span></th><td class="on"><i></i><span>Land cover</span></td><td></td><td></td><td class="on"><i></i><span>Carbon</span></td><td></td><td></td><td></td></tr><tr><th scope="row">Cambodia protected area alerts<span>Where rangers patrol</span></th><td></td><td class="on"><i></i><span>Threats</span></td><td class="on"><i></i><span>Rights</span></td><td></td><td class="on"><i></i><span>Nature, water</span></td><td></td><td></td></tr><tr><th scope="row">RAMI, Peru<span>Where to act on illegal mining</span></th><td></td><td class="on"><i></i><span>Threats</span></td><td class="on"><i></i><span>Rights</span></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">CoMiMo, Colombia<span>Which sites to investigate</span></th><td></td><td class="on"><i></i><span>Threats</span></td><td class="on"><i></i><span>Rights</span></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">Galamsey monitoring, Ghana<span>Which mined land to restore first</span></th><td></td><td class="on"><i></i><span>Threats</span></td><td></td><td></td><td></td><td class="on"><i></i><span>Recovery</span></td><td></td></tr><tr><th scope="row">MANGLEE, Ecuador<span>Which mangroves to protect</span></th><td></td><td></td><td></td><td></td><td class="on"><i></i><span>Nature, water</span></td><td></td><td></td></tr><tr><th scope="row">GuyMIS, Guyana<span>Where mangrove loss needs action</span></th><td></td><td></td><td></td><td></td><td class="on"><i></i><span>Nature, water</span></td><td></td><td></td></tr><tr><th scope="row">Regional land cover, Mekong<span>What to report on forest carbon</span></th><td class="on"><i></i><span>Land cover</span></td><td></td><td></td><td class="on"><i></i><span>Carbon</span></td><td></td><td></td><td></td></tr><tr><th scope="row">Rwanda land cover<span>How to report stored carbon</span></th><td class="on"><i></i><span>Land cover</span></td><td></td><td></td><td class="on"><i></i><span>Carbon</span></td><td></td><td></td><td></td></tr><tr><th scope="row">Collect Earth Online, Ecuador<span>Whether national forest maps can be trusted</span></th><td class="on"><i></i><span>Land cover</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">Acre and Ucayali scenarios<span>What a transport corridor would cost</span></th><td></td><td></td><td></td><td></td><td class="on"><i></i><span>Nature, water</span></td><td></td><td class="on"><i></i><span>Looking ahead</span></td></tr><tr><th scope="row">SWARM, Vietnam (retired)<span>How to share water in a basin</span></th><td></td><td></td><td></td><td></td><td class="on"><i></i><span>Nature, water</span></td><td></td><td class="on"><i></i><span>Looking ahead</span></td></tr></tbody><tfoot><tr><th scope="row">Services that cover it</th><td><b>4</b><span>Land cover</span></td><td><b>4</b><span>Threats</span></td><td><b>3</b><span>Rights</span></td><td><b>3</b><span>Carbon</span></td><td><b>5</b><span>Nature, water</span></td><td><b>1</b><span>Recovery</span></td><td><b>2</b><span>Looking ahead</span></td></tr></tfoot></table>
+<!-- /nrm-status:coverage -->
+<p>The dots are our reading of each service, not a statement by the teams that run them. One of the two services that look ahead is retired, and the status of the other is unclear.</p></div>
+<!-- nrm-status:cards -->
+<div class="g4-ucs"><article class="g4-uc"><p class="g4-hub">Hindu Kush Himalaya · ICIMOD</p><h4>National land cover monitoring: Nepal</h4><dl><div><dt>Who decides</dt><dd><b>Forest Research and Training Centre (FRTC)</b></dd></div><div><dt>Decision</dt><dd>Tracking forest change, and "preparing a long-term strategy for achieving Nepal's Nationally Determined Contribution targets"</dd></div><div><dt>Tool today</dt><dd>Yearly land cover for 2000 to 2019, by province, district or zone</dd></div><div><dt>Needs</dt><dd>Land cover, each year</dd></div><div><dt>What we can start from</dt><dd>The live pack answers land cover questions for the Hindu Kush Himalaya up to 2022.</dd></div><div class="g4-miss"><dt>Still missing</dt><dd>Yearly area with its uncertainty, agreed with FRTC.</dd></div></dl><p class="g4-src"><a href="https://servir.icimod.org/science-applications/national-land-cover-monitoring-system-nepal/">Source: servir.icimod.org</a></p></article><article class="g4-uc"><p class="g4-hub">Southeast Asia · ADPC</p><h4>Protected area alerts: Cambodia</h4><dl><div><dt>Who decides</dt><dd><b>Ministry of Environment</b>; <b>Provincial Department of Environment</b>; UNDP</dd></div><div><dt>Decision</dt><dd>Where rangers patrol, so officials can "prioritize scarce resources for more efficient patrol planning and better protection"</dd></div><div><dt>Tool today</dt><dd>Near-real-time forest change alerts, used in Prey Lang Wildlife Sanctuary</dd></div><div><dt>Needs</dt><dd>Forest alerts inside parks</dd></div><div><dt>What we can start from</dt><dd>The Cambodia service itself. Nothing is shared with other countries yet.</dd></div><div class="g4-miss"><dt>Still missing</dt><dd>The same pattern in a second country.</dd></div></dl><p class="g4-src"><a href="https://servir.adpc.net/tools/protected_alert_detail.html">Source: servir.adpc.net</a></p></article><article class="g4-uc"><p class="g4-hub">Amazonia</p><h4>Radar mining monitoring, RAMI: Peru</h4><dl><div><dt>Who decides</dt><dd><b>Ministry of the Environment (MINAM)</b>; <b>Conservación Amazónica (ACCA)</b> as lead developer; Alliance Bioversity &amp; CIAT; Spatial Informatics Group</dd></div><div><dt>Decision</dt><dd>Where the government targets illegal mining and monitors permitted concessions, including "new illegal mining fronts in priority areas, such as protected area buffer zones"</dd></div><div><dt>Tool today</dt><dd>Radar detection of gold mining that works through cloud all year</dd></div><div><dt>Needs</dt><dd>Mining alerts and permits</dd></div><div><dt>What we can start from</dt><dd>RAMI itself. Its results are not in a shared record yet.</dd></div><div class="g4-miss"><dt>Still missing</dt><dd>A yearly mined area, and a test on places held back.</dd></div></dl><p class="g4-src"><a href="https://www.nasa.gov/missions/servir/teaming-up-to-track-illegal-amazon-gold-mines-in-peru/">Source: nasa.gov</a></p></article><article class="g4-uc"><p class="g4-hub">Amazonia</p><h4>Mining monitoring, CoMiMo: Colombia</h4><dl><div><dt>Who decides</dt><dd><b>Ministry of Environment</b>; <b>ANLA</b>, the licensing authority; Universidad del Rosario as co-developer</dd></div><div><dt>Decision</dt><dd>Which municipalities, and which licensed or unlicensed sites, the authorities investigate</dd></div><div><dt>Tool today</dt><dd>Predicted mining sites, with monthly subscriptions and community checks</dd></div><div><dt>Needs</dt><dd>Mining alerts and permits</dd></div><div><dt>What we can start from</dt><dd>CoMiMo itself, with its own method.</dd></div><div class="g4-miss"><dt>Still missing</dt><dd>Confirmation that it is still maintained, and results that compare with RAMI.</dd></div></dl><p class="g4-src"><a href="https://appcenter.servirglobal.net/detail/35">Source: appcenter.servirglobal.net</a></p></article><article class="g4-uc"><p class="g4-hub">West Africa · ICRISAT and CERSGIS</p><h4>Small-scale mining monitoring: Ghana</h4><dl><div><dt>Who decides</dt><dd><b>A Rocha Ghana</b></dd></div><div><dt>Decision</dt><dd>Which mined sites to restore. A Rocha "will use the information to target areas for remediation and landscape restoration activities"</dd></div><div><dt>Tool today</dt><dd>Portal of illegal mining sites and the land they damaged</dd></div><div><dt>Needs</dt><dd>Mined area, and where to act first</dd></div><div><dt>What we can start from</dt><dd>The Ghana portal itself.</dd></div><div class="g4-miss"><dt>Still missing</dt><dd>A way to rank sites for repair, and to see if repair works.</dd></div></dl><p class="g4-src"><a href="https://servir.icrisat.org/artisanal-mining-galamsey-monitoring/">Source: servir.icrisat.org</a></p></article><article class="g4-uc"><p class="g4-hub">Amazonia</p><h4>Mangrove monitoring, MANGLEE: Ecuador</h4><dl><div><dt>Who decides</dt><dd><b>Ministry of Environment</b>; <b>CIIFEN</b></dd></div><div><dt>Decision</dt><dd>Coastal management, and which mangroves to protect as shrimp farms expand</dd></div><div><dt>Tool today</dt><dd>Radar and optical maps for 2018, 2020 and 2022</dd></div><div><dt>Needs</dt><dd>Mangrove area and alerts</dd></div><div><dt>What we can start from</dt><dd>The live pack answers land cover questions for places in Ecuador.</dd></div><div class="g4-miss"><dt>Still missing</dt><dd>An alert while clearing is under way.</dd></div></dl><p class="g4-src"><a href="https://servirglobal.net/services/monitoring-mangroves-ecuador">Source: servirglobal.net</a></p></article><article class="g4-uc"><p class="g4-hub">Amazonia</p><h4>Mangrove monitoring, GuyMIS: Guyana</h4><dl><div><dt>Who decides</dt><dd><b>National Agricultural Research and Extension Institute (NAREI)</b>; University of Guyana</dd></div><div><dt>Decision</dt><dd>Action on hotspots of loss, land use planning, and protection for farmers on the low coast</dd></div><div><dt>Tool today</dt><dd>Mangrove extent and change, free to government and civil society</dd></div><div><dt>Needs</dt><dd>Mangrove area and sea level</dd></div><div><dt>What we can start from</dt><dd>GuyMIS itself. Global Risk has sea level maps to join to it.</dd></div><div class="g4-miss"><dt>Still missing</dt><dd>Where mangroves can move as the sea rises.</dd></div></dl><p class="g4-src"><a href="https://guy-mangroves.servirglobal.net/about/">Source: guy-mangroves.servirglobal.net</a></p></article><article class="g4-uc"><p class="g4-hub">Southeast Asia</p><h4>Regional land cover: Lower Mekong</h4><dl><div><dt>Who decides</dt><dd><b>USAID/Cambodia</b>; <b>DENR Philippines</b>; Conservation International; WCS Cambodia; WWF; FFI; BirdLife</dd></div><div><dt>Decision</dt><dd>Carbon reports for REDD+ and voluntary markets. In Vietnam, "drought risk assessment and more effective water allocation decisions"</dd></div><div><dt>Tool today</dt><dd>Yearly land cover from 2000, and rice maps for Vietnam</dd></div><div><dt>Needs</dt><dd>Land cover and carbon, each year</dd></div><div><dt>What we can start from</dt><dd>Land cover for the Mekong is loaded in the SERVIR data catalog, which is not announced yet.</dd></div><div class="g4-miss"><dt>Still missing</dt><dd>The step from land cover to a carbon figure.</dd></div></dl><p class="g4-src"><a href="https://servirglobal.net/services/land-cover-monitoring-forest-protection-and-healthy-ecosystems">Source: servirglobal.net</a></p></article><article class="g4-uc"><p class="g4-hub">Eastern &amp; Southern Africa · RCMRD</p><h4>Land use and land cover: Rwanda</h4><dl><div><dt>Who decides</dt><dd><b>Rwanda Natural Resources Authority (RNRA)</b></dd></div><div><dt>Decision</dt><dd>Measuring change in stored carbon for climate reports, and balancing farmland against forest</dd></div><div><dt>Tool today</dt><dd>Land use and land cover maps from RCMRD</dd></div><div><dt>Needs</dt><dd>Land cover and carbon, each year</dd></div><div><dt>What we can start from</dt><dd>Nothing for Rwanda yet.</dd></div><div class="g4-miss"><dt>Still missing</dt><dd>A run in Rwanda, and local carbon plots.</dd></div></dl><p class="g4-src"><a href="https://www.climatelinks.org/blog/rcmrd-servir-partnership-supports-rwandas-leadership-sustainable-land-management">Source: climatelinks.org</a></p></article><article class="g4-uc"><p class="g4-hub">Amazonia</p><h4>Checking national forest maps: Ecuador</h4><dl><div><dt>Who decides</dt><dd><b>Ministry of Environment, Water and Ecological Transition (MAATE)</b>; EcoCiencia; Alliance Bioversity &amp; CIAT</dd></div><div><dt>Decision</dt><dd>Whether the national maps are right, and how Indigenous groups use forest data in their own decisions</dd></div><div><dt>Tool today</dt><dd>Collect Earth Online, where people label satellite images</dd></div><div><dt>Needs</dt><dd>Reference samples</dd></div><div><dt>What we can start from</dt><dd>Collect Earth Online itself, ready for every theme to use.</dd></div><div class="g4-miss"><dt>Still missing</dt><dd>Samples from Peru and Nepal, with some held back for tests.</dd></div></dl><p class="g4-src"><a href="https://cgspace.cgiar.org/items/cab97980-8655-447c-943e-7051cf1c1b9a">Source: cgspace.cgiar.org</a></p></article><article class="g4-uc"><p class="g4-hub">Amazonia</p><h4>Forest change and its costs: Acre and Ucayali</h4><dl><div><dt>Who decides</dt><dd><b>SEMAPI-Acre</b> and CPI-Acre in Brazil; <b>Ucayali regional government</b> in Peru; Indigenous communities of Sierra del Divisor and the Yurúa and Purús basins</dd></div><div><dt>Decision</dt><dd>What a planned transport corridor would cost in forest and water</dd></div><div><dt>Tool today</dt><dd>Scenarios of what forests provide as they change</dd></div><div><dt>Needs</dt><dd>Scenarios of land and water</dd></div><div><dt>What we can start from</dt><dd>The method, as a pattern. The inventory lists the status of this service as unclear.</dd></div><div class="g4-miss"><dt>Still missing</dt><dd>Confirmation of what still runs, and a repeat elsewhere.</dd></div></dl><p class="g4-src"><a href="https://servirglobal.net/services/quantifying-effects-forest-changes-provisioning-and-regulating-ecosystem-services">Source: servirglobal.net</a></p></article><article class="g4-uc"><p class="g4-hub">Southeast Asia</p><h4>Sharing water, SWARM: Vietnam</h4><dl><div><dt>Who decides</dt><dd><b>NAWAPI</b>, the national center for water resources planning; ADPC; Stockholm Environment Institute</dd></div><div><dt>Decision</dt><dd>Which way of sharing water guides basin development</dd></div><div><dt>Tool today</dt><dd>Water sharing scenarios for Lower Mekong catchments</dd></div><div><dt>Needs</dt><dd>Scenarios of water</dd></div><div><dt>What we can start from</dt><dd>Nothing running. The App Center lists SWARM as inactive.</dd></div><div class="g4-miss"><dt>Still missing</dt><dd>A decision to restart it. It has a named user and a written method.</dd></div></dl><p class="g4-src"><a href="https://appcenter.servirglobal.net/detail/77">Source: appcenter.servirglobal.net</a></p></article></div>
+<!-- /nrm-status:cards -->
+<p class="g4-after">Six of the twelve are in the Amazon and its neighbors, although South Asia was named as the starting region. That is why the work is proven in Peru as well as Nepal. <a href="06-nrm-engineering.html#nrm-cases">Notes on the use cases</a></p>
+</div></div>
+<div class="g4-band alt" id="nrm-themes"><div class="wrap">
+<header class="g4-head"><h3>Twelve themes, three questions each</h3><div><p>What is changing now, what is the official figure for the year, and what comes next? Alerts and yearly figures mostly have something to build on. Looking ahead is the thinnest column. Open a row for what works, the limits and the next step.</p></div></header>
+<!-- nrm-status:matrix -->
+<div class="g4-matrix fs-matrix">
+<div class="g4-cols" aria-hidden="true"><span>Theme, and where it stands</span><span>Alerts</span><span>Each year</span><span>Looking ahead</span><span>Starts in</span></div>
+<h4 class="g4-group">Land and carbon</h4>
+<details class="g4-haz"><summary><span class="g4-name">01 Land cover and change<small>A working answer today, for mapped years only</small></span><span class="g4-chip s-partner"><i>Alerts</i><b>Partner has it</b><span>Tree loss, near-global</span></span><span class="g4-chip fs-live"><i>Each year</i><b>Live</b><span>Hindu Kush Himalaya, and places in nine other countries</span></span><span class="g4-chip fs-none"><i>Looking ahead</i><b>Not built yet</b><span></span></span><span class="g4-chip"><i>Starts in</i><b>Nepal</b></span></summary>
+<div class="g4-more"><div><b>Known weak spot</b><p>Several hub land cover services overlap, each with its own classes and years.</p><b>Next step</b><p>Agree one set of classes with the Nepal and regional systems.</p></div><div><b>Alerts</b><p>Global Forest Watch alerts pick up tree loss within days to weeks.</p><p><i>Limit:</i> They cover trees only. No alert covers other land changes yet.</p></div><div><b>Each year</b><p>The live land cover pack gives the area of each class in a district, park or country, and the change between mapped years. The Himalaya runs from 2000 to 2022.</p><p><i>Limit:</i> Mapped years only, and many of the places outside the Himalaya cover mangroves.</p></div><div><b>Looking ahead</b><p><i>Limit:</i> Land use scenarios have to be built. TerraClass and InVEST show the pattern.</p></div><div><b>Starts from</b><p>Regional and Nepal land cover systems</p></div></div></details>
+<details class="g4-haz"><summary><span class="g4-name">05 Forest carbon stock<small>Good open maps, rarely used in official reports</small></span><span class="g4-chip s-na"><i>Alerts</i><b>Not planned</b><span></span></span><span class="g4-chip s-partner"><i>Each year</i><b>Partner has it</b><span>Near-global</span></span><span class="g4-chip fs-none"><i>Looking ahead</i><b>Not built yet</b><span></span></span><span class="g4-chip"><i>Starts in</i><b>Peru and Nepal</b></span></summary>
+<div class="g4-more"><div><b>Known weak spot</b><p>Global carbon maps can be far off in one country, so they need local plots.</p><b>Next step</b><p>Ask both national forest teams what plot data can be used.</p></div><div><b>Alerts</b><p><i>Limit:</i> Carbon stock changes slowly, so there is nothing to alert on.</p></div><div><b>Each year</b><p>ESA maps biomass, and NASA&#x27;s GEDI laser measures forest height from the space station.</p><p><i>Limit:</i> Detail is about 100 m to 1 km, and the maps come out from time to time, not every year.</p></div><div><b>Looking ahead</b><p><i>Limit:</i> Growth under a warmer climate has to be built.</p></div><div><b>Starts from</b><p>ESA CCI Biomass and NASA GEDI</p></div></div></details>
+<details class="g4-haz"><summary><span class="g4-name">06 REDD+ activity data<small>A standard tool exists, and hubs already use it</small></span><span class="g4-chip s-na"><i>Alerts</i><b>Not planned</b><span></span></span><span class="g4-chip s-partner"><i>Each year</i><b>Partner has it</b><span>Any country</span></span><span class="g4-chip s-partner"><i>Looking ahead</i><b>Partner has it</b><span>Any country</span></span><span class="g4-chip"><i>Starts in</i><b>Peru and Nepal</b></span></summary>
+<div class="g4-more"><div><b>Known weak spot</b><p>No finished tool turns land change into a full report.</p><b>Next step</b><p>Open a conversation with FAO before building anything here.</p></div><div><b>Alerts</b><p><i>Limit:</i> REDD+ reporting runs on a yearly cycle.</p></div><div><b>Each year</b><p>FAO&#x27;s SEPAL is the standard tool, already in use across hubs.</p><p><i>Limit:</i> It has to be joined to the shared record, so that one change feeds both alerts and reports.</p></div><div><b>Looking ahead</b><p>Published methods from GFOI and OpenMRV set forest reference levels.</p><p><i>Limit:</i> The country sets its reference level, not the platform.</p></div><div><b>Starts from</b><p>SEPAL, from FAO</p></div></div></details>
+<h4 class="g4-group">Threats</h4>
+<details class="g4-haz"><summary><span class="g4-name">02 Deforestation and logging<small>Strong alerts exist. The legal answer does not</small></span><span class="g4-chip s-partner"><i>Alerts</i><b>Partner has it</b><span>Near-global</span></span><span class="g4-chip s-partner"><i>Each year</i><b>Partner has it</b><span>Near-global</span></span><span class="g4-chip fs-none"><i>Looking ahead</i><b>Not built yet</b><span></span></span><span class="g4-chip"><i>Starts in</i><b>Peru</b></span></summary>
+<div class="g4-more"><div><b>Known weak spot</b><p>Tree loss is not the same as illegal clearing. Fire, farming, rivers and planned harvests all show up.</p><b>Next step</b><p>Connect the alerts and compare them with Peru&#x27;s own forest records.</p></div><div><b>Alerts</b><p>Global Forest Watch combines the GLAD, RADD and DIST-ALERT systems. RADD uses radar, so it sees through cloud.</p><p><i>Limit:</i> An alert says that trees went. It does not say who cleared them, or if they were allowed to.</p></div><div><b>Each year</b><p>Yearly tree loss maps cover the world from 2001.</p><p><i>Limit:</i> Each country defines forest its own way, so the area has to be matched to the national definition.</p></div><div><b>Looking ahead</b><p><i>Limit:</i> Scenarios driven by roads, crops and prices have to be built.</p></div><div><b>Starts from</b><p>Global Forest Watch alerts</p></div></div></details>
+<details class="g4-haz"><summary><span class="g4-name">03 Illegal gold mining<small>SERVIR&#x27;s own tools watch Peru and Colombia</small></span><span class="g4-chip s-live"><i>Alerts</i><b>SERVIR tool exists</b><span>Peru, Colombia</span></span><span class="g4-chip fs-none"><i>Each year</i><b>Not built yet</b><span></span></span><span class="g4-chip s-na"><i>Looking ahead</i><b>Not planned</b><span></span></span><span class="g4-chip"><i>Starts in</i><b>Peru, with South Asia alongside</b></span></summary>
+<div class="g4-more"><div><b>Known weak spot</b><p>Two tools and two methods. Their results cannot be compared yet.</p><b>Next step</b><p>Put RAMI results in the shared change record, then add CoMiMo.</p></div><div><b>Alerts</b><p>RAMI uses radar to find new mining in Peru through cloud, all year. CoMiMo sends monthly predictions for Colombia, and communities check them.</p><p><i>Limit:</i> Each covers one country. South Asia needs a separate open detector, which is not set up.</p></div><div><b>Each year</b><p><i>Limit:</i> No yearly figure for mined area or recovery.</p></div><div><b>Looking ahead</b><p><i>Limit:</i> Gold prices and enforcement drive mining, and not the climate.</p></div><div><b>Starts from</b><p>RAMI, CoMiMo and an open mining detector</p></div></div></details>
+<details class="g4-haz"><summary><span class="g4-name">04 Charcoal and fuelwood<small>One portal in Ghana, and its status needs checking</small></span><span class="g4-chip s-build"><i>Alerts</i><b>Needs checking</b><span>Ghana</span></span><span class="g4-chip fs-none"><i>Each year</i><b>Not built yet</b><span></span></span><span class="g4-chip s-gap"><i>Looking ahead</i><b>Data missing</b><span></span></span><span class="g4-chip"><i>Starts in</i><b>Ghana</b></span></summary>
+<div class="g4-more"><div><b>Known weak spot</b><p>Charcoal thins a forest without clearing it, which is hard to see from space.</p><b>Next step</b><p>Confirm with the West Africa hub what runs today.</p></div><div><b>Alerts</b><p>A portal maps charcoal production sites.</p><p><i>Limit:</i> The hub inventory lists it as in development, so we have to confirm that it runs.</p></div><div><b>Each year</b><p><i>Limit:</i> No method yet for the area of thinned forest.</p></div><div><b>Looking ahead</b><p><i>Limit:</i> It needs household energy data that the platform does not have.</p></div><div><b>Starts from</b><p>Ghana charcoal monitoring</p></div></div></details>
+<details class="g4-haz"><summary><span class="g4-name">11 Wildlife trafficking<small>Lower priority. Links ranger systems, not satellites</small></span><span class="g4-chip s-partner"><i>Alerts</i><b>Partner has it</b><span>Where camera traps are set</span></span><span class="g4-chip s-partner"><i>Each year</i><b>Partner has it</b><span>Where SMART is in use</span></span><span class="g4-chip s-na"><i>Looking ahead</i><b>Not planned</b><span></span></span><span class="g4-chip"><i>Starts in</i><b>To be chosen with a park authority</b></span></summary>
+<div class="g4-more"><div><b>Known weak spot</b><p>Satellites cannot see the trade in wildlife.</p><b>Next step</b><p>Find a park authority that wants to share patrol data.</p></div><div><b>Alerts</b><p>MegaDetector sorts camera trap photos, so rangers look only at the ones that matter.</p><p><i>Limit:</i> It finds animals and people, not a crime.</p></div><div><b>Each year</b><p>SMART keeps patrol records and cases.</p><p><i>Limit:</i> The records belong to park authorities, who decide what is shared.</p></div><div><b>Looking ahead</b><p><i>Limit:</i> Not a question that maps can answer.</p></div><div><b>Starts from</b><p>SMART patrol records and camera traps</p></div></div></details>
+<h4 class="g4-group">Nature and recovery</h4>
+<details class="g4-haz"><summary><span class="g4-name">07 Mangroves and coast<small>Two national tools to join up</small></span><span class="g4-chip fs-none"><i>Alerts</i><b>Not built yet</b><span></span></span><span class="g4-chip s-live"><i>Each year</i><b>SERVIR tool exists</b><span>Ecuador, Guyana</span></span><span class="g4-chip fs-none"><i>Looking ahead</i><b>Not built yet</b><span></span></span><span class="g4-chip"><i>Starts in</i><b>Ecuador or Guyana</b></span></summary>
+<div class="g4-more"><div><b>Known weak spot</b><p>Yearly maps come too late to stop a clearing.</p><b>Next step</b><p>Run one method in both countries and compare it with each tool.</p></div><div><b>Alerts</b><p><i>Limit:</i> The yearly maps exist. The alert does not.</p></div><div><b>Each year</b><p>MANGLEE maps Ecuador&#x27;s mangroves for 2018, 2020 and 2022. GuyMIS follows Guyana&#x27;s.</p><p><i>Limit:</i> Two tools with two methods.</p></div><div><b>Looking ahead</b><p><i>Limit:</i> First step: join the mangrove maps to the sea level maps from Global Risk.</p></div><div><b>Starts from</b><p>MANGLEE and GuyMIS</p></div></div></details>
+<details class="g4-haz"><summary><span class="g4-name">08 Wetlands and inland water<small>Shares its water maps with Global Risk</small></span><span class="g4-chip s-live"><i>Alerts</i><b>SERVIR tool exists</b><span>Southeast Asia</span></span><span class="g4-chip s-live"><i>Each year</i><b>SERVIR tool exists</b><span>Large lakes in eastern Africa</span></span><span class="g4-chip fs-none"><i>Looking ahead</i><b>Not built yet</b><span></span></span><span class="g4-chip"><i>Starts in</i><b>Peru or Nepal</b></span></summary>
+<div class="g4-more"><div><b>Known weak spot</b><p>Water under trees is easily missed.</p><b>Next step</b><p>Reuse the flood pipeline, and test it on one wetland.</p></div><div><b>Alerts</b><p>HYDRAFloods maps surface water from radar, through cloud.</p><p><i>Limit:</i> Built for floods. It has to be checked on wetlands.</p></div><div><b>Each year</b><p>iSWIM follows water quality in Lakes Victoria, Malawi and Tanganyika.</p><p><i>Limit:</i> Built for large lakes. Yearly water extent still needs a run.</p></div><div><b>Looking ahead</b><p><i>Limit:</i> It needs GEOGloWS climate runs. SWARM did this job in Vietnam and is retired, so restarting it is an option.</p></div><div><b>Starts from</b><p>HYDRAFloods and iSWIM</p></div></div></details>
+<details class="g4-haz"><summary><span class="g4-name">09 Biodiversity<small>A working pattern in Cambodia, and a data choice to make</small></span><span class="g4-chip s-live"><i>Alerts</i><b>SERVIR tool exists</b><span>Cambodia</span></span><span class="g4-chip s-partner"><i>Each year</i><b>Partner has it</b><span>Global</span></span><span class="g4-chip s-gap"><i>Looking ahead</i><b>Data missing</b><span></span></span><span class="g4-chip"><i>Starts in</i><b>Peru or Nepal</b></span></summary>
+<div class="g4-more"><div><b>Known weak spot</b><p>Species records cluster where people look for species.</p><b>Next step</b><p>Choose between the paid IBAT data and open records.</p></div><div><b>Alerts</b><p>Alerts of forest change inside protected areas help Cambodia plan patrols.</p><p><i>Limit:</i> It follows the forest, not the animals.</p></div><div><b>Each year</b><p>Two routes: IBAT, which is paid, or open GBIF records with maps of intact habitat.</p><p><i>Limit:</i> Nobody has chosen yet. The choice also affects Global Risk.</p></div><div><b>Looking ahead</b><p><i>Limit:</i> The science is still research, and not ready to guide a decision.</p></div><div><b>Starts from</b><p>Cambodia alerts and open species records</p></div></div></details>
+<details class="g4-haz"><summary><span class="g4-name">10 Ecosystem services<small>One strong example of looking ahead</small></span><span class="g4-chip s-na"><i>Alerts</i><b>Not planned</b><span></span></span><span class="g4-chip s-partner"><i>Each year</i><b>Partner has it</b><span>Any place with a land cover map</span></span><span class="g4-chip s-build"><i>Looking ahead</i><b>Needs checking</b><span>Acre in Brazil, Ucayali in Peru</span></span><span class="g4-chip"><i>Starts in</i><b>Peru (Ucayali)</b></span></summary>
+<div class="g4-more"><div><b>Known weak spot</b><p>Values depend heavily on the assumptions put in.</p><b>Next step</b><p>Confirm what is left of the Acre and Ucayali work.</p></div><div><b>Alerts</b><p><i>Limit:</i> A value is worked out, not watched.</p></div><div><b>Each year</b><p>InVEST, from the Natural Capital Project, estimates services such as clean water and carbon.</p><p><i>Limit:</i> It has to be run on SERVIR&#x27;s own land cover.</p></div><div><b>Looking ahead</b><p>Weighed a planned transport corridor against forest and water.</p><p><i>Limit:</i> The hub inventory lists its status as unclear.</p></div><div><b>Starts from</b><p>InVEST and the Acre and Ucayali scenarios</p></div></div></details>
+<details class="g4-haz"><summary><span class="g4-name">12 Restoration<small>The newest theme. Everything is still to build</small></span><span class="g4-chip fs-none"><i>Alerts</i><b>Not built yet</b><span></span></span><span class="g4-chip fs-none"><i>Each year</i><b>Not built yet</b><span></span></span><span class="g4-chip fs-none"><i>Looking ahead</i><b>Not built yet</b><span></span></span><span class="g4-chip"><i>Starts in</i><b>Peru or Nepal</b></span></summary>
+<div class="g4-more"><div><b>Known weak spot</b><p>Young trees are hard to tell from grass and shrubs for several years.</p><b>Next step</b><p>Collect outlines and planting dates of real sites.</p></div><div><b>Alerts</b><p><i>Limit:</i> It would use the same change maps, looking for gains instead of losses.</p></div><div><b>Each year</b><p><i>Limit:</i> It needs site outlines and planting dates.</p></div><div><b>Looking ahead</b><p><i>Limit:</i> Expected carbon and wildlife gains have to be built.</p></div><div><b>Starts from</b><p>New build, on the same change maps</p></div></div></details>
 </div>
-<h3 class="subhead">Domain agents</h3>
-<div class="table-scroll">
-<table>
-<thead><tr><th>Agent</th><th>MCP-wrapped tools</th><th>Workflow it encodes</th></tr></thead>
+<!-- /nrm-status:matrix -->
+<p class="g4-after">Peru and Nepal are settled as the places to prove the platform. The place shown for each theme is a proposal. The original build matrix is on the <a href="06-nrm-engineering.html#nrm-matrix">engineering page</a>.</p>
+</div></div>
+<div class="g4-band" id="nrm-rights"><div class="wrap">
+<header class="g4-head"><h3>Whose land is it, and was the change allowed?</h3><div><p>Global Risk asks who is exposed. This platform asks a harder question, and the data behind the answer is the weakest it has. A satellite can show that a forest was cleared. Only a permit or a boundary can show whether that was allowed.</p></div></header>
+<div class="table-scroll g4-table fs-tests fs-w4"><table>
+<thead><tr><th>Layer</th><th>What it answers</th><th>What exists</th><th>Status</th></tr></thead>
 <tbody>
-<tr><td><b>Land Cover &amp; Change Agent</b></td><td>RLCMS + CEO + UMD GLAD/GFW alert stack</td><td>Classify/update land cover against CEO reference → detect change → tag each event for Protect Nature or NbS consumption.</td></tr>
-<tr><td><b>Illegal Mining Detection Agent</b></td><td>CoMiMo + RAMI + earthrise-media/mining-detector</td><td>Candidate mining change → score against the tool with regional authority → route confirmed detections to enforcement.</td></tr>
-<tr><td><b>Illegal Logging/Deforestation Agent</b></td><td>GFW alert stack (shared with Food Security's EUDR agent)</td><td>Deforestation alerts → cross-reference protected-area/concession boundaries → route unauthorized change to enforcement, authorized change to REDD+/MRV Agent.</td></tr>
-<tr><td><b>REDD+/MRV Agent</b></td><td>SEPAL + FAO Open Foris methodology</td><td>Authorized change data → compute activity data per NFMS methodology → format MRV report to the receiving registry's standard.</td></tr>
-<tr><td><b>Biodiversity &amp; Ecosystem Service Valuation Agent</b></td><td>IBAT/open GBIF+Planetary Computer stack + InVEST</td><td>Land-cover + species-range data → run STAR (or open approximation) and InVEST → attach limitations/currency disclosure.</td></tr>
-<tr><td><b>Wildlife Trafficking Signal Agent</b></td><td>MegaDetector (inference) + SMART (case management)</td><td>Camera-trap imagery → MegaDetector triage → feed confirmed detections to SMART → flag patrol anomalies. <span class="pill pill-open">Scope-contingent, Decision #4</span></td></tr>
-<tr><td><b>LCEM Orchestrator Agent</b></td><td>All agents above, via A2A</td><td>Route by PDD component — never conflate the platform's MRV-data role with issuing or guaranteeing credits.</td></tr>
-</tbody>
-</table>
+<tr><td data-l="Layer"><b>Protected areas</b></td><td data-l="What it answers">Is the change inside a park or reserve?</td><td data-l="What exists">The world database, updated every quarter and shared with Global Risk.</td><td data-l="Status"><span class="pill pill-partner">Partner has it</span></td></tr>
+<tr><td data-l="Layer"><b>Community territories</b></td><td data-l="What it answers">Is it on Indigenous or community land?</td><td data-l="What exists">RAISG for the Amazon, and national land records. Thin elsewhere.</td><td data-l="Status"><span class="pill pill-partner">Partner has it</span></td></tr>
+<tr><td data-l="Layer"><b>Mining and logging permits</b></td><td data-l="What it answers">Did someone have permission?</td><td data-l="What exists">National lists only. In several countries they are not public.</td><td data-l="Status"><span class="pill pill-open">Data missing</span></td></tr>
+<tr><td data-l="Layer"><b>Patrol records</b></td><td data-l="What it answers">Has anyone checked on the ground?</td><td data-l="What exists">Kept by park authorities in SMART, and not openly published.</td><td data-l="Status"><span class="pill pill-open">Data missing</span></td></tr>
+</tbody></table></div>
+<div class="g4-gap"><h4>Until permits are in, an alert is not an accusation</h4><p>Every result starts as "allowed: unknown", and stays that way until a dated official boundary settles it. So the platform says "change detected here", and not "illegal mining here". Permits have to be collected country by country, starting with Peru.</p></div>
+</div></div>
+<div class="g4-band alt" id="nrm-maps"><div class="wrap">
+<header class="g4-head"><h3>Four maps from the data we would start with</h3><div><p>No SERVIR-NRM model has run yet. These maps were drawn for this page in December 2026 from open data that the themes would use. They show what is possible, and are not results of this platform.</p></div></header>
+<div class="fs-maps"><figure class="gx-map">
+<img src="assets/maps/nrm-la-pampa.jpg" alt="Close map of tree loss around La Pampa, Peru. Long solid bands of loss from 2011 to 2020 run south from the river, with newer loss from 2021 to 2025 along their edges." width="1200" height="840" loading="lazy">
+<figcaption><b>Gold mining country around La Pampa, Peru</b> <span class="pill pill-partner">Partner data</span><p>Tree loss at 30-meter detail. The broad solid bands are mostly from 2011 to 2020, with newer loss along their edges. The thin grids beside the road look like farm plots. RAMI adds what this map lacks: radar alerts while mining is under way.</p><small>Tree loss: Hansen/UMD/Google/USGS/NASA, Global Forest Change v1.13, CC BY 4.0.</small></figcaption>
+</figure>
+<figure class="gx-map">
+<img src="assets/maps/nrm-land-cover-nepal.jpg" alt="Land cover map of Nepal. Trees cover the middle hills, cropland fills the southern plains, and snow, grass and bare ground cover the high mountains." width="1200" height="840" loading="lazy">
+<figcaption><b>Land cover, Nepal</b> <span class="pill pill-partner">Partner data</span><p>One year, 2021. Nepal has its own yearly maps from the national land cover system, and those come first here. This global map is a second opinion to compare them with.</p><small>© ESA WorldCover project 2021. Contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0.</small></figcaption>
+</figure>
+<figure class="gx-map">
+<img src="assets/maps/nrm-mangroves-guayas.jpg" alt="Map of mangroves in the Gulf of Guayaquil, Ecuador, south of the city of Guayaquil, lining the channels and islands of the estuary." width="1200" height="840" loading="lazy">
+<figcaption><b>Mangroves in the Gulf of Guayaquil, Ecuador</b> <span class="pill pill-partner">Partner data</span><p>Mangroves in 2021. A single global map shows where they are, and not what was lost. MANGLEE maps Ecuador for three separate years.</p><small>© ESA WorldCover project 2021. Contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0.</small></figcaption>
+</figure>
+<figure class="gx-map">
+<img src="assets/maps/nrm-river-change-ucayali.jpg" alt="Map of the Ucayali River near Pucallpa, Peru, showing where the river has moved. New channels sit beside loops that have dried up." width="1200" height="840" loading="lazy">
+<figcaption><b>A river on the move, Ucayali, Peru</b> <span class="pill pill-partner">Partner data</span><p>Where water appeared or left between 1984 and 2021. A river like this clears forest on its own, so an alert along its banks needs a second look.</p><small>Source: EC JRC/Google, Global Surface Water v1.4.</small></figcaption>
+</figure>
 </div>
-<h3 class="subhead">Use cases from the SERVIR archive</h3>
-<p>This is the best-documented of the three platforms in the public archive — seventeen of nineteen recovered cases name a specific institution, and an unusually high share of those are ministry-level. That matters for the matrix above: these are not pilots looking for a user.</p>
-<div class="uc-grid">
-<div class="uc">
-<span class="uc-hub">Hindu Kush Himalaya · ICIMOD</span>
-<h4>National Land Cover Monitoring System — Nepal</h4>
-<dl>
-<dt>User</dt><dd><b>Forest Research and Training Centre (FRTC)</b>, Nepal</dd>
-<dt>Tool</dt><dd>NLCMS — annual land cover 2000–2019, queryable by province, district or physiographic zone</dd>
-<dt>Decision</dt><dd>Tracking forest cover change and "preparing a long-term strategy for achieving Nepal's Nationally Determined Contribution targets"</dd>
-<dt>Matrix</dt><dd>Land cover × Clock 2 — <em>the starting hub's flagship</em></dd>
-</dl>
-<span class="src"><a href="https://servir.icimod.org/science-applications/national-land-cover-monitoring-system-nepal/">servir.icimod.org — NLCMS Nepal</a></span>
+<p class="g4-after">Borders and coastlines come from Natural Earth or the source maps, and imply no position on status.</p>
+</div></div>
+<div class="g4-band" id="nrm-tests"><div class="wrap">
+<header class="g4-head"><h3>Nothing is tested yet, so the tests are set first</h3><div><p>Each result has to beat a simple guess on data it has never seen. The pass mark is written down before scoring, and failures stay on the page, as they do for Global Risk and Food Security. The tests below are proposals for review.</p></div></header>
+<div class="table-scroll g4-table fs-tests fs-w4e"><table>
+<thead><tr><th>Result</th><th>Checked against</th><th>Simple guess to beat</th><th>Main trap</th></tr></thead>
+<tbody>
+<tr><td data-l="Result"><b>Land cover change</b></td><td data-l="Checked against">Samples read by national teams, with some held back</td><td data-l="Simple guess to beat">Last year's map, unchanged</td><td data-l="Main trap">Counting map pixels as area. Yearly area should come from the samples, with its uncertainty</td></tr>
+<tr><td data-l="Result"><b>Deforestation alerts</b></td><td data-l="Checked against">Detailed images read by people, and national forest records</td><td data-l="Simple guess to beat">Loss next to last year's loss</td><td data-l="Main trap">Calling every loss illegal</td></tr>
+<tr><td data-l="Result"><b>Mining alerts</b></td><td data-l="Checked against">Places held back in Peru and Colombia, read by people</td><td data-l="Simple guess to beat">Any new bare ground near a river</td><td data-l="Main trap">Rivers that move on their own</td></tr>
+<tr><td data-l="Result"><b>Forest carbon</b></td><td data-l="Checked against">National forest plots</td><td data-l="Simple guess to beat">One average for each forest type</td><td data-l="Main trap">Global maps that are off in one country</td></tr>
+<tr><td data-l="Result"><b>Mangrove area</b></td><td data-l="Checked against">Samples from years and coasts held back</td><td data-l="Simple guess to beat">The last mapped year</td><td data-l="Main trap">Tides that hide or show the same trees</td></tr>
+<tr><td data-l="Result"><b>Looking ahead</b></td><td data-l="Checked against">The last ten years, replayed</td><td data-l="Simple guess to beat">The recent trend, continued</td><td data-l="Main trap">A scenario that sounds exact</td></tr>
+</tbody></table></div>
+<ol class="g4-next fs-gapup"><li><b>Set the pass mark before scoring</b>A test agreed after the first score proves little.</li><li><b>Hold back real places and years</b>A model should not be judged on data it learned from.</li><li><b>Keep every failure on record</b>It shows where the work is, and stops the same idea from being tried twice.</li><li><b>Ask a local reviewer</b>Someone who knows the place has the last word before anything is published.</li></ol>
+</div></div>
+<div class="g4-band alt" id="nrm-places"><div class="wrap">
+<header class="g4-head"><h3>Peru and Nepal go first</h3><div><p>Two countries, two hubs and two very different landscapes. Two themes fit neither place, so we propose to start them where their tools come from.</p></div></header>
+<div class="g4-ucs four"><article class="g4-uc"><p class="g4-hub">Tropical South America</p><h4>Peru</h4><p class="fs-state"><span class="pill pill-none">Not built yet</span></p><dl><div><dt>Question</dt><dd>Which new clearing is mining, and was it permitted?</dd></div><div><dt>Themes</dt><dd>Deforestation, gold mining, carbon, REDD+ and ecosystem services</dd></div><div><dt>What we can start from</dt><dd>RAMI mining alerts, forest loss alerts, and scenarios from Ucayali</dd></div><div class="g4-miss"><dt>Still missing</dt><dd>Permission to hold permit and boundary data, and a local reviewer.</dd></div></dl></article><article class="g4-uc"><p class="g4-hub">Hindu Kush Himalaya</p><h4>Nepal</h4><p class="fs-state"><span class="pill pill-none">Not built yet</span></p><dl><div><dt>Question</dt><dd>How much forest was gained or lost, and what does that mean for the climate pledge?</dd></div><div><dt>Themes</dt><dd>Land cover, carbon and REDD+</dd></div><div><dt>What we can start from</dt><dd>The national land cover system, and live land cover answers up to 2022</dd></div><div class="g4-miss"><dt>Still missing</dt><dd>Reference samples from the national forest team, and a local reviewer.</dd></div></dl></article><article class="g4-uc"><p class="g4-hub">West Africa · proposed</p><h4>Ghana</h4><p class="fs-state"><span class="pill pill-build">Needs checking</span></p><dl><div><dt>Question</dt><dd>Where is charcoal thinning the forest?</dd></div><div><dt>Themes</dt><dd>Charcoal and fuelwood</dd></div><div><dt>What we can start from</dt><dd>The charcoal portal, if it still runs</dd></div><div class="g4-miss"><dt>Still missing</dt><dd>A method to measure thinned forest.</dd></div></dl></article><article class="g4-uc"><p class="g4-hub">Tropical South America · proposed</p><h4>Ecuador or Guyana</h4><p class="fs-state"><span class="pill pill-resolved">SERVIR tool exists</span></p><dl><div><dt>Question</dt><dd>Where are mangroves being lost, and can we say so in time?</dd></div><div><dt>Themes</dt><dd>Mangroves and coast</dd></div><div><dt>What we can start from</dt><dd>MANGLEE and GuyMIS</dd></div><div class="g4-miss"><dt>Still missing</dt><dd>An alert, and one method for both countries.</dd></div></dl></article></div>
+</div></div>
+<div class="g4-band" id="nrm-compare"><div class="wrap">
+<header class="g4-head"><h3>Others lead on many parts, so we reuse first</h3><div><p>Several groups already do parts of this well. The plan is to connect to them and add what sits between them: the rights, the tests, and one record that joins an alert to a report.</p></div></header>
+<div class="table-scroll g4-table fs-tests fs-w4e"><table>
+<thead><tr><th>Need</th><th>Who already does it</th><th>Our choice</th><th>What we add</th></tr></thead>
+<tbody>
+<tr><td data-l="Need"><b>Land cover</b></td><td data-l="Who already does it">SERVIR regional systems and Collect Earth Online</td><td data-l="Our choice">Reuse</td><td data-l="What we add">One set of classes, and area with its uncertainty</td></tr>
+<tr><td data-l="Need"><b>Deforestation alerts</b></td><td data-l="Who already does it">Global Forest Watch</td><td data-l="Our choice">Partner</td><td data-l="What we add">What is known about parks, territories and permits</td></tr>
+<tr><td data-l="Need"><b>Gold mining</b></td><td data-l="Who already does it">RAMI and CoMiMo from SERVIR, and an open detector from Earth Genome</td><td data-l="Our choice">Reuse, and extend</td><td data-l="What we add">Results that can be compared between countries</td></tr>
+<tr><td data-l="Need"><b>Forest carbon</b></td><td data-l="Who already does it">ESA CCI Biomass and NASA GEDI</td><td data-l="Our choice">Partner</td><td data-l="What we add">A check against national plots</td></tr>
+<tr><td data-l="Need"><b>REDD+ figures</b></td><td data-l="Who already does it">FAO, with SEPAL and Open Foris</td><td data-l="Our choice">Partner</td><td data-l="What we add">A link from each change to the report</td></tr>
+<tr><td data-l="Need"><b>Ecosystem services</b></td><td data-l="Who already does it">InVEST, from the Natural Capital Project</td><td data-l="Our choice">Partner, and join up</td><td data-l="What we add">Runs on SERVIR's own land cover</td></tr>
+<tr><td data-l="Need"><b>Species data</b></td><td data-l="Who already does it">IBAT, which is paid, or open GBIF records</td><td data-l="Our choice">Still to decide</td><td data-l="What we add">One choice shared with Global Risk</td></tr>
+<tr><td data-l="Need"><b>Wildlife trafficking</b></td><td data-l="Who already does it">MegaDetector and SMART</td><td data-l="Our choice">Adopt</td><td data-l="What we add">A link between photos, patrols and maps</td></tr>
+<tr><td data-l="Need"><b>Mining and logging permits</b></td><td data-l="Who already does it">No global source</td><td data-l="Our choice">Build, by country</td><td data-l="What we add">A dated record for each country, starting with Peru</td></tr>
+<tr><td data-l="Need"><b>Flood, fire and sea level</b></td><td data-l="Who already does it">SERVIR Global Risk</td><td data-l="Our choice">Reuse</td><td data-l="What we add">A join to forests, wetlands and mangroves</td></tr>
+</tbody></table></div>
+</div></div>
+<div class="g4-band alt" id="nrm-architecture"><div class="wrap">
+<header class="g4-head"><h3>One part of a shared SERVIR platform</h3><div><p>Natural Resource Management sits beside Global Risk and Food Security. It adds the change maps and the pack that answers questions about land. The gateway (§02), data catalog and server are shared by all three (§07).</p></div></header>
+<div class="gr-map">
+<div class="gr-band">
+<div><b>Environment and forest agencies</b>Inspections, reports and climate pledges</div>
+<div><b>SERVIR hubs</b>Local tools, local review and national teams</div>
+<div><b>AI assistants</b>Claude, ChatGPT or a hub's own agent</div>
 </div>
-<div class="uc">
-<span class="uc-hub">Southeast Asia · ADPC</span>
-<h4>Protected Area Alerts — Cambodia</h4>
-<dl>
-<dt>Users</dt><dd><b>Ministry of Environment (MOE)</b>; <b>Provincial Department of Environment</b>; <b>UNDP</b></dd>
-<dt>Tool</dt><dd>Near-real-time forest change alerts, applied to Prey Lang Wildlife Sanctuary</dd>
-<dt>Decision</dt><dd>Where rangers patrol — officials "prioritize scarce resources for more efficient patrol planning and better protection"</dd>
-<dt>Matrix</dt><dd>Biodiversity × Clock 1 · People (enforcement)</dd>
-</dl>
-<span class="src"><a href="https://servir.adpc.net/tools/protected_alert_detail.html">servir.adpc.net/tools/protected_alert_detail.html</a></span>
+<div class="gr-entry">
+<div class="gr-gate"><div><b>Gateway</b>One sign-in and one address for every part (§02). Until it exists, AI assistants sign in to the land cover pack directly.</div><span class="pill pill-open">Not built</span></div>
+<div class="gr-down live">Today, assistants sign in directly</div>
 </div>
-<div class="uc">
-<span class="uc-hub">Amazonia</span>
-<h4>RAMI — radar mining monitoring, Peru</h4>
-<dl>
-<dt>Users</dt><dd><b>Ministerio del Ambiente (MINAM)</b>; <b>Conservación Amazónica (ACCA)</b> as lead developer; Alliance Bioversity &amp; CIAT; <b>Spatial Informatics Group</b></dd>
-<dt>Tool</dt><dd>Sentinel-1 SAR near-real-time gold-mining detection that works through cloud cover year-round</dd>
-<dt>Decision</dt><dd>Where the government targets eradication of illegal mining and monitors permitted concessions — identifying "new illegal mining fronts in priority areas, such as protected area buffer zones"</dd>
-<dt>Matrix</dt><dd>Mining × Clock 1 · Assets (concessions)</dd>
-</dl>
-<span class="src"><a href="https://www.nasa.gov/missions/servir/teaming-up-to-track-illegal-amazon-gold-mines-in-peru/">nasa.gov/missions/servir — tracking illegal Amazon gold mines in Peru</a></span>
+<div class="gr-stages">
+<div class="gr-stage">
+<h4><span class="gr-letter">A</span>Find the change</h4>
+<p>Turn satellite data and hub tools into one kind of result.</p>
+<div class="gr-part">
+<h5>Twelve themes</h5>
+<p>One command for each theme, from land cover to restoration.</p>
+<span class="pill pill-none">Not built yet</span>
 </div>
-<div class="uc">
-<span class="uc-hub">Amazonia</span>
-<h4>CoMiMo — Colombian mining monitoring</h4>
-<dl>
-<dt>Users</dt><dd><b>Ministry of Environment of Colombia</b>; <b>ANLA</b> (environmental licensing authority); <b>Universidad del Rosario</b> as co-developer</dd>
-<dt>Tool</dt><dd>AI model predictions of mining sites with monthly municipal subscriptions and community validation of model output</dd>
-<dt>Decision</dt><dd>Which municipalities and licensed or unlicensed sites environmental authorities investigate</dd>
-<dt>Matrix</dt><dd>Mining × Clock 1 — <em>and the community-validation loop is the N1 confidence field in practice</em></dd>
-</dl>
-<span class="src"><a href="https://appcenter.servirglobal.net/detail/35">appcenter.servirglobal.net/detail/35</a></span>
+<div class="gr-down up">rows the themes write</div>
+<div class="gr-part">
+<h5>One shared change record</h5>
+<p>Each row holds a place, what changed, when, whether it was allowed, its source and how sure we are.</p>
+<span class="pill pill-none">Not built yet</span>
 </div>
-<div class="uc">
-<span class="uc-hub">West Africa · ICRISAT / CERSGIS</span>
-<h4>Galamsey artisanal mining monitoring — Ghana</h4>
-<dl>
-<dt>User</dt><dd><b>A Rocha Ghana</b> — "will use the information to target areas for remediation and landscape restoration activities"</dd>
-<dt>Tool</dt><dd>Artisanal Gold Mining Monitoring Portal — illegal mining sites across Ghana and associated land degradation</dd>
-<dt>Decision</dt><dd>Which degraded mining sites get prioritised for remediation and restoration</dd>
-<dt>Matrix</dt><dd>Mining × Clocks 1–2 · NbS overlap</dd>
-</dl>
-<span class="src"><a href="https://servir.icrisat.org/artisanal-mining-galamsey-monitoring/">servir.icrisat.org/artisanal-mining-galamsey-monitoring</a></span>
-</div>
-<div class="uc">
-<span class="uc-hub">Amazonia</span>
-<h4>MANGLEE — mangrove monitoring, Ecuador</h4>
-<dl>
-<dt>Users</dt><dd><b>CIIFEN</b>; <b>Ministry of Environment of Ecuador</b></dd>
-<dt>Tool</dt><dd>GEE tool using Sentinel-1 SAR and Sentinel-2 with Random Forest; mangrove maps for 2018, 2020, 2022</dd>
-<dt>Decision</dt><dd>Coastal management strategy and conservation prioritisation against shrimp-aquaculture expansion</dd>
-<dt>Matrix</dt><dd>Mangroves × Clock 2 — <em>one of the five regional cells to generalise</em></dd>
-</dl>
-<span class="src"><a href="https://servirglobal.net/services/monitoring-mangroves-ecuador">servirglobal.net/services/monitoring-mangroves-ecuador</a></span>
-</div>
-<div class="uc">
-<span class="uc-hub">Amazonia</span>
-<h4>GuyMIS — mangrove monitoring, Guyana</h4>
-<dl>
-<dt>Users</dt><dd><b>National Agricultural Research and Extension Institute (NAREI)</b>; <b>University of Guyana</b></dd>
-<dt>Tool</dt><dd>Mangrove extent and change data made freely available to government and civil society</dd>
-<dt>Decision</dt><dd>Action on deforestation hotspots, land-use planning, and protection for farmers in the low-lying coastal zone</dd>
-<dt>Matrix</dt><dd>Mangroves × Clock 2 · People + Environment</dd>
-</dl>
-<span class="src"><a href="https://guy-mangroves.servirglobal.net/about/">guy-mangroves.servirglobal.net/about</a></span>
-</div>
-<div class="uc">
-<span class="uc-hub">Southeast Asia / Mekong</span>
-<h4>Regional Land Cover Monitoring System</h4>
-<dl>
-<dt>Users</dt><dd><b>USAID/Cambodia</b>; <b>Conservation International</b>; <b>WCS Cambodia</b>; <b>WWF</b>; <b>FFI</b>; <b>BirdLife</b>; <b>DENR Philippines</b></dd>
-<dt>Tool</dt><dd>RLCMS — annual land cover from 2000; Vietnam rice extent and timing products</dd>
-<dt>Decision</dt><dd>Carbon emissions reporting for UN REDD+ and voluntary carbon markets; in Vietnam, "drought risk assessment and more effective water allocation decisions"</dd>
-<dt>Matrix</dt><dd>Land cover × Clock 2 → REDD+ × Clock 2 — <em>the N2 fork, already in production</em></dd>
-</dl>
-<span class="src"><a href="https://servirglobal.net/services/land-cover-monitoring-forest-protection-and-healthy-ecosystems">servirglobal.net/services/land-cover-monitoring-forest-protection-and-healthy-ecosystems</a></span>
-</div>
-<div class="uc">
-<span class="uc-hub">Eastern &amp; Southern Africa · RCMRD</span>
-<h4>Land use / land cover mapping — Rwanda</h4>
-<dl>
-<dt>User</dt><dd><b>Rwanda Natural Resources Authority (RNRA)</b></dd>
-<dt>Tool</dt><dd>SERVIR/RCMRD land use and land cover maps</dd>
-<dt>Decision</dt><dd>Measuring change in stored CO₂ and reporting NDCs to the UNFCCC; balancing agricultural land against forest conservation</dd>
-<dt>Matrix</dt><dd>Land cover × Clock 2 → carbon stock × Clock 2</dd>
-</dl>
-<span class="src"><a href="https://www.climatelinks.org/blog/rcmrd-servir-partnership-supports-rwandas-leadership-sustainable-land-management">climatelinks.org — RCMRD/SERVIR and Rwanda</a></span>
-</div>
-<div class="uc">
-<span class="uc-hub">Amazonia</span>
-<h4>Collect Earth Online for national forest monitoring — Ecuador</h4>
-<dl>
-<dt>Users</dt><dd><b>Ministry of Environment, Water and Ecological Transition (MAATE)</b>; <b>EcoCiencia</b>; Alliance Bioversity &amp; CIAT</dd>
-<dt>Tool</dt><dd>Collect Earth Online, co-developed with EcoCiencia and SERVIR-Amazonia</dd>
-<dt>Decision</dt><dd>Validating National Monitoring System maps and land-cover estimates, and supporting indigenous forest-dependent groups to use degradation data in their own decisions</dd>
-<dt>Matrix</dt><dd>Land cover × Clock 2 — <em>the CEO half of the backbone</em></dd>
-</dl>
-<span class="src"><a href="https://cgspace.cgiar.org/items/cab97980-8655-447c-943e-7051cf1c1b9a">cgspace.cgiar.org — CEO for national forest monitoring, Ecuador</a></span>
-</div>
-<div class="uc">
-<span class="uc-hub">Amazonia</span>
-<h4>Forest change and ecosystem services — Acre / Ucayali</h4>
-<dl>
-<dt>Users</dt><dd><b>SEMAPI-Acre</b> (Brazil); <b>CPI-Acre</b>; <b>Gobierno Regional de Ucayali</b> (Peru); indigenous communities of Sierra del Divisor and the Yurua/Purus watersheds</dd>
-<dt>Tool</dt><dd>Scenario modelling of provisioning and regulating ecosystem services under forest change</dd>
-<dt>Decision</dt><dd>Analysing trade-offs of a planned transnational transport corridor against forest cover and hydrological services</dd>
-<dt>Matrix</dt><dd>Ecosystem services × Clock 3 — <em>the one strong scenario cell, and the template for the rest of that column</em></dd>
-</dl>
-<span class="src"><a href="https://servirglobal.net/services/quantifying-effects-forest-changes-provisioning-and-regulating-ecosystem-services">servirglobal.net/services — forest changes and ecosystem services</a></span>
-</div>
-<div class="uc">
-<span class="uc-hub">Southeast Asia</span>
-<h4>SWARM — water resources management, Vietnam</h4>
-<dl>
-<dt>Users</dt><dd><b>NAWAPI</b> (Vietnam National Center for Water Resources Planning and Investigation); <b>ADPC</b>; <b>Stockholm Environment Institute</b></dd>
-<dt>Tool</dt><dd>SWARM — water allocation scenario assessment for Lower Mekong catchments</dd>
-<dt>Decision</dt><dd>Which water allocation scenario informs basin development strategy</dd>
-<dt>Matrix</dt><dd>Wetlands &amp; inland water × Clock 3</dd>
-<dt>Status</dt><dd><span class="pill pill-build">Reactivation candidate</span> — retired per the App Center (§09), and the top restart target on that list: it fills this exact cell, with a named ministry user and an existing method.</dd>
-</dl>
-<span class="src"><a href="https://appcenter.servirglobal.net/detail/77">appcenter.servirglobal.net/detail/77</a></span>
+<div class="gr-down up">read by the themes</div>
+<div class="gr-part">
+<h5>Hub tools and open data</h5>
+<p>RAMI, CoMiMo, MANGLEE, GuyMIS, Global Forest Watch, GEDI, Sentinel and Landsat.</p>
+<span class="pill pill-partner">Exist, not joined</span>
 </div>
 </div>
-<p style="font-size:0.9rem;color:var(--ink-soft);">Seven further NRM services are documented and carried here in brief: <b>Charcoal Production Site Monitoring</b> (Ghana — A Rocha, Solidaridad), <b>Land-cover mapping for GHG inventories</b> (RCMRD, nine countries), <b>REDD+ forest monitoring capacity</b> (Kenya, Uganda, Zambia — mapping cycle shortened from six years to about one), <b>TerraOnTrack</b> (CPI-Acre, Imaflora, SIG — community territorial threat detection), <b>Ecosystem services at the forest-agricultural interface</b> (Imaflora, Brazil/Peru), <b>MOCAF</b> forest-road monitoring (ACCA, ABSAT) and <b>iSWIM</b> inland water quality (RCMRD).</p>
-<div class="note gold">
-<strong>The hub-footprint mismatch, again.</strong> LCEM's starting hub is South Asia, and its flagship case there — Nepal's NLCMS with FRTC — is genuinely strong. But eight of the twelve documented cases above sit in <b>Amazonia</b>, and the mining, mangrove and scenario-modelling assets that fill the matrix's hardest cells were all built there. Starting in South Asia while the deepest Protect Nature demand and capability sit in Amazonia is a sequencing decision worth making deliberately rather than inheriting (Decision #8).
-    </div>
+<div class="gr-across">results that pass</div>
+<div class="gr-stage">
+<h4><span class="gr-letter">B</span>Review and publish</h4>
+<p>Let local experts see a result before anyone relies on it.</p>
+<div class="gr-part">
+<h5>Local review</h5>
+<p>A reviewer in each place checks the result. A person approves every alert before it is sent.</p>
+<span class="pill pill-open">No reviews yet</span>
 </div>
+<div class="gr-down">after approval</div>
+<div class="gr-part">
+<h5>SERVIR data catalog</h5>
+<p>Publishes each public result with its licence, source and confidence (§07). Land cover for the Mekong and the Himalaya is loaded.</p>
+<span class="pill pill-build">Partly built</span>
+</div>
+</div>
+<div class="gr-across">approved results</div>
+<div class="gr-stage live">
+<h4><span class="gr-letter">C</span>Answer a question</h4>
+<p>Give a cited answer about one place and its land.</p>
+<div class="gr-part">
+<h5>Land cover pack</h5>
+<p>Gives the area of each land cover class in a place, and the change between mapped years. Each piece of evidence gets a number.</p>
+<span class="pill pill-resolved">Live</span>
+</div>
+<div class="gr-down live">numbered evidence</div>
+<div class="gr-part">
+<h5>Checked answer with a receipt</h5>
+<p>The assistant drafts the words. The server checks them against the evidence, then issues a receipt that anyone can open.</p>
+<span class="pill pill-resolved">Live</span>
+</div>
+</div>
+</div>
+<div class="gr-key"><span class="live">Works today</span><span>Designed, not connected yet</span></div>
+</div>
+<p class="g4-after">The live pack answers from land cover maps it already holds. The first two columns are a design, and no SERVIR-NRM result has travelled the route yet. <a href="06-nrm-engineering.html#nrm-seams">See the engineering detail</a></p>
+</div></div>
+<div class="g4-band" id="nrm-next"><div class="wrap">
+<header class="g4-head"><h3>Fix the shared record, then start all 12 themes</h3><div><p>The record comes first because every theme writes to it. After that the themes run side by side, and none counts as a first version until it has run on real data.</p></div></header>
+<ol class="g4-next">
+<li><b>Agree the shared change record</b>Done when results from RAMI and from Nepal's land cover system both fit in it.</li>
+<li><b>Confirm which hub tools still run</b>Ghana charcoal, Acre and Ucayali, and CoMiMo come first.</li>
+<li><b>Ask for boundary and permit data</b>In Peru and Nepal, with clear rules on what may be shown.</li>
+<li><b>Get reference samples from both national teams</b>Some are held back for the tests.</li>
+<li><b>Start all 12 themes on real data</b>Each one runs somewhere, or is recorded as a gap.</li>
+<li><b>Talk to FAO</b>Before building anything for REDD+ reports, so the work adds to SEPAL.</li>
+<li><b>Choose the species data</b>Paid IBAT or open records, decided once for this platform and Global Risk.</li>
+<li><b>Review every theme in full</b>On samples it has never seen, against pass marks set beforehand.</li>
+<li><b>Decide whether to help choose where to act</b>Planscape could be a starting point. This is Decision #23 in <a href="08-decisions.html">Decisions</a>.</li>
+<li><b>Send the first approved result to the live platform</b>Done when an agency has used it.</li>
+</ol>
+<details class="fs-pieces fs-risks"><summary>What could go wrong, and what we do about it</summary><ul><li><b>An alert is read as an accusation</b>The status is unknown by default, a person approves it, and the words are "change detected".</li><li><b>Tree loss is mistaken for illegal clearing</b>A loss map is never used alone.</li><li><b>Boundaries are closed, old or disputed</b>We record the source and date, and show "unknown" where there is none.</li><li><b>Sensitive places or communities are exposed</b>Their owners agree what is shared, and restricted layers stay out of public results.</li><li><b>A hub tool turns out not to be running</b>We confirm with the hub before planning around it.</li><li><b>Arguments about carbon credits reach SERVIR</b>We stop at the measurement, and state the method and how sure we are.</li><li><b>Everything starts and nothing finishes</b>Every part is tracked against the four checks, and Peru and Nepal make the themes join up.</li></ul></details>
+<div class="g4-deeper"><a href="09-services.html"><b>Hub services</b>The wider list behind the use cases</a><a href="06-nrm-engineering.html"><b>Engineering detail</b>The build matrix, data layers, contracts and agents</a><a href="07-shared-infra.html"><b>Shared platform</b>The parts used by all three services</a></div>
+</div></div>
 </section></main><div class="wrap"><div class="pager">
 <a href="05-food-security.html"><span class="lbl">← Previous</span>05 · Food Security Platform</a>
 <a href="07-shared-infra.html" style="text-align:right;"><span class="lbl">Next →</span>07 · Cross-Platform Shared Infrastructure</a>
 </div></div>
-<footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
+<footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, Food Security, Natural Resource Management, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
+<script src="assets/food-status.js?v=6a696c74" defer></script>
 </body>
 </html>
