@@ -60,7 +60,7 @@
    "weak": "Young trees are hard to tell from grass and shrubs for several years.", "next": "Collect outlines and planting dates of real sites.",
    "alert": {"state": "none", "short": "Sites that start to fail or recover", "limit": "It would use the same change maps, looking for gains instead of losses."},
    "annual": {"state": "none", "short": "Area restored, and what survived", "limit": "It needs site outlines and planting dates."},
-   "ahead": {"state": "partner", "short": "What a site will give back", "where": "139 low- and middle-income countries", "works": "FAO's se.plan maps suitable places, with their expected benefits and costs.", "limit": "Its cells are about 1 km wide, and it does not follow a site after planting."}}
+   "ahead": {"state": "partner", "short": "What a site will give back", "where": "139 low- and middle-income countries", "works": "FAO's se.plan maps suitable places, with their expected benefits and costs.", "limit": "Most of its default layers are about 1 km, and it does not follow a site after planting."}}
  ],
  "layers": {
   "Regional land cover system": {"state": "tool", "note": "RLCMS: yearly maps made with national agencies", "where": "Hindu Kush Himalaya and Lower Mekong", "works": "Countries share the same building blocks, and each one sets its own rules for its map.", "limit": "The other regions have their own land cover maps, which do not match it yet."},
