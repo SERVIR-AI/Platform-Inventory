@@ -25,7 +25,7 @@ STATES = {
     "live": ("Live", "fs-live", "in use on the public platform"),
     "tool": ("SERVIR tool exists", "s-live", "works in some countries, and has to be joined to the platform"),
     "partner": ("Partner has it", "s-partner", "a tool or data set from others, ready to connect"),
-    "check": ("Needs checking", "s-build", "a SERVIR tool was built, and we have to confirm that it still runs"),
+    "check": ("Needs checking", "s-build", "SERVIR built something, and we have to confirm that it works"),
     "gap": ("Data missing", "s-gap", "the data or the science is not there yet"),
     "none": ("Not built yet", "fs-none", "planned, no code yet"),
 }
@@ -143,7 +143,7 @@ def picture(data: dict) -> str:
     if wrong := [n for n in [*themes, *data["layers"]] if shown[n] != 1]:
         raise SystemExit(f"The picture misses or repeats {', '.join(wrong)}")
     # style.css labels this column for Food Security, where it is about climate only
-    style = '<style>@media (max-width:1000px){#nrm-board .fs-clim .fs-block::before{content:"Looking ahead";}} #nrm .g4-chip.fs-live :is(i, span){color:inherit;}</style>\n'
+    style = '<style>@media (max-width:1000px){#nrm-board .fs-clim .fs-block::before{content:"Looking ahead";}} #nrm .g4-chip.fs-live :is(i, span){color:inherit;} @media (min-width:1001px){#nrm-board .fs-blocks:has(> :nth-child(5)){display:grid; grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));}}</style>\n'
     return (style + '<div class="fs-board" id="nrm-board">\n<div class="fs-flow">\n<h4 class="fs-climhead">Looking ahead</h4>\n' + "\n".join(rows)
             + '\n</div>\n<div class="fs-under">\n' + "\n".join(under) + "\n</div>\n</div>\n" + "\n".join(panels))
 
