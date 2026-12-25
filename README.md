@@ -22,7 +22,8 @@ on a specific claude.ai conversation.
 | [`04-global-risk-engineering.html`](04-global-risk-engineering.html) | Global Risk engineering detail, and notes on the use cases |
 | [`05-food-security.html`](05-food-security.html) | Food Security (AgriNexus): status dashboard, 11 crops × 4 questions |
 | [`05-food-security-engineering.html`](05-food-security-engineering.html) | Food Security engineering detail, and notes on the use cases |
-| [`06-nrm.html`](06-nrm.html) | Natural Resource Management (LCEM) |
+| [`06-nrm.html`](06-nrm.html) | Natural Resource Management (LCEM): status dashboard, 12 themes × 3 clocks. Statuses live in `data/nrm-status.json` |
+| [`06-nrm-engineering.html`](06-nrm-engineering.html) | Natural Resource Management engineering detail: build matrix, data layers, contracts and agents |
 | [`07-shared-infra.html`](07-shared-infra.html) | Cross-platform shared infrastructure |
 | [`08-decisions.html`](08-decisions.html) | 23 tracked decisions · phased roadmap |
 | [`09-services.html`](09-services.html) | 123 hub services, with status and user institution |

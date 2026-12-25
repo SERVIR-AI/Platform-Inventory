@@ -275,7 +275,7 @@ def main() -> None:
 
     full = FULL.read_text()
     start = re.search(r'<section class="plan-section[^"]*" id="food-security">', full).start()
-    end = full.index('<section class="plan-section" id="nrm">')
+    end = re.search(r'<section class="plan-section[^"]*" id="nrm">', full).start()
     FULL.write_text(full[:start] + section(PAGE) + "\n" + section(DETAIL) + "\n\n" + full[end:])
     print(dict(count(data)))
 
