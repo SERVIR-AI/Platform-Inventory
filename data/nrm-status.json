@@ -1,7 +1,7 @@
 {
  "as_of": "24 December 2026",
  "themes": [
-  {"id": "land", "n": "01", "name": "Land cover and change", "group": "account", "result": "A working answer today, for mapped years only", "from": "Regional and Nepal land cover systems", "first": "Nepal",
+  {"id": "land", "n": "01", "name": "Land cover and change", "group": "account", "result": "A working answer today, for mapped years only", "from": "The regional system (RLCMS) and Nepal's own system", "first": "Nepal",
    "weak": "Several hub land cover services overlap, each with its own classes and years.", "next": "Agree one set of classes with the Nepal and regional systems.",
    "alert": {"state": "partner", "where": "Tree loss, near-global", "works": "Global Forest Watch alerts pick up tree loss within days to weeks.", "limit": "They cover trees only. No alert covers other land changes yet."},
    "annual": {"state": "live", "where": "Hindu Kush Himalaya, and places in nine other countries", "works": "The live land cover pack gives the area of each class in a district, park or country, and the change between mapped years. The Himalaya runs from 2000 to 2022.", "limit": "Mapped years only, and many of the places outside the Himalaya cover mangroves."},
@@ -63,6 +63,7 @@
    "ahead": {"state": "none", "short": "What a site will give back", "limit": "Expected carbon and wildlife gains have to be built."}}
  ],
  "layers": {
+  "Regional land cover system": {"state": "tool", "note": "RLCMS: yearly maps made with national agencies", "where": "Hindu Kush Himalaya and Lower Mekong", "works": "Countries share the same building blocks, and each one sets its own rules for its map.", "limit": "The other regions have their own land cover maps, which do not match it yet."},
   "Tidal marshes": {"state": "partner", "note": "One global map, for 2020", "where": "Between 60° north and 60° south", "works": "An open map shows tidal marshes at 10-meter detail, and a second one estimates the carbon in their soil.", "limit": "One year only, so it cannot show change. Few soil samples come from the tropics."},
   "Seagrass": {"state": "tool", "note": "SERVIR maps in East Africa, and a new global map", "where": "Kenya, Tanzania, Mozambique, Madagascar", "works": "RCMRD's service maps seagrass and mangroves. A global map from Arizona State University came out in 2026.", "limit": "Satellites see seagrass only in clear water down to about 30 meters. We still have to check how the global map can be used."},
   "Carbon in coastal soil": {"state": "partner", "note": "Open soil samples from 70 countries", "where": "70 countries", "works": "The Smithsonian's Coastal Carbon Library holds more than 16,000 soil samples. A global map estimates mangrove soil carbon at 30-meter detail.", "limit": "Global estimates can be far off on one coast, so local samples come first."},
@@ -81,7 +82,7 @@
   "AI agents": {"state": "none", "note": "Seven designed"}
  },
  "picture": [
-  {"name": "The land", "note": "What covers it, and what changed", "blocks": [{"theme": "land"}], "ahead": {"title": "Land use to come", "themes": ["land"], "question": "What will the land look like under different plans?"}, "then": "Something is clearing it"},
+  {"name": "The land", "note": "The base that every theme uses", "blocks": [{"layer": "Regional land cover system"}, {"theme": "land"}], "ahead": {"title": "Land use to come", "themes": ["land"], "question": "What will the land look like under different plans?"}, "then": "Something is clearing it"},
   {"name": "The threats", "note": "What is doing the damage", "blocks": [{"theme": "forest"}, {"theme": "mining"}, {"theme": "charcoal"}, {"theme": "wildlife"}], "ahead": {"title": "Where pressure moves", "themes": ["forest", "charcoal"], "question": "Which forests come under pressure next?"}, "then": "Was it allowed?"},
   {"name": "The rights", "note": "Whose land it is, and who may change it", "blocks": [{"layer": "Protected areas"}, {"layer": "Community territories"}, {"layer": "Mining and logging permits"}, {"layer": "Patrol records"}], "then": "Allowed or not, the change is counted"},
   {"name": "The carbon", "note": "What was lost, for official reports", "blocks": [{"theme": "carbon"}, {"theme": "redd"}], "ahead": {"title": "Growth and baselines", "themes": ["carbon", "redd"], "question": "How much carbon will forests hold, and against what baseline?"}, "then": "Coasts store carbon too"},
