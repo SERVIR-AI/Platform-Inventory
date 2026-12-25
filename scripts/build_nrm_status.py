@@ -56,7 +56,7 @@ def numbers(data: dict) -> str:
     cells = [(len(data["themes"]), "themes, all being built side by side"),
              (total(data), "parts in the plan"),
              (n["live"] + n["tool"] + n["partner"], "can start from a tool or data that exists"),
-             (0, "tested by this project so far")]
+             (0, "confirmed by an outside reviewer so far")]
     return '<dl class="g4-nums">' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in cells) + "</dl>"
 
 
@@ -73,7 +73,7 @@ def checks(data: dict) -> str:
     live, every = count(data)["live"], total(data)
     rows = [(0, "It runs in the shared record", "On real data, in at least one place. The record itself is the first thing to build."),
             (live, "It runs inside SERVIR", "Only the land cover answers. Hub and partner tools run on their own sites for now."),
-            (0, "It passes its own test", "Pass marks are set before scoring, and some data is held back. No test has been run."),
+            (0, "It passes its own test", "Pass marks are set before scoring, and some data is held back. First tests have started, and none has been confirmed by an outside reviewer."),
             (live, "It goes live", "A local reviewer has to see each new result first. None has been sent yet.")]
     return '<ol class="fs-checks">' + "".join(
         f'<li><strong>{a} <small>of {every}</small></strong><span class="fs-meter"><i style="width:{100 * a / every:.1f}%"></i></span>'
