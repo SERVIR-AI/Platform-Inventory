@@ -205,6 +205,8 @@ def section(path: Path) -> str:
     html = path.read_text()
     text = html[html.index('<section class="plan-section'):html.index("</section>") + len("</section>")]
     text = re.sub(r'href="06-nrm(?:-engineering)?\.html(#[\w-]+)"', r'href="\1"', text)
+    # the one-page plan is for searching and printing, so nothing stays folded there
+    text = text.replace('<details class="nf-fold"', '<details open class="nf-fold"')
     return (text.replace('href="06-nrm.html"', 'href="#nrm"')
             .replace('href="06-nrm-engineering.html"', 'href="#nrm-engineering"'))
 
