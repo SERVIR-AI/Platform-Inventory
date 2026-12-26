@@ -13,7 +13,7 @@
    "ahead": {"state": "none", "short": "Pressure from roads, crops and prices", "limit": "Scenarios driven by roads, crops and prices have to be built."}},
   {"id": "mining", "n": "03", "name": "Illegal gold mining", "group": "protect", "result": "SERVIR's own tools watch Peru and Colombia", "from": "RAMI, CoMiMo and an open mining detector", "first": "Peru, with South Asia alongside",
    "weak": "Two tools and two methods. Their results cannot be compared yet.", "next": "Put RAMI results in the shared change record, then add CoMiMo.",
-   "alert": {"state": "tool", "where": "Peru, Colombia", "works": "RAMI uses radar to find new mining in Peru through cloud, all year. CoMiMo sends monthly predictions for Colombia, and communities check them.", "limit": "Each covers one country. South Asia needs a separate open detector, which is not set up."},
+   "alert": {"state": "tool", "where": "Peru, Colombia", "works": "RAMI uses radar to spot active mining in Peru through cloud, all year. CoMiMo sends monthly predictions for Colombia, and communities check them.", "limit": "Each covers one country. South Asia needs a separate open detector, which is not set up."},
    "annual": {"state": "none", "short": "Mined area, and what is recovering", "limit": "No yearly figure for mined area or recovery."},
    "ahead": {"state": "na", "limit": "Gold prices and enforcement drive mining, and not the climate."}},
   {"id": "charcoal", "n": "04", "name": "Charcoal and fuelwood", "group": "protect", "result": "One portal in Ghana, and its status needs checking", "from": "Ghana charcoal monitoring", "first": "Ghana",
