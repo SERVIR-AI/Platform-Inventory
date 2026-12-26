@@ -40,7 +40,7 @@
    "weak": "Water under trees is easily missed.", "next": "Reuse the flood pipeline, and test it on one wetland.",
    "alert": {"state": "tool", "where": "Southeast Asia", "works": "HYDRAFloods maps surface water from radar, through cloud.", "limit": "Built for floods. It has to be checked on wetlands."},
    "annual": {"state": "tool", "where": "Large lakes in eastern Africa", "works": "iSWIM follows water quality in Lakes Victoria, Malawi and Tanganyika.", "limit": "Built for large lakes. Yearly water extent still needs a run."},
-   "ahead": {"state": "none", "short": "How much water there will be", "limit": "It needs GEOGloWS climate runs. SWARM did this job in Vietnam and is retired, so restarting it is an option. Amazon Water Intelligence is building this for the Amazon."}},
+   "ahead": {"state": "none", "short": "How much water there will be", "limit": "Open climate runs of river flow exist, and a first test on them in Peru gave nothing ready to use. SWARM did this job in Vietnam and is retired, so restarting it is an option. Amazon Water Intelligence is building this for the Amazon."}},
   {"id": "species", "n": "09", "name": "Biodiversity", "group": "nature", "result": "A working pattern in Cambodia, and a data choice to make", "from": "Cambodia alerts and open species records", "first": "Peru or Nepal",
    "weak": "Species records cluster where people look for species.", "next": "Choose between the paid IBAT data and open records.",
    "alert": {"state": "tool", "where": "Cambodia", "works": "Alerts of forest change inside protected areas help Cambodia plan patrols.", "limit": "It follows the forest, not the animals."},
