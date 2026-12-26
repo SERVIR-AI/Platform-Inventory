@@ -58,7 +58,22 @@
 .nf-part p{font-size:17px; line-height:1.5; margin:6px 0 0; color:#d5dde5; max-width:none;}
 .nf-part .nf-links{display:flex; flex-wrap:wrap; gap:4px 24px; margin-top:12px;}
 .nf-links a{color:#9fd3ef; font-size:15.5px; font-weight:500; padding:6px 0; text-underline-offset:4px;}
+.nf-svc{border:1px solid var(--line); border-top:5px solid #2F6B3F; border-radius:6px; background:var(--card,var(--paper)); padding:18px 20px 20px;}
+.nf-svc-top{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px 24px; margin-bottom:14px;}
+.nf-svc ul{list-style:none; margin:0; padding:0;}
+.nf-key{display:flex; flex-wrap:wrap; gap:4px 18px; font-size:14px; color:var(--ink-soft);}
+.nf-svc-grid{columns:4; column-gap:24px;}
+.nf-svc-grid > div{break-inside:avoid; padding-bottom:16px;}
+.nf-svc h5{font-family:var(--font-body,inherit); font-size:15px; line-height:1.35; font-weight:700; margin:0 0 6px; padding-bottom:6px; border-bottom:1px solid var(--line);}
+.nf-svc li{display:flex; align-items:baseline; gap:8px; font-size:15px; line-height:1.4; margin:0; padding:2.5px 0;}
+.nf-svc i{flex:none; width:11px; height:11px; border:2px solid #2F8A4C; border-radius:50%; transform:translateY(1px);}
+.nf-svc .sv-world{background:#2F8A4C;}
+.nf-svc .sv-country{background:linear-gradient(90deg,#2F8A4C 50%,transparent 50%);}
+.nf-svc .sv-people{border-color:#C98A1B; background:#C98A1B; border-radius:2px;}
+.g4-table .nf-svc-h th{text-align:left; background:var(--paper-2,rgba(47,107,63,.1)); color:var(--ink); font-size:15px; padding-top:12px; padding-bottom:12px;}
+#nrm-services .fs-note{margin-top:20px;}
 @media (max-width:900px){
+.nf-svc{padding:16px;} .nf-svc-grid{columns:2;}
 .nf-main{padding-top:0;} .nf-main::before, .nf-main::after{display:none;}
 .nf-loop{margin-top:56px;} .nf-loop::before{display:block;}
 .nf{grid-template-columns:minmax(0,1fr) 26px; gap:10px;}
@@ -83,4 +98,5 @@
 .nf-fold .g4-head{display:block;}
 .g4-band:has(> .wrap > .nf-fold:not([open])){padding:22px 0;}
 .nf-cards > summary{border-top:1px solid var(--line); border-bottom:1px solid var(--line); font-family:var(--font-display); font-size:20px; font-weight:600; color:var(--accent-strong); padding:12px 0; margin-top:24px;}
+@media (max-width:600px){.nf-svc-grid{columns:1;}}
 @media print{.nf-group, .nf-alerts, .nf-climate, .nf-table{break-inside:avoid;}}
