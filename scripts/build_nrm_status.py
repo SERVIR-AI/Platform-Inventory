@@ -5,7 +5,7 @@
 
 Edit the JSON when a status changes, then run this. The build stops if the
 picture leaves out a theme or a layer. It fills the parts of 06-nrm.html
-between "nrm-status" comments, and copies both NRM sections into
+between "nrm-status" comments, and copies all three NRM sections into
 full-plan.html with links that stay on that page.
 """
 
@@ -17,6 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "06-nrm.html"
+THEMES = ROOT / "06-nrm-themes.html"
 DETAIL = ROOT / "06-nrm-engineering.html"
 FULL = ROOT / "full-plan.html"
 
@@ -31,7 +32,8 @@ STATES = {
 }
 NOT_PLANNED = ("Not planned", "s-na")
 CLOCKS = {"alert": "Alerts", "annual": "Each year", "ahead": "Looking ahead"}
-GROUPS = {"account": "Land and carbon", "protect": "Threats", "nature": "Nature and recovery"}
+GROUPS = {"base": "Under every theme", "protect": "Protect", "manage": "Manage", "restore": "Restore",
+          "gain": "What gets better: wildlife, carbon, water and daily life"}
 COVERS = {"land": "Land cover", "threats": "Threats", "rights": "Rights", "carbon": "Carbon", "nature": "Nature, water",
           "recovery": "Recovery", "ahead": "Looking ahead"}
 
@@ -78,6 +80,17 @@ def checks(data: dict) -> str:
     return '<ol class="fs-checks">' + "".join(
         f'<li><strong>{a} <small>of {every}</small></strong><span class="fs-meter"><i style="width:{100 * a / every:.1f}%"></i></span>'
         f"<h5>{b}</h5><p>{c}</p></li>" for a, b, c in rows) + "</ol>"
+
+
+def starts(data: dict) -> str:
+    """How many themes have something to start from, for each question."""
+    n = len(data["themes"])
+    has = {c: sum(t[c]["state"] in ("live", "tool", "partner") for t in data["themes"]) for c in CLOCKS}
+    rows = [("An alert", "what is changing now", has["alert"]), ("A yearly figure", "for official reports", has["annual"]),
+            ("A look ahead", "what comes next", has["ahead"]), ("Confirmed by an outside reviewer", "so far", 0)]
+    return '<ul class="fs-bars">' + "".join(
+        f'<li><div><span><b>{a}</b> {b}</span><strong>{k} of {n}</strong></div>'
+        f'<span class="fs-meter"><i style="width:{100 * k / n:.0f}%"></i></span></li>' for a, b, k in rows) + "</ul>"
 
 
 def facts(part: dict) -> str:
@@ -204,10 +217,11 @@ def fill(html: str, name: str, body: str) -> str:
 def section(path: Path) -> str:
     html = path.read_text()
     text = html[html.index('<section class="plan-section'):html.index("</section>") + len("</section>")]
-    text = re.sub(r'href="06-nrm(?:-engineering)?\.html(#[\w-]+)"', r'href="\1"', text)
+    text = re.sub(r'href="06-nrm(?:-engineering|-themes)?\.html(#[\w-]+)"', r'href="\1"', text)
     # the one-page plan is for searching and printing, so nothing stays folded there
     text = text.replace('<details class="nf-fold"', '<details open class="nf-fold"')
     return (text.replace('href="06-nrm.html"', 'href="#nrm"')
+            .replace('href="06-nrm-themes.html"', 'href="#nrm-detail"')
             .replace('href="06-nrm-engineering.html"', 'href="#nrm-engineering"'))
 
 
@@ -215,7 +229,7 @@ def main() -> None:
     data = json.loads((ROOT / "data/nrm-status.json").read_text())
     html = PAGE.read_text()
     for name, body in (("numbers", numbers(data)), ("picture", picture(data)), ("bar", status_bar(data)), ("checks", checks(data)),
-                       ("coverage", coverage(data)), ("cards", cards(data)), ("matrix", matrix(data)),
+                       ("starts", starts(data)), ("coverage", coverage(data)), ("cards", cards(data)), ("matrix", matrix(data)),
                        ("date", f'Status on {data["as_of"]}.')):
         html = fill(html, name, body)
     PAGE.write_text(html)
@@ -223,7 +237,7 @@ def main() -> None:
     full = FULL.read_text()
     start = re.search(r'<section class="plan-section[^"]*" id="nrm">', full).start()
     end = re.compile(r'<section class="plan-section[^"]*" id="(?!nrm)').search(full, start).start()
-    FULL.write_text(full[:start] + section(PAGE) + "\n" + section(DETAIL) + "\n\n" + full[end:])
+    FULL.write_text(full[:start] + section(PAGE) + "\n" + section(THEMES) + "\n" + section(DETAIL) + "\n\n" + full[end:])
     print(dict(count(data)))
 
 
