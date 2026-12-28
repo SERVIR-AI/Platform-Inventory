@@ -1197,7 +1197,7 @@
       "license": "EPL-2.0",
       "name": "global-platform",
       "stars": 2,
-      "updated_at": "2026-12-21"
+      "updated_at": "2026-12-28"
     },
     {
       "archived": false,
@@ -1206,7 +1206,7 @@
       "license": "",
       "name": "Platform-Inventory",
       "stars": 0,
-      "updated_at": "2026-12-14"
+      "updated_at": "2026-12-26"
     },
     {
       "archived": false,
@@ -1216,6 +1216,15 @@
       "name": "geo-cloudify",
       "stars": 0,
       "updated_at": "2026-11-30"
+    },
+    {
+      "archived": false,
+      "description": "SAM-3 segmentation service for remote-sensing imagery. Users prompt SAM-3 (clicks/boxes/text) to get a polygon(s), correct what it proposes, and every accepted or corrected mask is persisted as structured training data that can later fine-tune a LoRA adapter for SAM-3.",
+      "language": "Python",
+      "license": "",
+      "name": "segmentation-assistant",
+      "stars": 0,
+      "updated_at": "2026-11-06"
     },
     {
       "archived": false,
@@ -2042,7 +2051,7 @@
       "license": "",
       "name": "training.geoglows.org",
       "stars": 0,
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-28"
     },
     {
       "archived": false,
@@ -2051,7 +2060,7 @@
       "license": "MIT",
       "name": "aquiferx",
       "stars": 0,
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-28"
     },
     {
       "archived": false,
@@ -2305,7 +2314,16 @@
       "license": "EPL-2.0",
       "name": "pyregence",
       "stars": 10,
-      "updated_at": "2026-12-18"
+      "updated_at": "2026-12-28"
+    },
+    {
+      "archived": false,
+      "description": "A new, more scriptable fire model",
+      "language": "HTML",
+      "license": "NOASSERTION",
+      "name": "pyretechnics",
+      "stars": 27,
+      "updated_at": "2026-12-28"
     },
     {
       "archived": false,
@@ -2315,15 +2333,6 @@
       "name": "geosync",
       "stars": 1,
       "updated_at": "2026-12-14"
-    },
-    {
-      "archived": false,
-      "description": "A new, more scriptable fire model",
-      "language": "HTML",
-      "license": "NOASSERTION",
-      "name": "pyretechnics",
-      "stars": 26,
-      "updated_at": "2026-12-08"
     },
     {
       "archived": false,
