@@ -104,3 +104,5 @@
 .nrm-top h2{font-size:clamp(32px,4vw,46px); line-height:1.08; margin:0 0 12px;}
 .nrm-top p{max-width:70ch; margin:0;}
 .fs-maps.nrm-one{margin-top:32px;}
+.g4-deeper.nrm-more{grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:28px;}
+@media (max-width:900px){.g4-deeper.nrm-more{grid-template-columns:minmax(0,1fr);}}
