@@ -27,6 +27,7 @@ STATES = {
     "tool": ("SERVIR tool exists", "s-live", "works in some countries, and has to be joined to the platform"),
     "partner": ("Partner has it", "s-partner", "a tool or data set from others, ready to connect"),
     "check": ("Needs checking", "s-build", "SERVIR built something, and we have to confirm that it works"),
+    "test": ("In testing", "fs-test", "our own first version has run on real data, and is not ready to use"),
     "gap": ("Data missing", "s-gap", "the data or the science is not there yet"),
     "none": ("Not built yet", "fs-none", "planned, no code yet"),
 }
@@ -73,9 +74,10 @@ def status_bar(data: dict) -> str:
 def checks(data: dict) -> str:
     """The four checks a part has to get through, and how many are through each."""
     live, every = count(data)["live"], total(data)
-    rows = [(0, "It runs in the shared record", "On real data, in at least one place. The record itself is the first thing to build."),
+    ran = sum(bool(t[c].get("ran")) for t in data["themes"] for c in CLOCKS)
+    rows = [(ran, "It has run on real data", "In at least one place, for all 12 themes. A run is not proof that a result is right."),
             (live, "It runs inside SERVIR", "Only the land cover answers. Hub and partner tools run on their own sites for now."),
-            (0, "It passes its own test", "Pass marks are set before scoring, and some data is held back. First tests have started, and none has been confirmed by an outside reviewer."),
+            (0, "It passes its own test", "Pass marks are set before scoring, and some data is held back. Some first tests passed in some places and many failed. A part counts here once an outside reviewer confirms it."),
             (live, "It goes live", "A local reviewer has to see each new result first. None has been sent yet.")]
     return '<ol class="fs-checks">' + "".join(
         f'<li><strong>{a} <small>of {every}</small></strong><span class="fs-meter"><i style="width:{100 * a / every:.1f}%"></i></span>'
@@ -180,6 +182,14 @@ def matrix(data: dict) -> str:
     return "\n".join(out)
 
 
+def results(data: dict) -> str:
+    """What the first tests found for each theme, passes and failures side by side."""
+    rows = "".join(f'<tr><td data-l="Theme"><b>{escape(a)}</b></td><td data-l="Passed a first test">{escape(b, quote=False)}</td>'
+                   f'<td data-l="Failed or undecided">{escape(c, quote=False)}</td></tr>' for a, b, c in data["tests"])
+    return ('<div class="table-scroll g4-table fs-tests fs-w3"><table>\n<thead><tr><th>Theme</th><th>Passed a first test</th>'
+            f"<th>Failed or undecided</th></tr></thead>\n<tbody>{rows}</tbody></table></div>")
+
+
 def coverage(data: dict) -> str:
     """Which steps each SERVIR service covers."""
     head = "".join(f'<th scope="col">{t}</th>' for t in COVERS.values())
@@ -229,7 +239,7 @@ def main() -> None:
     data = json.loads((ROOT / "data/nrm-status.json").read_text())
     html = PAGE.read_text()
     for name, body in (("numbers", numbers(data)), ("picture", picture(data)), ("bar", status_bar(data)), ("checks", checks(data)),
-                       ("starts", starts(data)), ("coverage", coverage(data)), ("cards", cards(data)), ("matrix", matrix(data)),
+                       ("starts", starts(data)), ("results", results(data)), ("coverage", coverage(data)), ("cards", cards(data)), ("matrix", matrix(data)),
                        ("date", f'Status on {data["as_of"]}.')):
         html = fill(html, name, body)
     PAGE.write_text(html)

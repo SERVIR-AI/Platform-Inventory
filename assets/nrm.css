@@ -106,3 +106,8 @@
 .fs-maps.nrm-one{margin-top:32px;}
 .g4-deeper.nrm-more{grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:28px;}
 @media (max-width:900px){.g4-deeper.nrm-more{grid-template-columns:minmax(0,1fr);}}
+/* NRM: parts whose own first version is in testing */
+.fs-test{background:var(--status-new-soft); border-color:var(--status-new); color:var(--ink);}
+.fs-part.fs-test em{color:var(--status-new);}
+.pill-testing{background:var(--status-new-soft); color:var(--status-new);}
+.g4-table + .g4-two{margin-top:44px;}
