@@ -212,9 +212,12 @@ def cards(data: dict) -> str:
                 ("Needs", escape(c["needs"])), ("What we can start from", escape(c["have"]))]
         body = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in rows)
         host = re.sub(r"^https?://(www\.)?", "", c["url"]).split("/")[0]
+        # "see" says what the link is, for services whose own SERVIR page has gone
+        link = (f'The SERVIR page for this is offline. <a href="{escape(c["url"])}">See {escape(c["see"])}</a>' if "see" in c
+                else f'<a href="{escape(c["url"])}">Source: {host}</a>')
         out.append(f'<article class="g4-uc"><p class="g4-hub">{escape(c["hub"])}</p><h4>{escape(c["title"])}</h4><dl>{body}'
                    f'<div class="g4-miss"><dt>Still missing</dt><dd>{escape(c["missing"])}</dd></div></dl>'
-                   f'<p class="g4-src"><a href="{escape(c["url"])}">Source: {host}</a></p></article>')
+                   f'<p class="g4-src">{link}</p></article>')
     return f'<div class="g4-ucs">{"".join(out)}</div>'
 
 

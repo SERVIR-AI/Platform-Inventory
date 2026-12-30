@@ -12,8 +12,8 @@ is tempted to add one, the answer is no: the maintenance job lives in the repo a
 |---|---|---|
 | **The plan** | `github.com/SERVIR-AI/Platform-Inventory` — GitHub Pages site | **Canonical.** 12 pages, one per section |
 | Artifact `b9ee9e79-474b-4e3f-962e-8ac3c3b0072e` | claude.ai | Preview / working copy only. Not the source of truth |
-| Hub Service Inventory doc | Drive, `1isQedhd6f1QduUoaEQy6jO2wcaSJKSYW4-bHkttDk4k` | Standalone companion |
-| Main plan Google Doc | Drive, `1MY_oWKlLT7COjLISrpYovLwwNOXM3XmF235YLmGKQRs` | Stale at v2 — no §09/§10 |
+| Hub Service Inventory doc | Drive | Standalone companion |
+| Main plan Google Doc | Drive | Stale at v2 — no §09/§10 |
 
 ## The hard constraint — read before promising anything
 
