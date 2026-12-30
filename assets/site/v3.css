@@ -87,3 +87,5 @@
 .hgl .hh{font-size:13px}.hgl .hh b{overflow-wrap:anywhere;font-size:13px;letter-spacing:-.02em}
 }
 .keep code,.keep th code,.keep td code{font-size:max(13px,.9em)!important}
+/* The menu sits on the picture, so the top of every picture is shaded, as in the design system. */
+.view>.win.open::after{content:"";position:absolute;inset:0 0 auto;height:200px;z-index:-1;background:linear-gradient(rgb(5 8 13/.84),rgb(5 8 13/.66) 64px,transparent);pointer-events:none}
