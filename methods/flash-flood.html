@@ -1,62 +1,29 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Flash flood: full method | SERVIR Platform Inventory</title>
-<meta name="description" content="Depth and speed of flash floods on small streams at each return period, the losses they cause, and the amount of rain that fills a channel, which is what flash flood warning systems use.">
-<link rel="stylesheet" href="../assets/style.css?v=cb8390a2">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../assets/methods.css?v=71f7454c">
-</head>
-<body>
-<header class="servir-header">
-  <img class="servir-header__logo" src="../assets/servir-logo.png" alt="SERVIR — Global Collaborative">
-  <div class="servir-header__rule" aria-hidden="true"></div>
-  <div>
-    <div class="servir-header__domain">Platform Ecosystem &mdash; Engineering Plan</div>
-    <div class="servir-header__scope">Global Risk &middot; Food Security &middot; Natural Resource Management</div>
-  </div>
-</header>
-<nav class="topnav"><div class="topnav-inner">
-<span class="topnav-brand">Platform Inventory</span>
-<a href="../index.html">Overview</a>
-<a href="../01-architecture.html">Build</a>
-<a href="../02-gateway.html">Gateway</a>
-<a href="../03-geoai.html">GeoAI</a>
-<a href="../04-global-risk.html" class="active">Global Risk</a>
-<a href="../05-food-security.html">Food Security</a>
-<a href="../06-nrm.html">NRM</a>
-<a href="../platform-services.html">MCP</a>
-<a href="../07-shared-infra.html">Shared</a>
-<a href="../08-decisions.html">Decisions</a>
-<a href="../09-services.html">Services</a>
-<a href="../10-nasa.html">NASA</a>
-<a href="../11-appendix.html">Sources</a>
-<a href="../full-plan.html">One page</a>
-</div></nav>
-<main class="mf">
-<header class="mf-hero"><div class="wrap"><div class="mf-hero-t">
+<!DOCTYPE html>
+<!-- Made by site-builder from source/methods/flash-flood.html. Edit that file, then run: python site-builder/build.py -->
+<html lang="en"><head><meta charset="utf-8"><title>Flash flood, SERVIR Platform Inventory</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Depth and speed of flash floods on small streams at each return period, the losses they cause, and the amount of rain that fills a channel, which is what flash flood warning systems use."><meta name="color-scheme" content="light"><link rel="icon" href="../assets/site/globe-mark.svg">
+<link rel="stylesheet" href="../assets/site/tokens.css?v=da4bf234"><link rel="stylesheet" href="../assets/site/servir.css?v=98876e72"><link rel="stylesheet" href="../assets/site/kept.css?v=55af0eda"><link rel="stylesheet" href="../assets/site/inventory.css?v=87946044"><link rel="stylesheet" href="../assets/site/v2.css?v=c34f3261"><link rel="stylesheet" href="../assets/site/v3.css?v=97c06765"></head>
+<body data-theme="website"><a class="skip" href="#m-flash-flood">Skip to content</a>
+<header class="nav" id="bar"><a class="mark" href="../index.html" aria-label="Platform Inventory overview"><img class="on-dark" src="../assets/site/servir-white.svg" alt="SERVIR" width="174" height="34"><img class="on-light" src="../assets/site/servir-full-color.png" alt="SERVIR" width="155" height="34"></a><nav aria-label="Main"><a href="../index.html">Overview</a><details class="drop here"><summary>Platforms</summary><div class="drop-panel p3"><ul><li><a class="drop-link" href="../04-global-risk.html"><span>Global Risk<small>23 natural hazards</small></span></a><div class="subl"><a class=drop-link href="../04-global-risk-methods.html">Methods</a><a class=drop-link href="../04-global-risk-engineering.html">Engineering detail</a></div></li><li><a class="drop-link" href="../05-food-security.html"><span>Food Security<small>From the field to the people</small></span></a><div class="subl"><a class=drop-link href="../05-food-security-engineering.html">Engineering detail</a></div></li><li><a class="drop-link" href="../06-nrm.html"><span>Natural Resource Management<small>Change on the land</small></span></a><div class="subl"><a class=drop-link href="../06-nrm-themes.html">Themes in detail</a><a class=drop-link href="../06-nrm-engineering.html">Engineering detail</a></div></li></ul></div></details><a href="../platform-services.html">SERVIR MCP</a><details class="drop"><summary>Services</summary><div class="drop-panel p3"><ul><li><a class="drop-link" href="../09-services.html"><span>Hub services<small>123 services in six hubs</small></span></a></li><li><a class="drop-link" href="../10-nasa.html"><span>NASA assets<small>34 assets to use, not rebuild</small></span></a></li></ul></div></details><details class="drop"><summary>Architecture</summary><div class="drop-panel p3"><ul><li><a class="drop-link" href="../01-architecture.html"><span>How to build this<small>The shared system, top to bottom</small></span></a></li><li><a class="drop-link" href="../02-gateway.html"><span>Gateway<small>What runs, and 262 repositories</small></span></a></li><li><a class="drop-link" href="../03-geoai.html"><span>GeoAI strategy<small>Principles, technology and skills</small></span></a></li><li><a class="drop-link" href="../07-shared-infra.html"><span>Shared parts<small>Built once for all three</small></span></a></li></ul></div></details><details class="drop"><summary>Plan and sources</summary><div class="drop-panel p3"><ul><li><a class="drop-link" href="../08-decisions.html"><span>Decisions and roadmap<small>23 decisions, to 2030</small></span></a></li><li><a class="drop-link" href="../11-appendix.html"><span>Sources and terms<small>Where each fact comes from</small></span></a></li><li><a class="drop-link" href="../full-plan.html"><span>The plan on one page<small>Every section in one long page</small></span></a></li></ul></div></details></nav><button type="button" class="menu" id="open">Menu</button></header>
+<main id="m-flash-flood" class="view"><div class="keep"><div class="mf"><header class="mf-hero"><div class="wrap"><div class="mf-hero-t">
 <p class="mf-back"><a href="../04-global-risk.html">Global Risk</a> / <a href="../04-global-risk-methods.html#flash-flood">Methods</a></p>
 <h1>Flash flood</h1>
 <p>Depth and speed of flash floods on small streams at each return period, the losses they cause, and the amount of rain that fills a channel, which is what flash flood warning systems use.</p>
-<p class="mf-status"><span class="g4-chip s-live">Checked</span> Tested on real data, not yet approved for decisions. As of 24 December 2026.</p>
-</div><svg class="mf-art" viewBox="0 0 320 150" role="img" aria-label="Water rushing down a steep valley to a house"><path class="cl" transform="translate(96 26) scale(1.2)" d="M8 24a12 12 0 0 1 2 -23a17 17 0 0 1 32 -3a14 14 0 0 1 14 26z"/><path class="rn" d="M110 72l-4 12"/><path class="rn" d="M126 62l-4 12"/><path class="rn" d="M142 67l-4 12"/><path class="gd" d="M0 150V60L60 74C110 90 150 118 210 120H320V150z"/><path class="wa" d="M0 60V52L62 66C114 82 154 108 212 109C250 109 282 112 306 120H210C150 118 110 90 60 74z"/><path class="ar" d="M86 68L128 86M123.7 80.5L128 86L121.0 86.7"/><g transform="translate(238 120) scale(1)"><path class="bd" d="M0 0v-15h22V0z"/><path class="rf" d="M-3 -14L11 -25L25 -14z"/><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"/></g><g transform="translate(292 120) scale(0.9)"><path class="ln" d="M0 0V-10"/><path class="tr" d="M0 -32L10 -8H-10z"/></g></svg></div></header>
-<div class="mf-flowband"><div class="wrap"><h2>From data to loss</h2><ol class="mf-flow"><li><b>Flood domain</b> river / flash / pluvial</li><li><b>Response time</b> of the catchment</li><li><b>Heavy rain</b> GPEX or national curves</li><li><b>Runoff and peak</b> curve number</li><li><b>Depth and speed</b> from valley shape</li><li><b>Damage and collapse</b> yearly loss</li></ol></div></div>
-<div class="wrap mf-body"><nav class="mf-toc" aria-label="On this page"><a href="#short">In short</a><a href="#examples">Example map</a><a href="#tests">Test results</a><a href="#equations">Key equations</a><a href="#method">The method, step by step</a><a href="#maps">The maps it makes</a><a href="#data">Data and versions</a><a href="#regions">By region and climate zone</a><a href="#once">Counting each loss once</a><a href="#limits">What it cannot do yet</a><a href="#time">Live conditions and future climate</a><a href="#papers">Papers</a></nav><div>
+<p class="mf-status"><span class="g4-chip s-live">Checked</span> Tested on real data, not yet approved for decisions. As of December 24, 2026.</p>
+</div><svg aria-label="Water rushing down a steep valley to a house" class="mf-art" role="img" viewbox="0 0 320 150"><path class="cl" d="M8 24a12 12 0 0 1 2 -23a17 17 0 0 1 32 -3a14 14 0 0 1 14 26z" transform="translate(96 26) scale(1.2)"></path><path class="rn" d="M110 72l-4 12"></path><path class="rn" d="M126 62l-4 12"></path><path class="rn" d="M142 67l-4 12"></path><path class="gd" d="M0 150V60L60 74C110 90 150 118 210 120H320V150z"></path><path class="wa" d="M0 60V52L62 66C114 82 154 108 212 109C250 109 282 112 306 120H210C150 118 110 90 60 74z"></path><path class="ar" d="M86 68L128 86M123.7 80.5L128 86L121.0 86.7"></path><g transform="translate(238 120) scale(1)"><path class="bd" d="M0 0v-15h22V0z"></path><path class="rf" d="M-3 -14L11 -25L25 -14z"></path><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"></path></g><g transform="translate(292 120) scale(0.9)"><path class="ln" d="M0 0V-10"></path><path class="tr" d="M0 -32L10 -8H-10z"></path></g></svg></div></header><div class="mf-flowband"><div class="wrap"><h2>From data to loss</h2><ol class="mf-flow"><li><b>Flood domain</b> river / flash / pluvial</li><li><b>Response time</b> of the catchment</li><li><b>Heavy rain</b> GPEX or national curves</li><li><b>Runoff and peak</b> curve number</li><li><b>Depth and speed</b> from valley shape</li><li><b>Damage and collapse</b> yearly loss</li></ol></div></div><div class="wrap mf-body"><nav aria-label="On this page" class="mf-toc"><a href="#short">In short</a><a href="#examples">Example map</a><a href="#tests">Test results</a><a href="#equations">Key equations</a><a href="#method">The method, step by step</a><a href="#maps">The maps it makes</a><a href="#data">Data and versions</a><a href="#regions">By region and climate zone</a><a href="#once">Counting each loss once</a><a href="#limits">What it cannot do yet</a><a href="#time">Live conditions and future climate</a><a href="#papers">Papers</a></nav><div>
 <section class="mf-sec" id="short"><h2>In short</h2>
 <ol class="mf-steps"><li><b>Flood domain.</b> Every cell is river (upstream area of 50 km² or more, which river flood maps by default), flash (1 km² up to that, responding within 6 hours) or pluvial (the rest). Only flash cells are damaged here.</li><li><b>Preferred route.</b> Return-period depth maps from rain-on-grid models at 30 m (LISFLOOD-FP or SFINCS), where they exist.</li><li><b>Global screening route.</b> Response time of each catchment (Kirpich); design rain at that duration (GPEX or national rainfall curves); runoff and peak flow (curve number and unit hydrograph, with soil storage fitted to river gauges by rain climate); depth from the shape of the valley and the cell's height above the stream (HAND). Peaks from 0.3 to 2.4 times the central value give a low and a high map.</li><li><b>Damage.</b> JRC depth-damage curves, raised towards total loss where depth times velocity exceeds structural limits (lower for timber and informal buildings).</li><li><b>Year loss table.</b> One largest flash flood per catchment per year; catchments share storm years by distance, as measured at 1,452 rain stations.</li></ol></section>
 <section class="mf-sec" id="examples"><h2>Example map</h2>
-<p>What a run looks like. These are examples to show the kind of map the model makes, not maps to plan with.</p><figure class="mf-map"><img src="../assets/maps/flash-flood-dominica.jpg" alt="Map of Roseau and the valleys around it, Dominica. Depth of water beside small steep streams in a 1-in-100-year storm." width="1200" height="1255" loading="lazy"><figcaption><b>Roseau and the valleys around it, Dominica</b><p>Depth of water beside small steep streams in a 1-in-100-year storm.</p><p>Places near the coast that drain slowly are left to the surface water model. Not checked against floods on the island yet. Drawn on older ground heights than the ones the model uses since 24 December.</p><p class="cr">Data: Copernicus GLO-30 terrain, GPEX design rain, GCN250 curve numbers.</p></figcaption></figure>
+<p>What a run looks like. These are examples to show the kind of map the model makes, not maps to plan with.</p><figure class="mf-map"><img alt="Map of Roseau and the valleys around it, Dominica. Depth of water beside small steep streams in a 1-in-100-year storm." height="1255" loading="lazy" src="../assets/maps/flash-flood-dominica.jpg" width="1200"/><figcaption><b>Roseau and the valleys around it, Dominica</b><p>Depth of water beside small steep streams in a 1-in-100-year storm.</p><p>Places near the coast that drain slowly are left to the surface water model. Not checked against floods on the island yet. Drawn on older ground heights than the ones the model uses since December 24.</p><p class="cr">Data: Copernicus GLO-30 terrain, GPEX design rain, GCN250 curve numbers.</p></figcaption></figure>
 </section>
 <section class="mf-sec" id="tests"><h2>Test results</h2>
 <div class="mf-test"><p>Both surface water and flash flood tests are listed here.</p><p>Typical 100-year flash flood is 1.04 times the measured one. On better ground heights, flash flood maps overlap official ones by 0.58 at seven new US places, up from 0.44. Surface water maps match official ones in 8 of 12 European cities, by 1 km square.</p></div>
-<h3>New on 24 December</h3><ul><li><strong>Better ground.</strong> Maps now use GEM-15 ground heights, with FABDEM where it has gaps. Overlap with official maps rises from 0.44 to 0.58 at seven new US places and from 0.29 to 0.42 in eight English boxes, and all 15 improve. In the tropics, overlap with our own run on laser ground rises from 0.39 to 0.47.</li><li><strong>Better flood peaks outside the tropics.</strong> A model that learns from 1,161 river gauges now sets the peak flow. At 321 new gauges, the share within a factor of two rises from 55% to 64%.</li><li><strong>Not in the tropics.</strong> The same model did worse at 43 tropical gauges, so the older method stays there.</li></ul><h3>Every score on record</h3><p>We have 260 scores on record for this model. A score is one number from one check, so a check run in many places gives many scores. Misses stay on the record, and options we tried but did not adopt are counted too. 54 of the 78 limits were set before the first score and for 24 we have no note of when. A limit set after the first score shows only that the model is no worse than it was then.</p><div class="mf-tally"><div class="mf-tl"><div><b>Real data the model had not used</b><small>The only kind we count as skill</small></div><span class="mf-bar"><i class="p" style="flex:31"></i><i class="f" style="flex:21"></i><i class="n" style="flex:158"></i></span><div class="wd"><b>31</b> met, <b>21</b> missed, <b>158</b> with no limit</div></div><div class="mf-tl"><div><b>Real data used in the fit</b><small>Shows the model can match it, no more</small></div><span class="mf-bar"><i class="p" style="flex:8"></i><i class="n" style="flex:12"></i></span><div class="wd"><b>8</b> met, <b>0</b> missed, <b>12</b> with no limit</div></div><div class="mf-tl"><div><b>Other models, codes and official maps</b><small>Agreement, not proof</small></div><span class="mf-bar"><i class="p" style="flex:16"></i><i class="f" style="flex:2"></i><i class="n" style="flex:12"></i></span><div class="wd"><b>16</b> met, <b>2</b> missed, <b>12</b> with no limit</div></div></div><p class="mf-key"><span><i class="p"></i>Met its limit</span><span><i class="f"></i>Missed</span><span><i class="n"></i>No limit set</span></p><h3>Ratios: 1 is a perfect match</h3><p>Model divided by what was recorded. Below 1 is too low, above 1 is too high. The shaded band is the limit. The line shows the spread where there are several scores, and the dot is the middle one.</p><div class="table-scroll mf-rs" tabindex="0"><table class="mf-res"><thead><tr><th scope="col">Check</th><th scope="col" class="pl"><span class="mf-ax"><i style="left:0">0.1</i><i style="left:34.9%">0.5</i><i style="left:50%">1</i><i style="left:65.1%">2</i><i style="left:100%">10</i></span></th><th scope="col">Result</th><th scope="col">Against the limit</th></tr></thead><tbody><tr><th scope="row">Buildings in the 10-year flood, model / official map, scored blind</th><td class="pl"><div class="mf-tr ra" title="Buildings in the 10-year flood, model / official map, scored blind: 1.66. Limit 0.50 to 2.00"><i class="bd" style="left:34.9%;width:30.1%"></i><i class="pt p" style="left:61.0%"></i></div></td><td class="vl"><b>1.66</b></td><td class="vd"><span class="mf-v p">Met</span><small>Limit 0.50 to 2.00</small></td></tr><tr><th scope="row">Buildings in the 100-year flood, model / official map, scored blind</th><td class="pl"><div class="mf-tr ra" title="Buildings in the 100-year flood, model / official map, scored blind: 1.09, from 0.94 to 1.24. Limit 0.50 to 2.00"><i class="bd" style="left:34.9%;width:30.1%"></i><i class="rg" style="left:48.7%;width:6.0%"></i><i class="pt p" style="left:51.9%"></i></div></td><td class="vl"><b>1.09</b><small>0.94 to 1.24</small></td><td class="vd"><span class="mf-v p">Met</span><small>Limit 0.50 to 2.00</small></td></tr><tr><th scope="row">100-year flooded area, model / official map, scored blind</th><td class="pl"><div class="mf-tr ra" title="100-year flooded area, model / official map, scored blind: 0.78, from 0.66 to 0.91. Limit 0.50 to 2.00"><i class="bd" style="left:34.9%;width:30.1%"></i><i class="rg" style="left:40.9%;width:7.0%"></i><i class="pt p" style="left:44.7%"></i></div></td><td class="vl"><b>0.78</b><small>0.66 to 0.91</small></td><td class="vd"><span class="mf-v p">All 2 met</span><small>Limit 0.50 to 2.00</small></td></tr><tr><th scope="row">10-year peak flow in Mexico, model / gauges, scored blind</th><td class="pl"><div class="mf-tr ra" title="10-year peak flow in Mexico, model / gauges, scored blind: 0.90, from 0.85 to 0.94"><i class="rg" style="left:46.5%;width:2.2%"></i><i class="pt n" style="left:47.6%"></i></div></td><td class="vl"><b>0.90</b><small>0.85 to 0.94</small></td><td class="vd"><span class="mf-v n">No limit set</span></td></tr><tr><th scope="row">10-year peak flow in Queensland, model / gauges, scored blind</th><td class="pl"><div class="mf-tr ra" title="10-year peak flow in Queensland, model / gauges, scored blind: 0.32, from 0.27 to 0.37"><i class="rg" style="left:21.6%;width:6.8%"></i><i class="pt n" style="left:25.3%"></i></div></td><td class="vl"><b>0.32</b><small>0.27 to 0.37</small></td><td class="vd"><span class="mf-v n">No limit set</span></td></tr><tr><th scope="row">10-year peak flow in regions left out, model / gauges</th><td class="pl"><div class="mf-tr ra" title="10-year peak flow in regions left out, model / gauges: 1.00, from 0.39 to 2.43"><i class="rg" style="left:29.6%;width:39.7%"></i><i class="pt n" style="left:50.1%"></i></div></td><td class="vl"><b>1.00</b><small>0.39 to 2.43</small></td><td class="vd"><span class="mf-v n">No limit set</span></td></tr><tr><th scope="row">Homes lost a year in Latin America, model / all flood records</th><td class="pl"><div class="mf-tr ra" title="Homes lost a year in Latin America, model / all flood records: 4.25, from 1.33 to 9.20. Limit 3.00 or less"><i class="bd" style="left:0.0%;width:73.9%"></i><i class="rg" style="left:56.2%;width:42.0%"></i><i class="pt m" style="left:81.4%"></i></div></td><td class="vl"><b>4.25</b><small>1.33 to 9.20</small></td><td class="vd"><span class="mf-v m">3 of 6 met</span><small>Limit 3.00 or less</small></td></tr></tbody></table></div><h3>Scores: 1 is the best</h3><p>Overlaps, correlations and shares found. The shaded part is where a score meets its limit.</p><div class="table-scroll mf-rs" tabindex="0"><table class="mf-res"><thead><tr><th scope="col">Check</th><th scope="col" class="pl"><span class="mf-ax"><i style="left:0">0</i><i style="left:50%">0.5</i><i style="left:100%">1</i></span></th><th scope="col">Result</th><th scope="col">Against the limit</th></tr></thead><tbody><tr><th scope="row">100-year flood map, overlap with the official map, scored blind</th><td class="pl"><div class="mf-tr sc" title="100-year flood map, overlap with the official map, scored blind: 0.43, from 0.38 to 0.48"><i class="rg" style="left:38.2%;width:10.3%"></i><i class="pt p" style="left:43.4%"></i></div></td><td class="vl"><b>0.43</b><small>0.38 to 0.48</small></td><td class="vd"><span class="mf-v p">All 2 met</span></td></tr><tr><th scope="row">100-year flood map on GEM-15 ground, seven new US places, overlap<small>Another model or map</small></th><td class="pl"><div class="mf-tr sc" title="100-year flood map on GEM-15 ground, seven new US places, overlap: 0.58. Limit 0.46 or more"><i class="bd" style="left:45.7%;width:54.3%"></i><i class="pt p ho" style="left:58.3%"></i></div></td><td class="vl"><b>0.58</b></td><td class="vd"><span class="mf-v p">Met</span><small>Limit 0.46 or more</small></td></tr><tr><th scope="row">100-year flood map on GEM-15 ground, eight English boxes, overlap<small>Another model or map</small></th><td class="pl"><div class="mf-tr sc" title="100-year flood map on GEM-15 ground, eight English boxes, overlap: 0.42. Limit 0.29 or more"><i class="bd" style="left:28.6%;width:71.4%"></i><i class="pt p ho" style="left:42.5%"></i></div></td><td class="vl"><b>0.42</b></td><td class="vd"><span class="mf-v p">Met</span><small>Limit 0.29 or more</small></td></tr><tr><th scope="row">100-year flood map in the tropics, overlap with our run on laser ground<small>Another model or map</small></th><td class="pl"><div class="mf-tr sc" title="100-year flood map in the tropics, overlap with our run on laser ground: 0.47. Limit 0.41 or more"><i class="bd" style="left:40.8%;width:59.2%"></i><i class="pt p ho" style="left:47.0%"></i></div></td><td class="vl"><b>0.47</b></td><td class="vd"><span class="mf-v p">Met</span><small>Limit 0.41 or more</small></td></tr><tr><th scope="row">New gauges outside the tropics within a factor of two, learned peaks</th><td class="pl"><div class="mf-tr sc" title="New gauges outside the tropics within a factor of two, learned peaks: 0.64"><i class="pt p" style="left:64.3%"></i></div></td><td class="vl"><b>0.64</b></td><td class="vd"><span class="mf-v p">Met</span></td></tr><tr><th scope="row">Gauges in the tropics within a factor of two, learned peaks</th><td class="pl"><div class="mf-tr sc" title="Gauges in the tropics within a factor of two, learned peaks: 0.56, from 0.52 to 0.60"><i class="rg" style="left:52.0%;width:8.0%"></i><i class="pt f" style="left:55.9%"></i></div></td><td class="vl"><b>0.56</b><small>0.52 to 0.60</small></td><td class="vd"><span class="mf-v f">All 3 missed</span></td></tr></tbody></table></div><p class="mf-key"><span><i class="dot"></i>Data the model had not used</span><span><i class="dot ho"></i>Data used in the fit, or another model or map</span></p>
+<h3>New on December 24</h3><ul><li><strong>Better ground.</strong> Maps now use GEM-15 ground heights, with FABDEM where it has gaps. Overlap with official maps rises from 0.44 to 0.58 at seven new US places and from 0.29 to 0.42 in eight English boxes, and all 15 improve. In the tropics, overlap with our own run on laser ground rises from 0.39 to 0.47.</li><li><strong>Better flood peaks outside the tropics.</strong> A model that learns from 1,161 river gauges now sets the peak flow. At 321 new gauges, the share within a factor of two rises from 55% to 64%.</li><li><strong>Not in the tropics.</strong> The same model did worse at 43 tropical gauges, so the older method stays there.</li></ul><h3>Every score on record</h3><p>We have 260 scores on record for this model. A score is one number from one check, so a check run in many places gives many scores. Misses stay on the record, and options we tried but did not adopt are counted too. 54 of the 78 limits were set before the first score and for 24 we have no note of when. A limit set after the first score shows only that the model is no worse than it was then.</p><div class="mf-tally"><div class="mf-tl"><div><b>Real data the model had not used</b><small>The only kind we count as skill</small></div><span class="mf-bar"><i class="p" style="flex:31"></i><i class="f" style="flex:21"></i><i class="n" style="flex:158"></i></span><div class="wd"><b>31</b> met, <b>21</b> missed, <b>158</b> with no limit</div></div><div class="mf-tl"><div><b>Real data used in the fit</b><small>Shows the model can match it, no more</small></div><span class="mf-bar"><i class="p" style="flex:8"></i><i class="n" style="flex:12"></i></span><div class="wd"><b>8</b> met, <b>0</b> missed, <b>12</b> with no limit</div></div><div class="mf-tl"><div><b>Other models, codes and official maps</b><small>Agreement, not proof</small></div><span class="mf-bar"><i class="p" style="flex:16"></i><i class="f" style="flex:2"></i><i class="n" style="flex:12"></i></span><div class="wd"><b>16</b> met, <b>2</b> missed, <b>12</b> with no limit</div></div></div><p class="mf-key"><span><i class="p"></i>Met its limit</span><span><i class="f"></i>Missed</span><span><i class="n"></i>No limit set</span></p><h3>Ratios: 1 is a perfect match</h3><p>Model divided by what was recorded. Below 1 is too low, above 1 is too high. The shaded band is the limit. The line shows the spread where there are several scores, and the dot is the middle one.</p><div class="table-scroll mf-rs" tabindex="0"><table class="mf-res"><thead><tr><th scope="col">Check</th><th class="pl" scope="col"><span class="mf-ax"><i style="left:0">0.1</i><i style="left:34.9%">0.5</i><i style="left:50%">1</i><i style="left:65.1%">2</i><i style="left:100%">10</i></span></th><th scope="col">Result</th><th scope="col">Against the limit</th></tr></thead><tbody><tr><th scope="row">Buildings in the 10-year flood, model / official map, scored blind</th><td class="pl"><div class="mf-tr ra" title="Buildings in the 10-year flood, model / official map, scored blind: 1.66. Limit 0.50 to 2.00"><i class="bd" style="left:34.9%;width:30.1%"></i><i class="pt p" style="left:61.0%"></i></div></td><td class="vl"><b>1.66</b></td><td class="vd"><span class="mf-v p">Met</span><small>Limit 0.50 to 2.00</small></td></tr><tr><th scope="row">Buildings in the 100-year flood, model / official map, scored blind</th><td class="pl"><div class="mf-tr ra" title="Buildings in the 100-year flood, model / official map, scored blind: 1.09, from 0.94 to 1.24. Limit 0.50 to 2.00"><i class="bd" style="left:34.9%;width:30.1%"></i><i class="rg" style="left:48.7%;width:6.0%"></i><i class="pt p" style="left:51.9%"></i></div></td><td class="vl"><b>1.09</b><small>0.94 to 1.24</small></td><td class="vd"><span class="mf-v p">Met</span><small>Limit 0.50 to 2.00</small></td></tr><tr><th scope="row">100-year flooded area, model / official map, scored blind</th><td class="pl"><div class="mf-tr ra" title="100-year flooded area, model / official map, scored blind: 0.78, from 0.66 to 0.91. Limit 0.50 to 2.00"><i class="bd" style="left:34.9%;width:30.1%"></i><i class="rg" style="left:40.9%;width:7.0%"></i><i class="pt p" style="left:44.7%"></i></div></td><td class="vl"><b>0.78</b><small>0.66 to 0.91</small></td><td class="vd"><span class="mf-v p">All 2 met</span><small>Limit 0.50 to 2.00</small></td></tr><tr><th scope="row">10-year peak flow in Mexico, model / gauges, scored blind</th><td class="pl"><div class="mf-tr ra" title="10-year peak flow in Mexico, model / gauges, scored blind: 0.90, from 0.85 to 0.94"><i class="rg" style="left:46.5%;width:2.2%"></i><i class="pt n" style="left:47.6%"></i></div></td><td class="vl"><b>0.90</b><small>0.85 to 0.94</small></td><td class="vd"><span class="mf-v n">No limit set</span></td></tr><tr><th scope="row">10-year peak flow in Queensland, model / gauges, scored blind</th><td class="pl"><div class="mf-tr ra" title="10-year peak flow in Queensland, model / gauges, scored blind: 0.32, from 0.27 to 0.37"><i class="rg" style="left:21.6%;width:6.8%"></i><i class="pt n" style="left:25.3%"></i></div></td><td class="vl"><b>0.32</b><small>0.27 to 0.37</small></td><td class="vd"><span class="mf-v n">No limit set</span></td></tr><tr><th scope="row">10-year peak flow in regions left out, model / gauges</th><td class="pl"><div class="mf-tr ra" title="10-year peak flow in regions left out, model / gauges: 1.00, from 0.39 to 2.43"><i class="rg" style="left:29.6%;width:39.7%"></i><i class="pt n" style="left:50.1%"></i></div></td><td class="vl"><b>1.00</b><small>0.39 to 2.43</small></td><td class="vd"><span class="mf-v n">No limit set</span></td></tr><tr><th scope="row">Homes lost a year in Latin America, model / all flood records</th><td class="pl"><div class="mf-tr ra" title="Homes lost a year in Latin America, model / all flood records: 4.25, from 1.33 to 9.20. Limit 3.00 or less"><i class="bd" style="left:0.0%;width:73.9%"></i><i class="rg" style="left:56.2%;width:42.0%"></i><i class="pt m" style="left:81.4%"></i></div></td><td class="vl"><b>4.25</b><small>1.33 to 9.20</small></td><td class="vd"><span class="mf-v m">3 of 6 met</span><small>Limit 3.00 or less</small></td></tr></tbody></table></div><h3>Scores: 1 is the best</h3><p>Overlaps, correlations and shares found. The shaded part is where a score meets its limit.</p><div class="table-scroll mf-rs" tabindex="0"><table class="mf-res"><thead><tr><th scope="col">Check</th><th class="pl" scope="col"><span class="mf-ax"><i style="left:0">0</i><i style="left:50%">0.5</i><i style="left:100%">1</i></span></th><th scope="col">Result</th><th scope="col">Against the limit</th></tr></thead><tbody><tr><th scope="row">100-year flood map, overlap with the official map, scored blind</th><td class="pl"><div class="mf-tr sc" title="100-year flood map, overlap with the official map, scored blind: 0.43, from 0.38 to 0.48"><i class="rg" style="left:38.2%;width:10.3%"></i><i class="pt p" style="left:43.4%"></i></div></td><td class="vl"><b>0.43</b><small>0.38 to 0.48</small></td><td class="vd"><span class="mf-v p">All 2 met</span></td></tr><tr><th scope="row">100-year flood map on GEM-15 ground, seven new US places, overlap<small>Another model or map</small></th><td class="pl"><div class="mf-tr sc" title="100-year flood map on GEM-15 ground, seven new US places, overlap: 0.58. Limit 0.46 or more"><i class="bd" style="left:45.7%;width:54.3%"></i><i class="pt p ho" style="left:58.3%"></i></div></td><td class="vl"><b>0.58</b></td><td class="vd"><span class="mf-v p">Met</span><small>Limit 0.46 or more</small></td></tr><tr><th scope="row">100-year flood map on GEM-15 ground, eight English boxes, overlap<small>Another model or map</small></th><td class="pl"><div class="mf-tr sc" title="100-year flood map on GEM-15 ground, eight English boxes, overlap: 0.42. Limit 0.29 or more"><i class="bd" style="left:28.6%;width:71.4%"></i><i class="pt p ho" style="left:42.5%"></i></div></td><td class="vl"><b>0.42</b></td><td class="vd"><span class="mf-v p">Met</span><small>Limit 0.29 or more</small></td></tr><tr><th scope="row">100-year flood map in the tropics, overlap with our run on laser ground<small>Another model or map</small></th><td class="pl"><div class="mf-tr sc" title="100-year flood map in the tropics, overlap with our run on laser ground: 0.47. Limit 0.41 or more"><i class="bd" style="left:40.8%;width:59.2%"></i><i class="pt p ho" style="left:47.0%"></i></div></td><td class="vl"><b>0.47</b></td><td class="vd"><span class="mf-v p">Met</span><small>Limit 0.41 or more</small></td></tr><tr><th scope="row">New gauges outside the tropics within a factor of two, learned peaks</th><td class="pl"><div class="mf-tr sc" title="New gauges outside the tropics within a factor of two, learned peaks: 0.64"><i class="pt p" style="left:64.3%"></i></div></td><td class="vl"><b>0.64</b></td><td class="vd"><span class="mf-v p">Met</span></td></tr><tr><th scope="row">Gauges in the tropics within a factor of two, learned peaks</th><td class="pl"><div class="mf-tr sc" title="Gauges in the tropics within a factor of two, learned peaks: 0.56, from 0.52 to 0.60"><i class="rg" style="left:52.0%;width:8.0%"></i><i class="pt f" style="left:55.9%"></i></div></td><td class="vl"><b>0.56</b><small>0.52 to 0.60</small></td><td class="vd"><span class="mf-v f">All 3 missed</span></td></tr></tbody></table></div><p class="mf-key"><span><i class="dot"></i>Data the model had not used</span><span><i class="dot ho"></i>Data used in the fit, or another model or map</span></p>
 <h3>In more detail</h3>
 <p>Tested December 22, 2026 on 1,033 river gauges on six continents, each region scored without its own gauges: the typical 100-year flood is 1.04 times the measured one, and 48 % of gauges are within a factor of 2. The water covers about half of the official flood zones on mapped streams in Puerto Rico, Vermont, Texas, Arizona and England. Weakest in deserts, Brazil and Asia. Losses are not ready to use: with home heights measured at real buildings the model gives 1.6 times the recorded home losses in Guatemala and 2.2 in El Salvador, but 9.2 times in Costa Rica. After two more fixes a new country, Honduras, comes out at 1.3 times, yet the model loses about the same every year while most of the recorded loss fell in one hurricane year.</p>
 </section>
 <section class="mf-sec" id="equations"><h2>Key equations</h2>
-<figure class="mf-eq"><figcaption>Peak flow of a catchment</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mn>0.208</mn><mspace width="0.167em"></mspace><mi>A</mi><mspace width="0.167em"></mspace><mi>Q</mi></mrow><msub><mi>T</mi><mi>p</mi></msub></mfrac></mrow></semantics></math></div><p>A is the catchment area in km², Q the runoff in mm and T<sub>p</sub> the time to peak in hours.</p></figure><figure class="mf-eq"><figcaption>Runoff from a storm (curve number)</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>−</mo><mn>0.05</mn><mspace width="0.167em"></mspace><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mrow><mi>P</mi><mo>+</mo><mn>0.95</mn><mspace width="0.167em"></mspace><mi>S</mi></mrow></mfrac></mrow></semantics></math></div><p>P is the storm rain and S the water the soil can store, both in mm. S is scaled by rain climate.</p></figure><figure class="mf-eq"><figcaption>Soil storage by rain climate</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>T</mi></msub><mo>=</mo><mi>S</mi><mo>⋅</mo><mi>f</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>T</mi><mn>10</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>k</mi></msup></mrow></semantics></math></div><p>f and k are the factor and power in the rain climate table below; T is the return period.</p></figure></section>
+<figure class="mf-eq"><figcaption>Peak flow of a catchment</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mn>0.208</mn><mspace width="0.167em"></mspace><mi>A</mi><mspace width="0.167em"></mspace><mi>Q</mi></mrow><msub><mi>T</mi><mi>p</mi></msub></mfrac></mrow></semantics></math></div><p>A is the catchment area in km², Q the runoff in mm and T<sub>p</sub> the time to peak in hours.</p></figure><figure class="mf-eq"><figcaption>Runoff from a storm (curve number)</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mfrac><msup><mrow><mo form="prefix" stretchy="true">(</mo><mi>P</mi><mo>−</mo><mn>0.05</mn><mspace width="0.167em"></mspace><mi>S</mi><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup><mrow><mi>P</mi><mo>+</mo><mn>0.95</mn><mspace width="0.167em"></mspace><mi>S</mi></mrow></mfrac></mrow></semantics></math></div><p>P is the storm rain and S the water the soil can store, both in mm. S is scaled by rain climate.</p></figure><figure class="mf-eq"><figcaption>Soil storage by rain climate</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>T</mi></msub><mo>=</mo><mi>S</mi><mo>⋅</mo><mi>f</mi><msup><mrow><mo form="prefix" stretchy="true">(</mo><mfrac><mi>T</mi><mn>10</mn></mfrac><mo form="postfix" stretchy="true">)</mo></mrow><mi>k</mi></msup></mrow></semantics></math></div><p>f and k are the factor and power in the rain climate table below; T is the return period.</p></figure></section>
 <section class="mf-sec" id="method"><h2>The method, step by step</h2>
 <p>Two hazard routes; each cell uses the best one that covers it.</p>
 <ol type="1">
@@ -79,7 +46,7 @@
 </section>
 <section class="mf-sec" id="maps"><h2>The maps it makes</h2>
 <p>The model maps the hazard on every cell of an elevation model:</p>
-<div class="table-scroll" tabindex="0"><table class="w3">
+<div class="table-scroll" tabindex="0"><table class="w3 lb">
 <thead>
 <tr>
 <th>Dimension</th>
@@ -88,40 +55,40 @@
 </thead>
 <tbody>
 <tr>
-<td>Depth (m) by return period</td>
-<td><code>flood_flash_depth_rp&lt;N&gt;.tif</code></td>
+<td data-l="Dimension"><div class="v">Depth (m) by return period</div></td>
+<td data-l="Layer"><div class="v"><code>flood_flash_depth_rp&lt;N&gt;.tif</code></div></td>
 </tr>
 <tr>
-<td>Extent, depth above 0.1 m</td>
-<td><code>flood_flash_extent_rp&lt;N&gt;.tif</code></td>
+<td data-l="Dimension"><div class="v">Extent, depth above 0.1 m</div></td>
+<td data-l="Layer"><div class="v"><code>flood_flash_extent_rp&lt;N&gt;.tif</code></div></td>
 </tr>
 <tr>
-<td>Chance per year</td>
-<td><code>flood_flash_prob_*.tif</code></td>
+<td data-l="Dimension"><div class="v">Chance per year</div></td>
+<td data-l="Layer"><div class="v"><code>flood_flash_prob_*.tif</code></div></td>
 </tr>
 <tr>
-<td>Class, 0 dry, 1 to 5, 255 no data</td>
-<td><code>flood_flash_class.tif</code>, limits 0.3, 0.5, 1.2 and 2.0 m in <code>hazard_class_legend.json</code></td>
+<td data-l="Dimension"><div class="v">Class, 0 dry, 1 to 5, 255 no data</div></td>
+<td data-l="Layer"><div class="v"><code>flood_flash_class.tif</code>, limits 0.3, 0.5, 1.2 and 2.0 m in <code>hazard_class_legend.json</code></div></td>
 </tr>
 <tr>
-<td>Speed (m/s) by return period</td>
-<td><code>flood_flash_speed_rp&lt;N&gt;.tif</code></td>
+<td data-l="Dimension"><div class="v">Speed (m/s) by return period</div></td>
+<td data-l="Layer"><div class="v"><code>flood_flash_speed_rp&lt;N&gt;.tif</code></div></td>
 </tr>
 <tr>
-<td>Depth times speed (m²/s) by return period</td>
-<td><code>flood_flash_depth_speed_rp&lt;N&gt;.tif</code>, the peak of the product; it shows where people and buildings can't stand</td>
+<td data-l="Dimension"><div class="v">Depth times speed (m²/s) by return period</div></td>
+<td data-l="Layer"><div class="v"><code>flood_flash_depth_speed_rp&lt;N&gt;.tif</code>, the peak of the product; it shows where people and buildings can't stand</div></td>
 </tr>
 <tr>
-<td>Duration, hours above bankfull</td>
-<td><code>flood_flash_duration_rp&lt;N&gt;.tif</code></td>
+<td data-l="Dimension"><div class="v">Duration, hours above bankfull</div></td>
+<td data-l="Layer"><div class="v"><code>flood_flash_duration_rp&lt;N&gt;.tif</code></div></td>
 </tr>
 <tr>
-<td>Arrival, hours from rain to peak</td>
-<td><code>flood_flash_response_time.tif</code></td>
+<td data-l="Dimension"><div class="v">Arrival, hours from rain to peak</div></td>
+<td data-l="Layer"><div class="v"><code>flood_flash_response_time.tif</code></div></td>
 </tr>
 <tr>
-<td>Season</td>
-<td>not mapped: design rainfall has no month</td>
+<td data-l="Dimension"><div class="v">Season</div></td>
+<td data-l="Layer"><div class="v">not mapped: design rainfall has no month</div></td>
 </tr>
 </tbody>
 </table></div>
@@ -134,7 +101,7 @@
 </ul>
 </section>
 <section class="mf-sec" id="data"><h2>Data and versions</h2>
-<div class="table-scroll" tabindex="0"><table class="w4">
+<div class="table-scroll" tabindex="0"><table class="w4 lb">
 <thead>
 <tr>
 <th>Input</th>
@@ -144,42 +111,42 @@
 </thead>
 <tbody>
 <tr>
-<td>GPEX precipitation return levels</td>
-<td>v4 (2021)</td>
-<td>0.1°</td>
+<td data-l="Input"><div class="v">GPEX precipitation return levels</div></td>
+<td data-l="Version"><div class="v">v4 (2021)</div></td>
+<td data-l="Resolution"><div class="v">0.1°</div></td>
 </tr>
 <tr>
-<td>GCN250 curve numbers</td>
-<td>2019</td>
-<td>250 m</td>
+<td data-l="Input"><div class="v">GCN250 curve numbers</div></td>
+<td data-l="Version"><div class="v">2019</div></td>
+<td data-l="Resolution"><div class="v">250 m</div></td>
 </tr>
 <tr>
-<td>MERIT Hydro (upstream area, flow direction)</td>
-<td>v1.0.1</td>
-<td>90 m</td>
+<td data-l="Input"><div class="v">MERIT Hydro (upstream area, flow direction)</div></td>
+<td data-l="Version"><div class="v">v1.0.1</div></td>
+<td data-l="Resolution"><div class="v">90 m</div></td>
 </tr>
 <tr>
-<td>FABDEM (for 30 m HAND)</td>
-<td>v1-2</td>
-<td>30 m</td>
+<td data-l="Input"><div class="v">FABDEM (for 30 m HAND)</div></td>
+<td data-l="Version"><div class="v">v1-2</div></td>
+<td data-l="Resolution"><div class="v">30 m</div></td>
 </tr>
 <tr>
-<td>NOAA Atlas 14, NLCD, gNATSGO, 3DEP (US)</td>
-<td>current</td>
-<td>10-30 m</td>
+<td data-l="Input"><div class="v">NOAA Atlas 14, NLCD, gNATSGO, 3DEP (US)</div></td>
+<td data-l="Version"><div class="v">current</div></td>
+<td data-l="Resolution"><div class="v">10-30 m</div></td>
 </tr>
 <tr>
-<td>JRC depth-damage curves</td>
-<td>2017</td>
-<td>n/a</td>
+<td data-l="Input"><div class="v">JRC depth-damage curves</div></td>
+<td data-l="Version"><div class="v">2017</div></td>
+<td data-l="Resolution"><div class="v">n/a</div></td>
 </tr>
 </tbody>
 </table></div>
-<p>Each dataset keeps its own licence and terms of use.</p></section>
+<p>Each dataset keeps its own license and terms of use.</p></section>
 <section class="mf-sec" id="regions"><h2>By region and climate zone</h2>
 <p>The method runs anywhere on global data. Where a region has something better, that replaces one step at a time. The first table is the best approach we know of. The last part is what the model does now.</p><h3>The best approach in each region</h3>
 <p><strong>Everywhere, by default:</strong> Rain-on-grid at 30 m (LISFLOOD-FP or SFINCS) driven by GPEX design storms, with a drainage allowance.</p>
-<div class="table-scroll" tabindex="0"><table class="w4">
+<div class="table-scroll" tabindex="0"><table class="w4 lb">
 <thead>
 <tr>
 <th>Region</th>
@@ -189,40 +156,40 @@
 </thead>
 <tbody>
 <tr>
-<td>North America</td>
-<td>Bates 2021 rain-on-grid with Atlas 14; FLASH and MRMS for flash flood</td>
-<td>Regional method</td>
+<td data-l="Region"><div class="v">North America</div></td>
+<td data-l="Best method or data"><div class="v">Bates 2021 rain-on-grid with Atlas 14; FLASH and MRMS for flash flood</div></td>
+<td data-l="Compared with baseline"><div class="v">Regional method</div></td>
 </tr>
 <tr>
-<td>Europe</td>
-<td>Rain-on-grid on national lidar; UK surface water maps; KOSTRA (Germany)</td>
-<td>Regional method</td>
+<td data-l="Region"><div class="v">Europe</div></td>
+<td data-l="Best method or data"><div class="v">Rain-on-grid on national lidar; UK surface water maps; KOSTRA (Germany)</div></td>
+<td data-l="Compared with baseline"><div class="v">Regional method</div></td>
 </tr>
 <tr>
-<td>Middle East</td>
-<td>Rain-on-grid with wadi transmission losses</td>
-<td>Regional method</td>
+<td data-l="Region"><div class="v">Middle East</div></td>
+<td data-l="Best method or data"><div class="v">Rain-on-grid with wadi transmission losses</div></td>
+<td data-l="Compared with baseline"><div class="v">Regional method</div></td>
 </tr>
 <tr>
-<td>Africa</td>
-<td>Baseline plus Southern Africa FFGS thresholds</td>
-<td>Baseline plus regional data</td>
+<td data-l="Region"><div class="v">Africa</div></td>
+<td data-l="Best method or data"><div class="v">Baseline plus Southern Africa FFGS thresholds</div></td>
+<td data-l="Compared with baseline"><div class="v">Baseline plus regional data</div></td>
 </tr>
 <tr>
-<td>Asia</td>
-<td>National systems (Japan, China); Mekong and South Asia FFGS</td>
-<td>Regional method</td>
+<td data-l="Region"><div class="v">Asia</div></td>
+<td data-l="Best method or data"><div class="v">National systems (Japan, China); Mekong and South Asia FFGS</div></td>
+<td data-l="Compared with baseline"><div class="v">Regional method</div></td>
 </tr>
 <tr>
-<td>South and Central America</td>
-<td>Central America FFGS (first regional system) plus baseline</td>
-<td>Regional method</td>
+<td data-l="Region"><div class="v">South and Central America</div></td>
+<td data-l="Best method or data"><div class="v">Central America FFGS (first regional system) plus baseline</div></td>
+<td data-l="Compared with baseline"><div class="v">Regional method</div></td>
 </tr>
 </tbody>
 </table></div>
 <p>In the model: national rainfall curves and the Central America Flash Flood Guidance System (CAFFG) for checks in Central America; NOAA Atlas 14 in Puerto Rico and the USVI; FEMA base-level engineering maps and NOAA Atlas 14 in the US; KOSTRA and national surface water maps in Europe; regional flash flood guidance systems elsewhere for validation.</p>
 <h3>Climate and ecological zones</h3>
-<div class="table-scroll" tabindex="0"><table class="w3">
+<div class="table-scroll" tabindex="0"><table class="w3 lb">
 <thead>
 <tr>
 <th>Köppen class</th>
@@ -231,30 +198,30 @@
 </thead>
 <tbody>
 <tr>
-<td>Rain all year in the tropics (Af, Am)</td>
-<td>Soil storage 0.16 of the standard value: storms fall on wet soils</td>
+<td data-l="Köppen class"><div class="v">Rain all year in the tropics (Af, Am)</div></td>
+<td data-l="Change"><div class="v">Soil storage 0.16 of the standard value: storms fall on wet soils</div></td>
 </tr>
 <tr>
-<td>Dry winters (Aw, Cw, Dw)</td>
-<td>Storage 2.7 times the standard value: deep soils that dry out</td>
+<td data-l="Köppen class"><div class="v">Dry winters (Aw, Cw, Dw)</div></td>
+<td data-l="Change"><div class="v">Storage 2.7 times the standard value: deep soils that dry out</div></td>
 </tr>
 <tr>
-<td>B arid</td>
-<td>Storage near the standard value, less for rare floods; smoother floodplain (wadi floods)</td>
+<td data-l="Köppen class"><div class="v">B arid</div></td>
+<td data-l="Change"><div class="v">Storage near the standard value, less for rare floods; smoother floodplain (wadi floods)</div></td>
 </tr>
 <tr>
-<td>D snow</td>
-<td>Rain-on-snow melt when snow data are given</td>
+<td data-l="Köppen class"><div class="v">D snow</div></td>
+<td data-l="Change"><div class="v">Rain-on-snow melt when snow data are given</div></td>
 </tr>
 <tr>
-<td>E polar and alpine</td>
-<td>Flash floods there are mostly glacial lake outbursts</td>
+<td data-l="Köppen class"><div class="v">E polar and alpine</div></td>
+<td data-l="Change"><div class="v">Flash floods there are mostly glacial lake outbursts</div></td>
 </tr>
 </tbody>
 </table></div>
 <h3>What the model does today</h3>
 <p>The model combines a regional set-up with a Köppen-Geiger class (Beck et al. 2023).</p>
-<div class="table-scroll" tabindex="0"><table class="w4">
+<div class="table-scroll" tabindex="0"><table class="w4 lb">
 <thead>
 <tr>
 <th>Region</th>
@@ -265,50 +232,50 @@
 </thead>
 <tbody>
 <tr>
-<td>Global</td>
-<td>GPEX</td>
-<td>none</td>
-<td>EM-DAT, DesInventar</td>
+<td data-l="Region"><div class="v">Global</div></td>
+<td data-l="Rainfall, best first"><div class="v">GPEX</div></td>
+<td data-l="Maps"><div class="v">none</div></td>
+<td data-l="Validation"><div class="v">EM-DAT, DesInventar</div></td>
 </tr>
 <tr>
-<td>Central America (pilot)</td>
-<td>national IDF curves, GPEX</td>
-<td>none yet</td>
-<td>CAFFG flash flood guidance (HRC), DesInventar</td>
+<td data-l="Region"><div class="v">Central America (pilot)</div></td>
+<td data-l="Rainfall, best first"><div class="v">national IDF curves, GPEX</div></td>
+<td data-l="Maps"><div class="v">none yet</div></td>
+<td data-l="Validation"><div class="v">CAFFG flash flood guidance (HRC), DesInventar</div></td>
 </tr>
 <tr>
-<td>Caribbean (pilot)</td>
-<td>NOAA Atlas 14 vol. 3 (PR, USVI), national IDF, GPEX</td>
-<td>none yet</td>
-<td>Caribbean FFGS, DesInventar</td>
+<td data-l="Region"><div class="v">Caribbean (pilot)</div></td>
+<td data-l="Rainfall, best first"><div class="v">NOAA Atlas 14 vol. 3 (PR, USVI), national IDF, GPEX</div></td>
+<td data-l="Maps"><div class="v">none yet</div></td>
+<td data-l="Validation"><div class="v">Caribbean FFGS, DesInventar</div></td>
 </tr>
 <tr>
-<td>North America</td>
-<td>NOAA Atlas 14/15, MRMS</td>
-<td>FEMA BLE</td>
-<td>NOAA Storm Events, NSSL FLASH</td>
+<td data-l="Region"><div class="v">North America</div></td>
+<td data-l="Rainfall, best first"><div class="v">NOAA Atlas 14/15, MRMS</div></td>
+<td data-l="Maps"><div class="v">FEMA BLE</div></td>
+<td data-l="Validation"><div class="v">NOAA Storm Events, NSSL FLASH</div></td>
 </tr>
 <tr>
-<td>Europe</td>
-<td>KOSTRA-DWD, national IDF</td>
-<td>national surface water maps</td>
-<td>HANZE, EFAS</td>
+<td data-l="Region"><div class="v">Europe</div></td>
+<td data-l="Rainfall, best first"><div class="v">KOSTRA-DWD, national IDF</div></td>
+<td data-l="Maps"><div class="v">national surface water maps</div></td>
+<td data-l="Validation"><div class="v">HANZE, EFAS</div></td>
 </tr>
 <tr>
-<td>Asia</td>
-<td>JMA, CMA national IDF</td>
-<td>none</td>
-<td>Mekong and South Asia FFGS</td>
+<td data-l="Region"><div class="v">Asia</div></td>
+<td data-l="Rainfall, best first"><div class="v">JMA, CMA national IDF</div></td>
+<td data-l="Maps"><div class="v">none</div></td>
+<td data-l="Validation"><div class="v">Mekong and South Asia FFGS</div></td>
 </tr>
 <tr>
-<td>Africa, Middle East, South America</td>
-<td>GPEX</td>
-<td>none</td>
-<td>regional FFGS, EM-DAT</td>
+<td data-l="Region"><div class="v">Africa, Middle East, South America</div></td>
+<td data-l="Rainfall, best first"><div class="v">GPEX</div></td>
+<td data-l="Maps"><div class="v">none</div></td>
+<td data-l="Validation"><div class="v">regional FFGS, EM-DAT</div></td>
 </tr>
 </tbody>
 </table></div>
-<div class="table-scroll" tabindex="0"><table class="w3">
+<div class="table-scroll" tabindex="0"><table class="w3 lb">
 <thead>
 <tr>
 <th>Köppen class</th>
@@ -317,21 +284,21 @@
 </thead>
 <tbody>
 <tr>
-<td>B arid</td>
-<td>smoother floodplain</td>
+<td data-l="Köppen class"><div class="v">B arid</div></td>
+<td data-l="Change"><div class="v">smoother floodplain</div></td>
 </tr>
 <tr>
-<td>Am, Aw</td>
-<td>long-flood damage uplift</td>
+<td data-l="Köppen class"><div class="v">Am, Aw</div></td>
+<td data-l="Change"><div class="v">long-flood damage uplift</div></td>
 </tr>
 <tr>
-<td>D, E</td>
-<td>rain-on-snow melt when snow data are given; polar and alpine flash floods are mostly glacial lake outbursts</td>
+<td data-l="Köppen class"><div class="v">D, E</div></td>
+<td data-l="Change"><div class="v">rain-on-snow melt when snow data are given; polar and alpine flash floods are mostly glacial lake outbursts</div></td>
 </tr>
 </tbody>
 </table></div>
 <p>Soil storage follows the rainy season: S is multiplied by <em>factor</em> x (T/10)^<em>power</em>, T held to 2 to 100 years.</p>
-<div class="table-scroll" tabindex="0"><table class="w4">
+<div class="table-scroll" tabindex="0"><table class="w4 lb">
 <thead>
 <tr>
 <th>Rain climate</th>
@@ -342,51 +309,51 @@
 </thead>
 <tbody>
 <tr>
-<td>Wet tropics</td>
-<td>Af, Am</td>
-<td>0.16</td>
-<td>-0.30</td>
+<td data-l="Rain climate"><div class="v">Wet tropics</div></td>
+<td data-l="Köppen classes"><div class="v">Af, Am</div></td>
+<td data-l="Factor"><div class="v">0.16</div></td>
+<td data-l="Power"><div class="v">-0.30</div></td>
 </tr>
 <tr>
-<td>Dry winter</td>
-<td>Aw, Cw, Dw</td>
-<td>2.7</td>
-<td>-0.05</td>
+<td data-l="Rain climate"><div class="v">Dry winter</div></td>
+<td data-l="Köppen classes"><div class="v">Aw, Cw, Dw</div></td>
+<td data-l="Factor"><div class="v">2.7</div></td>
+<td data-l="Power"><div class="v">-0.05</div></td>
 </tr>
 <tr>
-<td>Arid</td>
-<td>B</td>
-<td>0.95</td>
-<td>-0.29</td>
+<td data-l="Rain climate"><div class="v">Arid</div></td>
+<td data-l="Köppen classes"><div class="v">B</div></td>
+<td data-l="Factor"><div class="v">0.95</div></td>
+<td data-l="Power"><div class="v">-0.29</div></td>
 </tr>
 <tr>
-<td>Dry summer</td>
-<td>Cs, Ds</td>
-<td>1.2</td>
-<td>0.06</td>
+<td data-l="Rain climate"><div class="v">Dry summer</div></td>
+<td data-l="Köppen classes"><div class="v">Cs, Ds</div></td>
+<td data-l="Factor"><div class="v">1.2</div></td>
+<td data-l="Power"><div class="v">0.06</div></td>
 </tr>
 <tr>
-<td>Humid temperate</td>
-<td>Cf</td>
-<td>0.67</td>
-<td>0</td>
+<td data-l="Rain climate"><div class="v">Humid temperate</div></td>
+<td data-l="Köppen classes"><div class="v">Cf</div></td>
+<td data-l="Factor"><div class="v">0.67</div></td>
+<td data-l="Power"><div class="v">0</div></td>
 </tr>
 <tr>
-<td>Cold</td>
-<td>Df, ET, EF</td>
-<td>1.15</td>
-<td>0.11</td>
+<td data-l="Rain climate"><div class="v">Cold</div></td>
+<td data-l="Köppen classes"><div class="v">Df, ET, EF</div></td>
+<td data-l="Factor"><div class="v">1.15</div></td>
+<td data-l="Power"><div class="v">0.11</div></td>
 </tr>
 <tr>
-<td>No class given</td>
-<td></td>
-<td>1.0</td>
-<td>0</td>
+<td data-l="Rain climate"><div class="v">No class given</div></td>
+<td data-l="Köppen classes"><div class="v"></div></td>
+<td data-l="Factor"><div class="v">1.0</div></td>
+<td data-l="Power"><div class="v">0</div></td>
 </tr>
 </tbody>
 </table></div>
 <p>One run can span regions and zones: Precedence: region, then Köppen class, then RESOLVE biome.</p>
-<div class="table-scroll" tabindex="0"><table class="w4">
+<div class="table-scroll" tabindex="0"><table class="w4 lb">
 <thead>
 <tr>
 <th>Switch</th>
@@ -396,37 +363,37 @@
 </thead>
 <tbody>
 <tr>
-<td>Köppen class</td>
-<td>soil storage by rain climate; long-flood damage uplift for Am, Aw</td>
-<td>fit to 1,033 gauges</td>
+<td data-l="Switch"><div class="v">Köppen class</div></td>
+<td data-l="What changes"><div class="v">soil storage by rain climate; long-flood damage uplift for Am, Aw</div></td>
+<td data-l="Source"><div class="v">fit to 1,033 gauges</div></td>
 </tr>
 <tr>
-<td>Dry channels</td>
-<td>extra loss along dry channels, off by default because the fitted storage includes it</td>
-<td>Lane 1983; Walters 1990</td>
+<td data-l="Switch"><div class="v">Dry channels</div></td>
+<td data-l="What changes"><div class="v">extra loss along dry channels, off by default because the fitted storage includes it</div></td>
+<td data-l="Source"><div class="v">Lane 1983; Walters 1990</div></td>
 </tr>
 <tr>
-<td>Köppen D, E</td>
-<td>rain-on-snow melt added to storm rain when SWE and air temperature are given</td>
-<td>USACE 1956; Marks et al. 1998</td>
+<td data-l="Switch"><div class="v">Köppen D, E</div></td>
+<td data-l="What changes"><div class="v">rain-on-snow melt added to storm rain when SWE and air temperature are given</div></td>
+<td data-l="Source"><div class="v">USACE 1956; Marks et al. 1998</div></td>
 </tr>
 <tr>
-<td>RESOLVE biome</td>
-<td>floodplain roughness (Chow 1959); fallback curve number where GCN250 is missing; flooded grasslands and mangroves switch on long-flood damage</td>
-<td>Dinerstein et al. 2017</td>
+<td data-l="Switch"><div class="v">RESOLVE biome</div></td>
+<td data-l="What changes"><div class="v">floodplain roughness (Chow 1959); fallback curve number where GCN250 is missing; flooded grasslands and mangroves switch on long-flood damage</div></td>
+<td data-l="Source"><div class="v">Dinerstein et al. 2017</div></td>
 </tr>
 <tr>
-<td>FFGS thresholds</td>
-<td>from CAFFG, SARFFG, MRCFFG, SAsiaFFG sets bankfull flow per basin</td>
-<td>Georgakakos 2006</td>
+<td data-l="Switch"><div class="v">FFGS thresholds</div></td>
+<td data-l="What changes"><div class="v">from CAFFG, SARFFG, MRCFFG, SAsiaFFG sets bankfull flow per basin</div></td>
+<td data-l="Source"><div class="v">Georgakakos 2006</div></td>
 </tr>
 </tbody>
 </table></div>
-<p>Long floods raise damage by a factor (1 + 0.1 ln(T/12 h), capped at 1.3; Penning-Rowsell et al. 2005, Dang et al. 2011; to calibrate). Near real time:</p>
+<p>Long floods raise damage by a factor (1 and 0.1 ln(T/12 h), capped at 1.3; Penning-Rowsell et al. 2005, Dang et al. 2011; to calibrate). Near real time:</p>
 </section>
 <section class="mf-sec" id="once"><h2>Counting each loss once</h2>
 <p>Every cell belongs to exactly one flood model:</p>
-<div class="table-scroll" tabindex="0"><table class="w4">
+<div class="table-scroll" tabindex="0"><table class="w4 lb">
 <thead>
 <tr>
 <th>Domain</th>
@@ -436,19 +403,19 @@
 </thead>
 <tbody>
 <tr>
-<td>river</td>
-<td>channel upstream area at or above the river map threshold (50 km², because river flood maps small rivers by default everywhere; 500 km² where small rivers are switched off)</td>
-<td>01 river flood</td>
+<td data-l="Domain"><div class="v">river</div></td>
+<td data-l="Rule"><div class="v">channel upstream area at or above the river map threshold (50 km², because river flood maps small rivers by default everywhere; 500 km² where small rivers are switched off)</div></td>
+<td data-l="Model that damages it"><div class="v">01 river flood</div></td>
 </tr>
 <tr>
-<td>flash</td>
-<td>upstream area from 1 km² up to that threshold, and time of concentration within 6 hours (NWS flash flood definition)</td>
-<td>this module</td>
+<td data-l="Domain"><div class="v">flash</div></td>
+<td data-l="Rule"><div class="v">upstream area from 1 km² up to that threshold, and time of concentration within 6 hours (NWS flash flood definition)</div></td>
+<td data-l="Model that damages it"><div class="v">this module</div></td>
 </tr>
 <tr>
-<td>pluvial</td>
-<td>everything else: flat or urban ground, sheet flow, small slow catchments</td>
-<td>pluvial module</td>
+<td data-l="Domain"><div class="v">pluvial</div></td>
+<td data-l="Rule"><div class="v">everything else: flat or urban ground, sheet flow, small slow catchments</div></td>
+<td data-l="Model that damages it"><div class="v">pluvial module</div></td>
 </tr>
 </tbody>
 </table></div>
@@ -459,7 +426,7 @@
 <p>Depths come from a rating curve per stream reach, not a 2D flood model, and a single stream can be off by a factor of 2 to 3. One flood per catchment per year. Debris flows and sediment bulking, large in Central America, are not included.</p>
 </section>
 <section class="mf-sec" id="time"><h2>Live conditions and future climate</h2>
-<p>This page covers the average-year model. The same method can also follow live conditions, or a warmer climate.</p><div class="table-scroll" tabindex="0"><table class="w4">
+<p>This page covers the average-year model. The same method can also follow live conditions, or a warmer climate.</p><div class="table-scroll" tabindex="0"><table class="w4 lb">
 <thead>
 <tr>
 <th></th>
@@ -469,23 +436,26 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>Live conditions</strong></td>
-<td>Yes</td>
-<td>IMERG or radar rain against the design-storm return periods; FFGS where shared</td>
+<td><div class="v"><strong>Live conditions</strong></div></td>
+<td data-l="Ready"><div class="v">Yes</div></td>
+<td data-l="How"><div class="v">IMERG or radar rain against the design-storm return periods; FFGS where shared</div></td>
 </tr>
 <tr>
-<td><strong>Future climate</strong></td>
-<td>Yes</td>
-<td>Scale the rainfall IDF by temperature (7% per degree daily, more hourly)</td>
+<td><div class="v"><strong>Future climate</strong></div></td>
+<td data-l="Ready"><div class="v">Yes</div></td>
+<td data-l="How"><div class="v">Scale the rainfall IDF by temperature (7% per degree daily, more hourly)</div></td>
 </tr>
 </tbody>
 </table></div>
 </section>
 <section class="mf-sec" id="papers"><h2>Papers</h2>
-<p>The 18 papers and reports the method cites.</p><ul class="mf-refs"><li><a href="https://doi.org/10.1029/2020WR028673">Bates et al. 2021.</a> Combined modeling of US fluvial, pluvial, and coastal flood hazard under current and future climates. <em>Water Resources Research</em></li><li><a href="https://doi.org/10.1038/s41597-023-02549-6">Beck et al. 2023.</a> High-resolution (1 km) Koppen-Geiger maps for 1901-2099 based on constrained CMIP6 projections. <em>Scientific Data 10</em></li><li>Chow 1959. Open-channel hydraulics. <em>McGraw-Hill</em></li><li><a href="https://doi.org/10.1007/s11069-010-9558-x">Dang, Babel &amp; Luong 2011.</a> Evaluation of flood risk parameters in the Day River Flood Diversion Area, Red River Delta, Vietnam. <em>Natural Hazards 56</em></li><li><a href="https://doi.org/10.1093/biosci/bix014">Dinerstein et al. 2017.</a> An Ecoregion-Based Approach to Protecting Half the Terrestrial Realm. <em>BioScience 67(6)</em></li><li><span>Flash flood guidance</span><a href="https://doi.org/10.1016/j.jhydrol.2005.05.009">Georgakakos 2006.</a> Analytical results for operational flash flood guidance. <em>Journal of Hydrology</em></li><li><a href="https://doi.org/10.1038/s41597-026-06858-4">Green et al. 2026.</a> Global Intensity-Duration-Frequency curves based on observed sub-daily rainfall (GSDR-IDF). <em>Scientific Data</em></li><li><span>Water that soaks in</span><a href="https://doi.org/10.1038/s41597-019-0155-x">Jaafar et al. 2019.</a> GCN250, new global gridded curve numbers for hydrologic modeling and design. <em>Scientific Data</em></li><li><a href="https://doi.org/10.5194/nhess-19-2405-2019">Johnson et al. 2019.</a> An integrated evaluation of the National Water Model (NWM) Height Above Nearest Drainage (HAND) flood mapping methodology. <em>NHESS</em></li><li><span>Damage from depth and speed</span><a href="https://doi.org/10.1016/j.enggeo.2004.01.010">Kelman &amp; Spence 2004.</a> An overview of flood actions on buildings. <em>Engineering Geology</em></li><li><a href="https://mail.irrigationtoolbox.com/NEH/Part630_Hydrology/H_210_630_19.pdf">Lane 1983.</a> Chapter 19: Transmission losses (SCS National Engineering Handbook, Section 4 Hydrology). <em>USDA Soil Conservation Service</em></li><li><a href="https://doi.org/10.1038/ngeo262">Lenderink &amp; van Meijgaard 2008.</a> Increase in hourly precipitation extremes beyond expectations from temperature changes. <em>Nature Geoscience</em></li><li><a href="https://doi.org/10.1002/(SICI)1099-1085(199808/09)12:10/11&lt;1569::AID-HYP682&gt;3.0.CO;2-L">Marks, Kimball, Tingey &amp; Link 1998.</a> The sensitivity of snowmelt processes to climate conditions and forest cover during rain-on-snow: a case study of the 1996 Pacific Northwest flood. <em>Hydrological Processes 12(10-11):1569-1587</em></li><li><span>Height above the nearest stream</span><a href="https://doi.org/10.1016/j.jhydrol.2011.03.051">Nobre et al. 2011.</a> Height Above the Nearest Drainage: a hydrologically relevant new terrain model. <em>Journal of Hydrology</em></li><li>Penning-Rowsell et al. 2005. The benefits of flood and coastal risk management: a manual of assessment techniques (Multi-Coloured Manual). <em>Middlesex University Press</em></li><li><a href="https://doi.org/10.1002/2015WR016954">Sampson et al. 2015.</a> A high-resolution global flood hazard model. <em>Water Resources Research</em></li><li><a href="https://doi.org/10.1061/(ASCE)0733-9429(1990)116:1(129)">Walters 1990.</a> Transmission losses in arid region. <em>Journal of Hydraulic Engineering 116(1)</em></li><li><span>Depth from valley shape</span><a href="https://doi.org/10.1111/1752-1688.12661">Zheng et al. 2018.</a> River channel geometry and rating curve estimation using height above the nearest drainage. <em>JAWRA</em></li></ul></section>
-</div></div>
-<nav class="wrap mf-next" aria-label="Other methods"><a href="surface-water-flood.html"><span>Previous method</span>Surface water flood</a><a href="../04-global-risk-methods.html"><span>Front page</span>All methods</a><a href="coastal-flood.html"><span>Next method</span>Coastal flood</a></nav>
-</main><footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
-<script src="../assets/methods.js?v=072e688b" defer></script>
-</body>
-</html>
+<p>The 18 papers and reports the method cites.</p><ul class="mf-refs"><li><a href="https://doi.org/10.1029/2020WR028673">Bates et al. 2021.</a> Combined modeling of US fluvial, pluvial, and coastal flood hazard under current and future climates. <em>Water Resources Research</em></li><li><a href="https://doi.org/10.1038/s41597-023-02549-6">Beck et al. 2023.</a> High-resolution (1 km) Koppen-Geiger maps for 1901-2099 based on constrained CMIP6 projections. <em>Scientific Data 10</em></li><li>Chow 1959. Open-channel hydraulics. <em>McGraw-Hill</em></li><li><a href="https://doi.org/10.1007/s11069-010-9558-x">Dang, Babel &amp; Luong 2011.</a> Evaluation of flood risk parameters in the Day River Flood Diversion Area, Red River Delta, Vietnam. <em>Natural Hazards 56</em></li><li><a href="https://doi.org/10.1093/biosci/bix014">Dinerstein et al. 2017.</a> An Ecoregion-Based Approach to Protecting Half the Terrestrial Realm. <em>BioScience 67(6)</em></li><li><span>Flash flood guidance</span><a href="https://doi.org/10.1016/j.jhydrol.2005.05.009">Georgakakos 2006.</a> Analytical results for operational flash flood guidance. <em>Journal of Hydrology</em></li><li><a href="https://doi.org/10.1038/s41597-026-06858-4">Green et al. 2026.</a> Global Intensity-Duration-Frequency curves based on observed sub-daily rainfall (GSDR-IDF). <em>Scientific Data</em></li><li><span>Water that soaks in</span><a href="https://doi.org/10.1038/s41597-019-0155-x">Jaafar et al. 2019.</a> GCN250, new global gridded curve numbers for hydrologic modeling and design. <em>Scientific Data</em></li><li><a href="https://doi.org/10.5194/nhess-19-2405-2019">Johnson et al. 2019.</a> An integrated evaluation of the National Water Model (NWM) Height Above Nearest Drainage (HAND) flood mapping methodology. <em>NHESS</em></li><li><span>Damage from depth and speed</span><a href="https://doi.org/10.1016/j.enggeo.2004.01.010">Kelman &amp; Spence 2004.</a> An overview of flood actions on buildings. <em>Engineering Geology</em></li><li><a href="https://mail.irrigationtoolbox.com/NEH/Part630_Hydrology/H_210_630_19.pdf">Lane 1983.</a> Chapter 19: Transmission losses (SCS National Engineering Handbook, Section 4 Hydrology). <em>USDA Soil Conservation Service</em></li><li><a href="https://doi.org/10.1038/ngeo262">Lenderink &amp; van Meijgaard 2008.</a> Increase in hourly precipitation extremes beyond expectations from temperature changes. <em>Nature Geoscience</em></li><li><a href="https://doi.org/10.1002/(SICI)1099-1085(199808/09)12:10/11&lt;1569::AID-HYP682&gt;3.0.CO;2-L">Marks, Kimball, Tingey &amp; Link 1998.</a> The sensitivity of snowmelt processes to climate conditions and forest cover during rain-on-snow: a case study of the 1996 Pacific Northwest flood. <em>Hydrological Processes 12(10-11):1569-1587</em></li><li><span>Height above the nearest stream</span><a href="https://doi.org/10.1016/j.jhydrol.2011.03.051">Nobre et al. 2011.</a> Height Above the Nearest Drainage: a hydrologically relevant new terrain model. <em>Journal of Hydrology</em></li><li>Penning-Rowsell et al. 2005. The benefits of flood and coastal risk management: a manual of assessment techniques (Multi-Colored Manual). <em>Middlesex University Press</em></li><li><a href="https://doi.org/10.1002/2015WR016954">Sampson et al. 2015.</a> A high-resolution global flood hazard model. <em>Water Resources Research</em></li><li><a href="https://doi.org/10.1061/(ASCE)0733-9429(1990)116:1(129)">Walters 1990.</a> Transmission losses in arid region. <em>Journal of Hydraulic Engineering 116(1)</em></li><li><span>Depth from valley shape</span><a href="https://doi.org/10.1111/1752-1688.12661">Zheng et al. 2018.</a> River channel geometry and rating curve estimation using height above the nearest drainage. <em>JAWRA</em></li></ul></section>
+</div></div><nav aria-label="Other methods" class="wrap mf-next"><a href="../methods/surface-water-flood.html"><span>Previous method</span>Surface water flood</a><a href="../04-global-risk-methods.html"><span>Front page</span>All methods</a><a href="../methods/coastal-flood.html"><span>Next method</span>Coastal flood</a></nav></div></div><footer class="win foot"><section class="end"><h2>Read the other methods</h2><div><p>23 hazards, one page each.</p><div class="acts"><a class="pill light" href="../04-global-risk-methods.html">All methods</a><a class="pill line" href="../04-global-risk.html">Global Risk</a></div></div></section><div class="foot-in"><div class="foot-top"><a class="mark" href="../index.html" aria-label="Platform Inventory overview"><img class="on-dark" src="../assets/site/servir-white.svg" alt="SERVIR" width="174" height="34"></a><p class="about">Engineering draft for review, not a final build commitment. It is a working record of three shared platforms and the services behind them.</p></div>
+<nav class="foot-links" aria-label="Footer">
+<div><h3>Platforms</h3><ul><li><a href="../04-global-risk.html">Global Risk</a></li><li><a href="../05-food-security.html">Food Security</a></li><li><a href="../06-nrm.html">Natural Resource Management</a></li></ul></div>
+<div><h3>Services</h3><ul><li><a href="../platform-services.html">Platform services</a></li><li><a href="../09-services.html">Hub services</a></li><li><a href="../10-nasa.html">NASA assets</a></li></ul></div>
+<div><h3>Architecture</h3><ul><li><a href="../01-architecture.html">How to build this</a></li><li><a href="../02-gateway.html">Gateway and repositories</a></li><li><a href="../07-shared-infra.html">Shared parts</a></li></ul></div>
+<div><h3>Plan and sources</h3><ul><li><a href="../08-decisions.html">Decisions and roadmap</a></li><li><a href="../11-appendix.html">Sources</a></li><li><a href="../full-plan.html">The plan on one page</a></li></ul></div></nav>
+<p class="note">The Global Secretariat is hosted by SIG-NAL. Earth imagery: NASA Earth Observatory. The hub network is drawn over land outlines from Natural Earth.</p></div></footer></main>
+<dialog class="sheet" id="sheet" aria-label="Menu"><div class="sheet-bar"><span class="mark"><img src="../assets/site/servir-white.svg" alt="SERVIR" width="174" height="34"></span><button type="button" class="close" id="shut">Close</button></div><nav aria-label="Main, phone"><a href="../index.html">Overview</a><details open><summary>Platforms</summary><ul><li><a href="../04-global-risk.html">Global Risk</a></li><li class="s2"><a href="../04-global-risk-methods.html">Methods</a></li><li class="s2"><a href="../04-global-risk-engineering.html">Engineering detail</a></li><li><a href="../05-food-security.html">Food Security</a></li><li class="s2"><a href="../05-food-security-engineering.html">Engineering detail</a></li><li><a href="../06-nrm.html">Natural Resource Management</a></li><li class="s2"><a href="../06-nrm-themes.html">Themes in detail</a></li><li class="s2"><a href="../06-nrm-engineering.html">Engineering detail</a></li></ul></details><a href="../platform-services.html">SERVIR MCP</a><details><summary>Services</summary><ul><li><a href="../09-services.html">Hub services</a></li><li><a href="../10-nasa.html">NASA assets</a></li></ul></details><details><summary>Architecture</summary><ul><li><a href="../01-architecture.html">How to build this</a></li><li><a href="../02-gateway.html">Gateway</a></li><li><a href="../03-geoai.html">GeoAI strategy</a></li><li><a href="../07-shared-infra.html">Shared parts</a></li></ul></details><details><summary>Plan and sources</summary><ul><li><a href="../08-decisions.html">Decisions and roadmap</a></li><li><a href="../11-appendix.html">Sources and terms</a></li><li><a href="../full-plan.html">The plan on one page</a></li></ul></details></nav></dialog>
+<script src="../assets/site/inventory.js?v=f383e360"></script></body></html>

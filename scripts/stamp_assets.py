@@ -11,7 +11,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LINK = re.compile(r'((?:href|src)="(?:\.\./)?)(assets/[\w.-]+\.(?:css|js))(?:\?v=\w+)?(")')
+LINK = re.compile(r'((?:href|src)="(?:\.\./)?)(assets/(?:site/)?[\w.-]+\.(?:css|js))(?:\?v=\w+)?(")')
 
 
 def stamp(match: re.Match) -> str:

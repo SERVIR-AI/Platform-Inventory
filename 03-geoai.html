@@ -1,104 +1,51 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>03 GeoAI Strategy Alignment — SERVIR Platform Inventory</title>
-<meta name="description" content="SERVIR Platform Ecosystem — engineering plan, hub service inventory and capability register.">
-<link rel="stylesheet" href="assets/style.css?v=cb8390a2">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-</head>
-<body>
-<header class="servir-header">
-  <img class="servir-header__logo" src="assets/servir-logo.png" alt="SERVIR — Global Collaborative">
-  <div class="servir-header__rule" aria-hidden="true"></div>
-  <div>
-    <div class="servir-header__domain">Platform Ecosystem &mdash; Engineering Plan</div>
-    <div class="servir-header__scope">Global Risk &middot; Food Security &middot; Natural Resource Management</div>
-  </div>
-</header>
-<nav class="topnav"><div class="topnav-inner">
-<span class="topnav-brand">Platform Inventory</span>
-<a href="index.html">Overview</a>
-<a href="01-architecture.html">Build</a>
-<a href="02-gateway.html">Gateway</a>
-<a href="03-geoai.html" class="active">GeoAI</a>
-<a href="04-global-risk.html">Global Risk</a>
-<a href="05-food-security.html">Food Security</a>
-<a href="06-nrm.html">NRM</a>
-<a href="platform-services.html">MCP</a>
-<a href="07-shared-infra.html">Shared</a>
-<a href="08-decisions.html">Decisions</a>
-<a href="09-services.html">Services</a>
-<a href="10-nasa.html">NASA</a>
-<a href="11-appendix.html">Sources</a>
-<a href="full-plan.html">One page</a>
-</div></nav>
-<main><section class="plan-section" id="geoai">
-<div class="wrap">
-<div class="section-head"><span class="section-num">03</span><h2>GeoAI Strategy Alignment</h2></div>
-<p class="section-dek">Every engineering decision in §04–08 traces back to one of six design principles and six strategic pillars set out in SIG-NAL's cross-platform GeoAI Strategy. They're restated here as the checklist each platform section is built against, not as background reading.</p>
-<h3 class="subhead">Six design principles</h3>
-<div class="card-grid">
+<!DOCTYPE html>
+<!-- Made by site-builder from source/03-geoai.html. Edit that file, then run: python site-builder/build.py -->
+<html lang="en"><head><meta charset="utf-8"><title>GeoAI strategy, SERVIR Platform Inventory</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="The principles that every platform is built against."><meta name="color-scheme" content="light"><link rel="icon" href="assets/site/globe-mark.svg">
+<link rel="stylesheet" href="assets/site/tokens.css?v=da4bf234"><link rel="stylesheet" href="assets/site/servir.css?v=98876e72"><link rel="stylesheet" href="assets/site/kept.css?v=55af0eda"><link rel="stylesheet" href="assets/site/inventory.css?v=87946044"><link rel="stylesheet" href="assets/site/v2.css?v=c34f3261"><link rel="stylesheet" href="assets/site/v3.css?v=97c06765"></head>
+<body data-theme="website"><a class="skip" href="#geoai">Skip to content</a>
+<header class="nav" id="bar"><a class="mark" href="index.html" aria-label="Platform Inventory overview"><img class="on-dark" src="assets/site/servir-white.svg" alt="SERVIR" width="174" height="34"><img class="on-light" src="assets/site/servir-full-color.png" alt="SERVIR" width="155" height="34"></a><nav aria-label="Main"><a href="index.html">Overview</a><details class="drop"><summary>Platforms</summary><div class="drop-panel p3"><ul><li><a class="drop-link" href="04-global-risk.html"><span>Global Risk<small>23 natural hazards</small></span></a><div class="subl"><a class=drop-link href="04-global-risk-methods.html">Methods</a><a class=drop-link href="04-global-risk-engineering.html">Engineering detail</a></div></li><li><a class="drop-link" href="05-food-security.html"><span>Food Security<small>From the field to the people</small></span></a><div class="subl"><a class=drop-link href="05-food-security-engineering.html">Engineering detail</a></div></li><li><a class="drop-link" href="06-nrm.html"><span>Natural Resource Management<small>Change on the land</small></span></a><div class="subl"><a class=drop-link href="06-nrm-themes.html">Themes in detail</a><a class=drop-link href="06-nrm-engineering.html">Engineering detail</a></div></li></ul></div></details><a href="platform-services.html">SERVIR MCP</a><details class="drop"><summary>Services</summary><div class="drop-panel p3"><ul><li><a class="drop-link" href="09-services.html"><span>Hub services<small>123 services in six hubs</small></span></a></li><li><a class="drop-link" href="10-nasa.html"><span>NASA assets<small>34 assets to use, not rebuild</small></span></a></li></ul></div></details><details class="drop here"><summary>Architecture</summary><div class="drop-panel p3"><ul><li><a class="drop-link" href="01-architecture.html"><span>How to build this<small>The shared system, top to bottom</small></span></a></li><li><a class="drop-link" href="02-gateway.html"><span>Gateway<small>What runs, and 262 repositories</small></span></a></li><li><a class="drop-link" href="#geoai"><span>GeoAI strategy<small>Principles, technology and skills</small></span></a></li><li><a class="drop-link" href="07-shared-infra.html"><span>Shared parts<small>Built once for all three</small></span></a></li></ul></div></details><details class="drop"><summary>Plan and sources</summary><div class="drop-panel p3"><ul><li><a class="drop-link" href="08-decisions.html"><span>Decisions and roadmap<small>23 decisions, to 2030</small></span></a></li><li><a class="drop-link" href="11-appendix.html"><span>Sources and terms<small>Where each fact comes from</small></span></a></li><li><a class="drop-link" href="full-plan.html"><span>The plan on one page<small>Every section in one long page</small></span></a></li></ul></div></details></nav><button type="button" class="menu" id="open">Menu</button></header>
+<main id="geoai" class="view"><section class="win open mo low" style="background-image:url(assets/site/globe-horizon.webp)"><div class="open-in"><nav aria-label="Breadcrumb" class="crumbs"><ol><li><a href="index.html">Overview</a></li><li><a href="01-architecture.html">Architecture</a></li><li><span aria-current="page">GeoAI strategy</span></li></ol></nav><h1>GeoAI strategy</h1><p class="open-lead">The principles that every platform is built against.</p><p class="open-p">Every engineering decision in the platform and plan pages traces back to one of six design principles and six strategic pillars set out in SIG-NAL's cross-platform GeoAI Strategy. They're restated here as the checklist each platform section is built against, not as background reading.</p></div></section><nav aria-label="On this page" class="jump"><a href="#geoai-1"><b>1</b> Six principles</a><a href="#geoai-2"><b>2</b> Six pillars</a><a href="#geoai-3"><b>3</b> Technology</a><a href="#geoai-4"><b>4</b> Safeguards</a><a href="#geoai-5"><b>5</b> Building skills</a></nav><div class="keep"><div class="plan-section g4"><div class="g4-band alt" id="geoai-1"><div class="wrap"><header class="g4-head solo"><h3>Six design principles</h3><div></div></header><div class="card-grid">
 <div class="card"><span class="tag">01</span><h4>Bottom-up, case-driven</h4><p>Capabilities are built from a real case a hub already has, not from a generic capability roadmap handed down centrally.</p></div>
-<div class="card"><span class="tag">02</span><h4>Replication &amp; transferability</h4><p>A model or workflow built for one region is designed, from the start, to be recalibrated for another — not rebuilt.</p></div>
-<div class="card"><span class="tag">03</span><h4>Open &amp; FAIR science</h4><p>Findable, accessible, interoperable, reusable — data and models publish through Source Cooperative and open standards, not siloed stores.</p></div>
+<div class="card"><span class="tag">02</span><h4>Replication &amp; transferability</h4><p>A model or workflow built for one region is designed, from the start, to be recalibrated for another, not rebuilt.</p></div>
+<div class="card"><span class="tag">03</span><h4>Open &amp; FAIR science</h4><p>Findable, accessible, interoperable, reusable, data and models publish through Source Cooperative and open standards, not siloed stores.</p></div>
 <div class="card"><span class="tag">04</span><h4>Human-centered design</h4><p>Practitioners shape the tool's workflow; the model serves a decision a person already needs to make.</p></div>
 <div class="card"><span class="tag">05</span><h4>Ethical &amp; responsible AI</h4><p>Groundedness gates, receipts, and regional-sensitivity review are load-bearing, not optional add-ons late in the build.</p></div>
-<div class="card"><span class="tag">06</span><h4>Institutional capacity</h4><p>A hub that adopts a capability also gains the ability to maintain and extend it — capacity transfer is a deliverable, not a side effect.</p></div>
-</div>
-<h3 class="subhead">Six strategic pillars</h3>
-<div class="table-scroll">
-<table>
+<div class="card"><span class="tag">06</span><h4>Institutional capacity</h4><p>A hub that adopts a capability also gains the ability to maintain and extend it, capacity transfer is a deliverable, not a side effect.</p></div>
+</div></div></div><div class="g4-band" id="geoai-2"><div class="wrap"><header class="g4-head solo"><h3>Six strategic pillars</h3><div></div></header><div class="table-scroll">
+<table class="lb">
 <thead><tr><th>Pillar</th><th>What it commits the plan to</th></tr></thead>
 <tbody>
-<tr><td><b>Bottom-up, domain-grounded development</b></td><td>Each platform section below (§04–06) starts from the hub's own case, per Principle 01.</td></tr>
-<tr><td><b>Transferability &amp; shared tech ecosystem</b></td><td>One shared capability layer (§07) rather than three independently-built stacks.</td></tr>
-<tr><td><b>Operational integration</b></td><td>Capabilities ship as MCP-wrapped services reachable through the gateway (§02), not as standalone notebooks.</td></tr>
-<tr><td><b>Open science</b></td><td>Source Cooperative as the storage/publication layer; STAC/OGC/CF conventions as the interoperability layer.</td></tr>
-<tr><td><b>Human capital</b></td><td>The tiered capacity-building model below is a build deliverable alongside the software.</td></tr>
-<tr><td><b>Infrastructure &amp; compute sustainability</b></td><td>Hybrid SOCRATES + commercial-cloud compute, with data kept near the compute that uses it.</td></tr>
+<tr><td data-l="Pillar"><div class="v"><b>Bottom-up, domain-grounded development</b></div></td><td data-l="What it commits the plan to"><div class="v">Each platform section below (the three platform pages) starts from the hub's own case, per Principle 01.</div></td></tr>
+<tr><td data-l="Pillar"><div class="v"><b>Transferability &amp; shared tech ecosystem</b></div></td><td data-l="What it commits the plan to"><div class="v">One shared capability layer (Shared parts) rather than three independently-built stacks.</div></td></tr>
+<tr><td data-l="Pillar"><div class="v"><b>Operational integration</b></div></td><td data-l="What it commits the plan to"><div class="v">Capabilities ship as MCP-wrapped services reachable through the gateway (Gateway), not as standalone notebooks.</div></td></tr>
+<tr><td data-l="Pillar"><div class="v"><b>Open science</b></div></td><td data-l="What it commits the plan to"><div class="v">Source Cooperative as the storage/publication layer; STAC/OGC/CF conventions as the interoperability layer.</div></td></tr>
+<tr><td data-l="Pillar"><div class="v"><b>Human capital</b></div></td><td data-l="What it commits the plan to"><div class="v">The tiered capacity-building model below is a build deliverable alongside the software.</div></td></tr>
+<tr><td data-l="Pillar"><div class="v"><b>Infrastructure &amp; compute sustainability</b></div></td><td data-l="What it commits the plan to"><div class="v">Hybrid SOCRATES and commercial-cloud compute, with data kept near the compute that uses it.</div></td></tr>
 </tbody>
 </table>
-</div>
-<h3 class="subhead">Shared technology stack</h3>
-<div class="table-scroll">
-<table>
+</div></div></div><div class="g4-band alt" id="geoai-3"><div class="wrap"><header class="g4-head solo"><h3>Shared technology stack</h3><div></div></header><div class="table-scroll">
+<table class="lb">
 <thead><tr><th>Layer</th><th>Components</th></tr></thead>
 <tbody>
-<tr><td><b>Foundation models</b></td><td class="mono">Prithvi · DOFA · TerraMind · CROMA · OlmoEarth · Satlas · Tessera · Clay · AlphaEarth</td></tr>
-<tr><td><b>Tooling</b></td><td class="mono">TorchGeo · TerraTorch · Raster Vision · eo-learn · PANGAEA</td></tr>
-<tr><td><b>Compute</b></td><td>Hybrid: SIG's own <b>SOCRATES</b> cluster plus a commercial "core-3" (AWS / Google Cloud / Azure), chosen per-workload so data stays near the compute that processes it.</td></tr>
-<tr><td><b>Storage &amp; publication</b></td><td><a href="https://source.coop" rel="noopener" target="_blank">Source Cooperative</a>, org instance <code class="mono">source.coop/737847</code> — the open-FAIR-science commitment made concrete.</td></tr>
+<tr><td data-l="Layer"><div class="v"><b>Foundation models</b></div></td><td class="mono" data-l="Components"><div class="v">Prithvi, DOFA, TerraMind, CROMA, OlmoEarth, Satlas, Tessera, Clay, AlphaEarth</div></td></tr>
+<tr><td data-l="Layer"><div class="v"><b>Tooling</b></div></td><td class="mono" data-l="Components"><div class="v">TorchGeo, TerraTorch, Raster Vision, eo-learn, PANGAEA</div></td></tr>
+<tr><td data-l="Layer"><div class="v"><b>Compute</b></div></td><td data-l="Components"><div class="v">Hybrid: SIG's own <b>SOCRATES</b> cluster plus a commercial "core-3" (AWS / Google Cloud / Azure), chosen per-workload so data stays near the compute that processes it.</div></td></tr>
+<tr><td data-l="Layer"><div class="v"><b>Storage &amp; publication</b></div></td><td data-l="Components"><div class="v"><a href="https://source.coop" rel="noopener" target="_blank">Source Cooperative</a>, org instance <code class="mono">source.coop/737847</code>, the open-FAIR-science commitment made concrete.</div></td></tr>
 </tbody>
 </table>
-</div>
-<h3 class="subhead">Governance mechanisms carried into every agent</h3>
-<div class="card-grid">
-<div class="card"><span class="tag">Mechanism</span><h4>Post-processing style agent</h4><p>A dedicated agent trained on regional style guides reviews outputs for culturally and politically sensitive framing before anything publishes — same family of gate as <code>SERVIR-AI/global-platform</code>'s groundedness check.</p></div>
+</div></div></div><div class="g4-band" id="geoai-4"><div class="wrap"><header class="g4-head solo"><h3>Governance mechanisms carried into every agent</h3><div></div></header><div class="card-grid">
+<div class="card"><span class="tag">Mechanism</span><h4>Post-processing style agent</h4><p>A dedicated agent trained on regional style guides reviews outputs for culturally and politically sensitive framing before anything publishes, same family of gate as <code>SERVIR-AI/global-platform</code>'s groundedness check.</p></div>
 <div class="card"><span class="tag">Mechanism</span><h4>Permission-level sandboxing</h4><p>Knowledge-management agents run inside sandboxes scoped to a permission level, so a capability's blast radius is bounded by what its caller is actually allowed to see or change.</p></div>
-<div class="card"><span class="tag">Mechanism</span><h4>Federated model stewardship</h4><p>Distributed, hub-level model stewardship — rather than one central authority holding every model — is the named mitigation against over-centralization risk.</p></div>
-</div>
-<h3 class="subhead">Tiered capacity-building model</h3>
-<p>Human capital is built as a ladder, not a single training event, and each tier trains the next — a hub that only ever receives training never becomes able to sustain the capability once outside support ends.</p>
-<div class="table-scroll">
-<table>
-<thead><tr><th>Tier</th><th>Capability transferred</th></tr></thead>
-<tbody>
-<tr><td><b>Practitioner</b></td><td>Uses a deployed capability to answer a real operational question — runs the tool, reads the output, knows its limits.</td></tr>
-<tr><td><b>Engineer</b></td><td>Recalibrates and extends a capability for a new region or dataset — the transferability principle made operational.</td></tr>
-<tr><td><b>Research lead</b></td><td>Trains the next practitioner and engineer cohort — train-the-trainer, so capacity compounds rather than resets with each program cycle.</td></tr>
-</tbody>
-</table>
-</div>
-<div class="note">
-<strong>Where this shows up later.</strong> The four-phase roadmap (Phase I 2026 platform development, already underway; Phase II 2027–28 case-study expansion; Phase III 2028–29 generalization and platform integration; Phase IV 2029–30 institutionalization and sustainability) is carried in full in §08, aligned against the Decisions Log rather than repeated here.
-    </div>
-</div>
-</section></main><div class="wrap"><div class="pager">
-<a href="02-gateway.html"><span class="lbl">← Previous</span>02 · Gateway &amp; Integration Architecture</a>
-<a href="04-global-risk.html" style="text-align:right;"><span class="lbl">Next →</span>04 · Global Risk Platform</a>
-</div></div>
-<footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
-</body>
-</html>
+<div class="card"><span class="tag">Mechanism</span><h4>Federated model stewardship</h4><p>Distributed, hub-level model stewardship, rather than one central authority holding every model, is the named mitigation against over-centralization risk.</p></div>
+</div></div></div><div class="g4-band alt" id="geoai-5"><div class="wrap"><header class="g4-head"><h3>Tiered capacity-building model</h3><div><p>Human capital is built as a ladder, not a single training event, and each tier trains the next, a hub that only ever receives training never becomes able to sustain the capability once outside support ends.</p></div></header><ol class="stair"><li><b>Practitioner</b><p>Uses a deployed capability to answer a real operational question, runs the tool, reads the output, knows its limits.</p></li><li><b>Engineer</b><p>Recalibrates and extends a capability for a new region or dataset, the transferability principle made operational.</p></li><li><b>Research lead</b><p>Trains the next practitioner and engineer cohort, train-the-trainer, so capacity compounds rather than resets with each program cycle.</p></li></ol><div class="note">
+<strong>Where this shows up later.</strong> The four-phase roadmap (Phase I 2026 platform development, already underway; Phase II 2027 to 28 case-study expansion; Phase III 2028 to 29 generalization and platform integration; Phase IV 2029 to 30 institutionalization and sustainability) is carried in full in Decisions and roadmap, aligned against the Decisions Log rather than repeated here.
+    </div></div></div></div></div><footer class="win foot"><section class="end"><h2>See the roadmap</h2><div><p>Four phases, 2026 to 2030, and 23 tracked decisions.</p><div class="acts"><a class="pill light" href="08-decisions.html">Decisions and roadmap</a></div></div></section><div class="foot-in"><div class="foot-top"><a aria-label="Platform Inventory overview" class="mark" href="index.html"><img alt="SERVIR" class="on-dark" height="34" src="assets/site/servir-white.svg" width="174"/></a><p class="about">Engineering draft for review, not a final build commitment. It is a working record of three shared platforms and the services behind them.</p></div>
+<nav aria-label="Footer" class="foot-links">
+<div><h3>Platforms</h3><ul><li><a href="04-global-risk.html">Global Risk</a></li><li><a href="05-food-security.html">Food Security</a></li><li><a href="06-nrm.html">Natural Resource Management</a></li></ul></div>
+<div><h3>Services</h3><ul><li><a href="platform-services.html">Platform services</a></li><li><a href="09-services.html">Hub services</a></li><li><a href="10-nasa.html">NASA assets</a></li></ul></div>
+<div><h3>Architecture</h3><ul><li><a href="01-architecture.html">How to build this</a></li><li><a href="02-gateway.html">Gateway and repositories</a></li><li><a href="07-shared-infra.html">Shared parts</a></li></ul></div>
+<div><h3>Plan and sources</h3><ul><li><a href="08-decisions.html">Decisions and roadmap</a></li><li><a href="11-appendix.html">Sources</a></li><li><a href="full-plan.html">The plan on one page</a></li></ul></div></nav>
+<p class="note">The Global Secretariat is hosted by SIG-NAL. Earth imagery: NASA Earth Observatory. The hub network is drawn over land outlines from Natural Earth.</p></div></footer></main>
+<dialog class="sheet" id="sheet" aria-label="Menu"><div class="sheet-bar"><span class="mark"><img src="assets/site/servir-white.svg" alt="SERVIR" width="174" height="34"></span><button type="button" class="close" id="shut">Close</button></div><nav aria-label="Main, phone"><a href="index.html">Overview</a><details open><summary>Platforms</summary><ul><li><a href="04-global-risk.html">Global Risk</a></li><li class="s2"><a href="04-global-risk-methods.html">Methods</a></li><li class="s2"><a href="04-global-risk-engineering.html">Engineering detail</a></li><li><a href="05-food-security.html">Food Security</a></li><li class="s2"><a href="05-food-security-engineering.html">Engineering detail</a></li><li><a href="06-nrm.html">Natural Resource Management</a></li><li class="s2"><a href="06-nrm-themes.html">Themes in detail</a></li><li class="s2"><a href="06-nrm-engineering.html">Engineering detail</a></li></ul></details><a href="platform-services.html">SERVIR MCP</a><details><summary>Services</summary><ul><li><a href="09-services.html">Hub services</a></li><li><a href="10-nasa.html">NASA assets</a></li></ul></details><details><summary>Architecture</summary><ul><li><a href="01-architecture.html">How to build this</a></li><li><a href="02-gateway.html">Gateway</a></li><li><a href="#geoai">GeoAI strategy</a></li><li><a href="07-shared-infra.html">Shared parts</a></li></ul></details><details><summary>Plan and sources</summary><ul><li><a href="08-decisions.html">Decisions and roadmap</a></li><li><a href="11-appendix.html">Sources and terms</a></li><li><a href="full-plan.html">The plan on one page</a></li></ul></details></nav></dialog>
+<script src="assets/site/inventory.js?v=f383e360"></script></body></html>

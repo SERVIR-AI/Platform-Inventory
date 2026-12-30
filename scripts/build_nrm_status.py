@@ -4,9 +4,11 @@
     python scripts/build_nrm_status.py
 
 Edit the JSON when a status changes, then run this. The build stops if the
-picture leaves out a theme or a layer. It fills the parts of 06-nrm.html
+picture leaves out a theme or a layer. It fills the parts of source/06-nrm.html
 between "nrm-status" comments, and copies all three NRM sections into
 full-plan.html with links that stay on that page.
+
+Then run site-builder/build.py, which makes the public pages from source/.
 """
 
 import json
@@ -18,9 +20,9 @@ from pathlib import Path
 from status_words import word
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGE = ROOT / "06-nrm.html"
-THEMES = ROOT / "06-nrm-themes.html"
-DETAIL = ROOT / "06-nrm-engineering.html"
+PAGE = ROOT / "source/06-nrm.html"
+THEMES = ROOT / "source/06-nrm-themes.html"
+DETAIL = ROOT / "source/06-nrm-engineering.html"
 FULL = ROOT / "full-plan.html"
 
 # state: label, colour class, meaning. The words and colours are shared by all three platforms.

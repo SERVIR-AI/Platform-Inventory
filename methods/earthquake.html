@@ -1,60 +1,27 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Earthquake: full method | SERVIR Platform Inventory</title>
-<meta name="description" content="Average yearly deaths and economic loss for each country and map cell, how hard the ground shakes at a given return period, and the losses of rare years.">
-<link rel="stylesheet" href="../assets/style.css?v=cb8390a2">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../assets/methods.css?v=71f7454c">
-</head>
-<body>
-<header class="servir-header">
-  <img class="servir-header__logo" src="../assets/servir-logo.png" alt="SERVIR — Global Collaborative">
-  <div class="servir-header__rule" aria-hidden="true"></div>
-  <div>
-    <div class="servir-header__domain">Platform Ecosystem &mdash; Engineering Plan</div>
-    <div class="servir-header__scope">Global Risk &middot; Food Security &middot; Natural Resource Management</div>
-  </div>
-</header>
-<nav class="topnav"><div class="topnav-inner">
-<span class="topnav-brand">Platform Inventory</span>
-<a href="../index.html">Overview</a>
-<a href="../01-architecture.html">Build</a>
-<a href="../02-gateway.html">Gateway</a>
-<a href="../03-geoai.html">GeoAI</a>
-<a href="../04-global-risk.html" class="active">Global Risk</a>
-<a href="../05-food-security.html">Food Security</a>
-<a href="../06-nrm.html">NRM</a>
-<a href="../platform-services.html">MCP</a>
-<a href="../07-shared-infra.html">Shared</a>
-<a href="../08-decisions.html">Decisions</a>
-<a href="../09-services.html">Services</a>
-<a href="../10-nasa.html">NASA</a>
-<a href="../11-appendix.html">Sources</a>
-<a href="../full-plan.html">One page</a>
-</div></nav>
-<main class="mf">
-<header class="mf-hero"><div class="wrap"><div class="mf-hero-t">
+<!DOCTYPE html>
+<!-- Made by site-builder from source/methods/earthquake.html. Edit that file, then run: python site-builder/build.py -->
+<html lang="en"><head><meta charset="utf-8"><title>Earthquake, SERVIR Platform Inventory</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Average yearly deaths and economic loss for each country and map cell, how hard the ground shakes at a given return period, and the losses of rare years."><meta name="color-scheme" content="light"><link rel="icon" href="../assets/site/globe-mark.svg">
+<link rel="stylesheet" href="../assets/site/tokens.css?v=da4bf234"><link rel="stylesheet" href="../assets/site/servir.css?v=98876e72"><link rel="stylesheet" href="../assets/site/kept.css?v=55af0eda"><link rel="stylesheet" href="../assets/site/inventory.css?v=87946044"><link rel="stylesheet" href="../assets/site/v2.css?v=c34f3261"><link rel="stylesheet" href="../assets/site/v3.css?v=97c06765"></head>
+<body data-theme="website"><a class="skip" href="#m-earthquake">Skip to content</a>
+<header class="nav" id="bar"><a class="mark" href="../index.html" aria-label="Platform Inventory overview"><img class="on-dark" src="../assets/site/servir-white.svg" alt="SERVIR" width="174" height="34"><img class="on-light" src="../assets/site/servir-full-color.png" alt="SERVIR" width="155" height="34"></a><nav aria-label="Main"><a href="../index.html">Overview</a><details class="drop here"><summary>Platforms</summary><div class="drop-panel p3"><ul><li><a class="drop-link" href="../04-global-risk.html"><span>Global Risk<small>23 natural hazards</small></span></a><div class="subl"><a class=drop-link href="../04-global-risk-methods.html">Methods</a><a class=drop-link href="../04-global-risk-engineering.html">Engineering detail</a></div></li><li><a class="drop-link" href="../05-food-security.html"><span>Food Security<small>From the field to the people</small></span></a><div class="subl"><a class=drop-link href="../05-food-security-engineering.html">Engineering detail</a></div></li><li><a class="drop-link" href="../06-nrm.html"><span>Natural Resource Management<small>Change on the land</small></span></a><div class="subl"><a class=drop-link href="../06-nrm-themes.html">Themes in detail</a><a class=drop-link href="../06-nrm-engineering.html">Engineering detail</a></div></li></ul></div></details><a href="../platform-services.html">SERVIR MCP</a><details class="drop"><summary>Services</summary><div class="drop-panel p3"><ul><li><a class="drop-link" href="../09-services.html"><span>Hub services<small>123 services in six hubs</small></span></a></li><li><a class="drop-link" href="../10-nasa.html"><span>NASA assets<small>34 assets to use, not rebuild</small></span></a></li></ul></div></details><details class="drop"><summary>Architecture</summary><div class="drop-panel p3"><ul><li><a class="drop-link" href="../01-architecture.html"><span>How to build this<small>The shared system, top to bottom</small></span></a></li><li><a class="drop-link" href="../02-gateway.html"><span>Gateway<small>What runs, and 262 repositories</small></span></a></li><li><a class="drop-link" href="../03-geoai.html"><span>GeoAI strategy<small>Principles, technology and skills</small></span></a></li><li><a class="drop-link" href="../07-shared-infra.html"><span>Shared parts<small>Built once for all three</small></span></a></li></ul></div></details><details class="drop"><summary>Plan and sources</summary><div class="drop-panel p3"><ul><li><a class="drop-link" href="../08-decisions.html"><span>Decisions and roadmap<small>23 decisions, to 2030</small></span></a></li><li><a class="drop-link" href="../11-appendix.html"><span>Sources and terms<small>Where each fact comes from</small></span></a></li><li><a class="drop-link" href="../full-plan.html"><span>The plan on one page<small>Every section in one long page</small></span></a></li></ul></div></details></nav><button type="button" class="menu" id="open">Menu</button></header>
+<main id="m-earthquake" class="view"><div class="keep"><div class="mf"><header class="mf-hero"><div class="wrap"><div class="mf-hero-t">
 <p class="mf-back"><a href="../04-global-risk.html">Global Risk</a> / <a href="../04-global-risk-methods.html#earthquake">Methods</a></p>
 <h1>Earthquake</h1>
 <p>Average yearly deaths and economic loss for each country and map cell, how hard the ground shakes at a given return period, and the losses of rare years.</p>
-<p class="mf-status"><span class="g4-chip s-live">Checked</span> Tested on real data, not yet approved for decisions. As of 24 December 2026.</p>
-</div><svg class="mf-art" viewBox="0 0 320 150" role="img" aria-label="A fault breaking, with shaking spreading to the surface"><path class="gd" d="M0 150V72H150L142 150zM154 150L162 80H320V150z"/><path class="hl" d="M150 72L142 150"/><path class="wv" d="M134 122a22 22 0 0 1 32 0M122 108a40 40 0 0 1 56 0M110 94a58 58 0 0 1 80 0"/><g transform="translate(60 72) scale(1.2)"><path class="bd" d="M0 0v-15h22V0z"/><path class="rf" d="M-3 -14L11 -25L25 -14z"/><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"/></g><g transform="translate(214 80) scale(1.2)"><path class="bd" d="M0 0v-15h22V0z"/><path class="rf" d="M-3 -14L11 -25L25 -14z"/><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"/></g><path class="ln" d="M10 28H92l6 -12l8 26l8 -34l8 40l8 -28l6 8H310"/></svg></div></header>
-<div class="mf-flowband"><div class="wrap"><h2>From data to loss</h2><ol class="mf-flow"><li><b>Shaking rates</b> GEM or national</li><li><b>Soft soils shake more</b></li><li><b>Shaking to intensity</b></li><li><b>People at each intensity</b></li><li><b>PAGER loss rates</b></li><li><b>Yearly loss</b></li></ol></div></div>
-<div class="wrap mf-body"><nav class="mf-toc" aria-label="On this page"><a href="#short">In short</a><a href="#examples">Example map</a><a href="#tests">Test results</a><a href="#equations">Key equations</a><a href="#method">The method, step by step</a><a href="#maps">The maps it makes</a><a href="#data">Data and versions</a><a href="#regions">By region and climate zone</a><a href="#limits">What it cannot do yet</a><a href="#time">Live conditions and future climate</a><a href="#papers">Papers</a></nav><div>
+<p class="mf-status"><span class="g4-chip s-live">Checked</span> Tested on real data, not yet approved for decisions. As of December 24, 2026.</p>
+</div><svg aria-label="A fault breaking, with shaking spreading to the surface" class="mf-art" role="img" viewbox="0 0 320 150"><path class="gd" d="M0 150V72H150L142 150zM154 150L162 80H320V150z"></path><path class="hl" d="M150 72L142 150"></path><path class="wv" d="M134 122a22 22 0 0 1 32 0M122 108a40 40 0 0 1 56 0M110 94a58 58 0 0 1 80 0"></path><g transform="translate(60 72) scale(1.2)"><path class="bd" d="M0 0v-15h22V0z"></path><path class="rf" d="M-3 -14L11 -25L25 -14z"></path><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"></path></g><g transform="translate(214 80) scale(1.2)"><path class="bd" d="M0 0v-15h22V0z"></path><path class="rf" d="M-3 -14L11 -25L25 -14z"></path><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"></path></g><path class="ln" d="M10 28H92l6 -12l8 26l8 -34l8 40l8 -28l6 8H310"></path></svg></div></header><div class="mf-flowband"><div class="wrap"><h2>From data to loss</h2><ol class="mf-flow"><li><b>Shaking rates</b> GEM or national</li><li><b>Soft soils shake more</b></li><li><b>Shaking to intensity</b></li><li><b>People at each intensity</b></li><li><b>PAGER loss rates</b></li><li><b>Yearly loss</b></li></ol></div></div><div class="wrap mf-body"><nav aria-label="On this page" class="mf-toc"><a href="#short">In short</a><a href="#examples">Example map</a><a href="#tests">Test results</a><a href="#equations">Key equations</a><a href="#method">The method, step by step</a><a href="#maps">The maps it makes</a><a href="#data">Data and versions</a><a href="#regions">By region and climate zone</a><a href="#limits">What it cannot do yet</a><a href="#time">Live conditions and future climate</a><a href="#papers">Papers</a></nav><div>
 <section class="mf-sec" id="short"><h2>In short</h2>
 <ol class="mf-steps"><li><b>Hazard.</b> How often each level of ground shaking occurs at each site, on rock, from the GEM Global Seismic Hazard Model. Finer national models replace it country by country: USGS NSHM 2023 in the US, NRCan 2020 in Canada, ESHM20 in Europe and J-SHIS in Japan.</li><li><b>Site effects.</b> Soft soils shake more. Shaking is adjusted by soil stiffness (Vs30) from the Heath et al. (2020) global hybrid map, which uses finer regional maps where they exist.</li><li><b>Intensity.</b> Ground acceleration is converted to the Modified Mercalli Intensity scale (Worden et al. 2012).</li><li><b>Loss.</b> USGS PAGER country loss rates turn people exposed to each intensity into fatalities and economic loss. Because PAGER is linear in exposure, the average yearly loss is exact. In Europe, building-class vulnerability from ESRM20 replaces PAGER's economic loss where exposure by building class is supplied.</li><li><b>Year loss table.</b> Return-period losses for a country need to know which sites shake together, so they come from an OpenQuake event-based run.</li></ol></section>
 <section class="mf-sec" id="examples"><h2>Example map</h2>
-<p>What a run looks like. These are examples to show the kind of map the model makes, not maps to plan with.</p><figure class="mf-map"><img src="../assets/maps/earthquake-nepal.jpg" alt="Map of Nepal and its neighbors. Shaking strength met about once in 475 years, with soft ground included. Soft soils in the Kathmandu Valley and the plains shake harder." width="1200" height="872" loading="lazy"><figcaption><b>Nepal and its neighbors</b><p>Shaking strength met about once in 475 years, with soft ground included. Soft soils in the Kathmandu Valley and the plains shake harder.</p><p class="cr">Data: Global Earthquake Model Foundation hazard map 2023 (CC BY-NC-SA 4.0, and this map is shared the same way), USGS ground stiffness.</p></figcaption></figure>
+<p>What a run looks like. These are examples to show the kind of map the model makes, not maps to plan with.</p><figure class="mf-map"><img alt="Map of Nepal and its neighbors. Shaking strength met about once in 475 years, with soft ground included. Soft soils in the Kathmandu Valley and the plains shake harder." height="872" loading="lazy" src="../assets/maps/earthquake-nepal.jpg" width="1200"/><figcaption><b>Nepal and its neighbors</b><p>Shaking strength met about once in 475 years, with soft ground included. Soft soils in the Kathmandu Valley and the plains shake harder.</p><p class="cr">Data: Global Earthquake Model Foundation hazard map 2023 (CC BY-NC-SA 4.0, and this map is shared the same way), USGS ground stiffness.</p></figcaption></figure>
 </section>
 <section class="mf-sec" id="tests"><h2>Test results</h2>
 <div class="mf-test"><p>19 of 21 checks pass. Europe totals match a published model that uses the same inputs. In 33 past earthquakes outside Europe, the typical loss is 0.68 of the reported one.</p></div>
-<h3>New on 24 December</h3><ul><li><strong>Past shaking.</strong> The published shaking maps we use to replay past earthquakes were checked for 42 of them, and typically read 1.05 times what instruments recorded. The yearly results did not change.</li></ul><h3>Every score on record</h3><p>We have 61 scores on record for this model. A score is one number from one check, so a check run in many places gives many scores. Misses stay on the record, and options we tried but did not adopt are counted too. We have no note of when the limits were set. A limit set after the first score shows only that the model is no worse than it was then.</p><div class="mf-tally"><div class="mf-tl"><div><b>Real data the model had not used</b><small>The only kind we count as skill</small></div><span class="mf-bar"><i class="p" style="flex:1"></i><i class="f" style="flex:1"></i><i class="n" style="flex:5"></i></span><div class="wd"><b>1</b> met, <b>1</b> missed, <b>5</b> with no limit</div></div><div class="mf-tl"><div><b>Real data used in the fit</b><small>Shows the model can match it, no more</small></div><span class="mf-bar"><i class="n" style="flex:34"></i></span><div class="wd"><b>34</b> with no limit</div></div><div class="mf-tl"><div><b>Other models, codes and official maps</b><small>Agreement, not proof</small></div><span class="mf-bar"><i class="p" style="flex:18"></i><i class="f" style="flex:1"></i><i class="n" style="flex:1"></i></span><div class="wd"><b>18</b> met, <b>1</b> missed, <b>1</b> with no limit</div></div></div><p class="mf-key"><span><i class="p"></i>Met its limit</span><span><i class="f"></i>Missed</span><span><i class="n"></i>No limit set</span></p><h3>Ratios: 1 is a perfect match</h3><p>Model divided by what was recorded. Below 1 is too low, above 1 is too high. The shaded band is the limit. The line shows the spread where there are several scores, and the dot is the middle one.</p><div class="table-scroll mf-rs" tabindex="0"><table class="mf-res"><thead><tr><th scope="col">Check</th><th scope="col" class="pl"><span class="mf-ax"><i style="left:0">0.1</i><i style="left:34.9%">0.5</i><i style="left:50%">1</i><i style="left:65.1%">2</i><i style="left:100%">10</i></span></th><th scope="col">Result</th><th scope="col">Against the limit</th></tr></thead><tbody><tr><th scope="row">Deaths in four past earthquakes, model / reported</th><td class="pl"><div class="mf-tr ra" title="Deaths in four past earthquakes, model / reported: 1.15. Limit 0.50 to 2.00"><i class="bd" style="left:34.9%;width:30.1%"></i><i class="pt p" style="left:53.0%"></i></div></td><td class="vl"><b>1.15</b></td><td class="vd"><span class="mf-v p">Met</span><small>Limit 0.50 to 2.00</small></td></tr><tr><th scope="row">Building loss in five past earthquakes, model / reported</th><td class="pl"><div class="mf-tr ra" title="Building loss in five past earthquakes, model / reported: 2.95. Limit 0.50 to 2.00"><i class="bd" style="left:34.9%;width:30.1%"></i><i class="pt f" style="left:73.5%"></i></div></td><td class="vl"><b>2.95</b></td><td class="vd"><span class="mf-v f">Missed</span><small>Limit 0.50 to 2.00</small></td></tr><tr><th scope="row">Each of the five on its own, model / reported</th><td class="pl"><div class="mf-tr ra" title="Each of the five on its own, model / reported: 2.95, from 1.30 to 4.20"><i class="rg" style="left:55.6%;width:25.5%"></i><i class="pt n" style="left:73.5%"></i></div></td><td class="vl"><b>2.95</b><small>1.30 to 4.20</small></td><td class="vd"><span class="mf-v n">No limit set</span></td></tr><tr><th scope="row">Area shaken each year since 1973, model / recorded<small>Used in the fit</small></th><td class="pl"><div class="mf-tr ra" title="Area shaken each year since 1973, model / recorded: 1.15, from 0.62 to 1.67"><i class="rg" style="left:39.7%;width:21.5%"></i><i class="pt n ho" style="left:52.9%"></i></div></td><td class="vl"><b>1.15</b><small>0.62 to 1.67</small></td><td class="vd"><span class="mf-v n">No limit set</span></td></tr><tr><th scope="row">Felt reports at damaging strength, expected / reported<small>Used in the fit</small></th><td class="pl"><div class="mf-tr ra" title="Felt reports at damaging strength, expected / reported: 1.65, from 0.31 to 8.81"><i class="rg" style="left:24.6%;width:72.7%"></i><i class="pt n ho" style="left:60.9%"></i></div></td><td class="vl"><b>1.65</b><small>0.31 to 8.81</small></td><td class="vd"><span class="mf-v n">No limit set</span></td></tr><tr><th scope="row">Shape of the hazard curve, rebuilt / full model<small>Another model or map</small></th><td class="pl"><div class="mf-tr ra" title="Shape of the hazard curve, rebuilt / full model: 0.99, from 0.72 to 1.01. Limit 0.80 to 1.25"><i class="bd" style="left:45.2%;width:9.7%"></i><i class="rg" style="left:42.8%;width:7.4%"></i><i class="pt p ho" style="left:49.8%"></i></div></td><td class="vl"><b>0.99</b><small>0.72 to 1.01</small></td><td class="vd"><span class="mf-v p">All 2 met</span><small>Limit 0.80 to 1.25</small></td></tr></tbody></table></div><h3>Errors and counts</h3><p>Typical errors are better when smaller.</p><div class="table-scroll mf-rs" tabindex="0"><table class="mf-res np"><thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Against the limit</th></tr></thead><tbody><tr><th scope="row">Yearly building losses inside the published range, by country<small>Another model or map</small></th><td class="vl"><b>16 of 17</b></td><td class="vd"><span class="mf-v m">16 of 17 met</span></td></tr></tbody></table></div><p class="mf-key"><span><i class="dot"></i>Data the model had not used</span><span><i class="dot ho"></i>Data used in the fit, or another model or map</span></p>
+<h3>New on December 24</h3><ul><li><strong>Past shaking.</strong> The published shaking maps we use to replay past earthquakes were checked for 42 of them, and typically read 1.05 times what instruments recorded. The yearly results did not change.</li></ul><h3>Every score on record</h3><p>We have 61 scores on record for this model. A score is one number from one check, so a check run in many places gives many scores. Misses stay on the record, and options we tried but did not adopt are counted too. We have no note of when the limits were set. A limit set after the first score shows only that the model is no worse than it was then.</p><div class="mf-tally"><div class="mf-tl"><div><b>Real data the model had not used</b><small>The only kind we count as skill</small></div><span class="mf-bar"><i class="p" style="flex:1"></i><i class="f" style="flex:1"></i><i class="n" style="flex:5"></i></span><div class="wd"><b>1</b> met, <b>1</b> missed, <b>5</b> with no limit</div></div><div class="mf-tl"><div><b>Real data used in the fit</b><small>Shows the model can match it, no more</small></div><span class="mf-bar"><i class="n" style="flex:34"></i></span><div class="wd"><b>34</b> with no limit</div></div><div class="mf-tl"><div><b>Other models, codes and official maps</b><small>Agreement, not proof</small></div><span class="mf-bar"><i class="p" style="flex:18"></i><i class="f" style="flex:1"></i><i class="n" style="flex:1"></i></span><div class="wd"><b>18</b> met, <b>1</b> missed, <b>1</b> with no limit</div></div></div><p class="mf-key"><span><i class="p"></i>Met its limit</span><span><i class="f"></i>Missed</span><span><i class="n"></i>No limit set</span></p><h3>Ratios: 1 is a perfect match</h3><p>Model divided by what was recorded. Below 1 is too low, above 1 is too high. The shaded band is the limit. The line shows the spread where there are several scores, and the dot is the middle one.</p><div class="table-scroll mf-rs" tabindex="0"><table class="mf-res"><thead><tr><th scope="col">Check</th><th class="pl" scope="col"><span class="mf-ax"><i style="left:0">0.1</i><i style="left:34.9%">0.5</i><i style="left:50%">1</i><i style="left:65.1%">2</i><i style="left:100%">10</i></span></th><th scope="col">Result</th><th scope="col">Against the limit</th></tr></thead><tbody><tr><th scope="row">Deaths in four past earthquakes, model / reported</th><td class="pl"><div class="mf-tr ra" title="Deaths in four past earthquakes, model / reported: 1.15. Limit 0.50 to 2.00"><i class="bd" style="left:34.9%;width:30.1%"></i><i class="pt p" style="left:53.0%"></i></div></td><td class="vl"><b>1.15</b></td><td class="vd"><span class="mf-v p">Met</span><small>Limit 0.50 to 2.00</small></td></tr><tr><th scope="row">Building loss in five past earthquakes, model / reported</th><td class="pl"><div class="mf-tr ra" title="Building loss in five past earthquakes, model / reported: 2.95. Limit 0.50 to 2.00"><i class="bd" style="left:34.9%;width:30.1%"></i><i class="pt f" style="left:73.5%"></i></div></td><td class="vl"><b>2.95</b></td><td class="vd"><span class="mf-v f">Missed</span><small>Limit 0.50 to 2.00</small></td></tr><tr><th scope="row">Each of the five on its own, model / reported</th><td class="pl"><div class="mf-tr ra" title="Each of the five on its own, model / reported: 2.95, from 1.30 to 4.20"><i class="rg" style="left:55.6%;width:25.5%"></i><i class="pt n" style="left:73.5%"></i></div></td><td class="vl"><b>2.95</b><small>1.30 to 4.20</small></td><td class="vd"><span class="mf-v n">No limit set</span></td></tr><tr><th scope="row">Area shaken each year since 1973, model / recorded<small>Used in the fit</small></th><td class="pl"><div class="mf-tr ra" title="Area shaken each year since 1973, model / recorded: 1.15, from 0.62 to 1.67"><i class="rg" style="left:39.7%;width:21.5%"></i><i class="pt n ho" style="left:52.9%"></i></div></td><td class="vl"><b>1.15</b><small>0.62 to 1.67</small></td><td class="vd"><span class="mf-v n">No limit set</span></td></tr><tr><th scope="row">Felt reports at damaging strength, expected / reported<small>Used in the fit</small></th><td class="pl"><div class="mf-tr ra" title="Felt reports at damaging strength, expected / reported: 1.65, from 0.31 to 8.81"><i class="rg" style="left:24.6%;width:72.7%"></i><i class="pt n ho" style="left:60.9%"></i></div></td><td class="vl"><b>1.65</b><small>0.31 to 8.81</small></td><td class="vd"><span class="mf-v n">No limit set</span></td></tr><tr><th scope="row">Shape of the hazard curve, rebuilt / full model<small>Another model or map</small></th><td class="pl"><div class="mf-tr ra" title="Shape of the hazard curve, rebuilt / full model: 0.99, from 0.72 to 1.01. Limit 0.80 to 1.25"><i class="bd" style="left:45.2%;width:9.7%"></i><i class="rg" style="left:42.8%;width:7.4%"></i><i class="pt p ho" style="left:49.8%"></i></div></td><td class="vl"><b>0.99</b><small>0.72 to 1.01</small></td><td class="vd"><span class="mf-v p">All 2 met</span><small>Limit 0.80 to 1.25</small></td></tr></tbody></table></div><h3>Errors and counts</h3><p>Typical errors are better when smaller.</p><div class="table-scroll mf-rs" tabindex="0"><table class="mf-res np"><thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Against the limit</th></tr></thead><tbody><tr><th scope="row">Yearly building losses inside the published range, by country<small>Another model or map</small></th><td class="vl"><b>16 of 17</b></td><td class="vd"><span class="mf-v m">16 of 17 met</span></td></tr></tbody></table></div><p class="mf-key"><span><i class="dot"></i>Data the model had not used</span><span><i class="dot ho"></i>Data used in the fit, or another model or map</span></p>
 </section>
 <section class="mf-sec" id="equations"><h2>Key equations</h2>
-<figure class="mf-eq"><figcaption>Average yearly loss</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">L</mi></mrow><mo>=</mo><munder><mo>∑</mo><mi>I</mi></munder><msub><mi>λ</mi><mi>I</mi></msub><mspace width="0.167em"></mspace><mi>E</mi><mspace width="0.167em"></mspace><mi>ν</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></div><p>λ<sub>I</sub> is how often a site is shaken at intensity I, E the people or economic value there and ν(I) the country’s loss rate at that intensity.</p></figure></section>
+<figure class="mf-eq"><figcaption>Average yearly loss</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">L</mi></mrow><mo>=</mo><munder><mo>∑</mo><mi>I</mi></munder><msub><mi>λ</mi><mi>I</mi></msub><mspace width="0.167em"></mspace><mi>E</mi><mspace width="0.167em"></mspace><mi>ν</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>I</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow></semantics></math></div><p>λ<sub>I</sub> is how often a site is shaken at intensity I, E the people or economic value there and ν(I) the country’s loss rate at that intensity.</p></figure></section>
 <section class="mf-sec" id="method"><h2>The method, step by step</h2>
 <p>PAGER loss is linear in exposure, so pushing the expected annual exposure per MMI bin through a country's loss rates gives the exact expected annual loss. Hazard curves do not tell which sites shake together, so portfolio return-period losses (the 1-in-100-year loss for a country) need the event-based route.</p>
 <h3>Soil, geology and ground failure</h3>
@@ -71,7 +38,7 @@
 </section>
 <section class="mf-sec" id="maps"><h2>The maps it makes</h2>
 <p>The model writes the hazard itself beside the losses:</p>
-<div class="table-scroll" tabindex="0"><table class="w4">
+<div class="table-scroll" tabindex="0"><table class="w4 lb">
 <thead>
 <tr>
 <th>Question</th>
@@ -81,46 +48,46 @@
 </thead>
 <tbody>
 <tr>
-<td>How strong?</td>
-<td><code>earthquake_pga_rp100/475/2475.tif</code>, <code>earthquake_mmi_rp100/475/2475.tif</code></td>
-<td>g, MMI</td>
+<td data-l="Question"><div class="v">How strong?</div></td>
+<td data-l="Layer"><div class="v"><code>earthquake_pga_rp100/475/2475.tif</code>, <code>earthquake_mmi_rp100/475/2475.tif</code></div></td>
+<td data-l="Unit"><div class="v">g, MMI</div></td>
 </tr>
 <tr>
-<td>How strong for buildings?</td>
-<td><code>earthquake_sa0.3s_rp100/475/2475.tif</code> (low buildings), <code>earthquake_sa1.0s_rp100/475/2475.tif</code> (taller ones)</td>
-<td>g, 5 % damping</td>
+<td data-l="Question"><div class="v">How strong for buildings?</div></td>
+<td data-l="Layer"><div class="v"><code>earthquake_sa0.3s_rp100/475/2475.tif</code> (low buildings), <code>earthquake_sa1.0s_rp100/475/2475.tif</code> (taller ones)</div></td>
+<td data-l="Unit"><div class="v">g, 5 % damping</div></td>
 </tr>
 <tr>
-<td>How likely is it that a 1 km square shows liquefaction?</td>
-<td><code>earthquake_liquefaction_chance_rp100/475/2475.tif</code></td>
-<td>chance, 0 to 1</td>
+<td data-l="Question"><div class="v">How likely is it that a 1 km square shows liquefaction?</div></td>
+<td data-l="Layer"><div class="v"><code>earthquake_liquefaction_chance_rp100/475/2475.tif</code></div></td>
+<td data-l="Unit"><div class="v">chance, 0 to 1</div></td>
 </tr>
 <tr>
-<td>How much ground liquefies? Optional; shows far too much</td>
-<td><code>earthquake_liquefaction_fraction_rp475/2475.tif</code></td>
-<td>share, 0 to 1</td>
+<td data-l="Question"><div class="v">How much ground liquefies? Optional; shows far too much</div></td>
+<td data-l="Layer"><div class="v"><code>earthquake_liquefaction_fraction_rp475/2475.tif</code></div></td>
+<td data-l="Unit"><div class="v">share, 0 to 1</div></td>
 </tr>
 <tr>
-<td>How far?</td>
-<td><code>earthquake_mmi_extent_rp100/475/2475.tif</code>: MMI 6 or more</td>
-<td>1, 0, 255 no data</td>
+<td data-l="Question"><div class="v">How far?</div></td>
+<td data-l="Layer"><div class="v"><code>earthquake_mmi_extent_rp100/475/2475.tif</code>: MMI 6 or more</div></td>
+<td data-l="Unit"><div class="v">1, 0, 255 no data</div></td>
 </tr>
 <tr>
-<td>How often?</td>
-<td><code>earthquake_prob_mmi_gt6/7/8.tif</code></td>
-<td>chance per year</td>
+<td data-l="Question"><div class="v">How often?</div></td>
+<td data-l="Layer"><div class="v"><code>earthquake_prob_mmi_gt6/7/8.tif</code></div></td>
+<td data-l="Unit"><div class="v">chance per year</div></td>
 </tr>
 <tr>
-<td>How serious?</td>
-<td><code>earthquake_class.tif</code>, legend in <code>hazard_class_legend.json</code></td>
-<td>1 to 5</td>
+<td data-l="Question"><div class="v">How serious?</div></td>
+<td data-l="Layer"><div class="v"><code>earthquake_class.tif</code>, legend in <code>hazard_class_legend.json</code></div></td>
+<td data-l="Unit"><div class="v">1 to 5</div></td>
 </tr>
 </tbody>
 </table></div>
 <p>Shaking is on local soil where soil stiffness (Vs30) is given, and the maps then take its grid (about 1 km). Water, 600 m/s in the USGS map, is left blank. MMI follows Worden et al. (2012) and is read as "this level or stronger". Duration, arrival time and season do not apply.</p>
 <p><strong>Class.</strong> From the 475-year MMI: below 5, 5 to 6, 6 to 7, 7 to 8, and 8 or more. In the USGS intensity scale damage is very light at V, light at VI, moderate at VII and moderate to heavy at VIII. The breaks are provisional.</p>
 <p><strong>Only the 475-year map is open worldwide</strong>, so the 100- and 2,475-year maps and the yearly chances are estimates from a typical curve shape. The shape comes from 7,354 European rock curves (ESHM20), with flatter slopes below 100 years, where carrying the 100- to 475-year slope on sets frequent shaking too high. <code>_low</code> and <code>_high</code> layers show the 5th to 95th percentile of that shape, not the full uncertainty of the hazard. Average MMI error against each site's own curve:</p>
-<div class="table-scroll" tabindex="0"><table class="w4">
+<div class="table-scroll" tabindex="0"><table class="w4 lb">
 <thead>
 <tr>
 <th>Test</th>
@@ -130,24 +97,24 @@
 </thead>
 <tbody>
 <tr>
-<td>Europe (used for the fit), 4,942 sites</td>
-<td>0.00 (rmse 0.15)</td>
-<td>0.00 (rmse 0.18)</td>
+<td data-l="Test"><div class="v">Europe (used for the fit), 4,942 sites</div></td>
+<td data-l="100 years"><div class="v">0.00 (rmse 0.15)</div></td>
+<td data-l="2,475 years"><div class="v">0.00 (rmse 0.18)</div></td>
 </tr>
 <tr>
-<td>United States (not used for the fit), 43 sites</td>
-<td>+0.23 (rmse 0.58)</td>
-<td>-0.14 (rmse 0.32)</td>
+<td data-l="Test"><div class="v">United States (not used for the fit), 43 sites</div></td>
+<td data-l="100 years"><div class="v">+0.23 (rmse 0.58)</div></td>
+<td data-l="2,475 years"><div class="v">-0.14 (rmse 0.32)</div></td>
 </tr>
 <tr>
-<td>United States with the older single slope of 2.4</td>
-<td>+0.58 (rmse 0.79)</td>
-<td>-0.43 (rmse 0.56)</td>
+<td data-l="Test"><div class="v">United States with the older single slope of 2.4</div></td>
+<td data-l="100 years"><div class="v">+0.58 (rmse 0.79)</div></td>
+<td data-l="2,475 years"><div class="v">-0.43 (rmse 0.56)</div></td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>Spectral acceleration.</strong> Only PGA is open worldwide, so SA is rock PGA times the loss model's ratio (1.933 at 0.3 s, 0.566 at 1 s), then moved to local soil with BSSA14. <code>_low</code> and <code>_high</code> are the 5th to 95th percentile of the ratio, combined with the curve shape where that counts too. Ratio to rock PGA in published models at 100, 475 and 2,475 years together:</p>
-<div class="table-scroll" tabindex="0"><table class="w4">
+<div class="table-scroll" tabindex="0"><table class="w4 lb">
 <thead>
 <tr>
 <th>Test</th>
@@ -157,29 +124,29 @@
 </thead>
 <tbody>
 <tr>
-<td>Europe, 212 sites</td>
-<td>1.27, 1.94, 2.20</td>
-<td>0.25, 0.58, 1.05</td>
+<td data-l="Test"><div class="v">Europe, 212 sites</div></td>
+<td data-l="0.3 s: 5 %, median, 95 %"><div class="v">1.27, 1.94, 2.20</div></td>
+<td data-l="1 s: 5 %, median, 95 %"><div class="v">0.25, 0.58, 1.05</div></td>
 </tr>
 <tr>
-<td>United States, 58 sites</td>
-<td>1.10, 1.82, 2.17</td>
-<td>0.32, 0.69, 1.23</td>
+<td data-l="Test"><div class="v">United States, 58 sites</div></td>
+<td data-l="0.3 s: 5 %, median, 95 %"><div class="v">1.10, 1.82, 2.17</div></td>
+<td data-l="1 s: 5 %, median, 95 %"><div class="v">0.32, 0.69, 1.23</div></td>
 </tr>
 <tr>
-<td>Central Asia (World Bank), 1,147 sites</td>
-<td>0.87, 1.12, 1.46</td>
-<td>0.18, 0.25, 0.45</td>
+<td data-l="Test"><div class="v">Central Asia (World Bank), 1,147 sites</div></td>
+<td data-l="0.3 s: 5 %, median, 95 %"><div class="v">0.87, 1.12, 1.46</div></td>
+<td data-l="1 s: 5 %, median, 95 %"><div class="v">0.18, 0.25, 0.45</div></td>
 </tr>
 </tbody>
 </table></div>
 <p>The ratio hardly changes with return period. In Central Asia it is far too high, so a regional model's cells stay blank on the SA maps until its own curves are given. <strong>Liquefaction</strong> is mapped as the chance that a 1 km square shows liquefaction in the shaking of each return period. It keeps the soil and water part of Zhu et al. (2017); the effect of shaking and magnitude is fitted on nine mapped earthquakes. Tested on each with a fit that never saw it, it shows 1.0 to 1.9 times what was seen, by strength of shaking. It is not a share of the ground and not damage, and no loss uses it. Every place is assumed to be shaken by a magnitude 7. <code>_low</code> and <code>_high</code> carry only the range of the shaking.</p>
 <p>An option adds the older map: the share of the ground that liquefies, from the general model of Zhu et al. (2017) with the limits above. It finds the right places but shows far too much ground, above all for weak shaking, so it has no 100-year map.</p>
 <p>Real maps replace the estimates where they exist, and cells near a regional model's sites use its own curves; <code>earthquake_source.tif</code> says which cells do. Yearly chance of MMI 6 at sites above 0.3 g: median 0.92 of the site's own curve in Europe and 1.01 in the United States.</p>
-<p>Losses use the same kind of curve since 22 December 2026. Before that, one slope of 2.4 was used. For the same place, the new curve gives higher losses where shaking is weak (about 1.4 to 1.8 times at a 475-year PGA of 0.1 g) and lower ones where it is strong (about 0.6 to 0.9 times at 0.4 g and above).</p>
+<p>Losses use the same kind of curve since December 22, 2026. Before that, one slope of 2.4 was used. For the same place, the new curve gives higher losses where shaking is weak (about 1.4 to 1.8 times at a 475-year PGA of 0.1 g) and lower ones where it is strong (about 0.6 to 0.9 times at 0.4 g and above).</p>
 </section>
 <section class="mf-sec" id="data"><h2>Data and versions</h2>
-<div class="table-scroll" tabindex="0"><table class="w3">
+<div class="table-scroll" tabindex="0"><table class="w3 lb">
 <thead>
 <tr>
 <th>Region</th>
@@ -188,40 +155,40 @@
 </thead>
 <tbody>
 <tr>
-<td>Global floor</td>
-<td>GEM Global Seismic Hazard Model v2026.1; open 475-year rock map at about 6 km</td>
+<td data-l="Region"><div class="v">Global floor</div></td>
+<td data-l="Hazard source"><div class="v">GEM Global Seismic Hazard Model v2026.1; open 475-year rock map at about 6 km</div></td>
 </tr>
 <tr>
-<td>United States</td>
-<td>USGS NSHM 2023</td>
+<td data-l="Region"><div class="v">United States</div></td>
+<td data-l="Hazard source"><div class="v">USGS NSHM 2023</div></td>
 </tr>
 <tr>
-<td>Canada</td>
-<td>NRCan 2020 seismic hazard maps</td>
+<td data-l="Region"><div class="v">Canada</div></td>
+<td data-l="Hazard source"><div class="v">NRCan 2020 seismic hazard maps</div></td>
 </tr>
 <tr>
-<td>Europe and Turkey</td>
-<td>ESHM20</td>
+<td data-l="Region"><div class="v">Europe and Turkey</div></td>
+<td data-l="Hazard source"><div class="v">ESHM20</div></td>
 </tr>
 <tr>
-<td>Japan</td>
-<td>J-SHIS surface hazard curves (NIED)</td>
+<td data-l="Region"><div class="v">Japan</div></td>
+<td data-l="Hazard source"><div class="v">J-SHIS surface hazard curves (NIED)</div></td>
 </tr>
 <tr>
-<td>Middle East</td>
-<td>EMME24, already inside the GEM mosaic</td>
+<td data-l="Region"><div class="v">Middle East</div></td>
+<td data-l="Hazard source"><div class="v">EMME24, already inside the GEM mosaic</div></td>
 </tr>
 <tr>
-<td>Soil stiffness</td>
-<td>Heath et al. (2020) global hybrid Vs30</td>
+<td data-l="Region"><div class="v">Soil stiffness</div></td>
+<td data-l="Hazard source"><div class="v">Heath et al. (2020) global hybrid Vs30</div></td>
 </tr>
 </tbody>
 </table></div>
-<p>Each dataset keeps its own licence and terms of use.</p></section>
+<p>Each dataset keeps its own license and terms of use.</p></section>
 <section class="mf-sec" id="regions"><h2>By region and climate zone</h2>
 <p>The method runs anywhere on global data. Where a region has something better, that replaces one step at a time. The first table is the best approach we know of. The last part is what the model does now.</p><h3>The best approach in each region</h3>
 <p><strong>Everywhere, by default:</strong> OpenQuake event-based on GEM regional models, Heath Vs30, PAGER loss rates now and GEM building-class curves later.</p>
-<div class="table-scroll" tabindex="0"><table class="w4">
+<div class="table-scroll" tabindex="0"><table class="w4 lb">
 <thead>
 <tr>
 <th>Region</th>
@@ -231,41 +198,41 @@
 </thead>
 <tbody>
 <tr>
-<td>North America</td>
-<td>USGS NSHM 2023 (US), NRCan (Canada)</td>
-<td>Regional method</td>
+<td data-l="Region"><div class="v">North America</div></td>
+<td data-l="Best method or data"><div class="v">USGS NSHM 2023 (US), NRCan (Canada)</div></td>
+<td data-l="Compared with baseline"><div class="v">Regional method</div></td>
 </tr>
 <tr>
-<td>Europe</td>
-<td>ESHM20 hazard plus ESRM20 risk</td>
-<td>Regional method</td>
+<td data-l="Region"><div class="v">Europe</div></td>
+<td data-l="Best method or data"><div class="v">ESHM20 hazard plus ESRM20 risk</div></td>
+<td data-l="Compared with baseline"><div class="v">Regional method</div></td>
 </tr>
 <tr>
-<td>Middle East</td>
-<td>EMME24 (GEM, 2026)</td>
-<td>Regional method</td>
+<td data-l="Region"><div class="v">Middle East</div></td>
+<td data-l="Best method or data"><div class="v">EMME24 (GEM, 2026)</div></td>
+<td data-l="Compared with baseline"><div class="v">Regional method</div></td>
 </tr>
 <tr>
-<td>Africa</td>
-<td>GEM Sub-Saharan and North Africa models</td>
-<td>Regional method</td>
+<td data-l="Region"><div class="v">Africa</div></td>
+<td data-l="Best method or data"><div class="v">GEM Sub-Saharan and North Africa models</div></td>
+<td data-l="Compared with baseline"><div class="v">Regional method</div></td>
 </tr>
 <tr>
-<td>Asia</td>
-<td>J-SHIS (Japan), World Bank SFRARR (Central Asia); GEM for China and India</td>
-<td>Regional method</td>
+<td data-l="Region"><div class="v">Asia</div></td>
+<td data-l="Best method or data"><div class="v">J-SHIS (Japan), World Bank SFRARR (Central Asia); GEM for China and India</div></td>
+<td data-l="Compared with baseline"><div class="v">Regional method</div></td>
 </tr>
 <tr>
-<td>South and Central America</td>
-<td>GEM South America and Caribbean-Central America models</td>
-<td>Regional method</td>
+<td data-l="Region"><div class="v">South and Central America</div></td>
+<td data-l="Best method or data"><div class="v">GEM South America and Caribbean-Central America models</div></td>
+<td data-l="Compared with baseline"><div class="v">Regional method</div></td>
 </tr>
 </tbody>
 </table></div>
 <p>Earthquakes depend on geology, not climate, so only region applies.</p>
 <h3>What the model does today</h3>
 <p>Hazard, site model and loss model are picked per country. Climate zones are not a switch for earthquake: hazard follows geology.</p>
-<div class="table-scroll" tabindex="0"><table class="w4">
+<div class="table-scroll" tabindex="0"><table class="w4 lb">
 <thead>
 <tr>
 <th>Setup</th>
@@ -276,64 +243,64 @@
 </thead>
 <tbody>
 <tr>
-<td>United States</td>
-<td>North America</td>
-<td>USGS NSHM 2023, 8 site classes</td>
-<td>PAGER</td>
+<td data-l="Setup"><div class="v">United States</div></td>
+<td data-l="Region"><div class="v">North America</div></td>
+<td data-l="Hazard"><div class="v">USGS NSHM 2023, 8 site classes</div></td>
+<td data-l="Loss model"><div class="v">PAGER</div></td>
 </tr>
 <tr>
-<td>Canada</td>
-<td>North America</td>
-<td>NRCan 2020, 4 return periods, site class C</td>
-<td>PAGER</td>
+<td data-l="Setup"><div class="v">Canada</div></td>
+<td data-l="Region"><div class="v">North America</div></td>
+<td data-l="Hazard"><div class="v">NRCan 2020, 4 return periods, site class C</div></td>
+<td data-l="Loss model"><div class="v">PAGER</div></td>
 </tr>
 <tr>
-<td>Europe</td>
-<td>Europe</td>
-<td>ESHM20 curves</td>
-<td>ESRM20 building classes</td>
+<td data-l="Setup"><div class="v">Europe</div></td>
+<td data-l="Region"><div class="v">Europe</div></td>
+<td data-l="Hazard"><div class="v">ESHM20 curves</div></td>
+<td data-l="Loss model"><div class="v">ESRM20 building classes</div></td>
 </tr>
 <tr>
-<td>Japan</td>
-<td>Asia</td>
-<td>J-SHIS 250 m surface curves (NIED)</td>
-<td>PAGER</td>
+<td data-l="Setup"><div class="v">Japan</div></td>
+<td data-l="Region"><div class="v">Asia</div></td>
+<td data-l="Hazard"><div class="v">J-SHIS 250 m surface curves (NIED)</div></td>
+<td data-l="Loss model"><div class="v">PAGER</div></td>
 </tr>
 <tr>
-<td>Middle East</td>
-<td>Middle East</td>
-<td>EMME24 (GEM MIE)</td>
-<td>PAGER</td>
+<td data-l="Setup"><div class="v">Middle East</div></td>
+<td data-l="Region"><div class="v">Middle East</div></td>
+<td data-l="Hazard"><div class="v">EMME24 (GEM MIE)</div></td>
+<td data-l="Loss model"><div class="v">PAGER</div></td>
 </tr>
 <tr>
-<td>Central Asia</td>
-<td>Asia</td>
-<td>World Bank SFRARR mean curves</td>
-<td>PAGER</td>
+<td data-l="Setup"><div class="v">Central Asia</div></td>
+<td data-l="Region"><div class="v">Asia</div></td>
+<td data-l="Hazard"><div class="v">World Bank SFRARR mean curves</div></td>
+<td data-l="Loss model"><div class="v">PAGER</div></td>
 </tr>
 <tr>
-<td>Afghanistan, China, South Asia, Southeast Asia</td>
-<td>Asia</td>
-<td>GEM CEA, CHN, IND, SEA models</td>
-<td>PAGER</td>
+<td data-l="Setup"><div class="v">Afghanistan, China, South Asia, Southeast Asia</div></td>
+<td data-l="Region"><div class="v">Asia</div></td>
+<td data-l="Hazard"><div class="v">GEM CEA, CHN, IND, SEA models</div></td>
+<td data-l="Loss model"><div class="v">PAGER</div></td>
 </tr>
 <tr>
-<td>North Africa, East African Rift, Stable Africa</td>
-<td>Africa</td>
-<td>GEM NAF and SSA (stable areas use a flatter curve)</td>
-<td>PAGER</td>
+<td data-l="Setup"><div class="v">North Africa, East African Rift, Stable Africa</div></td>
+<td data-l="Region"><div class="v">Africa</div></td>
+<td data-l="Hazard"><div class="v">GEM NAF and SSA (stable areas use a flatter curve)</div></td>
+<td data-l="Loss model"><div class="v">PAGER</div></td>
 </tr>
 <tr>
-<td>South America, Caribbean and Central America</td>
-<td>South and Central America</td>
-<td>GEM SAM and CCA</td>
-<td>PAGER</td>
+<td data-l="Setup"><div class="v">South America, Caribbean and Central America</div></td>
+<td data-l="Region"><div class="v">South and Central America</div></td>
+<td data-l="Hazard"><div class="v">GEM SAM and CCA</div></td>
+<td data-l="Loss model"><div class="v">PAGER</div></td>
 </tr>
 <tr>
-<td>Global</td>
-<td>elsewhere</td>
-<td>GEM mosaic v2026.1</td>
-<td>PAGER</td>
+<td data-l="Setup"><div class="v">Global</div></td>
+<td data-l="Region"><div class="v">elsewhere</div></td>
+<td data-l="Hazard"><div class="v">GEM mosaic v2026.1</div></td>
+<td data-l="Loss model"><div class="v">PAGER</div></td>
 </tr>
 </tbody>
 </table></div>
@@ -342,7 +309,7 @@
 <section class="mf-sec" id="limits"><h2>What it cannot do yet</h2>
 <ul><li>PAGER loss rates are fitted for whole countries, not for building types.</li><li>What is at risk is worked out from population and national income, not a building inventory.</li><li>Uncertainty in turning ground acceleration into intensity is not yet included.</li></ul></section>
 <section class="mf-sec" id="time"><h2>Live conditions and future climate</h2>
-<p>This page covers the average-year model. The same method can also follow live conditions, or a warmer climate.</p><div class="table-scroll" tabindex="0"><table class="w4">
+<p>This page covers the average-year model. The same method can also follow live conditions, or a warmer climate.</p><div class="table-scroll" tabindex="0"><table class="w4 lb">
 <thead>
 <tr>
 <th></th>
@@ -352,23 +319,26 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>Live conditions</strong></td>
-<td>Yes</td>
-<td>USGS ShakeMap through the same loss rates</td>
+<td><div class="v"><strong>Live conditions</strong></div></td>
+<td data-l="Ready"><div class="v">Yes</div></td>
+<td data-l="How"><div class="v">USGS ShakeMap through the same loss rates</div></td>
 </tr>
 <tr>
-<td><strong>Future climate</strong></td>
-<td>No</td>
-<td>Not climate driven</td>
+<td><div class="v"><strong>Future climate</strong></div></td>
+<td data-l="Ready"><div class="v">No</div></td>
+<td data-l="How"><div class="v">Not climate driven</div></td>
 </tr>
 </tbody>
 </table></div>
 </section>
 <section class="mf-sec" id="papers"><h2>Papers</h2>
 <p>The 10 papers and reports the method cites.</p><ul class="mf-refs"><li><a href="https://doi.org/10.3133/ofr20071357">Allen &amp; Wald 2007.</a> Topographic slope as a proxy for seismic site-conditions (VS30) and amplification around the globe. <em>USGS Open-File Report 2007-1357</em></li><li><a href="https://doi.org/10.5281/zenodo.8409646">GEM 2026.</a> Global Seismic Hazard Map v2026.1. <em>GEM Foundation / Zenodo</em></li><li><span>Soil stiffness</span><a href="https://doi.org/10.1177/8755293020911137">Heath et al. 2020.</a> A global hybrid VS30 map with a topographic slope-based default and regional map insets. <em>Earthquake Spectra 36(3)</em></li><li><span>Deaths by intensity</span><a href="https://doi.org/10.1193/1.3480331">Jaiswal and Wald 2010.</a> An Empirical Model for Global Earthquake Fatality Estimation. <em>Earthquake Spectra</em></li><li><span>Economic loss by intensity</span><a href="https://doi.org/10.1193/1.4000104">Jaiswal and Wald 2013.</a> Estimating Economic Losses from Earthquakes Using an Empirical Approach. <em>Earthquake Spectra</em></li><li><span>Global shaking model</span><a href="https://doi.org/10.1177/8755293020931866">Pagani et al. 2020.</a> The 2018 version of the Global Earthquake Model: Hazard component. <em>Earthquake Spectra</em></li><li><a href="https://doi.org/10.5194/nhess-24-3851-2024">Salgado-Galvez et al. 2024.</a> Development of a regionally consistent and fully probabilistic earthquake risk model for Central Asia. <em>NHESS 24</em></li><li><a href="https://doi.org/10.1785/0120060267">Wald &amp; Allen 2007.</a> Topographic slope as a proxy for seismic site conditions and amplification. <em>BSSA 97(5)</em></li><li><span>From shaking to intensity</span><a href="https://doi.org/10.1785/0120110156">Worden et al. 2012.</a> Probabilistic relationships between ground-motion parameters and Modified Mercalli intensity in California. <em>BSSA 102(1)</em></li><li><a href="https://doi.org/10.1177/87552930231194048">Yepes-Estrada et al. 2023.</a> Global building exposure model for earthquake risk assessment. <em>Earthquake Spectra</em></li></ul></section>
-</div></div>
-<nav class="wrap mf-next" aria-label="Other methods"><a href="dust.html"><span>Previous method</span>Dust and sand storm</a><a href="../04-global-risk-methods.html"><span>Front page</span>All methods</a><a href="volcano.html"><span>Next method</span>Volcano</a></nav>
-</main><footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
-<script src="../assets/methods.js?v=072e688b" defer></script>
-</body>
-</html>
+</div></div><nav aria-label="Other methods" class="wrap mf-next"><a href="../methods/dust.html"><span>Previous method</span>Dust and sand storm</a><a href="../04-global-risk-methods.html"><span>Front page</span>All methods</a><a href="../methods/volcano.html"><span>Next method</span>Volcano</a></nav></div></div><footer class="win foot"><section class="end"><h2>Read the other methods</h2><div><p>23 hazards, one page each.</p><div class="acts"><a class="pill light" href="../04-global-risk-methods.html">All methods</a><a class="pill line" href="../04-global-risk.html">Global Risk</a></div></div></section><div class="foot-in"><div class="foot-top"><a class="mark" href="../index.html" aria-label="Platform Inventory overview"><img class="on-dark" src="../assets/site/servir-white.svg" alt="SERVIR" width="174" height="34"></a><p class="about">Engineering draft for review, not a final build commitment. It is a working record of three shared platforms and the services behind them.</p></div>
+<nav class="foot-links" aria-label="Footer">
+<div><h3>Platforms</h3><ul><li><a href="../04-global-risk.html">Global Risk</a></li><li><a href="../05-food-security.html">Food Security</a></li><li><a href="../06-nrm.html">Natural Resource Management</a></li></ul></div>
+<div><h3>Services</h3><ul><li><a href="../platform-services.html">Platform services</a></li><li><a href="../09-services.html">Hub services</a></li><li><a href="../10-nasa.html">NASA assets</a></li></ul></div>
+<div><h3>Architecture</h3><ul><li><a href="../01-architecture.html">How to build this</a></li><li><a href="../02-gateway.html">Gateway and repositories</a></li><li><a href="../07-shared-infra.html">Shared parts</a></li></ul></div>
+<div><h3>Plan and sources</h3><ul><li><a href="../08-decisions.html">Decisions and roadmap</a></li><li><a href="../11-appendix.html">Sources</a></li><li><a href="../full-plan.html">The plan on one page</a></li></ul></div></nav>
+<p class="note">The Global Secretariat is hosted by SIG-NAL. Earth imagery: NASA Earth Observatory. The hub network is drawn over land outlines from Natural Earth.</p></div></footer></main>
+<dialog class="sheet" id="sheet" aria-label="Menu"><div class="sheet-bar"><span class="mark"><img src="../assets/site/servir-white.svg" alt="SERVIR" width="174" height="34"></span><button type="button" class="close" id="shut">Close</button></div><nav aria-label="Main, phone"><a href="../index.html">Overview</a><details open><summary>Platforms</summary><ul><li><a href="../04-global-risk.html">Global Risk</a></li><li class="s2"><a href="../04-global-risk-methods.html">Methods</a></li><li class="s2"><a href="../04-global-risk-engineering.html">Engineering detail</a></li><li><a href="../05-food-security.html">Food Security</a></li><li class="s2"><a href="../05-food-security-engineering.html">Engineering detail</a></li><li><a href="../06-nrm.html">Natural Resource Management</a></li><li class="s2"><a href="../06-nrm-themes.html">Themes in detail</a></li><li class="s2"><a href="../06-nrm-engineering.html">Engineering detail</a></li></ul></details><a href="../platform-services.html">SERVIR MCP</a><details><summary>Services</summary><ul><li><a href="../09-services.html">Hub services</a></li><li><a href="../10-nasa.html">NASA assets</a></li></ul></details><details><summary>Architecture</summary><ul><li><a href="../01-architecture.html">How to build this</a></li><li><a href="../02-gateway.html">Gateway</a></li><li><a href="../03-geoai.html">GeoAI strategy</a></li><li><a href="../07-shared-infra.html">Shared parts</a></li></ul></details><details><summary>Plan and sources</summary><ul><li><a href="../08-decisions.html">Decisions and roadmap</a></li><li><a href="../11-appendix.html">Sources and terms</a></li><li><a href="../full-plan.html">The plan on one page</a></li></ul></details></nav></dialog>
+<script src="../assets/site/inventory.js?v=f383e360"></script></body></html>

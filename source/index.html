@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SERVIR Platform Inventory — Engineering Plan</title>
+<meta name="description" content="SERVIR Platform Ecosystem — engineering plan, hub service inventory and capability register.">
+<link rel="stylesheet" href="assets/style.css?v=cb8390a2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+</head>
+<body>
+<header class="servir-header">
+  <img class="servir-header__logo" src="assets/servir-logo.png" alt="SERVIR — Global Collaborative">
+  <div class="servir-header__rule" aria-hidden="true"></div>
+  <div>
+    <div class="servir-header__domain">Platform Ecosystem &mdash; Engineering Plan</div>
+    <div class="servir-header__scope">Global Risk &middot; Food Security &middot; Natural Resource Management</div>
+  </div>
+</header>
+<nav class="topnav"><div class="topnav-inner">
+<span class="topnav-brand">Platform Inventory</span>
+<a href="index.html" class="active">Overview</a>
+<a href="01-architecture.html">Build</a>
+<a href="02-gateway.html">Gateway</a>
+<a href="03-geoai.html">GeoAI</a>
+<a href="04-global-risk.html">Global Risk</a>
+<a href="05-food-security.html">Food Security</a>
+<a href="06-nrm.html">NRM</a>
+<a href="platform-services.html">MCP</a>
+<a href="07-shared-infra.html">Shared</a>
+<a href="08-decisions.html">Decisions</a>
+<a href="09-services.html">Services</a>
+<a href="10-nasa.html">NASA</a>
+<a href="11-appendix.html">Sources</a>
+<a href="full-plan.html">One page</a>
+</div></nav>
+
+<header class="site-hero"><div class="wrap">
+  <div class="eyebrow"><span class="dot"></span>Engineering draft &middot; Updated December 2026</div>
+  <h1>Platform Ecosystem<br>Engineering Plan</h1>
+  <p class="dek">The building plan for one shared system — Global Risk, Food Security, and Natural
+  Resource Management — with the full capability register behind it: 262 repositories, 123 hub services,
+  34 NASA assets, and 36 documented use cases.</p>
+  <p class="tagline">“Connecting space to village.”</p>
+  <div class="meta-row">
+    <div class="meta-item"><span class="k">Status</span><span class="v">Engineering draft for review</span></div>
+    <div class="meta-item"><span class="k">Source of record</span><span class="v">Master Architecture v1.7</span></div>
+    <div class="meta-item"><span class="k">Scope</span><span class="v">3 platforms · 1 gateway · 23 decisions</span></div>
+    <div class="meta-item"><span class="k">Maintained</span><span class="v">GitHub Action &mdash; capability sweep, opens a PR only on change</span></div>
+  </div>
+  <div class="hub-strip">
+    <span class="hub-chip">Eastern &amp; Southern Africa</span>
+    <span class="hub-chip">Hindu Kush Himalaya</span>
+    <span class="hub-chip">Southeast Asia</span>
+    <span class="hub-chip">West Africa</span>
+    <span class="hub-chip">Tropical South America</span>
+    <span class="hub-chip">Central America</span>
+  </div>
+</div></header>
+
+<section class="plan-section"><div class="wrap">
+  <div class="section-head"><span class="section-num">↓</span><h2>The plan, in eleven parts</h2></div>
+  <p class="section-dek">The three platform sections use the same status words and colours, and each one lists its services
+  and how far they are from the shared connector. <a href="platform-services.html">See all the services in one place</a>.</p>
+  <div class="toc-grid">
+<a class="toc-card" href="01-architecture.html"><span class="n">01</span><h3>How to Build This</h3><p>This plan turns the Master Architecture (v1.7) and SIG-NAL&#x27;s GeoAI Strategy into a single build order: one shared data-and-capability layer, one gateway, and three platform domains that pull from it rather than duplicate it. Globa…</p></a>
+<a class="toc-card" href="02-gateway.html"><span class="n">02</span><h3>Gateway &amp; Integration Architecture</h3><p>How every model, alert feed and map becomes available the same way, what the live platform offers today, and the triage of 262 public repositories.</p></a>
+<a class="toc-card" href="03-geoai.html"><span class="n">03</span><h3>GeoAI Strategy Alignment</h3><p>Every engineering decision in §04–08 traces back to one of six design principles and six strategic pillars set out in SIG-NAL&#x27;s cross-platform GeoAI Strategy. They&#x27;re restated here as the checklist each platform section is built a…</p></a>
+<a class="toc-card" href="04-global-risk.html"><span class="n">04</span><h3>Global Risk Platform</h3><p>RiskMap. 23 hazards, each answered on three clocks: what is happening now, what an average year costs, and how that shifts under climate change. Open annual models exist for all 23, and 21 have been checked on real data. A map of the model used in each country, sample maps, test results, how they compare with the industry, and the use cases from the SERVIR archive.</p></a>
+<a class="toc-card" href="05-food-security.html"><span class="n">05</span><h3>Food Security Platform</h3><p>AgriNexus. A status board for the whole food chain, from field to family, showing what is live, what passes its test, what failed and what is not built yet. The strategy in five choices, eleven crops with four questions each, twelve documented use cases, what changes by 2050, sample maps, test results, and six places where the chain is being joined up.</p></a>
+<a class="toc-card" href="06-nrm.html"><span class="n">06</span><h3>Natural Resource Management Platform</h3><p>SERVIR-NRM. A status board that follows a change on the land from the first alert to recovery. Twelve themes with three questions each, whose land it is and what was allowed, twelve documented use cases, sample maps from open data, how each result will be tested, and why Peru and Nepal go first.</p></a>
+<a class="toc-card" href="07-shared-infra.html"><span class="n">07</span><h3>Cross-Platform Shared Infrastructure</h3><p>One shared system under three funding domains: five shared signals, the job layer, the data catalog and provenance, with what exists today kept apart from what is proposed.</p></a>
+<a class="toc-card" href="08-decisions.html"><span class="n">08</span><h3>Decisions Status Board &amp; Phased Roadmap</h3><p>23 tracked decisions and the four-phase roadmap. The December update changes the hazard list, the annual loss engine and the compute question; the rest stand as recorded in September.</p></a>
+<a class="toc-card" href="09-services.html"><span class="n">09</span><h3>Service Inventory Across the Hubs</h3><p>Every service this ecosystem has completed, started or retired — 123 across the six hubs , each with the user institution named where a source names one, and each with a status. This is the asset base the three build matrices sit …</p></a>
+<a class="toc-card" href="10-nasa.html"><span class="n">10</span><h3>NASA Programme Assets Beyond SERVIR</h3><p>SERVIR is one programme inside a much larger NASA applied-science estate, and most of that estate is open, free and already operational. This section inventories what the other programmes provide that these three platforms would o…</p></a>
+<a class="toc-card" href="11-appendix.html"><span class="n">11</span><h3>Appendix</h3><p>Terminology tie-breakers and the source record — kept together so a reader checking a fact knows exactly where it came from.…</p></a>
+  </div>
+</div></section>
+
+<section class="plan-section"><div class="wrap">
+  <div class="section-head"><span class="section-num">·</span><h2>What this register holds</h2></div>
+  <div class="stat-row">
+    <div class="stat"><div class="n">23</div><span class="k">hazards modelled<br>21 checked, none reviewed outside</span></div>
+    <div class="stat"><div class="n">262</div><span class="k">repositories inventoried<br>across 7 GitHub orgs</span></div>
+    <div class="stat"><div class="n">123</div><span class="k">hub services<br>with status and users</span></div>
+    <div class="stat"><div class="n">34</div><span class="k">NASA assets<br>mapped to matrix cells</span></div>
+    <div class="stat"><div class="n">36</div><span class="k">documented use cases<br>named institution + decision</span></div>
+    <div class="stat"><div class="n">23</div><span class="k">tracked decisions<br>1 upstream blocker</span></div>
+  </div>
+  <div class="note">
+    <strong>Two rules this register is built on.</strong>
+    A website is evidence about <em>publishing</em>, never about <em>operations</em> — all six SERVIR hubs are
+    open and operating regardless of how their sites read. And <em>retired is not excluded</em>: deprecated
+    services are reactivation candidates and stay in scope as build options.
+  </div>
+</div></section>
+
+<footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
+</body>
+</html>

@@ -1,3 +1,7 @@
+> **December 2026:** the pages of the site now follow the SERVIR Design System in its current form: Plus Jakarta Sans,
+> square corners, the paper, ink and night colors, and the plain SERVIR logo. The files are in `assets/site/`.
+> The notes below describe the earlier look, which `full-plan.html`, the slides and the document export still use.
+
 # SERVIR brand assets — one step outstanding
 
 The site is styled on the SERVIR design system, read live from Figma

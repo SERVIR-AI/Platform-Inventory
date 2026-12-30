@@ -40,7 +40,10 @@ from the single-file plan:
 ```
 index.html          hero, 11 section cards, stat row
 01-architecture.html … 11-appendix.html
-assets/style.css    design system, extracted once
+source/               the content of each page, edited by hand
+site-builder/         makes the pages above from source/ and data/
+assets/site/          styles, script and fonts of the built pages
+assets/style.css      earlier look, still used by full-plan.html
 .nojekyll            stop Jekyll reprocessing
 README.md
 .github/workflows/inventory-sweep.yml

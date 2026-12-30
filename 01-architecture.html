@@ -1,44 +1,11 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>01 How to Build This — SERVIR Platform Inventory</title>
-<meta name="description" content="SERVIR Platform Ecosystem — engineering plan, hub service inventory and capability register.">
-<link rel="stylesheet" href="assets/style.css?v=cb8390a2">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-</head>
-<body>
-<header class="servir-header">
-  <img class="servir-header__logo" src="assets/servir-logo.png" alt="SERVIR — Global Collaborative">
-  <div class="servir-header__rule" aria-hidden="true"></div>
-  <div>
-    <div class="servir-header__domain">Platform Ecosystem &mdash; Engineering Plan</div>
-    <div class="servir-header__scope">Global Risk &middot; Food Security &middot; Natural Resource Management</div>
-  </div>
-</header>
-<nav class="topnav"><div class="topnav-inner">
-<span class="topnav-brand">Platform Inventory</span>
-<a href="index.html">Overview</a>
-<a href="01-architecture.html" class="active">Build</a>
-<a href="02-gateway.html">Gateway</a>
-<a href="03-geoai.html">GeoAI</a>
-<a href="04-global-risk.html">Global Risk</a>
-<a href="05-food-security.html">Food Security</a>
-<a href="06-nrm.html">NRM</a>
-<a href="platform-services.html">MCP</a>
-<a href="07-shared-infra.html">Shared</a>
-<a href="08-decisions.html">Decisions</a>
-<a href="09-services.html">Services</a>
-<a href="10-nasa.html">NASA</a>
-<a href="11-appendix.html">Sources</a>
-<a href="full-plan.html">One page</a>
-</div></nav>
-<main><section class="plan-section" id="architecture">
-<div class="wrap">
-<div class="section-head"><span class="section-num">01</span><h2>How to Build This</h2></div>
-<p class="section-dek">This plan turns the Master Architecture (v1.7) and SIG-NAL's GeoAI Strategy into a single build order: one shared data-and-capability layer, one gateway, and three platform domains that pull from it rather than duplicate it. Global Risk, Food Security, and NRM are <b>scoping and funding lenses</b>, not three codebases — every capability below is built once, wrapped once, and registered once, regardless of which platform's budget paid for it.</p>
-<div class="card-grid">
+<!DOCTYPE html>
+<!-- Made by site-builder from source/01-architecture.html. Edit that file, then run: python site-builder/build.py -->
+<html lang="en"><head><meta charset="utf-8"><title>How to Build This, SERVIR Platform Inventory</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="One shared system, three platforms on top."><meta name="color-scheme" content="light"><link rel="icon" href="assets/site/globe-mark.svg">
+<link rel="stylesheet" href="assets/site/tokens.css?v=da4bf234"><link rel="stylesheet" href="assets/site/servir.css?v=98876e72"><link rel="stylesheet" href="assets/site/kept.css?v=55af0eda"><link rel="stylesheet" href="assets/site/inventory.css?v=87946044"><link rel="stylesheet" href="assets/site/v2.css?v=c34f3261"><link rel="stylesheet" href="assets/site/v3.css?v=97c06765"></head>
+<body data-theme="website"><a class="skip" href="#architecture">Skip to content</a>
+<header class="nav" id="bar"><a class="mark" href="index.html" aria-label="Platform Inventory overview"><img class="on-dark" src="assets/site/servir-white.svg" alt="SERVIR" width="174" height="34"><img class="on-light" src="assets/site/servir-full-color.png" alt="SERVIR" width="155" height="34"></a><nav aria-label="Main"><a href="index.html">Overview</a><details class="drop"><summary>Platforms</summary><div class="drop-panel p3"><ul><li><a class="drop-link" href="04-global-risk.html"><span>Global Risk<small>23 natural hazards</small></span></a><div class="subl"><a class=drop-link href="04-global-risk-methods.html">Methods</a><a class=drop-link href="04-global-risk-engineering.html">Engineering detail</a></div></li><li><a class="drop-link" href="05-food-security.html"><span>Food Security<small>From the field to the people</small></span></a><div class="subl"><a class=drop-link href="05-food-security-engineering.html">Engineering detail</a></div></li><li><a class="drop-link" href="06-nrm.html"><span>Natural Resource Management<small>Change on the land</small></span></a><div class="subl"><a class=drop-link href="06-nrm-themes.html">Themes in detail</a><a class=drop-link href="06-nrm-engineering.html">Engineering detail</a></div></li></ul></div></details><a href="platform-services.html">SERVIR MCP</a><details class="drop"><summary>Services</summary><div class="drop-panel p3"><ul><li><a class="drop-link" href="09-services.html"><span>Hub services<small>123 services in six hubs</small></span></a></li><li><a class="drop-link" href="10-nasa.html"><span>NASA assets<small>34 assets to use, not rebuild</small></span></a></li></ul></div></details><details class="drop here"><summary>Architecture</summary><div class="drop-panel p3"><ul><li><a class="drop-link" href="#architecture"><span>How to build this<small>The shared system, top to bottom</small></span></a></li><li><a class="drop-link" href="02-gateway.html"><span>Gateway<small>What runs, and 262 repositories</small></span></a></li><li><a class="drop-link" href="03-geoai.html"><span>GeoAI strategy<small>Principles, technology and skills</small></span></a></li><li><a class="drop-link" href="07-shared-infra.html"><span>Shared parts<small>Built once for all three</small></span></a></li></ul></div></details><details class="drop"><summary>Plan and sources</summary><div class="drop-panel p3"><ul><li><a class="drop-link" href="08-decisions.html"><span>Decisions and roadmap<small>23 decisions, to 2030</small></span></a></li><li><a class="drop-link" href="11-appendix.html"><span>Sources and terms<small>Where each fact comes from</small></span></a></li><li><a class="drop-link" href="full-plan.html"><span>The plan on one page<small>Every section in one long page</small></span></a></li></ul></div></details></nav><button type="button" class="menu" id="open">Menu</button></header>
+<main id="architecture" class="view"><section class="win open mo low" style="background-image:url(assets/site/globe-network.webp)"><div class="open-in"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Overview</a></li><li><span aria-current="page">How to Build This</span></li></ol></nav><h1>How to Build This</h1><p class="open-lead">One shared system, three platforms on top.</p><p class=open-p>This plan turns the Master Architecture (v1.7) and SIG-NAL's GeoAI Strategy into a single build order: one shared data-and-capability layer, one gateway, and three platform domains that pull from it rather than duplicate it. Global Risk, Food Security, and NRM are <b>scoping and funding lenses</b>, not three codebases, every capability below is built once, wrapped once, and registered once, regardless of which platform's budget paid for it.</p></div></section><nav class="jump" aria-label="On this page"><a href="#architecture-1"><b>1</b> The shared system</a></nav><div class="keep"><div class="plan-section g4"><div class="g4-band alt" id="architecture-start"><div class="wrap"><div class="card-grid">
 <div class="card">
 <span class="tag">Principle 01</span>
 <h4>One system, three domains</h4>
@@ -47,66 +14,64 @@
 <div class="card">
 <span class="tag">Principle 02</span>
 <h4>Wrap once, reuse everywhere</h4>
-<p>Every capability — internal or partner-owned — becomes an MCP server once, then any authorized agent across all three domains can call it via Agent2Agent.</p>
+<p>Every capability, internal or partner-owned, becomes an MCP server once, then any authorized agent across all three domains can call it via Agent2Agent.</p>
 </div>
 <div class="card">
 <span class="tag">Principle 03</span>
 <h4>Vendor-agnostic by policy</h4>
-<p>Agents are defined by their MCP-wrapped tools and encoded domain/workflow expertise — callable by Claude, GPT-class models, Gemini, or an open-weight model on SOCRATES.</p>
+<p>Agents are defined by their MCP-wrapped tools and encoded domain/workflow expertise, callable by Claude, GPT-class models, Gemini, or an open-weight model on SOCRATES.</p>
 </div>
 <div class="card">
 <span class="tag">Principle 04</span>
 <h4>Build toward SERVIR-AI</h4>
-<p><code>github.com/SERVIR-AI</code> is the confirmed consolidation org — the master gateway everything migrates into, not one option among several (Decision #14).</p>
+<p><code>github.com/SERVIR-AI</code> is the confirmed consolidation org, the master gateway everything migrates into, not one option among several (Decision #14).</p>
 </div>
-</div>
-<h3 class="subhead">The shared system, top to bottom</h3>
-<div class="diagram-wrap">
+</div></div></div><div class="g4-band" id="architecture-1"><div class="wrap"><header class="g4-head solo"><h3>The shared system, top to bottom</h3><div></div></header><div class="diagram-wrap">
 <svg aria-label="Diagram of the one-system, three-domain architecture: users at top, three platform domains, an orchestrator agent layer, the SERVIR-AI gateway, MCP-wrapped capabilities, a compute layer, and the shared data layer at bottom, with provenance recorded at every layer, with the GeoAI Strategy wrapping the whole stack." role="img" viewbox="0 0 1080 742" width="100%">
-<!-- GeoAI strategy envelope -->
+
 <rect class="dg-dash" height="706" rx="16" width="1040" x="20" y="18"></rect>
-<text class="dg-label-accent" x="44" y="42">GEOAI STRATEGY — BOTTOM-UP · OPEN · HUMAN-CENTERED · FAIR · TRANSFERABLE (§04)</text>
-<!-- users -->
-<text class="dg-title" text-anchor="middle" x="540" y="76">Government analysts · hub scientists · development-partner engineers</text>
+<text class="dg-label-accent" x="44" y="42">GEOAI STRATEGY, BOTTOM-UP, OPEN, HUMAN-CENTERED, FAIR, TRANSFERABLE</text>
+
+<text class="dg-title" text-anchor="middle" x="540" y="76">Government analysts, hub scientists, development-partner engineers</text>
 <line class="dg-line" x1="540" x2="540" y1="84" y2="106"></line>
-<!-- three platform domains -->
+
 <rect class="dg-box-space" height="94" rx="10" width="300" x="60" y="108"></rect>
 <text class="dg-title" text-anchor="middle" x="210" y="136">Global Risk</text>
-<text class="dg-sub" text-anchor="middle" x="210" y="154">RiskMap · 23 hazards</text>
-<text class="dg-label" text-anchor="middle" x="210" y="172">§ 04 — Flood, Wildfire, Loss Agents</text>
+<text class="dg-sub" text-anchor="middle" x="210" y="154">RiskMap, 23 hazards</text>
+<text class="dg-label" text-anchor="middle" x="210" y="172">Flood, Wildfire, Loss Agents</text>
 <rect class="dg-box-space" height="94" rx="10" width="300" x="390" y="108"></rect>
 <text class="dg-title" text-anchor="middle" x="540" y="136">Food Security</text>
-<text class="dg-sub" text-anchor="middle" x="540" y="154">AgriNexus · 6-pillar pipeline</text>
-<text class="dg-label" text-anchor="middle" x="540" y="172">§ 05 — Crop, Yield, EUDR Agents</text>
+<text class="dg-sub" text-anchor="middle" x="540" y="154">AgriNexus, 6-pillar pipeline</text>
+<text class="dg-label" text-anchor="middle" x="540" y="172">Crop, Yield, EUDR Agents</text>
 <rect class="dg-box-space" height="94" rx="10" width="300" x="720" y="108"></rect>
 <text class="dg-title" text-anchor="middle" x="870" y="136">NRM / LCEM</text>
-<text class="dg-sub" text-anchor="middle" x="870" y="154">Protect Nature · NbS</text>
-<text class="dg-label" text-anchor="middle" x="870" y="172">§ 06 — Land Cover, Mining Agents</text>
+<text class="dg-sub" text-anchor="middle" x="870" y="154">Protect Nature, NbS</text>
+<text class="dg-label" text-anchor="middle" x="870" y="172">Land Cover, Mining Agents</text>
 <line class="dg-line" x1="210" x2="210" y1="202" y2="234"></line>
 <line class="dg-line" x1="540" x2="540" y1="202" y2="234"></line>
 <line class="dg-line" x1="870" x2="870" y1="202" y2="234"></line>
 <line class="dg-line" x1="210" x2="870" y1="234" y2="234"></line>
 <line class="dg-line-accent" x1="540" x2="540" y1="234" y2="256"></line>
-<!-- gateway -->
+
 <rect class="dg-box-accent" height="86" rx="10" width="500" x="290" y="258"></rect>
-<text class="dg-title" text-anchor="middle" x="540" y="288">Platform Gateway — github.com/SERVIR-AI</text>
-<text class="dg-sub" text-anchor="middle" x="540" y="306">Identity · Policy · Routing · Audit</text>
-<text class="dg-label-accent" text-anchor="middle" x="540" y="324">AGENT2AGENT REGISTRATION · §02</text>
+<text class="dg-title" text-anchor="middle" x="540" y="288">Platform Gateway, github.com/SERVIR-AI</text>
+<text class="dg-sub" text-anchor="middle" x="540" y="306">Identity, Policy, Routing, Audit</text>
+<text class="dg-label-accent" text-anchor="middle" x="540" y="324">AGENT2AGENT REGISTRATION</text>
 <line class="dg-line-accent" x1="540" x2="540" y1="344" y2="366"></line>
-<!-- MCP capability layer -->
+
 <rect class="dg-box" height="70" rx="10" width="960" x="60" y="368"></rect>
 <text class="dg-title" x="80" y="392">MCP-Wrapped Capabilities</text>
-<text class="dg-sub" x="80" y="410">Every hazard model, classifier, and alert feed exposed once — resources for context, tools for action</text>
+<text class="dg-sub" x="80" y="410">Every hazard model, classifier, and alert feed exposed once, resources for context, tools for action</text>
 <line class="dg-line" x1="540" x2="540" y1="438" y2="460"></line>
-<!-- compute layer -->
+
 <rect class="dg-box" height="70" rx="10" width="960" x="60" y="462"></rect>
-<text class="dg-title" x="80" y="486">Compute — one job layer for every model run (partly built)</text>
+<text class="dg-title" x="80" y="486">Compute, one job layer for every model run (partly built)</text>
 <text class="dg-sub" x="80" y="504">Hazard models, training, evaluation and large-area mapping run as packaged tasks through one job service</text>
 <line class="dg-line" x1="540" x2="540" y1="532" y2="554"></line>
 <g transform="translate(0,94)">
-<!-- shared data layer -->
+
 <rect class="dg-box-gold" height="120" rx="10" width="960" x="60" y="462"></rect>
-<text class="dg-title" x="80" y="486">Shared Data &amp; Capability Layer — §07</text>
+<text class="dg-title" x="80" y="486">Shared Data &amp; Capability Layer</text>
 <g>
 <rect class="dg-chip" height="26" rx="13" width="168" x="80" y="500"></rect>
 <text class="dg-chip-text" text-anchor="middle" x="164" y="517">DEFORESTATION ALERTS</text>
@@ -119,23 +84,22 @@
 <rect class="dg-chip" height="26" rx="13" width="130" x="676" y="500"></rect>
 <text class="dg-chip-text" text-anchor="middle" x="741" y="517">NASA HARVEST</text>
 <rect class="dg-chip" height="26" rx="13" width="182" x="818" y="500"></rect>
-<text class="dg-chip-text" text-anchor="middle" x="909" y="517">HUB-LEVEL TOOLS (§07)</text>
+<text class="dg-chip-text" text-anchor="middle" x="909" y="517">HUB-LEVEL TOOLS</text>
 </g>
-<text class="dg-sub" x="80" y="552">Built once per signal, consumed by every domain that needs it — never re-ingested per platform.</text>
-<text class="dg-label" x="80" y="570">SERVIR DATA CATALOG — PUBLIC DATA ON SOURCE COOPERATIVE (EARLY BUILD)</text>
+<text class="dg-sub" x="80" y="552">Built once per signal, consumed by every domain that needs it, never re-ingested per platform.</text>
+<text class="dg-label" x="80" y="570">SERVIR DATA CATALOG, PUBLIC DATA ON SOURCE COOPERATIVE (EARLY BUILD)</text>
 </g>
-<text class="dg-label-accent" text-anchor="middle" x="540" y="704">PROVENANCE AT EVERY LAYER — THE DATA, CODE AND SETTINGS BEHIND EACH RESULT</text>
+<text class="dg-label-accent" text-anchor="middle" x="540" y="704">PROVENANCE AT EVERY LAYER, THE DATA, CODE AND SETTINGS BEHIND EACH RESULT</text>
 </svg>
-<p class="diagram-caption">Fig. 1 — One shared stack, three domains on top. Section numbers point to where each layer is specified below. This is the target picture. The MCP server runs today, the job layer and data catalog are partly built, and the gateway is not built (§02, §07).</p>
-</div>
-<div class="note">
-<strong>What this plan is, precisely.</strong> A build order for the shared gateway and capability layer, the per-platform agents that sit on top of it, and the sequencing that gets from today's scattered hub repos to the SERVIR-AI-consolidated system — grounded in Master Architecture v1.7 and the GeoAI Strategy document. The December 2026 update adds what the SERVIR-AI repositories show has been built since.
-    </div>
-</div>
-</section></main><div class="wrap"><div class="pager">
-<a href="index.html"><span class="lbl">← Back</span>Overview</a>
-<a href="02-gateway.html" style="text-align:right;"><span class="lbl">Next →</span>02 · Gateway &amp; Integration Architecture</a>
-</div></div>
-<footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
-</body>
-</html>
+<p class="diagram-caption">Fig. 1: One shared stack, three domains on top. Section numbers point to where each layer is specified below. This is the target picture. The MCP server runs today, the job layer and data catalog are partly built, and the gateway is not built (Gateway, Shared parts).</p>
+</div><div class="note">
+<strong>What this plan is, precisely.</strong> A build order for the shared gateway and capability layer, the per-platform agents that sit on top of it, and the sequencing that gets from today's scattered hub repos to the SERVIR-AI-consolidated system, grounded in Master Architecture v1.7 and the GeoAI Strategy document. The December 2026 update adds what the SERVIR-AI repositories show has been built since.
+    </div></div></div><div class="g4-band new " id="architecture-now"><div class="wrap"><header class="g4-head"><h3>How much of it exists today</h3><div><p>The MCP server is live. The job layer and the data catalog are partly built. The front door is not built yet.</p></div></header><ol class="lad"><li class="c-pass"><b>MCP server, answer check and receipts</b><span>Live</span></li><li class="c-pass"><b>Data contributions</b><span>Live</span></li><li class="c-built"><b>Job layer</b><span>Partly built</span></li><li class="c-built"><b>SERVIR data catalog</b><span>Partly built</span></li><li class="c-wait"><b>Shared document search</b><span>Design only</span></li><li class="c-none"><b>Gateway</b><span>Not built</span></li><li class="c-none"><b>Agent2Agent registry and domain agents</b><span>Not built</span></li></ol><p class="g4-after">Status on December 21, 2026. The <a href="02-gateway.html">Gateway page</a> explains each part.</p></div></div></div></div><footer class="win foot"><section class="end"><h2>See each part up close</h2><div><p>The gateway and the code, the GeoAI strategy, and the parts that all three platforms share.</p><div class="acts"><a class="pill light" href="02-gateway.html">Gateway</a><a class="pill line" href="03-geoai.html">GeoAI strategy</a><a class="pill line" href="07-shared-infra.html">Shared parts</a></div></div></section><div class="foot-in"><div class="foot-top"><a class="mark" href="index.html" aria-label="Platform Inventory overview"><img class="on-dark" src="assets/site/servir-white.svg" alt="SERVIR" width="174" height="34"></a><p class="about">Engineering draft for review, not a final build commitment. It is a working record of three shared platforms and the services behind them.</p></div>
+<nav class="foot-links" aria-label="Footer">
+<div><h3>Platforms</h3><ul><li><a href="04-global-risk.html">Global Risk</a></li><li><a href="05-food-security.html">Food Security</a></li><li><a href="06-nrm.html">Natural Resource Management</a></li></ul></div>
+<div><h3>Services</h3><ul><li><a href="platform-services.html">Platform services</a></li><li><a href="09-services.html">Hub services</a></li><li><a href="10-nasa.html">NASA assets</a></li></ul></div>
+<div><h3>Architecture</h3><ul><li><a href="#architecture">How to build this</a></li><li><a href="02-gateway.html">Gateway and repositories</a></li><li><a href="07-shared-infra.html">Shared parts</a></li></ul></div>
+<div><h3>Plan and sources</h3><ul><li><a href="08-decisions.html">Decisions and roadmap</a></li><li><a href="11-appendix.html">Sources</a></li><li><a href="full-plan.html">The plan on one page</a></li></ul></div></nav>
+<p class="note">The Global Secretariat is hosted by SIG-NAL. Earth imagery: NASA Earth Observatory. The hub network is drawn over land outlines from Natural Earth.</p></div></footer></main>
+<dialog class="sheet" id="sheet" aria-label="Menu"><div class="sheet-bar"><span class="mark"><img src="assets/site/servir-white.svg" alt="SERVIR" width="174" height="34"></span><button type="button" class="close" id="shut">Close</button></div><nav aria-label="Main, phone"><a href="index.html">Overview</a><details open><summary>Platforms</summary><ul><li><a href="04-global-risk.html">Global Risk</a></li><li class="s2"><a href="04-global-risk-methods.html">Methods</a></li><li class="s2"><a href="04-global-risk-engineering.html">Engineering detail</a></li><li><a href="05-food-security.html">Food Security</a></li><li class="s2"><a href="05-food-security-engineering.html">Engineering detail</a></li><li><a href="06-nrm.html">Natural Resource Management</a></li><li class="s2"><a href="06-nrm-themes.html">Themes in detail</a></li><li class="s2"><a href="06-nrm-engineering.html">Engineering detail</a></li></ul></details><a href="platform-services.html">SERVIR MCP</a><details><summary>Services</summary><ul><li><a href="09-services.html">Hub services</a></li><li><a href="10-nasa.html">NASA assets</a></li></ul></details><details><summary>Architecture</summary><ul><li><a href="#architecture">How to build this</a></li><li><a href="02-gateway.html">Gateway</a></li><li><a href="03-geoai.html">GeoAI strategy</a></li><li><a href="07-shared-infra.html">Shared parts</a></li></ul></details><details><summary>Plan and sources</summary><ul><li><a href="08-decisions.html">Decisions and roadmap</a></li><li><a href="11-appendix.html">Sources and terms</a></li><li><a href="full-plan.html">The plan on one page</a></li></ul></details></nav></dialog>
+<script src="assets/site/inventory.js?v=f383e360"></script></body></html>
