@@ -15,21 +15,23 @@ from collections import Counter
 from html import escape
 from pathlib import Path
 
+from status_words import word
+
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "06-nrm.html"
 THEMES = ROOT / "06-nrm-themes.html"
 DETAIL = ROOT / "06-nrm-engineering.html"
 FULL = ROOT / "full-plan.html"
 
-# state: label, colour class, meaning
+# state: label, colour class, meaning. The words and colours are shared by all three platforms.
 STATES = {
-    "live": ("Live", "fs-live", "in use on the public platform"),
-    "tool": ("SERVIR tool exists", "s-live", "works in some countries, and has to be joined to the platform"),
-    "partner": ("Partner has it", "s-partner", "a tool or data set from others, ready to connect"),
-    "check": ("Needs checking", "s-build", "SERVIR built something, and we have to confirm that it works"),
-    "test": ("In testing", "fs-test", "our own first version has run on real data, and is not ready to use"),
-    "gap": ("Data missing", "s-gap", "the data or the science is not there yet"),
-    "none": ("Not built yet", "fs-none", "planned, no code yet"),
+    "live": word("live"),
+    "tool": word("tool", "SERVIR tool exists", "works in some countries, and has to be joined to the platform"),
+    "partner": word("tool", "Partner has it", "a tool or data set from others, ready to connect"),
+    "test": word("test", meaning="our own first version has run on real data, and is not ready to use"),
+    "check": word("runs", meaning="SERVIR built something, and we have to confirm that it works"),
+    "gap": word("wait", meaning="the data or the science is not there yet"),
+    "none": word("none"),
 }
 NOT_PLANNED = ("Not planned", "s-na")
 CLOCKS = {"alert": "Alerts", "annual": "Each year", "ahead": "Looking ahead"}
