@@ -1204,7 +1204,7 @@
         "field",
         "harvest"
       ],
-      "url": "https://servirglobal.net/services/crop-type-mapping-and-condition-assessment-senegal"
+      "url": "https://intgeocenter.umd.edu/posts/SERVIR-West-Africa-Agricultural-monitoring"
     },
     {
       "id": "afghanistan",
@@ -1214,7 +1214,7 @@
         "field",
         "harvest"
       ],
-      "url": "https://servirglobal.net/news/servir-develops-new-method-afghanistan-wheat-mapping-enhance-food-security"
+      "url": "https://link.springer.com/chapter/10.1007/978-3-030-73569-2_5"
     },
     {
       "id": "nepal-rice",
@@ -1243,8 +1243,7 @@
       "covers": [
         "harvest",
         "people"
-      ],
-      "url": "https://www.servirglobal.net/ServiceCatalogue/details/5c19008a935208d9a25c1275"
+      ]
     },
     {
       "id": "insurance-payouts",
@@ -1290,7 +1289,7 @@
       "covers": [
         "farm"
       ],
-      "url": "https://servirglobal.net/services/mapping-soil-fertility-ecuador"
+      "url": "https://agris.fao.org/search/en/records/67235725b605bda15e0a4551"
     },
     {
       "id": "wendou",

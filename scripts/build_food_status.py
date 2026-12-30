@@ -169,7 +169,9 @@ def group_tile(name: str, parts: list[dict]) -> str:
 def examples(data: dict, block: dict) -> str:
     """SERVIR services that already do what a block does, then other tools."""
     cases = {c["id"]: c for c in data["cases"]}
-    rows = [f'<li><a href="{escape(cases[i]["url"])}">{escape(cases[i]["name"])}</a>: {escape(cases[i]["decision"])}</li>'
+    # a service whose own page has gone is named without a link
+    named = {i: f'<a href="{escape(c["url"])}">{escape(c["name"])}</a>' if c.get("url") else escape(c["name"]) for i, c in cases.items()}
+    rows = [f'<li>{named[i]}: {escape(cases[i]["decision"])}</li>'
             for i in block.get("cases", [])] + [
         f'<li><a href="{escape(o["url"])}">{escape(o["name"])}</a>: {escape(o["note"])}</li>' if isinstance(o, dict) else f"<li>{escape(o)}</li>"
         for o in block.get("others", [])]

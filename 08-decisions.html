@@ -37,7 +37,7 @@
 <main><section class="plan-section" id="decisions">
 <div class="wrap">
 <div class="section-head"><span class="section-num">08</span><h2>Decisions Status Board &amp; Phased Roadmap</h2></div>
-<p class="section-dek">23 tracked decisions: 22 as of Master Architecture v1.7, plus #23 raised since. The December 2026 update changes #1, #2 and #15 only; the rest stand as recorded in September. All 14 original items have a direction; 8 more surfaced when the three standalone platform documents were folded in. In September, <b>18 of the 22 still had real, unstarted next actions</b>, and none of the 8 newest had an owner.</p>
+<p class="section-dek">23 tracked decisions: 22 as of Master Architecture v1.7, plus #23 raised since. The December 2026 updates change #1, #2, #14, #15 and #19 only; the rest stand as recorded in September. All 14 original items have a direction; 8 more surfaced when the three standalone platform documents were folded in. In September, <b>18 of the 22 still had real, unstarted next actions</b>, and none of the 8 newest had an owner.</p>
 <h3 class="subhead">Decisions 1–14 — the September 1–2 resolution round</h3>
 <div class="table-scroll">
 <table>
@@ -53,10 +53,10 @@
 <tr><td>8</td><td>Hub-sequencing mismatch</td><td><span class="pill pill-resolved">Resolved</span></td><td>Food Security's own hub-sequencing mismatch hasn't been separately walked through.</td></tr>
 <tr><td>9</td><td>AI build-out ownership &amp; sequencing</td><td><span class="pill pill-resolved">Resolved</span></td><td>Contingent on Decision #12; no named engineering owner yet.</td></tr>
 <tr><td>10</td><td>Vendor-neutrality commitment</td><td><span class="pill pill-resolved">Resolved</span></td><td>None.</td></tr>
-<tr><td>11</td><td>Reactivate-vs-build + Mesoamerica/Central America</td><td><span class="pill pill-resolved">Resolved</span></td><td>David's status check on six dormant tools hasn't happened yet.</td></tr>
+<tr><td>11</td><td>Reactivate-vs-build + Mesoamerica/Central America</td><td><span class="pill pill-resolved">Resolved</span></td><td>The status check on six dormant tools hasn't happened yet.</td></tr>
 <tr><td>12</td><td>Coordination with SERVIR-AI/global-platform</td><td><span class="pill pill-resolved">Resolved</span></td><td><b>Not yet contacted — blocks Decision #9's agent build from starting.</b></td></tr>
 <tr><td>13</td><td>Crop-model licensing (DSSAT vs. PCSE/WOFOST)</td><td><span class="pill pill-resolved">Resolved to a process</span></td><td>Bake-off hasn't been scoped or run yet.</td></tr>
-<tr><td>14</td><td>Single shared gateway (SERVIR-AI as target)</td><td><span class="pill pill-resolved">Resolved</span></td><td><b>Hub-org migration inventory (§02) hasn't happened — now upstream of Decision #9's first three agents.</b></td></tr>
+<tr><td>14</td><td>Single shared gateway (SERVIR-AI as target)</td><td><span class="pill pill-resolved">Resolved</span></td><td>The repository inventory is complete (§02): 262 public repositories, each with a call on where it goes. <b>The moves themselves have not started, and Decision #9's first three agents wait on them.</b></td></tr>
 </tbody>
 </table>
 </div>
@@ -69,7 +69,7 @@
 <tr><td>16</td><td>Direct integration talks — Pyregence/Pyrecast, HydraFloods teams</td><td><span class="pill pill-build">Part-resolved</span></td><td><b>Pyregence side reviewed</b> (§04): <code class="mono" style="font-size:0.85em;">pyretechnics</code> is on PyPI under EPL-2.0 and co-authored inside SIG, so this is an internal adoption decision, not an external negotiation. The open question moved: not "can we use it" but <b>who builds the non-US fuel-model layer</b>. HydraFloods side still unreviewed, conversation not initiated.</td></tr>
 <tr><td>17</td><td>Exposure-data refresh cadence &amp; licensing (WorldPop, Open Buildings, IBAT)</td><td><span class="pill pill-open">Open</span></td><td>Not yet reviewed.</td></tr>
 <tr><td>18</td><td>Regional hub governance model for locally-calibrated overrides</td><td><span class="pill pill-open">Open</span></td><td>No governance model drafted.</td></tr>
-<tr><td>19</td><td>EUDR application-date reconfirmation</td><td><span class="pill pill-open">Open</span></td><td>Not yet reconfirmed against official EU source.</td></tr>
+<tr><td>19</td><td>EUDR application-date reconfirmation</td><td><span class="pill pill-open">Open</span></td><td>Checked on 30 December 2026 with the <a href="https://trade.ec.europa.eu/access-to-markets/en/news/delay-until-december-2026-and-other-developments-implementation-eudr-regulation">European Commission</a>. The rules apply from 30 December 2026 for large and medium companies, and from 30 June 2027 for most micro and small ones.</td></tr>
 <tr><td>20</td><td>Crop-type coverage prioritization for servir-aces</td><td><span class="pill pill-open">Open</span></td><td>No prioritization made — largest build effort alongside #13.</td></tr>
 <tr><td>21</td><td>Chain-of-custody/traceability standard (logistics)</td><td><span class="pill pill-open">Open</span></td><td>No specialist conversation scoped yet.</td></tr>
 <tr><td>22</td><td>User-tiering for NRM Decision Support layer</td><td><span class="pill pill-open">Open</span></td><td>Still open internally per the PDD itself.</td></tr>
@@ -78,7 +78,7 @@
 </table>
 </div>
 <div class="note gold">
-<strong>Two decisions gate everything else.</strong> Decision #12 (contact SERVIR-AI/global-platform's maintainers) and Decision #14's residual (map which hub-org repos migrate into SERVIR-AI) are both upstream blockers — no domain agent in §04–06 should start building against the gateway until both move.
+<strong>Two decisions gate everything else.</strong> Decision #12 (contact SERVIR-AI/global-platform's maintainers) and Decision #14's residual (move the chosen hub-org repos into SERVIR-AI, now that they are mapped in §02) are both upstream blockers — no domain agent in §04–06 should start building against the gateway until both move.
     </div>
 <h3 class="subhead" id="roadmap">Four-phase roadmap</h3>
 <p style="font-size:0.9rem;color:var(--ink-soft);">Per the GeoAI Strategy document — carried here in full rather than referenced, since it's the sequencing this entire engineering plan builds toward.</p>
@@ -86,7 +86,7 @@
 <table>
 <thead><tr><th>Phase</th><th>Window</th><th>Focus</th></tr></thead>
 <tbody>
-<tr><td><b>I — Platform Development</b></td><td>2026 <span class="pill pill-build">Underway</span></td><td>Stand up the gateway and shared capability layer; wrap the first three agents (Flood Risk, Field &amp; Crop-Type, Land Cover &amp; Change) per Decision #9; resolve the SERVIR-AI migration mapping.</td></tr>
+<tr><td><b>I — Platform Development</b></td><td>2026 <span class="pill pill-build">Underway</span></td><td>Stand up the gateway and shared capability layer; wrap the first three agents (Flood Risk, Field &amp; Crop-Type, Land Cover &amp; Change) per Decision #9; resolve the SERVIR-AI migration mapping. <b>On 30 December 2026:</b> the mapping is done, the gateway and the three agents are not built, so this phase carries into 2027.</td></tr>
 <tr><td><b>II — Case-Study Expansion</b></td><td>2027–28</td><td>Extend agents into the remaining domain capabilities per §04–06's build tables; run the DSSAT/PCSE bake-off (Decision #13); prioritize servir-aces crop coverage (Decision #20).</td></tr>
 <tr><td><b>III — Generalization &amp; Platform Integration</b></td><td>2028–29</td><td>Cross-platform Agent2Agent federation matures; shared infrastructure (§07) fully consolidated; regional hub overrides governed (Decision #18).</td></tr>
 <tr><td><b>IV — Institutionalization &amp; Sustainability</b></td><td>2029–30</td><td>Tiered capacity-building model (§03) reaches research-lead cohorts across hubs; compute/funding model (Decision #15) settled for long-run operation.</td></tr>
