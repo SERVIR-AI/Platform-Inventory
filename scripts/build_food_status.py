@@ -15,6 +15,8 @@ from collections import Counter
 from html import escape
 from pathlib import Path
 
+from status_words import word
+
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "05-food-security.html"
 DETAIL = ROOT / "05-food-security-engineering.html"
@@ -22,12 +24,12 @@ FULL = ROOT / "full-plan.html"
 
 # state: label, colour class, meaning
 STATES = {
-    "live": ("Live", "fs-live", "in use on the public platform"),
-    "passed": ("Passes in part", "s-live", "passes its test in some places, seasons or crops, and not in others"),
-    "runs": ("Runs, not tested", "s-partner", "gives real results that have not been tested yet"),
-    "held": ("Failed its test", "s-gap", "runs on real data, and is held back because it missed the mark"),
-    "started": ("Waiting for data", "s-build", "built, and has run only on sample data"),
-    "none": ("Not built yet", "fs-none", "planned, no code yet"),
+    "live": word("live"),
+    "passed": word("passed", meaning="passes its test in some places, seasons or crops, and not in others"),
+    "runs": word("runs", meaning="gives real results that have not been tested yet"),
+    "held": word("failed"),
+    "started": word("wait", meaning="built, and has run only on sample data"),
+    "none": word("none"),
 }
 NOT_PLANNED = ("Not planned", "s-na")
 CLOCKS = {"map": "Where it grows", "now": "How it is doing", "season": "What it will give", "climate": "As it warms"}

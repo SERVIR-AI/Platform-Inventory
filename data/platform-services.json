@@ -1,0 +1,937 @@
+{
+ "as_of": "30 December 2026",
+ "mcp_checked": "30 December 2026",
+ "platforms": [
+  {
+   "id": "risk",
+   "name": "Global Risk",
+   "page": "04-global-risk.html",
+   "mcp_today": "Hazard maps for Southeast Asia, Taiwan and Ecuador, from partners and public sources: floods, drought, fire, landslides, cyclones, storms, tsunami and earthquakes.",
+   "next": [
+    "Release the container and register it on the shared platform.",
+    "Publish the first country map, so answers can cite it."
+   ],
+   "source": "one row per job family; checks are folded into the model they test",
+   "groups": [
+    {
+     "name": "Floods, coasts and water",
+     "services": [
+      {
+       "name": "River flood maps",
+       "test": "passed",
+       "note": "Satellites saw floods 6.5 times more often inside the 100-year map than outside. Small rivers miss their mark.",
+       "jobs": [
+        "river_flood_maps",
+        "river_flood_small",
+        "river_flood_check"
+       ],
+       "step": 2
+      },
+      {
+       "name": "River flood losses",
+       "test": "passed",
+       "note": "14 of 18 loss and people figures are within a factor of three.",
+       "jobs": [
+        "river_flood_annual",
+        "river_flood_years"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Flash flood maps",
+       "test": "passed",
+       "note": "100-year floods come out at 1.04 times the record at 1,033 river gauges. Weak in deserts and the tropics.",
+       "jobs": [
+        "flash_flood_maps",
+        "flash_flood_check"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Surface water flood maps",
+       "test": "passed",
+       "note": "Match official maps in 8 of 12 European cities. Right by district, not by street.",
+       "jobs": [
+        "pluvial_flood_maps",
+        "pluvial_flood_check"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Coastal flood maps",
+       "test": "passed",
+       "note": "The 10-year water level is off by 9 cm. Poor behind sea banks.",
+       "jobs": [
+        "coastal_flood_maps",
+        "coastal_flood_check"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Cyclone storm surge maps",
+       "test": "passed",
+       "note": "38 of 43 checks pass on 12 coasts.",
+       "jobs": [
+        "tc_surge"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Extreme rain",
+       "test": "passed",
+       "note": "Within 15% of the gauge at 73% of 2,054 gauges.",
+       "jobs": [
+        "extreme_rain_annual"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Sea level rise",
+       "test": "passed",
+       "note": "All 25 tide gauge checks that could run pass. Too coarse on some flat coasts.",
+       "jobs": [
+        "sealevel_annual"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Water stress",
+       "test": "passed",
+       "note": "River flow passes in five of six regions with enough gauges. Arizona fails.",
+       "jobs": [
+        "water_stress_annual"
+       ],
+       "step": 2
+      }
+     ]
+    },
+    {
+     "name": "Storms and wind",
+     "services": [
+      {
+       "name": "Tropical cyclone wind maps",
+       "test": "passed",
+       "note": "Peak gusts are off by 6.2 m/s at US stations. The largest gusts read too low.",
+       "jobs": [
+        "tc_wind_hazard_maps"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Tropical cyclone wind losses",
+       "test": "passed",
+       "note": "The middle country of 27 has 0.63 of its recorded losses. Not ready in seven places.",
+       "jobs": [
+        "tc_wind_annual"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Hail, thunderstorm wind and tornado maps",
+       "test": "passed",
+       "note": "US maps pass every national test. Elsewhere they only show where to look next.",
+       "jobs": [
+        "severe_storm_maps"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Winter windstorm",
+       "test": "passed",
+       "note": "12 of 14 checks pass. Both failures are deaths in the United States.",
+       "jobs": [
+        "windstorm_annual",
+        "windstorm_check"
+       ],
+       "step": 2
+      }
+     ]
+    },
+    {
+     "name": "Heat, cold, drought and fire",
+     "services": [
+      {
+       "name": "Extreme heat",
+       "test": "passed",
+       "note": "The 1-in-10 hottest day is off by 1.1 °C at 3,275 stations. Deaths are untested outside Europe.",
+       "jobs": [
+        "extreme_heat_annual",
+        "extreme_check"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Cold and frost",
+       "test": "passed",
+       "note": "The 1-in-10 coldest night is off by 1.9 °C. No loss test yet.",
+       "jobs": [
+        "extreme_cold_annual"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Heat, cold and rain layers for the United States",
+       "test": "test",
+       "note": "First runs, compared with reference maps.",
+       "jobs": [
+        "heat_cold_rain_us_layer"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Street-scale summer heat, 30 m",
+       "test": "test",
+       "note": "One city, Phoenix. The satellite detail adds nothing there yet.",
+       "jobs": [
+        "heat_downscale_30m",
+        "heat_covariates"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Drought and crop losses",
+       "test": "passed",
+       "note": "Crop yields pass in six of seven regions. Fails in Ethiopia.",
+       "jobs": [
+        "drought_annual",
+        "drought_ee_layer",
+        "drought_subnational_check"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Wildfire, average year",
+       "test": "passed",
+       "note": "104 of 108 checks pass in 22 regions.",
+       "jobs": [
+        "wildfire_annual",
+        "wildfire_prepare",
+        "wildfire_check"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Daily fire danger",
+       "test": "test",
+       "note": "Ranked the start days of 44 destructive California fires well. Not tested elsewhere.",
+       "jobs": [
+        "wildfire_danger_daily"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Fire line intensity",
+       "test": "runs",
+       "note": "Two real runs, not compared with measured fires.",
+       "jobs": [
+        "wildfire_fireline_intensity"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Ground that is hard for firefighters",
+       "test": "test",
+       "note": "Some skill on eight California fires, and no more than road access alone.",
+       "jobs": [
+        "wildfire_terrain_difficulty"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Evacuation time by zone",
+       "test": "test",
+       "note": "About the right size for one town. One town cannot prove it.",
+       "jobs": [
+        "wildfire_evacuation_time"
+       ],
+       "step": 2
+      }
+     ]
+    },
+    {
+     "name": "Air and dust",
+     "services": [
+      {
+       "name": "Air quality and smoke",
+       "test": "test",
+       "note": "Daily particles pass in all four regions scored. Many regions still have no run.",
+       "jobs": [
+        "air_quality_annual",
+        "air_quality_check"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Dust and sand storms",
+       "test": "test",
+       "note": "Ranks places well in 13 regions, and counts dust days poorly.",
+       "jobs": [
+        "dust_annual",
+        "dust_regions",
+        "dust_check"
+       ],
+       "step": 2
+      }
+     ]
+    },
+    {
+     "name": "Earth hazards",
+     "services": [
+      {
+       "name": "Earthquake losses",
+       "test": "passed",
+       "note": "19 of 21 checks pass. Single earthquakes can be five times off.",
+       "jobs": [
+        "earthquake_annual",
+        "earthquake_check"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Tsunami maps",
+       "test": "passed",
+       "note": "Heights are typically within a factor of 1.4. Losses are rough.",
+       "jobs": [
+        "tsunami_annual",
+        "tsunami_check"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Volcano",
+       "test": "passed",
+       "note": "Eruption counts are within 30% of the record. Thin ash is too small.",
+       "jobs": [
+        "volcano_annual",
+        "volcano_check"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Landslides",
+       "test": "passed",
+       "note": "Deaths are within a factor of three in 9 of 11 countries. Far too few in Central Asia.",
+       "jobs": [
+        "landslide_annual",
+        "landslide_check"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Land subsidence",
+       "test": "passed",
+       "note": "All 13 required checks pass. The rate in Tehran is off.",
+       "jobs": [
+        "subsidence_annual",
+        "subsidence_check"
+       ],
+       "step": 2
+      }
+     ]
+    },
+    {
+     "name": "Snow, ice and glaciers",
+     "services": [
+      {
+       "name": "Glacial lake floods",
+       "test": "passed",
+       "note": "All eight required checks pass. Losses are not ready.",
+       "jobs": [
+        "glof_annual",
+        "glof_check"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Snow avalanches",
+       "test": "passed",
+       "note": "All 12 Swiss checks pass. Ranks ground less well abroad.",
+       "jobs": [
+        "avalanche_annual",
+        "avalanche_check"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Ice storms and freezing rain",
+       "test": "passed",
+       "note": "69% of 682 stations are within a factor of two.",
+       "jobs": [
+        "ice_storm_annual",
+        "ice_storm_check"
+       ],
+       "step": 2
+      }
+     ]
+    },
+    {
+     "name": "Across all hazards",
+     "services": [
+      {
+       "name": "All hazards on one timeline",
+       "test": "runs",
+       "note": "Adds up losses by district, province and country. Tested on made-up data only.",
+       "jobs": [
+        "combine_annual"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Hazard by district, province and country",
+       "test": "runs",
+       "note": "First used on one country. It adds up maps that have their own tests.",
+       "jobs": [
+        "hazard_areas"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Roads and power lines at risk",
+       "test": "test",
+       "note": "Compared with one global study and one hurricane.",
+       "jobs": [
+        "infrastructure"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Ground height for flood models",
+       "test": "test",
+       "note": "Built, and compared with laser surveys in 14 places. Each model still has to test it.",
+       "jobs": [
+        "terrain_ground"
+       ],
+       "step": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "food",
+   "name": "Food Security",
+   "page": "05-food-security.html",
+   "mcp_today": "Maize in Kenya and Zambia and rice in Ecuador, from outside reports, climate indexes and crop calendars.",
+   "next": [
+    "Register the service card, which is written.",
+    "Send the first crop calendars. Drafts for 32 countries are ready."
+   ],
+   "source": "one row per job family",
+   "groups": [
+    {
+     "name": "The field",
+     "services": [
+      {
+       "name": "Field outlines",
+       "test": "passed",
+       "note": "Finds farmland in lowland Cambodia and Vietnam. Fails in most of Africa.",
+       "jobs": [
+        "fields",
+        "fields_check"
+       ],
+       "step": 2
+      }
+     ]
+    },
+    {
+     "name": "The harvest",
+     "services": [
+      {
+       "name": "Crop condition this season",
+       "test": "passed",
+       "note": "Passes for maize, soy and pasture in part. Failed for rice, wheat, sorghum and cassava.",
+       "jobs": [
+        "in_season"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Harvest forecast",
+       "test": "passed",
+       "note": "Passes in a few places only. It gives no estimate where it cannot beat simple guesses.",
+       "jobs": [
+        "seasonal"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Land and water productivity",
+       "test": "passed",
+       "note": "3,457 provinces. Matches reported yields in some countries only.",
+       "jobs": [
+        "productivity"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Ripening in a warmer climate",
+       "test": "runs",
+       "note": "Days from planting to ripeness, from warmth alone.",
+       "jobs": [
+        "climate"
+       ],
+       "step": 2
+      }
+     ]
+    },
+    {
+     "name": "Infrastructure and trade",
+     "services": [
+      {
+       "name": "Roads and detours",
+       "test": "passed",
+       "note": "41 of 45 test distances are within 10%. Truck times failed.",
+       "jobs": [
+        "roads"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Crop trade between countries",
+       "test": "passed",
+       "note": "Shows who buys from whom, not who will import less.",
+       "jobs": [
+        "trade"
+       ],
+       "step": 2
+      }
+     ]
+    },
+    {
+     "name": "The people",
+     "services": [
+      {
+       "name": "Hunger ratings",
+       "test": "passed",
+       "note": "38 countries. Analysts' projections were right for 84% of areas.",
+       "jobs": [
+        "food_insecurity"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Global shock watch",
+       "test": "passed",
+       "note": "Passes for maize worldwide, but not in Africa on its own.",
+       "jobs": [
+        "global_watch"
+       ],
+       "step": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nrm",
+   "name": "Natural Resource Management",
+   "page": "06-nrm.html",
+   "mcp_today": "Land cover for the Himalaya region and 12 other countries, with mapped mining, mangroves and restoration areas made by hubs and partners.",
+   "next": [
+    "Write a service card, which NRM does not have yet.",
+    "Choose one service that passed, and publish its map or table."
+   ],
+   "source": "one row per job",
+   "groups": [
+    {
+     "name": "Forest and mining",
+     "services": [
+      {
+       "name": "Find change in a place",
+       "test": "passed",
+       "note": "Forest clearing passed in Peru's Amazon. It did not in western Brazil or Nepal.",
+       "step": 2
+      },
+      {
+       "name": "Did a flagged patch of forest really become barer?",
+       "test": "passed",
+       "note": "Passed in Peru's Amazon, and in part in Brazil's.",
+       "step": 2
+      },
+      {
+       "name": "Was forest cleared, or damaged and still standing?",
+       "test": "passed",
+       "note": "Passed in Brazil's Amazon, from 5 to 100 ha and a year later.",
+       "step": 2
+      },
+      {
+       "name": "Where did light logging open the canopy?",
+       "test": "passed",
+       "note": "Ranks hectares in Brazil's Amazon. Gives no area.",
+       "step": 2
+      },
+      {
+       "name": "What share of a list of alerts is real?",
+       "test": "passed",
+       "note": "Passed in Peru's Amazon, for a random list.",
+       "step": 2
+      },
+      {
+       "name": "How late are alerts?",
+       "test": "passed",
+       "note": "Gives a waiting time only where the method passed.",
+       "step": 2
+      },
+      {
+       "name": "Find new mines in a forest",
+       "test": "test",
+       "note": "Undecided in Brazil and Peru.",
+       "step": 2
+      },
+      {
+       "name": "Search for mines, taught by your own labels",
+       "test": "passed",
+       "note": "Passed in whole boxes in Ghana. Tests itself on your labels.",
+       "step": 2
+      },
+      {
+       "name": "Alert maps, figures and notices",
+       "test": "each",
+       "note": "Shows the test of each layer it carries.",
+       "step": 2
+      }
+     ]
+    },
+    {
+     "name": "Land maps and areas",
+     "services": [
+      {
+       "name": "Forest map of Nepal, 2017 to 2025",
+       "test": "passed",
+       "note": "Passed every mark in every year, on 10,000 new plots.",
+       "step": 2
+      },
+      {
+       "name": "Cropland map of Rwanda, Malawi, Ethiopia and Uganda",
+       "test": "passed",
+       "note": "Only the years that passed are offered.",
+       "step": 2
+      },
+      {
+       "name": "Land map from your own labelled plots",
+       "test": "each",
+       "note": "Tested on plots held back.",
+       "step": 2
+      },
+      {
+       "name": "How much forest or cropland a place had",
+       "test": "passed",
+       "note": "Counted from labelled places, with a range. Too few labels are refused.",
+       "step": 2
+      },
+      {
+       "name": "Yearly area from samples",
+       "test": "each",
+       "note": "Each area is judged against your own marks.",
+       "step": 2
+      },
+      {
+       "name": "Area when the people who labelled disagree",
+       "test": "passed",
+       "note": "Passed in the United States only, with five or more readers.",
+       "step": 2
+      },
+      {
+       "name": "Test a map with published labels",
+       "test": "each",
+       "note": "This is the test itself.",
+       "step": 2
+      },
+      {
+       "name": "Which model to use in a country",
+       "test": "each",
+       "note": "Lists only what passed there.",
+       "step": 2
+      },
+      {
+       "name": "Run a theme",
+       "test": "each",
+       "note": "Shows the test for the country.",
+       "step": 2
+      },
+      {
+       "name": "Rank land on a budget, and plan together",
+       "test": "each",
+       "note": "Refuses a map that failed or was not tested there.",
+       "step": 2
+      }
+     ]
+    },
+    {
+     "name": "Carbon",
+     "services": [
+      {
+       "name": "Tonnes of CO2 from cleared forest",
+       "test": "passed",
+       "note": "Clearing passed. Forest damage failed.",
+       "step": 2
+      },
+      {
+       "name": "Were emissions lower than in an earlier period?",
+       "test": "passed",
+       "note": "One set of places, read for both periods. Says nothing about why.",
+       "step": 2
+      },
+      {
+       "name": "How many places to label before a change shows",
+       "test": "passed",
+       "note": "Passed in 13 more countries, with up to three groups of land.",
+       "step": 2
+      },
+      {
+       "name": "Forest carbon of one place",
+       "test": "test",
+       "note": "An estimate in Nepal, a trial in Peru and Mexico.",
+       "step": 2
+      },
+      {
+       "name": "Forest carbon from your own plots",
+       "test": "test",
+       "note": "Passed in Sweden. Not tested in the tropics.",
+       "step": 2
+      },
+      {
+       "name": "Forest carbon gained or lost, from plots measured twice",
+       "test": "passed",
+       "note": "A trial in Mexico, where it passed. Needs 30 plots.",
+       "step": 2
+      },
+      {
+       "name": "Carbon in mangrove soil",
+       "test": "passed",
+       "note": "Passed with five or more sites of your own. Undecided for one place.",
+       "step": 2
+      },
+      {
+       "name": "Wood that charcoal took",
+       "test": "passed",
+       "note": "Holds as a wide range only.",
+       "step": 2
+      },
+      {
+       "name": "Wood on plots of African dry woodland",
+       "test": "passed",
+       "note": "Close to weighed trees in four countries.",
+       "step": 2
+      },
+      {
+       "name": "Land needed to grow a yearly supply of wood",
+       "test": "runs",
+       "note": "Needs a growth rate measured on local plots.",
+       "step": 2
+      },
+      {
+       "name": "Wood burned as fuel in a country",
+       "test": "runs",
+       "note": "Shows every estimate, because they rarely agree.",
+       "step": 2
+      }
+     ]
+    },
+    {
+     "name": "Did it work?",
+     "services": [
+      {
+       "name": "Did one place change because of what was done?",
+       "test": "passed",
+       "note": "River flow passes in Brazil and Austria. Undecided in seven other countries.",
+       "step": 2
+      },
+      {
+       "name": "Did an action at many places work?",
+       "test": "passed",
+       "note": "Passed over many countries together, and in none alone.",
+       "step": 2
+      },
+      {
+       "name": "How large a change would show, before you start",
+       "test": "passed",
+       "note": "Most marks passed. A plan, never a promise.",
+       "step": 2
+      },
+      {
+       "name": "Did forest loss change, against similar land?",
+       "test": "passed",
+       "note": "No false claims in 60 sets of places in six countries. Needs 10 places.",
+       "step": 2
+      },
+      {
+       "name": "Did many places with one action change together?",
+       "test": "test",
+       "note": "False alarms are undecided.",
+       "step": 2
+      },
+      {
+       "name": "How often is the change check wrong on your data?",
+       "test": "each",
+       "note": "This is the test itself.",
+       "step": 2
+      }
+     ]
+    },
+    {
+     "name": "Water, heat and daily life",
+     "services": [
+      {
+       "name": "Did a reservoir gain or lose water?",
+       "test": "passed",
+       "note": "Passed in the United States. Undecided in Brazil's dry northeast.",
+       "step": 2
+      },
+      {
+       "name": "Did water come where wetlands were restored?",
+       "test": "passed",
+       "note": "Sweden and Wisconsin, on average over many wetlands.",
+       "step": 2
+      },
+      {
+       "name": "Did a lake rise or fall in a year?",
+       "test": "test",
+       "note": "No country passed every mark. Norway is refused.",
+       "step": 2
+      },
+      {
+       "name": "Did an action change many lakes?",
+       "test": "passed",
+       "note": "Passed over 31 countries together, and in none alone.",
+       "step": 2
+      },
+      {
+       "name": "Was a year or season dry or wet?",
+       "test": "passed",
+       "note": "Australia and the United States. Refused in Colombia and Sudan.",
+       "step": 2
+      },
+      {
+       "name": "How much water a river carries",
+       "test": "passed",
+       "note": "Only with a gauge in the same river basin.",
+       "step": 2
+      },
+      {
+       "name": "Usual flood, large flood and driest week of a river",
+       "test": "passed",
+       "note": "Differs by amount and country. Empty where it did not pass.",
+       "step": 2
+      },
+      {
+       "name": "Which of two rivers carries more nitrate?",
+       "test": "passed",
+       "note": "Brazil and Uruguay only. Failed in Mexico.",
+       "step": 2
+      },
+      {
+       "name": "Did a place get warmer or cooler?",
+       "test": "passed",
+       "note": "The lowland Amazon of Peru and Brazil only.",
+       "step": 2
+      },
+      {
+       "name": "Did places cool where trees came back?",
+       "test": "test",
+       "note": "False alarms are undecided.",
+       "step": 2
+      },
+      {
+       "name": "From where can people see a natural place?",
+       "test": "passed",
+       "note": "Passed for where it is out of sight, in three countries.",
+       "step": 2
+      },
+      {
+       "name": "Which parks likely draw more visits?",
+       "test": "passed",
+       "note": "Puts parks in order. Never gives a number of visits.",
+       "step": 2
+      },
+      {
+       "name": "Yearly amounts for 27 ecosystem services, from a field sheet",
+       "test": "passed",
+       "note": "Passed on farms, forest, soil and river mud. The rest is not tested.",
+       "step": 2
+      }
+     ]
+    },
+    {
+     "name": "Wildlife and restoration",
+     "services": [
+      {
+       "name": "What has trees already, before planting",
+       "test": "passed",
+       "note": "Parts of Brazil. Honduras and Peru are not offered.",
+       "step": 2
+      },
+      {
+       "name": "How many places a wildlife survey must visit",
+       "test": "passed",
+       "note": "Birds in the United States only.",
+       "step": 2
+      },
+      {
+       "name": "Places to visit, from your own first counts",
+       "test": "passed",
+       "note": "Birds in the United States. Failed for cameras in Tanzania.",
+       "step": 2
+      },
+      {
+       "name": "Did an animal gain or lose, across surveys?",
+       "test": "passed",
+       "note": "United States, Canada, Australia and one savanna in Tanzania.",
+       "step": 2
+      },
+      {
+       "name": "Can counts of wildlife crime show a change?",
+       "test": "test",
+       "note": "Undecided for park records. Firm words only for seized shipments.",
+       "step": 2
+      },
+      {
+       "name": "Which species names need a second look?",
+       "test": "passed",
+       "note": "Catches wrong pairs in six countries. It may also question some right ones.",
+       "step": 2
+      },
+      {
+       "name": "Does the camera photo sorter work in a park?",
+       "test": "passed",
+       "note": "Passed on open photos of six places. Says nothing about finding people.",
+       "step": 2
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "belongs": [
+  [
+   "Maps",
+   "A flood map for one country, a forest map for one year",
+   "Yes, once a person approves it"
+  ],
+  [
+   "Tables",
+   "Crop calendars, yearly losses by district",
+   "Yes, once a person approves it"
+  ],
+  [
+   "Simple formulas",
+   "Area at risk, carbon for each hectare",
+   "Yes, once a person approves it"
+  ],
+  [
+   "Live feeds",
+   "Daily fire danger, updates through a season",
+   "Yes, once they are hosted at a web address"
+  ],
+  [
+   "Test results",
+   "Where each service passed or failed",
+   "Yes, as a table or a document"
+  ],
+  [
+   "Models that run on request",
+   "Check a forest alert, map floods for a new place",
+   "Not yet. The MCP needs a way to run jobs"
+  ]
+ ]
+}
