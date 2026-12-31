@@ -1,5 +1,5 @@
 {
-  "as_of": "25 December 2026",
+  "as_of": "30 December 2026",
   "links": [
     {
       "name": "The field",
@@ -8,13 +8,13 @@
         {
           "name": "Crop calendars",
           "state": "passed",
-          "note": "Five crops in 83 countries. 71 of 96 African seasons fit reports",
+          "note": "Expert dates in 83 countries, and gap dates in 173",
           "scale": [
             "regional"
           ],
-          "where": "Maize, rice, wheat, sorghum and millet in 83 countries",
+          "where": "Maize, rice, wheat, sorghum and millet in 83 countries from experts. Eleven crops in 173 countries from a second set",
           "works": "Covers every season of the year, including East Africa's long rains. 71 of 96 African country seasons start near a planting month the country reports. On real maize fields in seven African countries, our first planting day plus a month is about 13 days off.",
-          "limit": "Big producers such as India, China, Brazil and the United States are missing, and so is soy. Dates show the earliest planting, and wheat looks early. The harvest stage is no better than one month for the whole country. Only maize was checked on real fields."
+          "limit": "The second set fills gaps such as India, China, Brazil and the United States, and adds soy and cassava. 95 percent of its dates are untested, and dates that failed are kept out. In the expert set dates show the earliest planting, and the harvest stage is no better than one month for the whole country."
         },
         {
           "name": "Field boundaries",
@@ -48,13 +48,13 @@
         {
           "name": "Fertilizer",
           "state": "passed",
-          "note": "18 countries. Earlier farm surveys beat national figures in all six tested",
+          "note": "196 countries. Earlier farm surveys beat national figures in all six tested",
           "scale": [
             "regional"
           ],
-          "where": "National figures for 18 countries, farm surveys in six",
-          "works": "A region's earlier farm survey comes closer than the national figure in all six countries tested.",
-          "limit": "No satellite can see how much is used. The national figure alone may be no better than assuming none."
+          "where": "National figures for 196 countries, farm surveys in six",
+          "works": "A region's earlier farm survey comes closer than the national figure in all six countries tested. In open maize trials each kilogram of nitrogen added about 35 kilograms of grain in Ethiopia, 20 in northern Nigeria and 17 in Kenya.",
+          "limit": "No satellite can see how much is used. The national figure alone may be no better than assuming none. Trial plots are not ordinary farms."
         },
         {
           "name": "Crop residue",
@@ -75,7 +75,7 @@
             "local"
           ],
           "where": "Tried in the Ethiopian highlands",
-          "works": "Days when the weather allowed infection, for five diseases of wheat, rice and soy.",
+          "works": "Days when the longest wet spell and the warmth allowed infection, for five diseases of wheat, rice and soy.",
           "limit": "Not tested against outbreak records. Coffee rust and the viruses that insects carry need other methods."
         },
         {
@@ -93,7 +93,7 @@
           "name": "Tillage",
           "state": "none",
           "note": "Which fields are ploughed",
-          "limit": "Not mapped. It needs fields where we know how the soil was worked. A map without them would be a guess."
+          "limit": "Not mapped. It needs fields where we know how the soil was worked. In open maize trials harvests rose only where mulch was left as well, so the gain may belong to the mulch."
         }
       ]
     },
@@ -104,13 +104,13 @@
         {
           "name": "Global maize watch",
           "state": "passed",
-          "note": "197 countries and territories. 4 in 10 early alerts came true",
+          "note": "197 countries and territories. No alert in Africa yet",
           "scale": [
             "global"
           ],
           "where": "197 countries and territories",
-          "works": "Passes for maize. Two thirds of the way through a season, 40 percent of early alerts in 2011 to 2023 were followed by a shock, against 18 percent usually. In 2024, a year kept aside, 5 of 15 were.",
-          "limit": "Early alerts caught only 21 percent of past shocks, so no alert does not mean safe. No high-certainty alert can be given yet. Wheat, rice and cassava fail the test. Conflict did not help to foresee a harvest."
+          "works": "Passes for maize worldwide. Two thirds of the way through a season, 40 percent of early alerts in 2011 to 2023 were followed by a shock, against 18 percent usually. In 2024, a year kept aside, 5 of 15 were.",
+          "limit": "In Africa no crop clearly beats each country's past rate, so the watch gives no African alert. Early alerts caught only 21 percent of past shocks, so no alert does not mean safe. No high-certainty alert can be given yet. Wheat, rice and cassava fail the test. Conflict did not help to foresee a harvest."
         },
         {
           "name": "Soil moisture watch",
@@ -121,7 +121,7 @@
           ],
           "where": "4,074 countries and provinces",
           "works": "Eight of nine country-months of reported drought show as clearly dry.",
-          "limit": "About two months late, so it confirms a drought and does not warn of one. Agreement with rain is poor in the wet tropics."
+          "limit": "About two months late, so it confirms a drought and does not warn of one. It follows African harvests less well than a plain rain count, and agrees poorly with rain in the wet tropics."
         },
         {
           "name": "Land productivity",
@@ -151,7 +151,7 @@
           ],
           "where": "233 countries",
           "works": "About 245,000 mills, grain stores, food plants, markets and border posts, from open maps.",
-          "limit": "Checked against seven lists made by others. It finds 15 percent of palm oil mills, 21 percent of Canada's grain elevators, 46 percent of border places and 51 percent of markets with food prices. It shows where sites are known, not how many exist. Capacity is missing."
+          "limit": "Checked against seven lists made by others. It finds 15 percent of palm oil mills, 21 percent of Canada's grain elevators, 16 percent of listed markets in Nigeria and in Ethiopia, 46 percent of border places and 51 percent of markets with food prices. It shows where sites are known, not how many exist. Capacity is missing."
         },
         {
           "name": "Storage and mill capacity",
@@ -166,9 +166,9 @@
           "scale": [
             "local"
           ],
-          "where": "Zambia, Nepal, Ecuador and Central America",
+          "where": "Zambia, Malawi, Niger, Burkina Faso, Nepal, Ecuador and Central America",
           "works": "Road distances fall within 10 percent of published ones for 41 of 45 city pairs. Close a bridge and it finds the detour.",
-          "limit": "Truck times failed their check. They are faster than Google's car times in all 12 countries tested."
+          "limit": "It gives no travel times. Truck times failed two checks, the second after a repair, so only distances are used."
         },
         {
           "name": "Trade between countries",
@@ -202,12 +202,12 @@
         {
           "name": "Food shock model",
           "state": "held",
-          "note": "Tried on six past shocks. None reproduced well enough",
+          "note": "Tried on seven past years. None reproduced well enough",
           "scale": [
             "global",
             "local"
           ],
-          "where": "Tried on past shocks in Zambia, Malawi, Niger, Nepal, Ecuador and Central America",
+          "where": "Tried on past shocks in Zambia, Malawi, Niger, Burkina Faso, Nepal, Ecuador and Central America",
           "works": "Runs for districts in a country or for countries in the world.",
           "limit": "It has not reproduced a past shock. Simpler guesses did as well or better. It still needs true stocks, import prices and household incomes."
         },
@@ -224,13 +224,14 @@
         },
         {
           "name": "Food aid and hunger surveys",
-          "state": "started",
-          "note": "Reader for IPC and World Food Programme figures",
+          "state": "runs",
+          "note": "IPC counts for Zambia and Malawi",
           "scale": [
             "regional"
           ],
-          "works": "Readers for both sources, working on old sample files.",
-          "limit": "Not run on current data yet."
+          "works": "A reader for IPC counts of people in need. Its totals equal the original files in both countries.",
+          "limit": "Two countries so far. The World Food Programme reader has run on old sample files only.",
+          "where": "Zambia and Malawi"
         },
         {
           "name": "Crop stress index",
@@ -363,7 +364,7 @@
           ],
           "where": "Guatemala, Honduras, El Salvador, Nicaragua",
           "works": "Follows crop losses and lost coffee wages together. A coffee crisis can take as much food as a drought.",
-          "limit": "Its price rises miss real ones by country no less than guessing no change. It does not say which departments are hit hardest."
+          "limit": "Its price rises miss real ones by country no less than guessing no change, also with the imports of each drought's own year. It does not say which departments are hit hardest."
         },
         {
           "name": "Niger and Burkina Faso: sorghum and millet",
@@ -525,11 +526,11 @@
         "scale": [
           "regional"
         ],
-        "where": "625 districts in 27 African countries",
-        "works": "Maize ripens about 16 days sooner by 2050 on a middle path for emissions, across 11 climate models.",
+        "where": "850 districts in 27 African countries",
+        "works": "Maize ripens about 11 days sooner by 2050 on a middle path for emissions, and 15 on a high one, across 11 climate models.",
         "limit": "From warmth alone. It leaves out rain and heat damage."
       },
-      "result": "Ripens about 16 days sooner by 2050. Yield passes in Somalia only",
+      "result": "Ripens about 11 days sooner by 2050. Yield passes in Somalia only",
       "weak": "One pass in 27 can be luck. The Zambian map ranks provinces well in the 2024 drought (0.82), and its districts poorly.",
       "next": "Test the season now in the ground in Zambia."
     },
@@ -680,7 +681,7 @@
         ],
         "where": "Tested in eight African countries",
         "works": "The records are long enough to test, and the test runs.",
-        "limit": "Reported yields barely follow the weather. On trial fields the age of the crop at harvest matters more, and no official record gives it."
+        "limit": "Reported yields barely follow the weather. The age of the crop at harvest matters inside a trial field, but it did not help to guess the yield of other trials."
       },
       "climate": {
         "state": "runs",
@@ -704,7 +705,7 @@
           "local"
         ],
         "where": "Brazil",
-        "works": "An open yearly map comes close to the official soy area in most Brazilian states.",
+        "works": "An open yearly map comes within a quarter of the official soy area in 197 of 239 state harvests.",
         "limit": "By municipality it falls just short. Other countries are untested."
       },
       "now": {
@@ -787,8 +788,8 @@
           "local"
         ],
         "where": "Ghana",
-        "works": "An older open map shows the cocoa belt. SERVIR was involved in building the newer Forest Data Partnership map, and SERVIR Amazonia cocoa polygons from Peru are in its training data.",
-        "limit": "On known cocoa places in Ghana, the older map did no better than a blurred copy of itself. The Forest Data Partnership map is still being checked."
+        "works": "The Forest Data Partnership map, which SERVIR was involved in building, runs for 173 districts in Ghana. SERVIR Amazonia cocoa polygons from Peru are in its training data.",
+        "limit": "It fails its test in Ghana. It shows about four times the reported cocoa area of 2024 and calls 23 percent of other mapped places cocoa. The older map did no better than a blurred copy of itself."
       },
       "now": {
         "state": "na",
@@ -809,7 +810,7 @@
       },
       "result": "The climate score does not clearly beat a simple rule in any of six countries",
       "weak": "The size of the fall depends too much on the settings to quote one number.",
-      "next": "Finish checking the newer tree crop map."
+      "next": "Test the newest tree crop map in Ghana."
     },
     {
       "name": "Coffee",
@@ -838,7 +839,7 @@
         ],
         "where": "1,264 provinces in 54 countries",
         "works": "Land that suits arabica falls by about a third by mid-century and sits about 170 m higher.",
-        "limit": "The score beats simple guesses in only 3 of 13 countries checked by area, and loses to plain coolness when set against other tree crops. Do not quote the robusta change."
+        "limit": "The score beats simple guesses in only 3 of 13 countries checked by area, and loses to plain coolness when set against other tree crops. Adding dry air did not change that. Do not quote the robusta change."
       },
       "result": "Land suited to arabica falls 35% by mid-century, and moves 170 m uphill",
       "weak": "Too strict in dry places where farmers irrigate or shade. Robusta results are not ready to quote.",
@@ -871,7 +872,7 @@
         ],
         "where": "25 countries in Asia and Africa",
         "works": "It runs on four climate models, now and mid-century.",
-        "limit": "It failed on planted rubber. In mainland Southeast Asia and China the coldest month alone ranks places better, and in Côte d'Ivoire the count of dry months does. It fails in Brazil too."
+        "limit": "It failed on planted rubber. In mainland Southeast Asia and China the coldest month alone ranks places better, and in Côte d'Ivoire the count of dry months does. It fails in Brazil too. Limits learned from rubber maps do better in Asia and are on trial."
       },
       "result": "The climate score does worse than the coldest month alone (0.56 against 0.62)",
       "weak": "Not for ranking places anywhere, and never in the Americas.",
@@ -887,7 +888,7 @@
         ],
         "where": "Asia, the Americas and Africa",
         "works": "An open palm map is good in Asia and the Americas. SERVIR was involved in building the newer Forest Data Partnership map, and our reader for it is ready.",
-        "limit": "In Africa it finds only 28 of 47 checked palm points. The Forest Data Partnership map is not run yet."
+        "limit": "In Africa it finds only 28 of 47 checked palm points, so Africa's hectares are held back. The Forest Data Partnership map is not run yet."
       },
       "now": {
         "state": "na",
