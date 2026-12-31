@@ -1,6 +1,6 @@
 """The document export: one plain file that opens well in Google Docs and Word. Words and tables come from source/document.html, pictures of the site's own diagrams from site-builder/pictures/."""
 import base64
-DOCN=[('Global Risk',4,'risk'),('Food Security',5,'food'),('Natural Resource Management',6,'nrm'),('The SERVIR MCP',0,'mcp'),('Hub services',9,'hubs'),('NASA assets',10,'nasa'),('How to build this',1,'build'),('Gateway and repositories',2,'gateway'),('GeoAI strategy',3,'geoai'),('Shared parts',7,'shared'),('Decisions and roadmap',8,'decisions'),('Sources and terms',11,'sources')]
+DOCN=[('Global Risk',4,'risk'),('Food Security',5,'food'),('Natural Resource Management',6,'nrm'),('The SERVIR MCP',0,'mcp'),('Hub services',9,'hubs'),('NASA assets',10,'nasa'),('How to build this',1,'build'),('Gateway and repositories',2,'gateway'),('GeoAI strategy',3,'geoai'),('Shared parts',7,'shared'),('Roadmap to 2030',8,'decisions'),('Sources and naming',11,'sources')]
 # chapter -> [(words in a heading, where the picture goes, picture, caption)]
 PICT={1:[('The shared system','diagram','shared-system','The shared system, from the people who use it down to the data it stands on.'),('The shared system','end','built-today','How much of it exists today. Status on December 21, 2026.')],
 2:[('The GitHub migration inventory','start','repositories','262 repositories, and what to do with each. Counted from the tables below.')],

@@ -20,7 +20,7 @@ def full(k):
     if a.p.get_text().strip().endswith('…'):
         d=load(k).select_one('.section-dek');t=d.decode_contents()
     return fix(t)
-GRP=[('Services',['09-services','10-nasa']),('Architecture',['01-architecture','02-gateway','03-geoai','07-shared-infra']),('Plan and sources',['08-decisions','11-appendix'])]
+GRP=[('Services',['09-services','10-nasa']),('Architecture',['01-architecture','02-gateway','03-geoai','07-shared-infra']),('Plan and sources',['roadmap','sources'])]
 find=''.join(f'<h3 class="mid">{g}</h3><ul class="rows3">'+''.join(f'<li><h4><a href="#{VIEW[k]}">{fix(cards_[k].h3.decode_contents())}</a></h4><p>{full(k)}</p></li>' for k in ks)+'</ul>' for g,ks in GRP)
 find='<h3 class="mid">SERVIR MCP</h3><ul class="rows3"><li><h4><a href="#mcp">The SERVIR MCP</a></h4><p>What the connector holds today, and what each platform will add, led by an infographic. It also lists all 102 platform services with their test results.</p></li></ul>'+find
 S1=IX.select('section.plan-section');reg=S1[1].select('.stat');note=S1[1].select_one('.note')

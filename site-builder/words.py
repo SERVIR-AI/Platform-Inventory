@@ -1,6 +1,6 @@
 """Words and links: US spelling, page names in place of section numbers, dates, and where each link of a source page goes."""
 from collections import Counter as C3
-SECN={1:'How to build this',2:'Gateway',3:'GeoAI strategy',4:'Global Risk',5:'Food Security',6:'Natural Resource Management',7:'Shared parts',8:'Decisions and roadmap',9:'Hub services',10:'NASA assets'}
+SECN={1:'How to build this',2:'Gateway',3:'GeoAI strategy',4:'Global Risk',5:'Food Security',6:'Natural Resource Management',7:'Shared parts',8:'Roadmap to 2030',9:'Hub services',10:'NASA assets'}
 BR={'modelled':'modeled','modelling':'modeling','defences':'defenses','defence':'defense','catalogues':'catalogs','catalogue':'catalog','catalogued':'cataloged','labelled':'labeled','programmes':'programs','programme':'program','harmonised':'harmonized','labour':'labor','grey':'gray','metres':'meters','metre':'meter','kilometres':'kilometers','kilometre':'kilometer','centimetres':'centimeters','behaviour':'behavior','generalise':'generalize','generalised':'generalized','generalising':'generalizing','prioritisation':'prioritization','unprioritised':'unprioritized','prioritised':'prioritized','prioritises':'prioritizes','optimisation':'optimization','optimised':'optimized','colours':'colors','coloured':'colored','colour':'color','visualisation':'visualization','unauthorised':'unauthorized','authorised':'authorized','neighbouring':'neighboring','neighbours':'neighbors','organisations':'organizations','organised':'organized','organising':'organizing','summarised':'summarized','vigour':'vigor','characterisation':'characterization','finalised':'finalized','favour':'favor','licences':'licenses','licence':'license','customised':'customized','annualised':'annualized','annualisation':'annualization','analysing':'analyzing','standardised':'standardized','penalised':'penalized','acclimatised':'acclimatized','smouldering':'smoldering','ploughed':'plowed','travelled':'traveled','centre':'center','artefacts':'artifacts','artefact':'artifact','prioritise':'prioritize','prioritising':'prioritizing','centralisation':'centralization','judgement':'judgment','judgements':'judgments'}
 KEEPW=re.compile(r'(Food|Environment|Karakoram|Centre|Labour) $')
 def us(t):
@@ -30,14 +30,14 @@ def txt(t,svg=False):
     t=re.sub(r'\s*·\s*',', ',t);t=t.replace(', ,',',').replace(',,',',').replace(':,',':')
     return us(t)
 HUBN=[('Hindu Kush','sa'),('South Asia','sa'),('Eastern & Southern','esa'),('Southern Africa','esa'),('West Africa','wa'),('Southeast','eap'),('Mekong','eap'),('Amazonia','tsa'),('Tropical South','tsa'),('Mesoamerica','mac'),('Central America','mac'),('Nepal','sa'),('Bhutan','sa'),('Zambia','esa')]
-VIEW={'index':'overview','01-architecture':'architecture','02-gateway':'gateway','03-geoai':'geoai','04-global-risk':'global-risk','04-global-risk-methods':'global-risk-methods','04-global-risk-engineering':'global-risk-engineering','05-food-security':'food-security','05-food-security-engineering':'food-security-engineering','06-nrm':'nrm','06-nrm-themes':'nrm-detail','06-nrm-engineering':'nrm-engineering','platform-services':'mcp','07-shared-infra':'shared-infra','08-decisions':'decisions','09-services':'services','10-nasa':'nasa','11-appendix':'appendix'}
+VIEW={'index':'overview','01-architecture':'architecture','02-gateway':'gateway','03-geoai':'geoai','04-global-risk':'global-risk','04-global-risk-methods':'global-risk-methods','04-global-risk-engineering':'global-risk-engineering','05-food-security':'food-security','05-food-security-engineering':'food-security-engineering','06-nrm':'nrm','06-nrm-themes':'nrm-detail','06-nrm-engineering':'nrm-engineering','platform-services':'mcp','07-shared-infra':'shared-infra','roadmap':'decisions','09-services':'services','10-nasa':'nasa','sources':'appendix'}
 def link(u,pre=''):
     """Where a link of today's site goes in the new version."""
     if u.startswith(LIVE): u=u[len(LIVE):] or 'index.html'
     elif re.match(r'[a-z]+:',u): return u
     u=u.replace('../','')
     if u.startswith('#'): return '#'+pre+u[1:]
-    p,_,h=u.partition('#');k=p.split('?')[0].removesuffix('.html')
+    p,_,h=u.partition('#');k=p.split('?')[0].removesuffix('.html');k={'08-decisions':'roadmap','11-appendix':'sources'}.get(k,k)
     if k.startswith('methods/'): m='m-'+k[8:];return '#'+(m+'-'+h if h else m)
     if os.path.exists(R+'methods/'+k+'.html'): return '#m-'+k+('-'+h if h else '')
     if k in VIEW:
