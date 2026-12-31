@@ -47,6 +47,9 @@ def link(u,pre=''):
         if k=='05-food-security' and h=='food-services': h='food-services'
         return '#'+(h or VIEW[k])
     return LIVE+u
+def pic_(u):  # a small copy points at the full picture, unless the small one is all there is
+    f=u.split('/')[-1]
+    return 'thumbs/'+f if '/thumbs/' in u and not os.path.exists(ROOT+'assets/maps/'+f) else f
 def fix(n,pre='',frm=''):
     """Take part of today's page whole. Links, dates, spelling, hub names and section numbers change. Nothing else."""
     n=BeautifulSoup(str(n),'html.parser')
@@ -59,7 +62,7 @@ def fix(n,pre='',frm=''):
     for x in n.find_all(id=True): x['id']='nrm-28-services' if frm=='themes' and x['id']=='nrm-services' else pre+x['id']
     for at in('aria-labelledby','aria-controls','popovertarget','for'):
         for x in n.find_all(attrs={at:True}): x[at]=pre+x[at]
-    for i in n.find_all('img'): i['src']='assets/'+i['src'].split('/')[-1];i['alt']=txt(i.get('alt',''));i['loading']='lazy'
+    for i in n.find_all('img'): i['src']='assets/'+pic_(i['src']);i['alt']=txt(i.get('alt',''));i['loading']='lazy'
     for t in n.find_all(string=True):
         if type(t) is NavigableString:
             ps=[p.name for p in t.parents]
