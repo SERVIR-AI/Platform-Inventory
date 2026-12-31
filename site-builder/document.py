@@ -63,6 +63,7 @@ def mcp_chapter():
     fig=lambda n,c:str(figure(n,c))
     o+=P('.open-lead');o.append('<h2>In the MCP today, and what comes next</h2><p>Read from top to bottom: what an assistant can use now, the first results to add, and every service built so far.</p>'+fig('mcp-picture','What the MCP holds today, what is added first, and the 102 services waiting in line. Each square is one service.'))
     o+=P('#mcp-picture .info-n')
+    o.append(f'<p>How to connect, what comes back, security, adding data, reference and help are on the <a href="{LIVE}platform-services.html">SERVIR MCP page</a>.</p>')
     o.append('<h2>Where it can answer today</h2>');o+=P('#mcp-holds .head-text p');o.append(fig('mcp-where','Colored where the MCP holds at least one map or table for the pack.'))
     o.append('<h3>38 sets of land cover and wetland maps, and the years they span</h3>');h=p.select('#mcp-holds p.text');o.append(str(h[0]).replace('A bar shows the first and last mapped year.','The years are the first and last ones mapped.'));rows='';g=''
     for li in p.select('.gantt li'):

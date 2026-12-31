@@ -74,4 +74,4 @@ NEW['appendix']=page_('appendix','Sources and naming','globe-africa.webp','Where
     S_('source-map','What the plan rests on','<p>Eight kinds of source, and the two master documents that settle every claim.</p>',tree)
     +S_('source-list','Source documents','<p>What was read, when, and what it was used for.</p>',srcs,'tint')
     +S_('naming','Which words to use',f'<p>{fix(ah[0].decode_contents())}. When two pages disagree, use these.</p>',terms),
-    E_('Read the plan as one document','Every section in one file, to read, print or import to Google Docs.',('The plan as a document',LIVE+'SERVIR-Engineering-Plan-doc.html'),('Overview','#overview')))
+    E_('Read the plan as one document','The plan in one file, to read, print or import to Google Docs.',('The plan as a document',LIVE+'SERVIR-Engineering-Plan-doc.html'),('Overview','#overview')))
