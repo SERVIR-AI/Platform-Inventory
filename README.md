@@ -23,7 +23,7 @@ on a specific claude.ai conversation.
 | [`05-food-security.html`](05-food-security.html) | Food Security (AgriNexus): status dashboard, 11 crops × 4 questions |
 | [`05-food-security-engineering.html`](05-food-security-engineering.html) | Food Security engineering detail, and notes on the use cases |
 | [`06-nrm.html`](06-nrm.html) | Natural Resource Management (LCEM): status dashboard, 12 themes × 3 clocks. Statuses live in `data/nrm-status.json` |
-| [`06-nrm-themes.html`](06-nrm-themes.html) | Natural Resource Management themes in detail: how the parts fit, land cover, rights, blue carbon, the 28 services, scenarios and partners |
+| [`06-nrm-themes.html`](06-nrm-themes.html) | Sends people to `06-nrm.html`. Its words still live in `source/06-nrm-themes.html`, and `site-builder/nrm_themes.py` puts them inside the themes of the main page |
 | [`06-nrm-engineering.html`](06-nrm-engineering.html) | Natural Resource Management engineering detail: build matrix, data layers, contracts and agents |
 | [`06-nrm-methods.html`](06-nrm-methods.html) | Natural Resource Management methods: the front page to the full method of every theme |
 | [`methods-nrm/`](methods-nrm/) | One full page per theme, plus the change detector and the shared tools: maps, charts, test results, equations, every method in full, data, limits and papers |

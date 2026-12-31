@@ -1104,6 +1104,15 @@ h3.nx-sec{margin:52px 0 10px; padding-top:22px; border-top:2px solid var(--ink);
 @media (max-width:1100px){table.ls-g.lb{display:table !important; min-width:780px !important; font-size:13px;} table.ls-g.lb thead{display:table-header-group !important;} table.ls-g.lb tbody{display:table-row-group !important;} table.ls-g.lb tr{display:table-row !important; padding:0 !important;} table.ls-g.lb :is(td,th){display:table-cell !important; font-size:13px !important; padding:3px 2px !important;} table.ls-g.lb td::before{content:none !important;} table.ls-g.lb :is(thead th:first-child,tbody th[scope=row]){width:128px !important; font-weight:500 !important; background:#edf2f7 !important;} table.ls-g.lb thead th{font-size:13px !important;} table.ls-g.lb .gh th{padding:12px 0 3px !important; font-weight:600 !important;}}
 .ls-gs{overflow-x:auto !important; max-width:100%; display:block !important;} .mf-sec:has(.ls-gs){min-width:0;}
 
+.nt-in{padding:6px 0 40px; border-top:1px solid var(--line);} .nt-in .fs-sub:first-child, .nt-in > div:first-child > .fs-sub:first-child{margin-top:24px;} .nt-in .fs-sub{margin-top:34px;}
+.nt-tag{display:block; margin-top:5px; font-style:normal; font-size:13px; font-weight:600; color:var(--accent-strong);}
+.nt-cards{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 28px;} .nt-card{border-top:2px solid var(--accent-strong); padding-top:12px; font-size:15px; line-height:1.5;} .nt-card h5{margin:0 0 6px; font-size:17px; line-height:1.3;} .nt-card p{margin:0;}
+.nt-card dl{margin:0; display:grid; gap:8px;} .nt-card dt{font-size:13px; color:var(--ink-soft);} .nt-card dd{margin:0;}
+.nt-h5{margin:22px 0 10px; font-size:17px;}
+@media (max-width:760px){.nt-cards{grid-template-columns:minmax(0,1fr);}}
+.fs-matrix .g4-chip.fs-live span{color:#fff;}
+.nt-in .fs-maps + .table-scroll{margin-top:26px;} .nt-in .fs-note{margin-top:14px;}
+
 
 .mf-art{display:block; width:100%; height:auto; --mf-gd:#b9b09f; --mf-gl:#8d8371; --mf-wa:#4c9fce; --mf-hz:#e0672a; --mf-hy:#f3b63f; --mf-bd:#fdfefe; --mf-rf:#7c4a3a; --mf-tr:#5c8a4a; --mf-cl:#9aa8b5; --mf-sn:#ffffff; --mf-ln:#3c4753; --mf-br:#84684a; --mf-du:#d3aa6b;}
 .mf-art path, .mf-art circle{vector-effect:non-scaling-stroke;}
