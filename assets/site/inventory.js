@@ -37,6 +37,14 @@
   addEventListener('hashchange', show); addEventListener('scroll', paint, { passive: true }); addEventListener('resize', paint);
   $('open').addEventListener('click', () => sheet.showModal()); $('shut').addEventListener('click', () => sheet.close());
   sheet.addEventListener('click', (e) => { if (e.target.closest('a')) sheet.close(); });
+  // Light and dark: follows the device until the visitor chooses. The first value is set at the top of the page.
+  const modes = [...document.querySelectorAll('.mode')], device = matchMedia('(prefers-color-scheme: dark)');
+  const saved = () => { try { return localStorage.getItem('mode'); } catch { return null; } };
+  const setMode = (dark) => { document.body.dataset.theme = dark ? 'website-dark' : 'website'; for (const b of modes) b.textContent = dark ? 'Light mode' : 'Dark mode'; };
+  setMode(document.body.dataset.theme === 'website-dark');
+  for (const b of modes) b.addEventListener('click', () => { const dark = document.body.dataset.theme !== 'website-dark'; try { localStorage.setItem('mode', dark ? 'dark' : 'light'); } catch {} setMode(dark); });
+  device.addEventListener('change', () => { if (!saved()) setMode(device.matches); });
+  addEventListener('storage', (e) => { if (e.key === 'mode') setMode(saved() ? saved() === 'dark' : device.matches); });
   const drops = [...document.querySelectorAll('.drop')];
   addEventListener('click', (e) => { for (const d of drops) if (d.open && (!d.contains(e.target) || e.target.closest('.drop-link'))) d.open = false; });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') for (const d of drops) if (d.open) { d.open = false; d.querySelector('summary').focus(); } });

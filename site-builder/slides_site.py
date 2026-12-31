@@ -1,7 +1,7 @@
 """Slides drawn from the built pages, so they follow the site when it changes. Read by slides.py."""
 _P={}
 def page(f):
-    if f not in _P: _P[f]=B(open(ROOT+f+'.html',encoding='utf-8').read(),'html.parser')
+    if f not in _P: _P[f]=B(re.sub(r'var\(--[gtlf]-([0-9a-f]{6})\)',r'#\1',open(ROOT+f+'.html',encoding='utf-8').read()),'html.parser')
     return _P[f]
 gt=lambda n:re.sub(r'\s+',' ',n.get_text(' ',strip=True)).replace(' ,',',').replace(' .','.')
 CC={'c-pass':LGREEN,'c-has':STEEL,'c-live':GREEN,'c-built':YEL,'c-test':PUR,'c-none':LINE,'c-wait':PALE,'c-fail':RED,'c-tool':NAVY}
