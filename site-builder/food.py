@@ -85,7 +85,7 @@ food=f'''<main id="food-security" class="view" hidden>
 {keep(B('fs-compare'))}{keep(arch.div)}{keep(B('food-services'))}<p class="wrap mcplink"><a class="go" href="#mcp">See what the SERVIR MCP holds, and what each platform adds</a></p>
 {chap('fs-6','6','What comes next','Ten steps, the risks, and where to read more.')}
 {keep(B('fs-next'))}</div></div>
-{V.end('See the MCP page','What an AI assistant can ask SERVIR today, and what the three platforms add.',V.btn('SERVIR MCP','#mcp')+V.btn('Overview','#overview','line'))}</main>'''
+{V.end('See the MCP page','What an AI assistant can ask SERVIR today, and what the three platforms add.',V.btn('SERVIR MCP','#mcp')+V.btn('Methods','#food-security-methods','line')+V.btn('Overview','#overview','line'))}</main>'''
 def drop(c,pat):
     while (m:=re.search(pat,c)):
         i=c.index('{',m.start());d=0

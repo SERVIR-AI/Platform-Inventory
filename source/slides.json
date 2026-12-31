@@ -3008,8 +3008,8 @@
        ],
        [
         "The people",
-        "Hunger ratings",
-        "Food shock model; Food aid and hunger surveys; Crop stress index",
+        "Hunger ratings; Food aid and hunger surveys",
+        "Food shock model; Crop stress index",
         "Household income; Help to farmers"
        ],
        [
@@ -3041,12 +3041,12 @@
      {
       "t": "note",
       "lead": "Every step has started, and none is proven everywhere",
-      "text": "No local expert has reviewed a result yet. Status on December 25, 2026."
+      "text": "No local expert has reviewed a result yet. Status on December 30, 2026."
      }
     ],
     "notes": "",
     "title": "What is built, and what is not",
-    "sub": "79 parts: 1 live, 27 pass in part, 12 are built but not tested, 23 failed, 4 wait for data, 12 not built."
+    "sub": "79 parts: 1 live, 27 pass in part, 13 are built but not tested, 23 failed, 3 wait for data, 12 not built."
    },
    {
     "blocks": [
@@ -3497,7 +3497,7 @@
      {
       "t": "note",
       "lead": "Watching works better",
-      "text": "40% of early maize alerts were followed by a poor harvest, against 18% in a usual year. They caught 21% of all poor harvests. No past food shock is reproduced yet, out of six tried."
+      "text": "40% of early maize alerts were followed by a poor harvest, against 18% in a usual year. They caught 21% of all poor harvests. In Africa the watch does not beat each country's past rate, so it gives no alert there. No past food shock is reproduced yet, out of seven tried."
      }
     ],
     "notes": "",

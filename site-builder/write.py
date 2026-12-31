@@ -24,12 +24,12 @@ for f in('model-map-data.js','model-map.js'):
 FILE={v:k+'.html' for k,v in VIEW.items()}
 VIEWS={re.search(r'\sid="([^"]+)"',m[1])[1]:'<main id="'+re.search(r'\sid="([^"]+)"',m[1])[1]+'" class="view">'+m[2] for m in re.finditer(r'(<main\b[^>]*>)(.*?</main>)',page,re.S)}
 for v in VIEWS:
-    if v.startswith('m-'): FILE.setdefault(v,'methods/'+v[2:]+'.html')
+    if msec(v): FILE.setdefault(v,f'{msec(v)[0]}/{v[len(msec(v)[1]):]}.html')
 assert set(FILE)==set(VIEWS),set(FILE)^set(VIEWS)
 OWN={i:v for v,b in VIEWS.items() for i in re.findall(r'\sid="([^"]+)"',b)}
 def was(v,i):
     """The name a part has on its own page. In the shared build, method pages and the NRM services carry a longer one."""
-    if v.startswith('m-') and i.startswith(v+'-'): return i[len(v)+1:]
+    if msec(v) and i.startswith(v+'-'): return i[len(v)+1:]
     return 'nrm-services' if i=='nrm-28-services' else i
 def href(v,u):
     if u.startswith('#'):
@@ -45,9 +45,9 @@ def asset(v,f):
     return ('../' if '/' in FILE[v] else '')+p+q
 bar_=re.search(r'<header class="nav".*?</header>',page,re.S)[0]
 def write(v):
-    b=VIEWS[v];tab='global-risk-methods' if v.startswith('m-') else v
+    b=VIEWS[v];tab=msec(v)[3] if msec(v) else v
     h1=html.unescape(re.sub(r'<[^>]+>','',re.search(r'<h1>(.*?)</h1>',b,re.S)[1]));lead=re.search(r'<p class="?open-lead"?>(.*?)</p>',b,re.S)
-    if v.startswith('m-'): d=txt(load(FILE[v][:-5]).find('meta',attrs={'name':'description'})['content'])
+    if msec(v): d=txt(load(FILE[v][:-5]).find('meta',attrs={'name':'description'})['content'])
     else: d=' '.join(html.unescape(re.sub(r'<[^>]+>','',lead[1])).split())
     title='SERVIR Platform Inventory' if v=='overview' else h1+', SERVIR Platform Inventory'
     nav=re.sub(r'(<(?:a|details)\b[^>]*?) data-v="([^"]*)"',lambda m:m[1]+(' data-here' if tab in m[2].split() else ''),bar_)
