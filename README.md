@@ -21,6 +21,8 @@ on a specific claude.ai conversation.
 | [`methods/`](methods/) | One full page per hazard: example map, test results, method, equations, data, regional rules, limits and papers |
 | [`04-global-risk-engineering.html`](04-global-risk-engineering.html) | Global Risk engineering detail, and notes on the use cases |
 | [`05-food-security.html`](05-food-security.html) | Food Security (AgriNexus): status dashboard, 11 crops × 4 questions |
+| [`05-food-security-methods.html`](05-food-security-methods.html) | Food Security methods: the front page to the full method of every part and crop |
+| [`methods-food/`](methods-food/) | One full page per part or crop: example maps and charts, test results, method, equations, data, limits and papers |
 | [`05-food-security-engineering.html`](05-food-security-engineering.html) | Food Security engineering detail, and notes on the use cases |
 | [`06-nrm.html`](06-nrm.html) | Natural Resource Management (LCEM): status dashboard, 12 themes × 3 clocks. Statuses live in `data/nrm-status.json` |
 | [`06-nrm-themes.html`](06-nrm-themes.html) | Sends people to `06-nrm.html`. Its words still live in `source/06-nrm-themes.html`, and `site-builder/nrm_themes.py` puts them inside the themes of the main page |
