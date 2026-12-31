@@ -1,65 +1,32 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tropical cyclone wind: full method | SERVIR Platform Inventory</title>
-<meta name="description" content="Average yearly wind loss anywhere cyclones occur, the loss of rare years for a whole country, and maps of wind speed, extent and yearly chance.">
-<link rel="stylesheet" href="../assets/style.css?v=cb8390a2">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../assets/methods.css?v=71f7454c">
-</head>
-<body>
-<header class="servir-header">
-  <img class="servir-header__logo" src="../assets/servir-logo.png" alt="SERVIR — Global Collaborative">
-  <div class="servir-header__rule" aria-hidden="true"></div>
-  <div>
-    <div class="servir-header__domain">Platform Ecosystem &mdash; Engineering Plan</div>
-    <div class="servir-header__scope">Global Risk &middot; Food Security &middot; Natural Resource Management</div>
-  </div>
-</header>
-<nav class="topnav"><div class="topnav-inner">
-<span class="topnav-brand">Platform Inventory</span>
-<a href="../index.html">Overview</a>
-<a href="../01-architecture.html">Build</a>
-<a href="../02-gateway.html">Gateway</a>
-<a href="../03-geoai.html">GeoAI</a>
-<a href="../04-global-risk.html" class="active">Global Risk</a>
-<a href="../05-food-security.html">Food Security</a>
-<a href="../06-nrm.html">NRM</a>
-<a href="../platform-services.html">MCP</a>
-<a href="../07-shared-infra.html">Shared</a>
-<a href="../08-decisions.html">Decisions</a>
-<a href="../09-services.html">Services</a>
-<a href="../10-nasa.html">NASA</a>
-<a href="../11-appendix.html">Sources</a>
-<a href="../full-plan.html">One page</a>
-</div></nav>
-<main class="mf">
-<header class="mf-hero"><div class="wrap"><div class="mf-hero-t">
+<!DOCTYPE html>
+<!-- Made by site-builder from source/methods/tropical-cyclone-wind.html. Edit that file, then run: python site-builder/build.py -->
+<html lang="en"><head><meta charset="utf-8"><title>Tropical cyclone wind, SERVIR Platform Inventory</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Average yearly wind loss anywhere cyclones occur, the loss of rare years for a whole country, and maps of wind speed, extent and yearly chance."><meta name="color-scheme" content="light"><link rel="icon" href="../assets/site/globe-mark.svg">
+<link rel="stylesheet" href="../assets/site/tokens.css?v=da4bf234"><link rel="stylesheet" href="../assets/site/servir.css?v=98876e72"><link rel="stylesheet" href="../assets/site/kept.css?v=55af0eda"><link rel="stylesheet" href="../assets/site/inventory.css?v=87946044"><link rel="stylesheet" href="../assets/site/v2.css?v=c34f3261"><link rel="stylesheet" href="../assets/site/v3.css?v=b0d8454b"></head>
+<body data-theme="website"><a class="skip" href="#m-tropical-cyclone-wind">Skip to content</a>
+<header class="nav" id="bar"><a class="mark" href="../index.html" aria-label="Platform Inventory overview"><img class="on-dark" src="../assets/site/servir-white.svg" alt="SERVIR" width="174" height="34"><img class="on-light" src="../assets/site/servir-full-color.png" alt="SERVIR" width="155" height="34"></a><nav aria-label="Main"><a href="../index.html">Overview</a><details class="drop here"><summary>Platforms</summary><div class="drop-panel p3"><ul><li><a class="drop-link" href="../04-global-risk.html"><span>Global Risk<small>23 natural hazards</small></span></a><div class="subl"><a class=drop-link href="../04-global-risk-methods.html">Methods</a><a class=drop-link href="../04-global-risk-engineering.html">Engineering detail</a></div></li><li><a class="drop-link" href="../05-food-security.html"><span>Food Security<small>From the field to the people</small></span></a><div class="subl"><a class=drop-link href="../05-food-security-engineering.html">Engineering detail</a></div></li><li><a class="drop-link" href="../06-nrm.html"><span>Natural Resource Management<small>Change on the land</small></span></a><div class="subl"><a class=drop-link href="../06-nrm-themes.html">Themes in detail</a><a class=drop-link href="../06-nrm-engineering.html">Engineering detail</a></div></li></ul></div></details><a href="../platform-services.html">SERVIR MCP</a><details class="drop"><summary>Services</summary><div class="drop-panel p3"><ul><li><a class="drop-link" href="../09-services.html"><span>Hub services<small>123 services in six hubs</small></span></a></li><li><a class="drop-link" href="../10-nasa.html"><span>NASA assets<small>34 assets to use, not rebuild</small></span></a></li></ul></div></details><details class="drop"><summary>Architecture</summary><div class="drop-panel p3"><ul><li><a class="drop-link" href="../01-architecture.html"><span>How to build this<small>The shared system, top to bottom</small></span></a></li><li><a class="drop-link" href="../02-gateway.html"><span>Gateway<small>What runs, and 262 repositories</small></span></a></li><li><a class="drop-link" href="../03-geoai.html"><span>GeoAI strategy<small>Principles, technology and skills</small></span></a></li><li><a class="drop-link" href="../07-shared-infra.html"><span>Shared parts<small>Built once for all three</small></span></a></li></ul></div></details><details class="drop"><summary>Plan and sources</summary><div class="drop-panel p3"><ul><li><a class="drop-link" href="../08-decisions.html"><span>Decisions and roadmap<small>23 decisions, to 2030</small></span></a></li><li><a class="drop-link" href="../11-appendix.html"><span>Sources and terms<small>Where each fact comes from</small></span></a></li><li><a class="drop-link" href="../full-plan.html"><span>The plan on one page<small>Every section in one long page</small></span></a></li></ul></div></details></nav><button type="button" class="menu" id="open">Menu</button></header>
+<main id="m-tropical-cyclone-wind" class="view"><div class="keep"><div class="mf"><header class="mf-hero"><div class="wrap"><div class="mf-hero-t">
 <p class="mf-back"><a href="../04-global-risk.html">Global Risk</a> / <a href="../04-global-risk-methods.html#tropical-cyclone-wind">Methods</a></p>
 <h1>Tropical cyclone wind</h1>
 <p>Average yearly wind loss anywhere cyclones occur, the loss of rare years for a whole country, and maps of wind speed, extent and yearly chance.</p>
-<p class="mf-status"><span class="g4-chip s-live">Checked</span> Tested on real data, not yet approved for decisions. As of 24 December 2026.</p>
-</div><svg class="mf-art" viewBox="0 0 320 150" role="img" aria-label="A cyclone over a bent palm and a house losing its roof"><g class="sp" transform="translate(92 52) scale(1.8)"><path d="M0 -7C16 -16 30 -4 26 12"/><path d="M0 7C-16 16 -30 4 -26 -12"/><circle r="7"/></g><path class="gd" d="M0 150V118H320V150z"/><path class="ln" d="M196 118C198 94 206 80 222 70"/><path class="ln" d="M222 70c12 -8 22 -6 30 2M222 70c14 0 22 6 26 16M222 70c8 8 10 16 8 24"/><path class="bd" d="M262 118v-18h28v18z"/><path class="rf" d="M268 92l20 -14l16 10z"/><path class="wd2" d="M150 42h54M160 58h36M150 30h70"/></svg></div></header>
-<div class="mf-flowband"><div class="wrap"><h2>From data to loss</h2><ol class="mf-flow"><li><b>STORM maps and synthetic tracks</b></li><li><b>Wind around</b> each storm</li><li><b>Land roughness</b></li><li><b>Damage curve</b> by region</li><li><b>Average yearly loss</b> map</li><li><b>Rare-year losses</b> storm by storm</li></ol></div></div>
-<div class="wrap mf-body"><nav class="mf-toc" aria-label="On this page"><a href="#short">In short</a><a href="#examples">Example map</a><a href="#tests">Test results</a><a href="#equations">Key equations</a><a href="#method">The method, step by step</a><a href="#maps">The maps it makes</a><a href="#data">Data and versions</a><a href="#regions">By region and climate zone</a><a href="#limits">What it cannot do yet</a><a href="#time">Live conditions and future climate</a><a href="#papers">Papers</a></nav><div>
+<p class="mf-status"><span class="g4-chip s-live">Checked</span> Tested on real data, not yet approved for decisions. As of December 24, 2026.</p>
+</div><svg aria-label="A cyclone over a bent palm and a house losing its roof" class="mf-art" role="img" viewbox="0 0 320 150"><g class="sp" transform="translate(92 52) scale(1.8)"><path d="M0 -7C16 -16 30 -4 26 12"></path><path d="M0 7C-16 16 -30 4 -26 -12"></path><circle r="7"></circle></g><path class="gd" d="M0 150V118H320V150z"></path><path class="ln" d="M196 118C198 94 206 80 222 70"></path><path class="ln" d="M222 70c12 -8 22 -6 30 2M222 70c14 0 22 6 26 16M222 70c8 8 10 16 8 24"></path><path class="bd" d="M262 118v-18h28v18z"></path><path class="rf" d="M268 92l20 -14l16 10z"></path><path class="wd2" d="M150 42h54M160 58h36M150 30h70"></path></svg></div></header><div class="mf-flowband"><div class="wrap"><h2>From data to loss</h2><ol class="mf-flow"><li><b>STORM maps and synthetic tracks</b></li><li><b>Wind around</b> each storm</li><li><b>Land roughness</b></li><li><b>Damage curve</b> by region</li><li><b>Average yearly loss</b> map</li><li><b>Rare-year losses</b> storm by storm</li></ol></div></div><div class="wrap mf-body"><nav aria-label="On this page" class="mf-toc"><a href="#short">In short</a><a href="#examples">Example map</a><a href="#tests">Test results</a><a href="#equations">Key equations</a><a href="#method">The method, step by step</a><a href="#maps">The maps it makes</a><a href="#data">Data and versions</a><a href="#regions">By region and climate zone</a><a href="#limits">What it cannot do yet</a><a href="#time">Live conditions and future climate</a><a href="#papers">Papers</a></nav><div>
 <section class="mf-sec" id="short"><h2>In short</h2>
 <ol class="mf-steps"><li><b>Hazard.</b> Two routes from the same source. The fast route uses STORM return-period wind maps (10 to 10,000 years, about 10 km) for exact yearly loss maps. The event route runs 10,000 years of STORM synthetic tracks through a wind-field model to fill the table of yearly losses. The two give the same average loss. The same two routes also write hazard maps: wind speed and extent at 10 to 1,000 years, the chance per year of tropical storm, hurricane and major hurricane winds, and a 1 to 5 class. The event route uses the same corrected storms as the losses and adds hours of hurricane-force wind, forward speed, the peak month, and low and high versions with storms coming half and twice as often.</li><li><b>Wind field.</b> Follows STORM's own wind-field steps, so the event set and the maps describe the same hazard.</li><li><b>Land roughness.</b> STORM ignores land friction, so its winds inland are too high. A worldwide factor from ESA WorldCover land cover, about 10 km, cuts them: no change at sea, about half in closed forest. The hazard maps and losses both use it by default.</li><li><b>Damage.</b> The Emanuel (2011) wind damage curve with region-specific parameters from Eberenz et al. (2021), fitted to reported cyclone losses by region. The Philippines, China and the North West Pacific were refitted on this model’s own winds in December 2026.</li></ol></section>
 <section class="mf-sec" id="examples"><h2>Example map</h2>
-<p>What a run looks like. These are examples to show the kind of map the model makes, not maps to plan with.</p><figure class="mf-map"><img src="../assets/maps/cyclone-wind-greater-antilles.jpg" alt="Map of Greater Antilles. Strongest gust met about once in 100 years, from simulated hurricanes." width="1200" height="612" loading="lazy"><figcaption><b>Greater Antilles</b><p>Strongest gust met about once in 100 years, from simulated hurricanes.</p><p>Winds drop inland because rough ground slows them. Wind on ridges can be stronger than shown.</p><p class="cr">Data: STORM simulated cyclones, IBTrACS storm record, land cover roughness.</p></figcaption></figure>
+<p>What a run looks like. These are examples to show the kind of map the model makes, not maps to plan with.</p><figure class="mf-map"><img alt="Map of Greater Antilles. Strongest gust met about once in 100 years, from simulated hurricanes." height="612" loading="lazy" src="../assets/maps/cyclone-wind-greater-antilles.jpg" width="1200"/><figcaption><b>Greater Antilles</b><p>Strongest gust met about once in 100 years, from simulated hurricanes.</p><p>Winds drop inland because rough ground slows them. Wind on ridges can be stronger than shown.</p><p class="cr">Data: STORM simulated cyclones, IBTrACS storm record, land cover roughness.</p></figcaption></figure>
 </section>
 <section class="mf-sec" id="tests"><h2>Test results</h2>
 <div class="mf-test"><p>79 of 91 checks pass, and hazard maps now cover the world. Peak gusts are off by 6.2 m/s in the United States and 6.9 in Japan. The middle country of 27 has 0.63 of its recorded losses.</p></div>
-<h3>New on 24 December</h3><ul><li><strong>Tested, not used.</strong> A rule for how storms recover strength after they cross an island did not help enough. Strong winds near Manila are probably too frequent in the maps.</li></ul><h3>Every score on record</h3><p>We have 1,390 scores on record for this model. A score is one number from one check, so a check run in many places gives many scores. Misses stay on the record, and options we tried but did not adopt are counted too. 3 of the 1,194 limits were set before the first score and 1,191 were set after it. A limit set after the first score shows only that the model is no worse than it was then.</p><div class="mf-tally"><div class="mf-tl"><div><b>Real data the model had not used</b><small>The only kind we count as skill</small></div><span class="mf-bar"><i class="p" style="flex:28"></i><i class="f" style="flex:66"></i><i class="n" style="flex:172"></i></span><div class="wd"><b>28</b> met, <b>66</b> missed, <b>172</b> with no limit</div></div><div class="mf-tl"><div><b>Real data used in the fit</b><small>Shows the model can match it, no more</small></div><span class="mf-bar"><i class="p" style="flex:849"></i><i class="f" style="flex:199"></i><i class="n" style="flex:17"></i></span><div class="wd"><b>849</b> met, <b>199</b> missed, <b>17</b> with no limit</div></div><div class="mf-tl"><div><b>Other models, codes and official maps</b><small>Agreement, not proof</small></div><span class="mf-bar"><i class="p" style="flex:26"></i><i class="f" style="flex:13"></i><i class="n" style="flex:7"></i></span><div class="wd"><b>26</b> met, <b>13</b> missed, <b>7</b> with no limit</div></div><div class="mf-tl"><div><b>Calculation checks</b><small>The sums come out right</small></div><span class="mf-bar"><i class="p" style="flex:13"></i></span><div class="wd"><b>13</b> met, <b>0</b> missed</div></div></div><p class="mf-key"><span><i class="p"></i>Met its limit</span><span><i class="f"></i>Missed</span><span><i class="n"></i>No limit set</span></p><h3>Ratios: 1 is a perfect match</h3><p>Model divided by what was recorded. Below 1 is too low, above 1 is too high. The shaded band is the limit. The line shows the spread where there are several scores, and the dot is the middle one.</p><div class="table-scroll mf-rs" tabindex="0"><table class="mf-res"><thead><tr><th scope="col">Check</th><th scope="col" class="pl"><span class="mf-ax"><i style="left:0">0.1</i><i style="left:34.9%">0.5</i><i style="left:50%">1</i><i style="left:65.1%">2</i><i style="left:100%">10</i></span></th><th scope="col">Result</th><th scope="col">Against the limit</th></tr></thead><tbody><tr><th scope="row">Storm winds at weather stations, recorded / modelled</th><td class="pl"><div class="mf-tr ra" title="Storm winds at weather stations, recorded / modelled: 0.70, from 0.59 to 0.87. Limit 0.75 to 1.25"><i class="bd" style="left:43.8%;width:11.1%"></i><i class="rg" style="left:38.5%;width:8.4%"></i><i class="pt m" style="left:42.3%"></i></div></td><td class="vl"><b>0.70</b><small>0.59 to 0.87</small></td><td class="vd"><span class="mf-v m">13 of 78 met</span><small>Limit 0.75 to 1.25</small></td></tr><tr><th scope="row">Hourly stations, 10-minute wind, recorded / modelled</th><td class="pl"><div class="mf-tr ra" title="Hourly stations, 10-minute wind, recorded / modelled: 0.80, from 0.75 to 0.82. Limit 0.75 to 1.25"><i class="bd" style="left:43.8%;width:11.1%"></i><i class="rg" style="left:43.7%;width:1.9%"></i><i class="pt m" style="left:45.0%"></i></div></td><td class="vl"><b>0.80</b><small>0.75 to 0.82</small></td><td class="vd"><span class="mf-v m">2 of 3 met</span><small>Limit 0.75 to 1.25</small></td></tr><tr><th scope="row">Inland wind against coastal wind, recorded / modelled</th><td class="pl"><div class="mf-tr ra" title="Inland wind against coastal wind, recorded / modelled: 1.06. Limit 0.85 to 1.15"><i class="bd" style="left:46.5%;width:6.6%"></i><i class="pt p" style="left:51.3%"></i></div></td><td class="vl"><b>1.06</b></td><td class="vd"><span class="mf-v p">All 13 met</span><small>Limit 0.85 to 1.15</small></td></tr><tr><th scope="row">Losses with gaps in the storm record filled, filled / measured</th><td class="pl"><div class="mf-tr ra" title="Losses with gaps in the storm record filled, filled / measured: 0.93, from 0.46 to 1.30"><i class="rg" style="left:33.1%;width:22.6%"></i><i class="pt n" style="left:48.3%"></i></div></td><td class="vl"><b>0.93</b><small>0.46 to 1.30</small></td><td class="vd"><span class="mf-v n">No limit set</span></td></tr><tr><th scope="row">Storms a year by latitude, simulated / recorded<small>Used in the fit</small></th><td class="pl"><div class="mf-tr ra" title="Storms a year by latitude, simulated / recorded: 0.81, from 0.24 to 38. Limit 0.50 to 2.00"><i class="bd" style="left:34.9%;width:30.1%"></i><i class="rg" style="left:19.0%;width:81.0%"></i><i class="pt m ho" style="left:45.3%"></i></div></td><td class="vl"><b>0.81</b><small>0.24 to 38</small></td><td class="vd"><span class="mf-v m">513 of 639 met</span><small>Limit 0.50 to 2.00</small></td></tr><tr><th scope="row">Losses from simulated storms / real storms, by country<small>Used in the fit</small></th><td class="pl"><div class="mf-tr ra" title="Losses from simulated storms / real storms, by country: 0.97, from 0.33 to 8.31. Limit 0.50 to 2.00"><i class="bd" style="left:34.9%;width:30.1%"></i><i class="rg" style="left:25.9%;width:70.1%"></i><i class="pt m ho" style="left:49.3%"></i></div></td><td class="vl"><b>0.97</b><small>0.33 to 8.31</small></td><td class="vd"><span class="mf-v m">325 of 398 met</span><small>Limit 0.50 to 2.00</small></td></tr><tr><th scope="row">Recorded losses, typical storm, model / recorded<small>Used in the fit</small></th><td class="pl"><div class="mf-tr ra" title="Recorded losses, typical storm, model / recorded: 0.63, from 0.52 to 0.63. Limit 0.50 to 2.00"><i class="bd" style="left:34.9%;width:30.1%"></i><i class="rg" style="left:35.8%;width:4.2%"></i><i class="pt p ho" style="left:40.0%"></i></div></td><td class="vl"><b>0.63</b><small>0.52 to 0.63</small></td><td class="vd"><span class="mf-v p">All 11 met</span><small>Limit 0.50 to 2.00</small></td></tr><tr><th scope="row">Design gusts, model / building codes<small>Another model or map</small></th><td class="pl"><div class="mf-tr ra" title="Design gusts, model / building codes: 0.80, from 0.74 to 0.86. Limit 0.80 to 1.25"><i class="bd" style="left:45.2%;width:9.7%"></i><i class="rg" style="left:43.5%;width:3.3%"></i><i class="pt m ho" style="left:45.2%"></i></div></td><td class="vl"><b>0.80</b><small>0.74 to 0.86</small></td><td class="vd"><span class="mf-v m">13 of 26 met</span><small>Limit 0.80 to 1.25</small></td></tr><tr><th scope="row">100-year wind, model / another storm model<small>Another model or map</small></th><td class="pl"><div class="mf-tr ra" title="100-year wind, model / another storm model: 0.98. Limit 0.85 to 1.15"><i class="bd" style="left:46.5%;width:6.6%"></i><i class="pt p ho" style="left:49.6%"></i></div></td><td class="vl"><b>0.98</b></td><td class="vd"><span class="mf-v p">All 13 met</span><small>Limit 0.85 to 1.15</small></td></tr></tbody></table></div><p class="mf-key"><span><i class="dot"></i>Data the model had not used</span><span><i class="dot ho"></i>Data used in the fit, or another model or map</span></p>
+<h3>New on December 24</h3><ul><li><strong>Tested, not used.</strong> A rule for how storms recover strength after they cross an island did not help enough. Strong winds near Manila are probably too frequent in the maps.</li></ul><h3>Every score on record</h3><p>We have 1,390 scores on record for this model. A score is one number from one check, so a check run in many places gives many scores. Misses stay on the record, and options we tried but did not adopt are counted too. 3 of the 1,194 limits were set before the first score and 1,191 were set after it. A limit set after the first score shows only that the model is no worse than it was then.</p><div class="mf-tally"><div class="mf-tl"><div><b>Real data the model had not used</b><small>The only kind we count as skill</small></div><span class="mf-bar"><i class="p" style="flex:28"></i><i class="f" style="flex:66"></i><i class="n" style="flex:172"></i></span><div class="wd"><b>28</b> met, <b>66</b> missed, <b>172</b> with no limit</div></div><div class="mf-tl"><div><b>Real data used in the fit</b><small>Shows the model can match it, no more</small></div><span class="mf-bar"><i class="p" style="flex:849"></i><i class="f" style="flex:199"></i><i class="n" style="flex:17"></i></span><div class="wd"><b>849</b> met, <b>199</b> missed, <b>17</b> with no limit</div></div><div class="mf-tl"><div><b>Other models, codes and official maps</b><small>Agreement, not proof</small></div><span class="mf-bar"><i class="p" style="flex:26"></i><i class="f" style="flex:13"></i><i class="n" style="flex:7"></i></span><div class="wd"><b>26</b> met, <b>13</b> missed, <b>7</b> with no limit</div></div><div class="mf-tl"><div><b>Calculation checks</b><small>The sums come out right</small></div><span class="mf-bar"><i class="p" style="flex:13"></i></span><div class="wd"><b>13</b> met, <b>0</b> missed</div></div></div><p class="mf-key"><span><i class="p"></i>Met its limit</span><span><i class="f"></i>Missed</span><span><i class="n"></i>No limit set</span></p><h3>Ratios: 1 is a perfect match</h3><p>Model divided by what was recorded. Below 1 is too low, above 1 is too high. The shaded band is the limit. The line shows the spread where there are several scores, and the dot is the middle one.</p><div class="table-scroll mf-rs" tabindex="0"><table class="mf-res"><thead><tr><th scope="col">Check</th><th class="pl" scope="col"><span class="mf-ax"><i style="left:0">0.1</i><i style="left:34.9%">0.5</i><i style="left:50%">1</i><i style="left:65.1%">2</i><i style="left:100%">10</i></span></th><th scope="col">Result</th><th scope="col">Against the limit</th></tr></thead><tbody><tr><th scope="row">Storm winds at weather stations, recorded / modeled</th><td class="pl"><div class="mf-tr ra" title="Storm winds at weather stations, recorded / modeled: 0.70, from 0.59 to 0.87. Limit 0.75 to 1.25"><i class="bd" style="left:43.8%;width:11.1%"></i><i class="rg" style="left:38.5%;width:8.4%"></i><i class="pt m" style="left:42.3%"></i></div></td><td class="vl"><b>0.70</b><small>0.59 to 0.87</small></td><td class="vd"><span class="mf-v m">13 of 78 met</span><small>Limit 0.75 to 1.25</small></td></tr><tr><th scope="row">Hourly stations, 10-minute wind, recorded / modeled</th><td class="pl"><div class="mf-tr ra" title="Hourly stations, 10-minute wind, recorded / modeled: 0.80, from 0.75 to 0.82. Limit 0.75 to 1.25"><i class="bd" style="left:43.8%;width:11.1%"></i><i class="rg" style="left:43.7%;width:1.9%"></i><i class="pt m" style="left:45.0%"></i></div></td><td class="vl"><b>0.80</b><small>0.75 to 0.82</small></td><td class="vd"><span class="mf-v m">2 of 3 met</span><small>Limit 0.75 to 1.25</small></td></tr><tr><th scope="row">Inland wind against coastal wind, recorded / modeled</th><td class="pl"><div class="mf-tr ra" title="Inland wind against coastal wind, recorded / modeled: 1.06. Limit 0.85 to 1.15"><i class="bd" style="left:46.5%;width:6.6%"></i><i class="pt p" style="left:51.3%"></i></div></td><td class="vl"><b>1.06</b></td><td class="vd"><span class="mf-v p">All 13 met</span><small>Limit 0.85 to 1.15</small></td></tr><tr><th scope="row">Losses with gaps in the storm record filled, filled / measured</th><td class="pl"><div class="mf-tr ra" title="Losses with gaps in the storm record filled, filled / measured: 0.93, from 0.46 to 1.30"><i class="rg" style="left:33.1%;width:22.6%"></i><i class="pt n" style="left:48.3%"></i></div></td><td class="vl"><b>0.93</b><small>0.46 to 1.30</small></td><td class="vd"><span class="mf-v n">No limit set</span></td></tr><tr><th scope="row">Storms a year by latitude, simulated / recorded<small>Used in the fit</small></th><td class="pl"><div class="mf-tr ra" title="Storms a year by latitude, simulated / recorded: 0.81, from 0.24 to 38. Limit 0.50 to 2.00"><i class="bd" style="left:34.9%;width:30.1%"></i><i class="rg" style="left:19.0%;width:81.0%"></i><i class="pt m ho" style="left:45.3%"></i></div></td><td class="vl"><b>0.81</b><small>0.24 to 38</small></td><td class="vd"><span class="mf-v m">513 of 639 met</span><small>Limit 0.50 to 2.00</small></td></tr><tr><th scope="row">Losses from simulated storms / real storms, by country<small>Used in the fit</small></th><td class="pl"><div class="mf-tr ra" title="Losses from simulated storms / real storms, by country: 0.97, from 0.33 to 8.31. Limit 0.50 to 2.00"><i class="bd" style="left:34.9%;width:30.1%"></i><i class="rg" style="left:25.9%;width:70.1%"></i><i class="pt m ho" style="left:49.3%"></i></div></td><td class="vl"><b>0.97</b><small>0.33 to 8.31</small></td><td class="vd"><span class="mf-v m">325 of 398 met</span><small>Limit 0.50 to 2.00</small></td></tr><tr><th scope="row">Recorded losses, typical storm, model / recorded<small>Used in the fit</small></th><td class="pl"><div class="mf-tr ra" title="Recorded losses, typical storm, model / recorded: 0.63, from 0.52 to 0.63. Limit 0.50 to 2.00"><i class="bd" style="left:34.9%;width:30.1%"></i><i class="rg" style="left:35.8%;width:4.2%"></i><i class="pt p ho" style="left:40.0%"></i></div></td><td class="vl"><b>0.63</b><small>0.52 to 0.63</small></td><td class="vd"><span class="mf-v p">All 11 met</span><small>Limit 0.50 to 2.00</small></td></tr><tr><th scope="row">Design gusts, model / building codes<small>Another model or map</small></th><td class="pl"><div class="mf-tr ra" title="Design gusts, model / building codes: 0.80, from 0.74 to 0.86. Limit 0.80 to 1.25"><i class="bd" style="left:45.2%;width:9.7%"></i><i class="rg" style="left:43.5%;width:3.3%"></i><i class="pt m ho" style="left:45.2%"></i></div></td><td class="vl"><b>0.80</b><small>0.74 to 0.86</small></td><td class="vd"><span class="mf-v m">13 of 26 met</span><small>Limit 0.80 to 1.25</small></td></tr><tr><th scope="row">100-year wind, model / another storm model<small>Another model or map</small></th><td class="pl"><div class="mf-tr ra" title="100-year wind, model / another storm model: 0.98. Limit 0.85 to 1.15"><i class="bd" style="left:46.5%;width:6.6%"></i><i class="pt p ho" style="left:49.6%"></i></div></td><td class="vl"><b>0.98</b></td><td class="vd"><span class="mf-v p">All 13 met</span><small>Limit 0.85 to 1.15</small></td></tr></tbody></table></div><p class="mf-key"><span><i class="dot"></i>Data the model had not used</span><span><i class="dot ho"></i>Data used in the fit, or another model or map</span></p>
 <h3>In more detail</h3>
 <p>Caribbean and Central America checked against EM-DAT, 1980 to 2023, with losses scaled for growth: of 35 places, 17 are in range, 6 too high and 12 too low. The low ones are mostly in Central America, where rain causes most recorded damage. Winds checked against 11,945 weather station readings in 856 storms worldwide: with land roughness the model is level from coast to inland, and reads about a quarter above the stations, which often miss the peak. There are 91 checks; 79 of the 89 that ran pass with the defaults.</p>
 </section>
 <section class="mf-sec" id="equations"><h2>Key equations</h2>
-<figure class="mf-eq"><figcaption>Damage from wind</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mfrac><msup><mi>v</mi><mn>3</mn></msup><mrow><mn>1</mn><mo>+</mo><msup><mi>v</mi><mn>3</mn></msup></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>v</mi><mo>=</mo><mfrac><mrow><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>V</mi><mo>−</mo><msub><mi>V</mi><mn>0</mn></msub><mo>,</mo><mspace width="0.167em"></mspace><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><msub><mi>V</mi><mrow><mi>h</mi><mi>a</mi><mi>l</mi><mi>f</mi></mrow></msub><mo>−</mo><msub><mi>V</mi><mn>0</mn></msub></mrow></mfrac></mrow></semantics></math></div><p>V is the 1-minute wind, V<sub>0</sub> the wind where damage starts and V<sub>half</sub> the wind that destroys half the value, set by region.</p></figure></section>
+<figure class="mf-eq"><figcaption>Damage from wind</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mfrac><msup><mi>v</mi><mn>3</mn></msup><mrow><mn>1</mn><mo>+</mo><msup><mi>v</mi><mn>3</mn></msup></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>v</mi><mo>=</mo><mfrac><mrow><mo>max</mo><mrow><mo form="prefix" stretchy="true">(</mo><mi>V</mi><mo>−</mo><msub><mi>V</mi><mn>0</mn></msub><mo>,</mo><mspace width="0.167em"></mspace><mn>0</mn><mo form="postfix" stretchy="true">)</mo></mrow></mrow><mrow><msub><mi>V</mi><mrow><mi>h</mi><mi>a</mi><mi>l</mi><mi>f</mi></mrow></msub><mo>−</mo><msub><mi>V</mi><mn>0</mn></msub></mrow></mfrac></mrow></semantics></math></div><p>V is the 1-minute wind, V<sub>0</sub> the wind where damage starts and V<sub>half</sub> the wind that destroys half the value, set by region.</p></figure></section>
 <section class="mf-sec" id="method"><h2>The method, step by step</h2>
 <h3>Two routes to annual loss</h3>
-<div class="table-scroll" tabindex="0"><table class="w4">
+<div class="table-scroll" tabindex="0"><table class="w4 lb">
 <thead>
 <tr>
 <th>Route</th>
@@ -70,16 +37,16 @@
 </thead>
 <tbody>
 <tr>
-<td>Hazard curve</td>
-<td>STORM return-period maps, 10 to 10,000 years, 10 km</td>
-<td>Expected annual loss (average yearly loss) per cell and in total</td>
-<td>Global average yearly loss maps, fast</td>
+<td data-l="Route"><div class="v">Hazard curve</div></td>
+<td data-l="Input"><div class="v">STORM return-period maps, 10 to 10,000 years, 10 km</div></td>
+<td data-l="Output"><div class="v">Expected annual loss (average yearly loss) per cell and in total</div></td>
+<td data-l="Use for"><div class="v">Global average yearly loss maps, fast</div></td>
 </tr>
 <tr>
-<td>Event set</td>
-<td>STORM synthetic tracks, 10,000 years per basin</td>
-<td>Year loss table (shared its own rows)</td>
-<td>Portfolio return-period losses, combining with other perils</td>
+<td data-l="Route"><div class="v">Event set</div></td>
+<td data-l="Input"><div class="v">STORM synthetic tracks, 10,000 years per basin</div></td>
+<td data-l="Output"><div class="v">Year loss table (shared its own rows)</div></td>
+<td data-l="Use for"><div class="v">Portfolio return-period losses, combining with other perils</div></td>
 </tr>
 </tbody>
 </table></div>
@@ -97,7 +64,7 @@
 </section>
 <section class="mf-sec" id="maps"><h2>The maps it makes</h2>
 <p>The model maps the wind itself. Winds are 1-minute means at 10 m, in m/s, over the average land cover of each cell; one layer gives 3-second gusts. A second version gives wind over open water, which the checks below use.</p>
-<div class="table-scroll" tabindex="0"><table class="w3">
+<div class="table-scroll" tabindex="0"><table class="w3 lb">
 <thead>
 <tr>
 <th>Layer</th>
@@ -106,51 +73,51 @@
 </thead>
 <tbody>
 <tr>
-<td><code>tc_wind_speed_rp&lt;N&gt;.tif</code></td>
-<td>Wind speed at 10, 50, 100, 500 and 1,000 years</td>
+<td data-l="Layer"><div class="v"><code>tc_wind_speed_rp&lt;N&gt;.tif</code></div></td>
+<td data-l="What it shows"><div class="v">Wind speed at 10, 50, 100, 500 and 1,000 years</div></td>
 </tr>
 <tr>
-<td><code>tc_wind_gust3s_rp&lt;N&gt;.tif</code></td>
-<td>Peak 3-second gust at the same return periods, to set beside winter storm and thunderstorm gusts</td>
+<td data-l="Layer"><div class="v"><code>tc_wind_gust3s_rp&lt;N&gt;.tif</code></div></td>
+<td data-l="What it shows"><div class="v">Peak 3-second gust at the same return periods, to set beside winter storm and thunderstorm gusts</div></td>
 </tr>
 <tr>
-<td><code>tc_wind_speed_extent_rp&lt;N&gt;.tif</code></td>
-<td>Where that wind is 33 m/s (hurricane force) or more</td>
+<td data-l="Layer"><div class="v"><code>tc_wind_speed_extent_rp&lt;N&gt;.tif</code></div></td>
+<td data-l="What it shows"><div class="v">Where that wind is 33 m/s (hurricane force) or more</div></td>
 </tr>
 <tr>
-<td><code>tc_wind_prob_speed_gt&lt;V&gt;ms.tif</code></td>
-<td>Chance per year of 18, 33 and 50 m/s: tropical storm, hurricane, major hurricane</td>
+<td data-l="Layer"><div class="v"><code>tc_wind_prob_speed_gt&lt;V&gt;ms.tif</code></div></td>
+<td data-l="What it shows"><div class="v">Chance per year of 18, 33 and 50 m/s: tropical storm, hurricane, major hurricane</div></td>
 </tr>
 <tr>
-<td><code>tc_wind_class.tif</code></td>
-<td>1 to 5 on the 100-year wind: below 18, 18 to 33, 33 to 43 (category 1), 43 to 58 (2 or 3), 58 or more (4 or 5). Provisional</td>
+<td data-l="Layer"><div class="v"><code>tc_wind_class.tif</code></div></td>
+<td data-l="What it shows"><div class="v">1 to 5 on the 100-year wind: below 18, 18 to 33, 33 to 43 (category 1), 43 to 58 (2 or 3), 58 or more (4 or 5). Provisional</div></td>
 </tr>
 <tr>
-<td><code>tc_wind_duration_gt33ms.tif</code></td>
-<td>Mean hours at 33 m/s or more, per storm that reaches it (tracks only)</td>
+<td data-l="Layer"><div class="v"><code>tc_wind_duration_gt33ms.tif</code></div></td>
+<td data-l="What it shows"><div class="v">Mean hours at 33 m/s or more, per storm that reaches it (tracks only)</div></td>
 </tr>
 <tr>
-<td><code>tc_wind_forward_speed.tif</code></td>
-<td>Mean speed at which those storms move, m/s (tracks only)</td>
+<td data-l="Layer"><div class="v"><code>tc_wind_forward_speed.tif</code></div></td>
+<td data-l="What it shows"><div class="v">Mean speed at which those storms move, m/s (tracks only)</div></td>
 </tr>
 <tr>
-<td><code>tc_wind_peak_month.tif</code></td>
-<td>Month with most such storms (tracks only)</td>
+<td data-l="Layer"><div class="v"><code>tc_wind_peak_month.tif</code></div></td>
+<td data-l="What it shows"><div class="v">Month with most such storms (tracks only)</div></td>
 </tr>
 <tr>
-<td><code>_low</code>, <code>_high</code> of the wind and chance layers</td>
-<td>The same maps with storms half and twice as often (tracks only)</td>
+<td data-l="Layer"><div class="v"><code>_low</code>, <code>_high</code> of the wind and chance layers</div></td>
+<td data-l="What it shows"><div class="v">The same maps with storms half and twice as often (tracks only)</div></td>
 </tr>
 </tbody>
 </table></div>
 <p>A wind of 0 means below 15 m/s, not calm. The track route now corrects the storms as the loss model does: weakening over land, storm rates by coast, storm size and West Pacific pressure. Each storm counts by its peak wind in a cell, weighted by its rate, and the N-year wind is read from those storms, so nothing is extrapolated. The <code>_low</code> and <code>_high</code> factor of two is a tested margin, not a statistical interval: it holds the recorded frequency of 33 m/s in 85% of 41 countries.</p>
 <p><em>Gusts.</em> The gust is the local 10-minute wind times a gust factor for the cell's roughness, with the formula of the US version (fitted to Durst 1960). That makes it 1.14 times the mapped 1-minute wind over the sea and up to 1.62 times in closed forest. The factor does not depend on the wind, so a 100-year gust is the 100-year wind converted. Extent, chance, class and losses still use the 1-minute wind.</p>
 <p>Against airport and other weather stations (7,474 storm readings of 12 m/s or more, 2000 to 2023), gust over mean wind:</p>
-<div class="table-scroll" tabindex="0"><table class="w6">
+<div class="table-scroll" tabindex="0"><table class="w6 lb">
 <thead>
 <tr>
 <th>Land factor of the cell</th>
-<th>US and neighbours: recorded</th>
+<th>US and neighbors: recorded</th>
 <th>Ours</th>
 <th>Elsewhere: recorded</th>
 <th>Ours</th>
@@ -158,46 +125,46 @@
 </thead>
 <tbody>
 <tr>
-<td>0.5 to 0.6 (forest)</td>
-<td>1.46</td>
-<td>1.74</td>
-<td>1.52</td>
-<td>1.74</td>
+<td data-l="Land factor of the cell"><div class="v">0.5 to 0.6 (forest)</div></td>
+<td data-l="US and neighbors: recorded"><div class="v">1.46</div></td>
+<td data-l="Ours"><div class="v">1.74</div></td>
+<td data-l="Elsewhere: recorded"><div class="v">1.52</div></td>
+<td data-l="Ours"><div class="v">1.74</div></td>
 </tr>
 <tr>
-<td>0.6 to 0.7</td>
-<td>1.44</td>
-<td>1.62</td>
-<td>1.50</td>
-<td>1.61</td>
+<td data-l="Land factor of the cell"><div class="v">0.6 to 0.7</div></td>
+<td data-l="US and neighbors: recorded"><div class="v">1.44</div></td>
+<td data-l="Ours"><div class="v">1.62</div></td>
+<td data-l="Elsewhere: recorded"><div class="v">1.50</div></td>
+<td data-l="Ours"><div class="v">1.61</div></td>
 </tr>
 <tr>
-<td>0.7 to 0.8</td>
-<td>1.39</td>
-<td>1.52</td>
-<td>1.43</td>
-<td>1.49</td>
+<td data-l="Land factor of the cell"><div class="v">0.7 to 0.8</div></td>
+<td data-l="US and neighbors: recorded"><div class="v">1.39</div></td>
+<td data-l="Ours"><div class="v">1.52</div></td>
+<td data-l="Elsewhere: recorded"><div class="v">1.43</div></td>
+<td data-l="Ours"><div class="v">1.49</div></td>
 </tr>
 <tr>
-<td>0.8 to 0.9</td>
-<td>1.38</td>
-<td>1.41</td>
-<td>1.40</td>
-<td>1.41</td>
+<td data-l="Land factor of the cell"><div class="v">0.8 to 0.9</div></td>
+<td data-l="US and neighbors: recorded"><div class="v">1.38</div></td>
+<td data-l="Ours"><div class="v">1.41</div></td>
+<td data-l="Elsewhere: recorded"><div class="v">1.40</div></td>
+<td data-l="Ours"><div class="v">1.41</div></td>
 </tr>
 <tr>
-<td>0.9 to 1.0</td>
-<td>1.28</td>
-<td>1.31</td>
-<td>1.40</td>
-<td>1.32</td>
+<td data-l="Land factor of the cell"><div class="v">0.9 to 1.0</div></td>
+<td data-l="US and neighbors: recorded"><div class="v">1.28</div></td>
+<td data-l="Ours"><div class="v">1.31</div></td>
+<td data-l="Elsewhere: recorded"><div class="v">1.40</div></td>
+<td data-l="Ours"><div class="v">1.32</div></td>
 </tr>
 </tbody>
 </table></div>
 <p>Ours is over the 10-minute wind. The factor fits on coasts and in open country and is 14 to 19% above stations in forest cells. Most stations stand in clearings, and US ones report 2-minute winds, so part of that gap is expected. Treat gusts in forest and towns as an upper estimate.</p>
 <p>Use the track route: it has the corrections, all layers, and the loss model's own wind field, so maps and losses share one hazard. Worldwide at 0.1 degree and 10,000 years it takes about ten hours of computing, shared between the workers. The fast route maps STORM as published, uncorrected.</p>
 <p><strong>Against recorded storms.</strong> This check compares the land area each wind reaches in an average year with the storms of 1980 to 2023 run through the same wind field. The published STORM maps are set on the same land surface first. Maps over record:</p>
-<div class="table-scroll" tabindex="0"><table class="w4">
+<div class="table-scroll" tabindex="0"><table class="w4 lb">
 <thead>
 <tr>
 <th>Region</th>
@@ -208,62 +175,62 @@
 </thead>
 <tbody>
 <tr>
-<td>Caribbean, Central America, Mexico</td>
-<td>1.25</td>
-<td>1.84</td>
-<td>1.13</td>
+<td data-l="Region"><div class="v">Caribbean, Central America, Mexico</div></td>
+<td data-l="33 m/s, ours"><div class="v">1.25</div></td>
+<td data-l="33 m/s, as published"><div class="v">1.84</div></td>
+<td data-l="Hours at 33 m/s, ours"><div class="v">1.13</div></td>
 </tr>
 <tr>
-<td>United States, Canada</td>
-<td>1.07</td>
-<td>1.19</td>
-<td>0.89</td>
+<td data-l="Region"><div class="v">United States, Canada</div></td>
+<td data-l="33 m/s, ours"><div class="v">1.07</div></td>
+<td data-l="33 m/s, as published"><div class="v">1.19</div></td>
+<td data-l="Hours at 33 m/s, ours"><div class="v">0.89</div></td>
 </tr>
 <tr>
-<td>North Indian Ocean</td>
-<td>1.08</td>
-<td>1.93</td>
-<td>1.05</td>
+<td data-l="Region"><div class="v">North Indian Ocean</div></td>
+<td data-l="33 m/s, ours"><div class="v">1.08</div></td>
+<td data-l="33 m/s, as published"><div class="v">1.93</div></td>
+<td data-l="Hours at 33 m/s, ours"><div class="v">1.05</div></td>
 </tr>
 <tr>
-<td>Oceania</td>
-<td>0.92</td>
-<td>1.07</td>
-<td>1.30</td>
+<td data-l="Region"><div class="v">Oceania</div></td>
+<td data-l="33 m/s, ours"><div class="v">0.92</div></td>
+<td data-l="33 m/s, as published"><div class="v">1.07</div></td>
+<td data-l="Hours at 33 m/s, ours"><div class="v">1.30</div></td>
 </tr>
 <tr>
-<td>South-west Indian Ocean</td>
-<td>0.88</td>
-<td>0.96</td>
-<td>1.23</td>
+<td data-l="Region"><div class="v">South-west Indian Ocean</div></td>
+<td data-l="33 m/s, ours"><div class="v">0.88</div></td>
+<td data-l="33 m/s, as published"><div class="v">0.96</div></td>
+<td data-l="Hours at 33 m/s, ours"><div class="v">1.23</div></td>
 </tr>
 <tr>
-<td>South East Asia</td>
-<td>1.72</td>
-<td>2.22</td>
-<td>1.27</td>
+<td data-l="Region"><div class="v">South East Asia</div></td>
+<td data-l="33 m/s, ours"><div class="v">1.72</div></td>
+<td data-l="33 m/s, as published"><div class="v">2.22</div></td>
+<td data-l="Hours at 33 m/s, ours"><div class="v">1.27</div></td>
 </tr>
 <tr>
-<td>Philippines</td>
-<td>1.28</td>
-<td>1.93</td>
-<td>1.40</td>
+<td data-l="Region"><div class="v">Philippines</div></td>
+<td data-l="33 m/s, ours"><div class="v">1.28</div></td>
+<td data-l="33 m/s, as published"><div class="v">1.93</div></td>
+<td data-l="Hours at 33 m/s, ours"><div class="v">1.40</div></td>
 </tr>
 <tr>
-<td>China</td>
-<td>1.40</td>
-<td>3.00</td>
-<td>1.07</td>
+<td data-l="Region"><div class="v">China</div></td>
+<td data-l="33 m/s, ours"><div class="v">1.40</div></td>
+<td data-l="33 m/s, as published"><div class="v">3.00</div></td>
+<td data-l="Hours at 33 m/s, ours"><div class="v">1.07</div></td>
 </tr>
 <tr>
-<td>Japan, Korea, Taiwan</td>
-<td>1.05</td>
-<td>2.51</td>
-<td>0.95</td>
+<td data-l="Region"><div class="v">Japan, Korea, Taiwan</div></td>
+<td data-l="33 m/s, ours"><div class="v">1.05</div></td>
+<td data-l="33 m/s, as published"><div class="v">2.51</div></td>
+<td data-l="Hours at 33 m/s, ours"><div class="v">0.95</div></td>
 </tr>
 </tbody>
 </table></div>
-<div class="table-scroll" tabindex="0"><table class="w4">
+<div class="table-scroll" tabindex="0"><table class="w4 lb">
 <thead>
 <tr>
 <th>Countries with 5 recorded years or more</th>
@@ -274,22 +241,22 @@
 </thead>
 <tbody>
 <tr>
-<td>18 m/s</td>
-<td>83</td>
-<td>1.41 (1.76)</td>
-<td>59% (33%)</td>
+<td data-l="Countries with 5 recorded years or more"><div class="v">18 m/s</div></td>
+<td data-l="Countries"><div class="v">83</div></td>
+<td data-l="Typical miss, ours (published)"><div class="v">1.41 (1.76)</div></td>
+<td data-l="Inside the recorded 5 to 95% range, ours (published)"><div class="v">59% (33%)</div></td>
 </tr>
 <tr>
-<td>33 m/s</td>
-<td>41</td>
-<td>1.23 (1.35)</td>
-<td>80% (63%)</td>
+<td data-l="Countries with 5 recorded years or more"><div class="v">33 m/s</div></td>
+<td data-l="Countries"><div class="v">41</div></td>
+<td data-l="Typical miss, ours (published)"><div class="v">1.23 (1.35)</div></td>
+<td data-l="Inside the recorded 5 to 95% range, ours (published)"><div class="v">80% (63%)</div></td>
 </tr>
 <tr>
-<td>50 m/s</td>
-<td>14</td>
-<td>1.29 (1.56)</td>
-<td>100% (71%)</td>
+<td data-l="Countries with 5 recorded years or more"><div class="v">50 m/s</div></td>
+<td data-l="Countries"><div class="v">14</div></td>
+<td data-l="Typical miss, ours (published)"><div class="v">1.29 (1.56)</div></td>
+<td data-l="Inside the recorded 5 to 95% range, ours (published)"><div class="v">100% (71%)</div></td>
 </tr>
 </tbody>
 </table></div>
@@ -308,7 +275,7 @@
 </ul>
 </section>
 <section class="mf-sec" id="data"><h2>Data and versions</h2>
-<div class="table-scroll" tabindex="0"><table class="w3">
+<div class="table-scroll" tabindex="0"><table class="w3 lb">
 <thead>
 <tr>
 <th>Input</th>
@@ -317,24 +284,24 @@
 </thead>
 <tbody>
 <tr>
-<td>STORM return-period wind maps</td>
-<td>Zenodo v2 (Russell 2024), about 10 km</td>
+<td data-l="Input"><div class="v">STORM return-period wind maps</div></td>
+<td data-l="Version"><div class="v">Zenodo v2 (Russell 2024), about 10 km</div></td>
 </tr>
 <tr>
-<td>STORM synthetic tracks</td>
-<td>4TU v4 (July 2022)</td>
+<td data-l="Input"><div class="v">STORM synthetic tracks</div></td>
+<td data-l="Version"><div class="v">4TU v4 (July 2022)</div></td>
 </tr>
 <tr>
-<td>Regional damage curve parameters</td>
-<td>Eberenz et al. 2021</td>
+<td data-l="Input"><div class="v">Regional damage curve parameters</div></td>
+<td data-l="Version"><div class="v">Eberenz et al. 2021</div></td>
 </tr>
 </tbody>
 </table></div>
-<p>Each dataset keeps its own licence and terms of use.</p></section>
+<p>Each dataset keeps its own license and terms of use.</p></section>
 <section class="mf-sec" id="regions"><h2>By region and climate zone</h2>
 <p>The method runs anywhere on global data. Where a region has something better, that replaces one step at a time. The first table is the best approach we know of. The last part is what the model does now.</p><h3>The best approach in each region</h3>
 <p><strong>Everywhere, by default:</strong> STORM synthetic tracks, Holland wind field, Eberenz regional curves.</p>
-<div class="table-scroll" tabindex="0"><table class="w4">
+<div class="table-scroll" tabindex="0"><table class="w4 lb">
 <thead>
 <tr>
 <th>Region</th>
@@ -344,41 +311,41 @@
 </thead>
 <tbody>
 <tr>
-<td>North America</td>
-<td>Florida Commission methods; FIU public hurricane model</td>
-<td>Regional method</td>
+<td data-l="Region"><div class="v">North America</div></td>
+<td data-l="Best method or data"><div class="v">Florida Commission methods; FIU public hurricane model</div></td>
+<td data-l="Compared with baseline"><div class="v">Regional method</div></td>
 </tr>
 <tr>
-<td>Europe</td>
-<td>Not exposed (Azores and outermost regions only)</td>
-<td>Not relevant</td>
+<td data-l="Region"><div class="v">Europe</div></td>
+<td data-l="Best method or data"><div class="v">Not exposed (Azores and outermost regions only)</div></td>
+<td data-l="Compared with baseline"><div class="v">Not relevant</div></td>
 </tr>
 <tr>
-<td>Middle East</td>
-<td>STORM for the Arabian Sea (Oman)</td>
-<td>Regional method</td>
+<td data-l="Region"><div class="v">Middle East</div></td>
+<td data-l="Best method or data"><div class="v">STORM for the Arabian Sea (Oman)</div></td>
+<td data-l="Compared with baseline"><div class="v">Regional method</div></td>
 </tr>
 <tr>
-<td>Africa</td>
-<td>STORM for Mozambique and Madagascar</td>
-<td>Regional method</td>
+<td data-l="Region"><div class="v">Africa</div></td>
+<td data-l="Best method or data"><div class="v">STORM for Mozambique and Madagascar</div></td>
+<td data-l="Compared with baseline"><div class="v">Regional method</div></td>
 </tr>
 <tr>
-<td>Asia</td>
-<td>Regional curves (Eberenz) and national typhoon data (Japan, Philippines)</td>
-<td>Regional method</td>
+<td data-l="Region"><div class="v">Asia</div></td>
+<td data-l="Best method or data"><div class="v">Regional curves (Eberenz) and national typhoon data (Japan, Philippines)</div></td>
+<td data-l="Compared with baseline"><div class="v">Regional method</div></td>
 </tr>
 <tr>
-<td>South and Central America</td>
-<td>STORM plus PCRAFI-style methods for the Caribbean</td>
-<td>Regional method</td>
+<td data-l="Region"><div class="v">South and Central America</div></td>
+<td data-l="Best method or data"><div class="v">STORM plus PCRAFI-style methods for the Caribbean</div></td>
+<td data-l="Compared with baseline"><div class="v">Regional method</div></td>
 </tr>
 </tbody>
 </table></div>
 <p>In the model, any finer wind map is added with its own coverage and replaces the global floor only where it has data.</p>
 <h3>What the model does today</h3>
 <p>Cyclones depend on ocean basin, not climate zone, so only the region switch applies.</p>
-<div class="table-scroll" tabindex="0"><table class="w6">
+<div class="table-scroll" tabindex="0"><table class="w6 lb">
 <thead>
 <tr>
 <th>Region</th>
@@ -390,46 +357,46 @@
 </thead>
 <tbody>
 <tr>
-<td>North America</td>
-<td>NA, EP</td>
-<td>NLCD</td>
-<td>Eberenz NA2 (NA1 Mexico)</td>
-<td>USA</td>
+<td data-l="Region"><div class="v">North America</div></td>
+<td data-l="STORM basins"><div class="v">NA, EP</div></td>
+<td data-l="Roughness"><div class="v">NLCD</div></td>
+<td data-l="Curves"><div class="v">Eberenz NA2 (NA1 Mexico)</div></td>
+<td data-l="Hindcast agency"><div class="v">USA</div></td>
 </tr>
 <tr>
-<td>Europe</td>
-<td>none (not exposed on the mainland)</td>
-<td>WorldCover</td>
-<td>n/a</td>
-<td>n/a</td>
+<td data-l="Region"><div class="v">Europe</div></td>
+<td data-l="STORM basins"><div class="v">none (not exposed on the mainland)</div></td>
+<td data-l="Roughness"><div class="v">WorldCover</div></td>
+<td data-l="Curves"><div class="v">n/a</div></td>
+<td data-l="Hindcast agency"><div class="v">n/a</div></td>
 </tr>
 <tr>
-<td>Middle East</td>
-<td>NI</td>
-<td>WorldCover</td>
-<td>Eberenz NI</td>
-<td>New Delhi</td>
+<td data-l="Region"><div class="v">Middle East</div></td>
+<td data-l="STORM basins"><div class="v">NI</div></td>
+<td data-l="Roughness"><div class="v">WorldCover</div></td>
+<td data-l="Curves"><div class="v">Eberenz NI</div></td>
+<td data-l="Hindcast agency"><div class="v">New Delhi</div></td>
 </tr>
 <tr>
-<td>Africa</td>
-<td>SI</td>
-<td>WorldCover</td>
-<td>Eberenz SI</td>
-<td>Réunion</td>
+<td data-l="Region"><div class="v">Africa</div></td>
+<td data-l="STORM basins"><div class="v">SI</div></td>
+<td data-l="Roughness"><div class="v">WorldCover</div></td>
+<td data-l="Curves"><div class="v">Eberenz SI</div></td>
+<td data-l="Hindcast agency"><div class="v">Réunion</div></td>
 </tr>
 <tr>
-<td>Asia</td>
-<td>WP, NI, SP</td>
-<td>WorldCover</td>
-<td>Eberenz WP1-WP4, NI, OC</td>
-<td>JMA (TOKYO)</td>
+<td data-l="Region"><div class="v">Asia</div></td>
+<td data-l="STORM basins"><div class="v">WP, NI, SP</div></td>
+<td data-l="Roughness"><div class="v">WorldCover</div></td>
+<td data-l="Curves"><div class="v">Eberenz WP1-WP4, NI, OC</div></td>
+<td data-l="Hindcast agency"><div class="v">JMA (TOKYO)</div></td>
 </tr>
 <tr>
-<td>South and Central America</td>
-<td>NA, EP</td>
-<td>WorldCover</td>
-<td>Eberenz NA1</td>
-<td>USA</td>
+<td data-l="Region"><div class="v">South and Central America</div></td>
+<td data-l="STORM basins"><div class="v">NA, EP</div></td>
+<td data-l="Roughness"><div class="v">WorldCover</div></td>
+<td data-l="Curves"><div class="v">Eberenz NA1</div></td>
+<td data-l="Hindcast agency"><div class="v">USA</div></td>
 </tr>
 </tbody>
 </table></div>
@@ -444,7 +411,7 @@
 <p>STORM brings about half the recorded hurricanes to the US Gulf, and its storms weaken too slowly over land; the two errors nearly cancel in yearly losses there. Losses correct both by default; so do the hazard maps made from the storms. In East Asia STORM has too many strong storms beyond about 35 degrees latitude, and too few in the south. Storm counts there are corrected by coast, but yearly losses in China and South Korea still run 1.9 and 2.0 times higher than real storms of the last 44 years would cause in the same model. The Philippines and Vietnam run 1.2 and 1.6 times too high. STORM's strongest typhoons have too low a central pressure, which widens their wind; it is raised to the record. Storms were also too wide outside the Atlantic, so their eyewall radius is cut to 0.65 to 0.80, as recorded near land. South of the equator strong storms were too few, so their number is raised to the record; losses there are provisional, and Australia still runs 1.9 times too high. On the Pacific side of Mexico the number of hurricanes, about half the record in STORM, is raised as well; Hawaii had three times too many, and its losses are not ready to use. No wind speed-up over hills. Losses for Guadeloupe, Martinique and Réunion are far too high, and the damage curves for the North Indian Ocean and South East Asia are probably low. Surge and cyclone rain are separate perils.</p>
 </section>
 <section class="mf-sec" id="time"><h2>Live conditions and future climate</h2>
-<p>This page covers the average-year model. The same method can also follow live conditions, or a warmer climate.</p><div class="table-scroll" tabindex="0"><table class="w4">
+<p>This page covers the average-year model. The same method can also follow live conditions, or a warmer climate.</p><div class="table-scroll" tabindex="0"><table class="w4 lb">
 <thead>
 <tr>
 <th></th>
@@ -454,23 +421,26 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>Live conditions</strong></td>
-<td>Yes</td>
-<td>Advisory tracks through the same wind field and curves</td>
+<td><div class="v"><strong>Live conditions</strong></div></td>
+<td data-l="Ready"><div class="v">Yes</div></td>
+<td data-l="How"><div class="v">Advisory tracks through the same wind field and curves</div></td>
 </tr>
 <tr>
-<td><strong>Future climate</strong></td>
-<td>Yes</td>
-<td>STORM future-climate track sets</td>
+<td><div class="v"><strong>Future climate</strong></div></td>
+<td data-l="Ready"><div class="v">Yes</div></td>
+<td data-l="How"><div class="v">STORM future-climate track sets</div></td>
 </tr>
 </tbody>
 </table></div>
 </section>
 <section class="mf-sec" id="papers"><h2>Papers</h2>
 <p>The 8 papers and reports the method cites.</p><ul class="mf-refs"><li><a href="https://doi.org/10.5772/intechopen.96961">Al-Manji, Mitchell &amp; Al Ruheili 2021.</a> Arabian Sea tropical cyclones: a spatio-temporal analysis in support of natural hazard risk appraisal in Oman. <em>IntechOpen (Agrometeorology)</em></li><li><span>Simulated storms</span><a href="https://doi.org/10.1038/s41597-020-0381-2">Bloemendaal et al. 2020.</a> Generation of a global synthetic tropical cyclone hazard dataset using STORM. <em>Scientific Data</em></li><li><a href="https://doi.org/10.48550/arXiv.2207.07154">Chen &amp; Chavas 2022.</a> A Model for the Tropical Cyclone Wind Field Response to Idealized Landfall. <em>arXiv</em></li><li><span>Damage curves by region</span><a href="https://doi.org/10.5194/nhess-21-393-2021">Eberenz et al. 2021.</a> Regional tropical cyclone impact functions for globally consistent risk assessments. <em>Natural Hazards and Earth System Sciences</em></li><li><span>Shape of the damage curve</span><a href="https://doi.org/10.1175/WCAS-D-11-00007.1">Emanuel 2011.</a> Global Warming Effects on U.S. Hurricane Damage. <em>Weather, Climate, and Society</em></li><li><span>Wind around a storm</span><a href="https://doi.org/10.1175/1520-0493(1980)108%3C1212:AAMOTW%3E2.0.CO;2">Holland 1980.</a> An Analytic Model of the Wind and Pressure Profiles in Hurricanes. <em>Monthly Weather Review</em></li><li><a href="https://doi.org/10.63024/wnbk-07j1">Mani et al. 2026.</a> Reask Metryc: A Probabilistic Wind Gust Model for Tropical Cyclone Event Response with Global Coverage. <em>Journal of Catastrophe Risk and Resilience</em></li><li><a href="https://doi.org/10.1038/s41597-024-03250-y">Sparks &amp; Toumi 2024.</a> The Imperial College Storm Model (IRIS) Dataset. <em>Scientific Data</em></li></ul></section>
-</div></div>
-<nav class="wrap mf-next" aria-label="Other methods"><a href="water-stress.html"><span>Previous method</span>Water stress</a><a href="../04-global-risk-methods.html"><span>Front page</span>All methods</a><a href="windstorm.html"><span>Next method</span>Non-tropical windstorm</a></nav>
-</main><footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
-<script src="../assets/methods.js?v=072e688b" defer></script>
-</body>
-</html>
+</div></div><nav aria-label="Other methods" class="wrap mf-next"><a href="../methods/water-stress.html"><span>Previous method</span>Water stress</a><a href="../04-global-risk-methods.html"><span>Front page</span>All methods</a><a href="../methods/windstorm.html"><span>Next method</span>Non-tropical windstorm</a></nav></div></div><footer class="win foot"><section class="end"><h2>Read the other methods</h2><div><p>23 hazards, one page each.</p><div class="acts"><a class="pill light" href="../04-global-risk-methods.html">All methods</a><a class="pill line" href="../04-global-risk.html">Global Risk</a></div></div></section><div class="foot-in"><div class="foot-top"><a class="mark" href="../index.html" aria-label="Platform Inventory overview"><img class="on-dark" src="../assets/site/servir-white.svg" alt="SERVIR" width="174" height="34"></a><p class="about">Engineering draft for review, not a final build commitment. It is a working record of three shared platforms and the services behind them.</p></div>
+<nav class="foot-links" aria-label="Footer">
+<div><h3>Platforms</h3><ul><li><a href="../04-global-risk.html">Global Risk</a></li><li><a href="../05-food-security.html">Food Security</a></li><li><a href="../06-nrm.html">Natural Resource Management</a></li></ul></div>
+<div><h3>Services</h3><ul><li><a href="../platform-services.html">Platform services</a></li><li><a href="../09-services.html">Hub services</a></li><li><a href="../10-nasa.html">NASA assets</a></li></ul></div>
+<div><h3>Architecture</h3><ul><li><a href="../01-architecture.html">How to build this</a></li><li><a href="../02-gateway.html">Gateway and repositories</a></li><li><a href="../07-shared-infra.html">Shared parts</a></li></ul></div>
+<div><h3>Plan and sources</h3><ul><li><a href="../08-decisions.html">Decisions and roadmap</a></li><li><a href="../11-appendix.html">Sources</a></li><li><a href="../full-plan.html">The plan on one page</a></li></ul></div></nav>
+<p class="note">The Global Secretariat is hosted by SIG-NAL. Earth imagery: NASA Earth Observatory. The hub network is drawn over land outlines from Natural Earth.</p></div></footer></main>
+<dialog class="sheet" id="sheet" aria-label="Menu"><div class="sheet-bar"><span class="mark"><img src="../assets/site/servir-white.svg" alt="SERVIR" width="174" height="34"></span><button type="button" class="close" id="shut">Close</button></div><nav aria-label="Main, phone"><a href="../index.html">Overview</a><details open><summary>Platforms</summary><ul><li><a href="../04-global-risk.html">Global Risk</a></li><li class="s2"><a href="../04-global-risk-methods.html">Methods</a></li><li class="s2"><a href="../04-global-risk-engineering.html">Engineering detail</a></li><li><a href="../05-food-security.html">Food Security</a></li><li class="s2"><a href="../05-food-security-engineering.html">Engineering detail</a></li><li><a href="../06-nrm.html">Natural Resource Management</a></li><li class="s2"><a href="../06-nrm-themes.html">Themes in detail</a></li><li class="s2"><a href="../06-nrm-engineering.html">Engineering detail</a></li></ul></details><a href="../platform-services.html">SERVIR MCP</a><details><summary>Services</summary><ul><li><a href="../09-services.html">Hub services</a></li><li><a href="../10-nasa.html">NASA assets</a></li></ul></details><details><summary>Architecture</summary><ul><li><a href="../01-architecture.html">How to build this</a></li><li><a href="../02-gateway.html">Gateway</a></li><li><a href="../03-geoai.html">GeoAI strategy</a></li><li><a href="../07-shared-infra.html">Shared parts</a></li></ul></details><details><summary>Plan and sources</summary><ul><li><a href="../08-decisions.html">Decisions and roadmap</a></li><li><a href="../11-appendix.html">Sources and terms</a></li><li><a href="../full-plan.html">The plan on one page</a></li></ul></details></nav></dialog>
+<script src="../assets/site/inventory.js?v=f383e360"></script></body></html>

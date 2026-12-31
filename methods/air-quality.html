@@ -1,70 +1,37 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Air quality and smoke: full method | SERVIR Platform Inventory</title>
-<meta name="description" content="Daily fine particle pollution (PM2.5) at 1 km, split into smoke, dust and other sources, plus ozone. It counts unhealthy days and the deaths and hospital stays from pollution episodes.">
-<link rel="stylesheet" href="../assets/style.css?v=cb8390a2">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../assets/methods.css?v=71f7454c">
-</head>
-<body>
-<header class="servir-header">
-  <img class="servir-header__logo" src="../assets/servir-logo.png" alt="SERVIR — Global Collaborative">
-  <div class="servir-header__rule" aria-hidden="true"></div>
-  <div>
-    <div class="servir-header__domain">Platform Ecosystem &mdash; Engineering Plan</div>
-    <div class="servir-header__scope">Global Risk &middot; Food Security &middot; Natural Resource Management</div>
-  </div>
-</header>
-<nav class="topnav"><div class="topnav-inner">
-<span class="topnav-brand">Platform Inventory</span>
-<a href="../index.html">Overview</a>
-<a href="../01-architecture.html">Build</a>
-<a href="../02-gateway.html">Gateway</a>
-<a href="../03-geoai.html">GeoAI</a>
-<a href="../04-global-risk.html" class="active">Global Risk</a>
-<a href="../05-food-security.html">Food Security</a>
-<a href="../06-nrm.html">NRM</a>
-<a href="../platform-services.html">MCP</a>
-<a href="../07-shared-infra.html">Shared</a>
-<a href="../08-decisions.html">Decisions</a>
-<a href="../09-services.html">Services</a>
-<a href="../10-nasa.html">NASA</a>
-<a href="../11-appendix.html">Sources</a>
-<a href="../full-plan.html">One page</a>
-</div></nav>
-<main class="mf">
-<header class="mf-hero"><div class="wrap"><div class="mf-hero-t">
+<!DOCTYPE html>
+<!-- Made by site-builder from source/methods/air-quality.html. Edit that file, then run: python site-builder/build.py -->
+<html lang="en"><head><meta charset="utf-8"><title>Air quality and smoke, SERVIR Platform Inventory</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Daily fine particle pollution (PM2.5) at 1 km, split into smoke, dust and other sources, plus ozone. It counts unhealthy days and the deaths and hospital stays from pollution episodes."><meta name="color-scheme" content="light"><link rel="icon" href="../assets/site/globe-mark.svg">
+<link rel="stylesheet" href="../assets/site/tokens.css?v=da4bf234"><link rel="stylesheet" href="../assets/site/servir.css?v=98876e72"><link rel="stylesheet" href="../assets/site/kept.css?v=55af0eda"><link rel="stylesheet" href="../assets/site/inventory.css?v=87946044"><link rel="stylesheet" href="../assets/site/v2.css?v=c34f3261"><link rel="stylesheet" href="../assets/site/v3.css?v=b0d8454b"></head>
+<body data-theme="website"><a class="skip" href="#m-air-quality">Skip to content</a>
+<header class="nav" id="bar"><a class="mark" href="../index.html" aria-label="Platform Inventory overview"><img class="on-dark" src="../assets/site/servir-white.svg" alt="SERVIR" width="174" height="34"><img class="on-light" src="../assets/site/servir-full-color.png" alt="SERVIR" width="155" height="34"></a><nav aria-label="Main"><a href="../index.html">Overview</a><details class="drop here"><summary>Platforms</summary><div class="drop-panel p3"><ul><li><a class="drop-link" href="../04-global-risk.html"><span>Global Risk<small>23 natural hazards</small></span></a><div class="subl"><a class=drop-link href="../04-global-risk-methods.html">Methods</a><a class=drop-link href="../04-global-risk-engineering.html">Engineering detail</a></div></li><li><a class="drop-link" href="../05-food-security.html"><span>Food Security<small>From the field to the people</small></span></a><div class="subl"><a class=drop-link href="../05-food-security-engineering.html">Engineering detail</a></div></li><li><a class="drop-link" href="../06-nrm.html"><span>Natural Resource Management<small>Change on the land</small></span></a><div class="subl"><a class=drop-link href="../06-nrm-themes.html">Themes in detail</a><a class=drop-link href="../06-nrm-engineering.html">Engineering detail</a></div></li></ul></div></details><a href="../platform-services.html">SERVIR MCP</a><details class="drop"><summary>Services</summary><div class="drop-panel p3"><ul><li><a class="drop-link" href="../09-services.html"><span>Hub services<small>123 services in six hubs</small></span></a></li><li><a class="drop-link" href="../10-nasa.html"><span>NASA assets<small>34 assets to use, not rebuild</small></span></a></li></ul></div></details><details class="drop"><summary>Architecture</summary><div class="drop-panel p3"><ul><li><a class="drop-link" href="../01-architecture.html"><span>How to build this<small>The shared system, top to bottom</small></span></a></li><li><a class="drop-link" href="../02-gateway.html"><span>Gateway<small>What runs, and 262 repositories</small></span></a></li><li><a class="drop-link" href="../03-geoai.html"><span>GeoAI strategy<small>Principles, technology and skills</small></span></a></li><li><a class="drop-link" href="../07-shared-infra.html"><span>Shared parts<small>Built once for all three</small></span></a></li></ul></div></details><details class="drop"><summary>Plan and sources</summary><div class="drop-panel p3"><ul><li><a class="drop-link" href="../08-decisions.html"><span>Decisions and roadmap<small>23 decisions, to 2030</small></span></a></li><li><a class="drop-link" href="../11-appendix.html"><span>Sources and terms<small>Where each fact comes from</small></span></a></li><li><a class="drop-link" href="../full-plan.html"><span>The plan on one page<small>Every section in one long page</small></span></a></li></ul></div></details></nav><button type="button" class="menu" id="open">Menu</button></header>
+<main id="m-air-quality" class="view"><div class="keep"><div class="mf"><header class="mf-hero"><div class="wrap"><div class="mf-hero-t">
 <p class="mf-back"><a href="../04-global-risk.html">Global Risk</a> / <a href="../04-global-risk-methods.html#air-quality">Methods</a></p>
 <h1>Air quality and smoke</h1>
 <p>Daily fine particle pollution (PM2.5) at 1 km, split into smoke, dust and other sources, plus ozone. It counts unhealthy days and the deaths and hospital stays from pollution episodes.</p>
-<p class="mf-status"><span class="g4-chip s-build">First real runs</span> Tested on real data, not yet approved for decisions. As of 24 December 2026.</p>
-</div><svg class="mf-art" viewBox="0 0 320 150" role="img" aria-label="Smoke and fine particles over a town"><path class="cl" d="M40 50c16 -18 40 -16 52 -4c24 -14 52 -8 64 4c26 -12 60 -8 74 6c22 -4 40 2 50 10c-80 12 -170 10 -240 -16z"/><circle class="ds" cx="60" cy="78" r="2"/><circle class="ds" cx="84" cy="88" r="3"/><circle class="ds" cx="110" cy="76" r="2"/><circle class="ds" cx="136" cy="90" r="2"/><circle class="ds" cx="160" cy="80" r="3"/><circle class="ds" cx="188" cy="92" r="2"/><circle class="ds" cx="212" cy="80" r="2"/><circle class="ds" cx="240" cy="90" r="3"/><circle class="ds" cx="264" cy="80" r="2"/><circle class="ds" cx="98" cy="100" r="2"/><circle class="ds" cx="174" cy="104" r="2"/><circle class="ds" cx="226" cy="104" r="2"/><path class="gd" d="M0 150V122H320V150z"/><path class="bd" d="M56 122V84h12v38zM74 122V92h12v30z"/><g transform="translate(122 122) scale(1.1)"><path class="bd" d="M0 0v-15h22V0z"/><path class="rf" d="M-3 -14L11 -25L25 -14z"/><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"/></g><g transform="translate(164 122) scale(1.3)"><path class="bd" d="M0 0v-15h22V0z"/><path class="rf" d="M-3 -14L11 -25L25 -14z"/><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"/></g><g transform="translate(214 122) scale(1.1)"><path class="bd" d="M0 0v-15h22V0z"/><path class="rf" d="M-3 -14L11 -25L25 -14z"/><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"/></g><g transform="translate(272 122) scale(1)"><path class="ln" d="M0 0V-10"/><path class="tr" d="M0 -32L10 -8H-10z"/></g></svg></div></header>
-<div class="mf-flowband"><div class="wrap"><h2>From data to loss</h2><ol class="mf-flow"><li><b>Daily PM2.5</b> GHAP 1 km</li><li><b>Level from</b> SatPM + stations</li><li><b>Split by source</b> smoke, dust, other</li><li><b>Bad days</b> US AQI, WHO</li><li><b>Health impacts</b> per episode</li><li><b>Episodes and long-term burden</b></li></ol></div></div>
-<div class="wrap mf-body"><nav class="mf-toc" aria-label="On this page"><a href="#short">In short</a><a href="#examples">Example map</a><a href="#tests">Test results</a><a href="#equations">Key equations</a><a href="#method">The method, step by step</a><a href="#data">Data and versions</a><a href="#regions">By region and climate zone</a><a href="#once">Counting each loss once</a><a href="#limits">What it cannot do yet</a><a href="#time">Live conditions and future climate</a><a href="#papers">Papers</a></nav><div>
+<p class="mf-status"><span class="g4-chip s-build">First real runs</span> Tested on real data, not yet approved for decisions. As of December 24, 2026.</p>
+</div><svg aria-label="Smoke and fine particles over a town" class="mf-art" role="img" viewbox="0 0 320 150"><path class="cl" d="M40 50c16 -18 40 -16 52 -4c24 -14 52 -8 64 4c26 -12 60 -8 74 6c22 -4 40 2 50 10c-80 12 -170 10 -240 -16z"></path><circle class="ds" cx="60" cy="78" r="2"></circle><circle class="ds" cx="84" cy="88" r="3"></circle><circle class="ds" cx="110" cy="76" r="2"></circle><circle class="ds" cx="136" cy="90" r="2"></circle><circle class="ds" cx="160" cy="80" r="3"></circle><circle class="ds" cx="188" cy="92" r="2"></circle><circle class="ds" cx="212" cy="80" r="2"></circle><circle class="ds" cx="240" cy="90" r="3"></circle><circle class="ds" cx="264" cy="80" r="2"></circle><circle class="ds" cx="98" cy="100" r="2"></circle><circle class="ds" cx="174" cy="104" r="2"></circle><circle class="ds" cx="226" cy="104" r="2"></circle><path class="gd" d="M0 150V122H320V150z"></path><path class="bd" d="M56 122V84h12v38zM74 122V92h12v30z"></path><g transform="translate(122 122) scale(1.1)"><path class="bd" d="M0 0v-15h22V0z"></path><path class="rf" d="M-3 -14L11 -25L25 -14z"></path><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"></path></g><g transform="translate(164 122) scale(1.3)"><path class="bd" d="M0 0v-15h22V0z"></path><path class="rf" d="M-3 -14L11 -25L25 -14z"></path><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"></path></g><g transform="translate(214 122) scale(1.1)"><path class="bd" d="M0 0v-15h22V0z"></path><path class="rf" d="M-3 -14L11 -25L25 -14z"></path><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"></path></g><g transform="translate(272 122) scale(1)"><path class="ln" d="M0 0V-10"></path><path class="tr" d="M0 -32L10 -8H-10z"></path></g></svg></div></header><div class="mf-flowband"><div class="wrap"><h2>From data to loss</h2><ol class="mf-flow"><li><b>Daily PM2.5</b> GHAP 1 km</li><li><b>Level from</b> SatPM and stations</li><li><b>Split by source</b> smoke, dust, other</li><li><b>Bad days</b> US AQI, WHO</li><li><b>Health impacts</b> per episode</li><li><b>Episodes and long-term burden</b></li></ol></div></div><div class="wrap mf-body"><nav aria-label="On this page" class="mf-toc"><a href="#short">In short</a><a href="#examples">Example map</a><a href="#tests">Test results</a><a href="#equations">Key equations</a><a href="#method">The method, step by step</a><a href="#data">Data and versions</a><a href="#regions">By region and climate zone</a><a href="#once">Counting each loss once</a><a href="#limits">What it cannot do yet</a><a href="#time">Live conditions and future climate</a><a href="#papers">Papers</a></nav><div>
 <section class="mf-sec" id="short"><h2>In short</h2>
 <ol class="mf-steps"><li><b>Total PM2.5.</b> The daily 1 km GHAP product (Wei et al. 2023) gives the timing; it is rescaled each month to the SatPM product used by the Global Burden of Disease (Shen et al. 2024), then nudged towards nearby monitoring stations.</li><li><b>Smoke.</b> Daily wildfire smoke PM2.5 from Hu et al. (2025), spread to 1 km using the day's pollution pattern; in the US, Childs et al. (2022).</li><li><b>Dust.</b> Taken from the dust model, so dust losses are never counted here.</li><li><b>Source split.</b> Smoke plus dust plus other always equals the total; "other" is never negative.</li><li><b>Ozone.</b> Copernicus CAMS reanalysis (the finer CAMS Europe ensemble in Europe), corrected to station records; a weather-driven model fills gaps.</li><li><b>Health impacts.</b> Each source has its own published exposure-response curve: smoke (Chen et al. 2021), other PM2.5 and ozone (Orellano et al. 2020). Only pollution above the WHO levels counts, so the table records episodes, not the ever-present background.</li><li><b>Episodes and years.</b> Runs of orange days in a country form one event. Each simulated year takes a historical year, the same fire years as the wildfire model.</li></ol><p class="mf-note"><b>No double counting.</b> Episodes and the long-term burden of breathing polluted air are shown side by side and never added, because long-term risk already includes most deaths that episodes cause.</p></section>
 <section class="mf-sec" id="examples"><h2>Example map</h2>
-<p>What a run looks like. These are examples to show the kind of map the model makes, not maps to plan with.</p><figure class="mf-map"><img src="../assets/maps/air-quality-delhi.jpg" alt="Map of Delhi, Punjab and the Himalayan foothills. Days a year when any pollutant passes the level unhealthy for sensitive groups (US Air Quality Index)." width="1161" height="1357" loading="lazy"><figcaption><b>Delhi, Punjab and the Himalayan foothills</b><p>Days a year when any pollutant passes the level unhealthy for sensitive groups (US Air Quality Index).</p><p>Smoke from crop burning is likely too low here, because global fire records miss many small farm fires.</p><p class="cr">Data: Copernicus CAMS air quality records, GHAP satellite fine particles, OpenAQ stations.</p></figcaption></figure>
+<p>What a run looks like. These are examples to show the kind of map the model makes, not maps to plan with.</p><figure class="mf-map"><img alt="Map of Delhi, Punjab and the Himalayan foothills. Days a year when any pollutant passes the level unhealthy for sensitive groups (US Air Quality Index)." height="1357" loading="lazy" src="../assets/maps/air-quality-delhi.jpg" width="1161"/><figcaption><b>Delhi, Punjab and the Himalayan foothills</b><p>Days a year when any pollutant passes the level unhealthy for sensitive groups (US Air Quality Index).</p><p>Smoke from crop burning is likely too low here, because global fire records miss many small farm fires.</p><p class="cr">Data: Copernicus CAMS air quality records, GHAP satellite fine particles, OpenAQ stations.</p></figcaption></figure>
 </section>
 <section class="mf-sec" id="tests"><h2>Test results</h2>
 <div class="mf-test"><p>Smoke passes in seven of nine regions. Daily particle levels at stations left out follow the record closely: 0.98 in Beijing, 0.91 in Delhi, 0.80 in Sydney and 0.76 in the Pacific Northwest, where 0.60 is needed.</p></div>
-<h3>New on 24 December</h3><ul><li><strong>Five-year runs for Beijing, Delhi and Gauteng.</strong> Daily particles at stations left out reach 0.98 in Beijing and 0.91 in Delhi, where 0.60 is needed. Gauteng is not checked yet.</li><li><strong>Where it falls short.</strong> The map does not rank Beijing's stations by unhealthy days well enough (0.58, where 0.70 is needed). Daily ozone in Delhi is weak (0.39).</li><li><strong>Cleaner records.</strong> False ozone readings and error codes were taken out of the station records.</li></ul><h3>Every score on record</h3><p>We have 73 scores on record for this model. A score is one number from one check, so a check run in many places gives many scores. Misses stay on the record, and options we tried but did not adopt are counted too. Every limit was set before the first score.</p><div class="mf-tally"><div class="mf-tl"><div><b>Real data the model had not used</b><small>The only kind we count as skill</small></div><span class="mf-bar"><i class="p" style="flex:12"></i><i class="f" style="flex:3"></i><i class="n" style="flex:57"></i></span><div class="wd"><b>12</b> met, <b>3</b> missed, <b>57</b> with no limit</div></div><div class="mf-tl"><div><b>Other models, codes and official maps</b><small>Agreement, not proof</small></div><span class="mf-bar"><i class="n" style="flex:1"></i></span><div class="wd"><b>1</b> with no limit</div></div></div><p class="mf-key"><span><i class="p"></i>Met its limit</span><span><i class="f"></i>Missed</span><span><i class="n"></i>No limit set</span></p><h3>Ratios: 1 is a perfect match</h3><p>Model divided by what was recorded. Below 1 is too low, above 1 is too high. The shaded band is the limit. The line shows the spread where there are several scores, and the dot is the middle one.</p><div class="table-scroll mf-rs" tabindex="0"><table class="mf-res"><thead><tr><th scope="col">Check</th><th scope="col" class="pl"><span class="mf-ax"><i style="left:0">0.1</i><i style="left:34.9%">0.5</i><i style="left:50%">1</i><i style="left:65.1%">2</i><i style="left:100%">10</i></span></th><th scope="col">Result</th><th scope="col">Against the limit</th></tr></thead><tbody><tr><th scope="row">Days a year above the unhealthy particle level, model / stations</th><td class="pl"><div class="mf-tr ra" title="Days a year above the unhealthy particle level, model / stations: 0.94, from 0.66 to 2.38"><i class="rg" style="left:41.0%;width:27.9%"></i><i class="pt n" style="left:48.5%"></i></div></td><td class="vl"><b>0.94</b><small>0.66 to 2.38</small></td><td class="vd"><span class="mf-v n">No limit set</span></td></tr><tr><th scope="row">Ozone above the harm threshold, model / stations</th><td class="pl"><div class="mf-tr ra" title="Ozone above the harm threshold, model / stations: 0.77, from 0.55 to 1.03"><i class="rg" style="left:37.0%;width:13.6%"></i><i class="pt n" style="left:44.2%"></i></div></td><td class="vl"><b>0.77</b><small>0.55 to 1.03</small></td><td class="vd"><span class="mf-v n">No limit set</span></td></tr><tr><th scope="row">Unhealthy ozone days, model / stations</th><td class="pl"><div class="mf-tr ra" title="Unhealthy ozone days, model / stations: 0.64, from 0.58 to 1.08"><i class="rg" style="left:38.2%;width:13.5%"></i><i class="pt n" style="left:40.3%"></i></div></td><td class="vl"><b>0.64</b><small>0.58 to 1.08</small></td><td class="vd"><span class="mf-v n">No limit set</span></td></tr><tr><th scope="row">Smoke deaths in Sydney, 2019 fires, model / published<small>Another model or map</small></th><td class="pl"><div class="mf-tr ra" title="Smoke deaths in Sydney, 2019 fires, model / published: 1.07"><i class="pt n ho" style="left:51.5%"></i></div></td><td class="vl"><b>1.07</b></td><td class="vd"><span class="mf-v n">No limit set</span></td></tr></tbody></table></div><h3>Scores: 1 is the best</h3><p>Overlaps, correlations and shares found. The shaded part is where a score meets its limit.</p><div class="table-scroll mf-rs" tabindex="0"><table class="mf-res"><thead><tr><th scope="col">Check</th><th scope="col" class="pl"><span class="mf-ax"><i style="left:0">0</i><i style="left:50%">0.5</i><i style="left:100%">1</i></span></th><th scope="col">Result</th><th scope="col">Against the limit</th></tr></thead><tbody><tr><th scope="row">Smoke days found in nine known smoke episodes</th><td class="pl"><div class="mf-tr sc" title="Smoke days found in nine known smoke episodes: 0.94, from 0.20 to 1.00. Limit 0.70 or more"><i class="bd" style="left:70.0%;width:30.0%"></i><i class="rg" style="left:20.0%;width:80.0%"></i><i class="pt m" style="left:94.0%"></i></div></td><td class="vl"><b>0.94</b><small>0.20 to 1.00</small></td><td class="vd"><span class="mf-v m">7 of 9 met</span><small>Limit 0.70 or more</small></td></tr><tr><th scope="row">Daily fine particles against air stations, rank correlation</th><td class="pl"><div class="mf-tr sc" title="Daily fine particles against air stations, rank correlation: 0.80, from 0.39 to 0.98. Limit 0.60 or more"><i class="bd" style="left:60.0%;width:40.0%"></i><i class="rg" style="left:39.0%;width:59.0%"></i><i class="pt p" style="left:80.0%"></i></div></td><td class="vl"><b>0.80</b><small>0.39 to 0.98</small></td><td class="vd"><span class="mf-v p">All 5 met</span><small>Limit 0.60 or more</small></td></tr><tr><th scope="row">Stations ranked by unhealthy particle days, Beijing, correlation</th><td class="pl"><div class="mf-tr sc" title="Stations ranked by unhealthy particle days, Beijing, correlation: 0.58. Limit 0.70 or more"><i class="bd" style="left:70.0%;width:30.0%"></i><i class="pt f" style="left:58.0%"></i></div></td><td class="vl"><b>0.58</b></td><td class="vd"><span class="mf-v f">Missed</span><small>Limit 0.70 or more</small></td></tr><tr><th scope="row">Daily ozone against air stations, rank correlation</th><td class="pl"><div class="mf-tr sc" title="Daily ozone against air stations, rank correlation: 0.83, from 0.37 to 0.91"><i class="rg" style="left:37.0%;width:54.0%"></i><i class="pt n" style="left:83.5%"></i></div></td><td class="vl"><b>0.83</b><small>0.37 to 0.91</small></td><td class="vd"><span class="mf-v n">No limit set</span></td></tr></tbody></table></div><p class="mf-key"><span><i class="dot"></i>Data the model had not used</span><span><i class="dot ho"></i>Data used in the fit, or another model or map</span></p>
+<h3>New on December 24</h3><ul><li><strong>Five-year runs for Beijing, Delhi and Gauteng.</strong> Daily particles at stations left out reach 0.98 in Beijing and 0.91 in Delhi, where 0.60 is needed. Gauteng is not checked yet.</li><li><strong>Where it falls short.</strong> The map does not rank Beijing's stations by unhealthy days well enough (0.58, where 0.70 is needed). Daily ozone in Delhi is weak (0.39).</li><li><strong>Cleaner records.</strong> False ozone readings and error codes were taken out of the station records.</li></ul><h3>Every score on record</h3><p>We have 73 scores on record for this model. A score is one number from one check, so a check run in many places gives many scores. Misses stay on the record, and options we tried but did not adopt are counted too. Every limit was set before the first score.</p><div class="mf-tally"><div class="mf-tl"><div><b>Real data the model had not used</b><small>The only kind we count as skill</small></div><span class="mf-bar"><i class="p" style="flex:12"></i><i class="f" style="flex:3"></i><i class="n" style="flex:57"></i></span><div class="wd"><b>12</b> met, <b>3</b> missed, <b>57</b> with no limit</div></div><div class="mf-tl"><div><b>Other models, codes and official maps</b><small>Agreement, not proof</small></div><span class="mf-bar"><i class="n" style="flex:1"></i></span><div class="wd"><b>1</b> with no limit</div></div></div><p class="mf-key"><span><i class="p"></i>Met its limit</span><span><i class="f"></i>Missed</span><span><i class="n"></i>No limit set</span></p><h3>Ratios: 1 is a perfect match</h3><p>Model divided by what was recorded. Below 1 is too low, above 1 is too high. The shaded band is the limit. The line shows the spread where there are several scores, and the dot is the middle one.</p><div class="table-scroll mf-rs" tabindex="0"><table class="mf-res"><thead><tr><th scope="col">Check</th><th class="pl" scope="col"><span class="mf-ax"><i style="left:0">0.1</i><i style="left:34.9%">0.5</i><i style="left:50%">1</i><i style="left:65.1%">2</i><i style="left:100%">10</i></span></th><th scope="col">Result</th><th scope="col">Against the limit</th></tr></thead><tbody><tr><th scope="row">Days a year above the unhealthy particle level, model / stations</th><td class="pl"><div class="mf-tr ra" title="Days a year above the unhealthy particle level, model / stations: 0.94, from 0.66 to 2.38"><i class="rg" style="left:41.0%;width:27.9%"></i><i class="pt n" style="left:48.5%"></i></div></td><td class="vl"><b>0.94</b><small>0.66 to 2.38</small></td><td class="vd"><span class="mf-v n">No limit set</span></td></tr><tr><th scope="row">Ozone above the harm threshold, model / stations</th><td class="pl"><div class="mf-tr ra" title="Ozone above the harm threshold, model / stations: 0.77, from 0.55 to 1.03"><i class="rg" style="left:37.0%;width:13.6%"></i><i class="pt n" style="left:44.2%"></i></div></td><td class="vl"><b>0.77</b><small>0.55 to 1.03</small></td><td class="vd"><span class="mf-v n">No limit set</span></td></tr><tr><th scope="row">Unhealthy ozone days, model / stations</th><td class="pl"><div class="mf-tr ra" title="Unhealthy ozone days, model / stations: 0.64, from 0.58 to 1.08"><i class="rg" style="left:38.2%;width:13.5%"></i><i class="pt n" style="left:40.3%"></i></div></td><td class="vl"><b>0.64</b><small>0.58 to 1.08</small></td><td class="vd"><span class="mf-v n">No limit set</span></td></tr><tr><th scope="row">Smoke deaths in Sydney, 2019 fires, model / published<small>Another model or map</small></th><td class="pl"><div class="mf-tr ra" title="Smoke deaths in Sydney, 2019 fires, model / published: 1.07"><i class="pt n ho" style="left:51.5%"></i></div></td><td class="vl"><b>1.07</b></td><td class="vd"><span class="mf-v n">No limit set</span></td></tr></tbody></table></div><h3>Scores: 1 is the best</h3><p>Overlaps, correlations and shares found. The shaded part is where a score meets its limit.</p><div class="table-scroll mf-rs" tabindex="0"><table class="mf-res"><thead><tr><th scope="col">Check</th><th class="pl" scope="col"><span class="mf-ax"><i style="left:0">0</i><i style="left:50%">0.5</i><i style="left:100%">1</i></span></th><th scope="col">Result</th><th scope="col">Against the limit</th></tr></thead><tbody><tr><th scope="row">Smoke days found in nine known smoke episodes</th><td class="pl"><div class="mf-tr sc" title="Smoke days found in nine known smoke episodes: 0.94, from 0.20 to 1.00. Limit 0.70 or more"><i class="bd" style="left:70.0%;width:30.0%"></i><i class="rg" style="left:20.0%;width:80.0%"></i><i class="pt m" style="left:94.0%"></i></div></td><td class="vl"><b>0.94</b><small>0.20 to 1.00</small></td><td class="vd"><span class="mf-v m">7 of 9 met</span><small>Limit 0.70 or more</small></td></tr><tr><th scope="row">Daily fine particles against air stations, rank correlation</th><td class="pl"><div class="mf-tr sc" title="Daily fine particles against air stations, rank correlation: 0.80, from 0.39 to 0.98. Limit 0.60 or more"><i class="bd" style="left:60.0%;width:40.0%"></i><i class="rg" style="left:39.0%;width:59.0%"></i><i class="pt p" style="left:80.0%"></i></div></td><td class="vl"><b>0.80</b><small>0.39 to 0.98</small></td><td class="vd"><span class="mf-v p">All 5 met</span><small>Limit 0.60 or more</small></td></tr><tr><th scope="row">Stations ranked by unhealthy particle days, Beijing, correlation</th><td class="pl"><div class="mf-tr sc" title="Stations ranked by unhealthy particle days, Beijing, correlation: 0.58. Limit 0.70 or more"><i class="bd" style="left:70.0%;width:30.0%"></i><i class="pt f" style="left:58.0%"></i></div></td><td class="vl"><b>0.58</b></td><td class="vd"><span class="mf-v f">Missed</span><small>Limit 0.70 or more</small></td></tr><tr><th scope="row">Daily ozone against air stations, rank correlation</th><td class="pl"><div class="mf-tr sc" title="Daily ozone against air stations, rank correlation: 0.83, from 0.37 to 0.91"><i class="rg" style="left:37.0%;width:54.0%"></i><i class="pt n" style="left:83.5%"></i></div></td><td class="vl"><b>0.83</b><small>0.37 to 0.91</small></td><td class="vd"><span class="mf-v n">No limit set</span></td></tr></tbody></table></div><p class="mf-key"><span><i class="dot"></i>Data the model had not used</span><span><i class="dot ho"></i>Data used in the fit, or another model or map</span></p>
 </section>
 <section class="mf-sec" id="equations"><h2>Key equations</h2>
-<figure class="mf-eq"><figcaption>Splitting the air by source</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><msub><mi>M</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mi>P</mi><msub><mi>M</mi><mrow><mi>s</mi><mi>m</mi><mi>o</mi><mi>k</mi><mi>e</mi></mrow></msub><mo>+</mo><mi>P</mi><msub><mi>M</mi><mrow><mi>d</mi><mi>u</mi><mi>s</mi><mi>t</mi></mrow></msub><mo>+</mo><mi>P</mi><msub><mi>M</mi><mrow><mi>o</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>r</mi></mrow></msub></mrow></semantics></math></div><p>Where smoke and dust together pass the total, both shrink in proportion.</p></figure><figure class="mf-eq"><figcaption>Share of deaths from pollution</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>F</mi><mo>=</mo><mn>1</mn><mo>−</mo><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>β</mi><mi>i</mi></msub><mspace width="0.167em"></mspace><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>β</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><mo>ln</mo><mi>R</mi><msub><mi>R</mi><mi>i</mi></msub></mrow><mn>10</mn></mfrac></mrow></semantics></math></div><p>x<sub>i</sub> is the pollution from source i above its threshold in µg/m³, and RR<sub>i</sub> its relative risk per 10 µg/m³.</p></figure></section>
+<figure class="mf-eq"><figcaption>Splitting the air by source</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><msub><mi>M</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mi>P</mi><msub><mi>M</mi><mrow><mi>s</mi><mi>m</mi><mi>o</mi><mi>k</mi><mi>e</mi></mrow></msub><mo>+</mo><mi>P</mi><msub><mi>M</mi><mrow><mi>d</mi><mi>u</mi><mi>s</mi><mi>t</mi></mrow></msub><mo>+</mo><mi>P</mi><msub><mi>M</mi><mrow><mi>o</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>r</mi></mrow></msub></mrow></semantics></math></div><p>Where smoke and dust together pass the total, both shrink in proportion.</p></figure><figure class="mf-eq"><figcaption>Share of deaths from pollution</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>F</mi><mo>=</mo><mn>1</mn><mo>−</mo><mo>exp</mo><mrow><mo form="prefix" stretchy="true">(</mo><mo>−</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>β</mi><mi>i</mi></msub><mspace width="0.167em"></mspace><msub><mi>x</mi><mi>i</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>β</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><mo>ln</mo><mi>R</mi><msub><mi>R</mi><mi>i</mi></msub></mrow><mn>10</mn></mfrac></mrow></semantics></math></div><p>x<sub>i</sub> is the pollution from source i above its threshold in µg/m³, and RR<sub>i</sub> its relative risk per 10 µg/m³.</p></figure></section>
 <section class="mf-sec" id="method"><h2>The method, step by step</h2>
 <p>The global baseline is CAMS reanalysis and satellite PM2.5 with exposure-response mortality, after the Global Burden of Disease study, upgraded to the 1 km satellite products now available.</p>
 <ol type="1">
 <li><p><strong>PM2.5 total.</strong> GHAP daily 1 km (Wei et al. 2023, CV R² 0.91), rescaled month by month to the SatPM V6.GL monthly mean (Shen et al. 2024; the GBD input), so the daily timing comes from GHAP and the level from the product that is most reliable where monitors are few. Then nudged to stations: median log bias per station, spread by inverse distance within 150 km and faded to zero at the edge. Then each day's remaining error at the stations is spread by kriging, which corrects the timing near stations only.</p></li>
 <li><p><strong>Smoke PM2.5.</strong> Hu et al. 2025 (0.25°, daily, 2000-2023), the mean of the GFED and QFED runs as the authors advise. Spread to 1 km with the day's 1 km total PM2.5 as the pattern, keeping each 0.25° mean. US: Childs et al. 2022 (10 km).</p></li>
 <li><p><strong>Dust PM2.5</strong> from the dust model (see dust and sand storm).</p></li>
-<li><p><strong>Source split.</strong> total = smoke + dust + other. Where smoke and dust together exceed the total, both shrink in proportion. "Other" is never negative. <strong>Fire days.</strong> Reanalysis PM2.5 can be ten times too high near fires. On days with smoke above the month's median and 5 µg/m³, "other" is held to the 99th percentile of the same month's quiet days. <strong>Smoke days.</strong> Smoke products hold a few µg/m³ on nearly every day. Acute smoke losses count only on days whose PM2.5 without dust is above the cell's 95th percentile, and only the smoke above the median day (after Horsley et al. 2018). Everyday smoke stays in the long-term burden.</p></li>
+<li><p><strong>Source split.</strong> total = smoke and dust and other. Where smoke and dust together exceed the total, both shrink in proportion. "Other" is never negative. <strong>Fire days.</strong> Reanalysis PM2.5 can be ten times too high near fires. On days with smoke above the month's median and 5 µg/m³, "other" is held to the 99th percentile of the same month's quiet days. <strong>Smoke days.</strong> Smoke products hold a few µg/m³ on nearly every day. Acute smoke losses count only on days whose PM2.5 without dust is above the cell's 95th percentile, and only the smoke above the median day (after Horsley et al. 2018). Everyday smoke stays in the long-term burden.</p></li>
 <li><p><strong>Ozone.</strong> CAMS EAC4 MDA8 (CAMS Europe ensemble at 0.1° in Europe), bias-corrected to stations by season and by rank, so high days get their own shift (three or more stations needed, otherwise left as is). Then each day's error at the stations is spread by kriging and the size of high days is restored, which removes most false peaks on fire days near stations. <strong>Two fits.</strong> The checks use half of the stations and score on the other half. The maps and losses are then fitted again with every station (the default), because fewer stations mean larger errors. A weather-driven exceedance model (logistic on Tmax, humidity and VPD per region) fills gaps and gives the climate penalty, as Wilson et al. (2024) do with a point-process model.</p></li>
 <li><p><strong>Bad days.</strong> US AQI with the May 2024 PM2.5 breakpoints (orange from 35.5 µg/m³) and the 8-hour ozone breakpoints (orange from 71 ppb). A smoke orange day is a day that is orange with smoke and would not be without it. WHO 2021: PM2.5 24-hour 15, ozone 8-hour 100 µg/m³. <strong>Hazard maps</strong> follow the shared map layout:</p>
-<div class="table-scroll" tabindex="0"><table class="w3">
+<div class="table-scroll" tabindex="0"><table class="w3 lb">
 <thead>
 <tr>
 <th>Dimension</th>
@@ -73,34 +40,34 @@
 </thead>
 <tbody>
 <tr>
-<td>Intensity</td>
-<td><code>aq_pm25_rp&lt;years&gt;.tif</code>: worst-day PM2.5, µg/m³</td>
+<td data-l="Dimension"><div class="v">Intensity</div></td>
+<td data-l="Layer"><div class="v"><code>aq_pm25_rp&lt;years&gt;.tif</code>: worst-day PM2.5, µg/m³</div></td>
 </tr>
 <tr>
-<td>Extent</td>
-<td><code>aq_pm25_extent_rp&lt;years&gt;.tif</code>: 1 where that level is above 35.4 µg/m³ (US AQI orange or worse)</td>
+<td data-l="Dimension"><div class="v">Extent</div></td>
+<td data-l="Layer"><div class="v"><code>aq_pm25_extent_rp&lt;years&gt;.tif</code>: 1 where that level is above 35.4 µg/m³ (US AQI orange or worse)</div></td>
 </tr>
 <tr>
-<td>Frequency</td>
-<td><code>aq_prob_pm25_gt35ugm3.tif</code>, <code>aq_prob_orange_day.tif</code> (PM2.5 or ozone), <code>aq_orange_days.tif</code></td>
+<td data-l="Dimension"><div class="v">Frequency</div></td>
+<td data-l="Layer"><div class="v"><code>aq_prob_pm25_gt35ugm3.tif</code>, <code>aq_prob_orange_day.tif</code> (PM2.5 or ozone), <code>aq_orange_days.tif</code></div></td>
 </tr>
 <tr>
-<td>Duration</td>
-<td><code>aq_longest_orange_run.tif</code>: longest run of orange+ days in a year, averaged over the years</td>
+<td data-l="Dimension"><div class="v">Duration</div></td>
+<td data-l="Layer"><div class="v"><code>aq_longest_orange_run.tif</code>: longest run of orange+ days in a year, averaged over the years</div></td>
 </tr>
 <tr>
-<td>Season</td>
-<td><code>aq_orange_peak_month.tif</code>, <code>aq_smoke_peak_month.tif</code>: month 1 to 12</td>
+<td data-l="Dimension"><div class="v">Season</div></td>
+<td data-l="Layer"><div class="v"><code>aq_orange_peak_month.tif</code>, <code>aq_smoke_peak_month.tif</code>: month 1 to 12</div></td>
 </tr>
 <tr>
-<td>Class</td>
-<td><code>aq_class.tif</code>, 1 to 5</td>
+<td data-l="Dimension"><div class="v">Class</div></td>
+<td data-l="Layer"><div class="v"><code>aq_class.tif</code>, 1 to 5</div></td>
 </tr>
 </tbody>
 </table></div>
 <p>Return periods follow the record. With 10 years or more a GEV is fitted, and levels are written up to 5 times the record length, so 100 years needs 20 years of data. This limit is our own choice. With 5 to 9 years only the 2- and 5-year levels are written, from the ranked yearly maxima. The planned 2015-2023 runs have 9 years. Extent covers PM2.5 only, not ozone. Cells the PM2.5 product never covers are no data, not clean air.</p></li>
 <li><p><strong>Acute impacts</strong>, one log-linear function per source:</p>
-<div class="table-scroll" tabindex="0"><table class="w6">
+<div class="table-scroll" tabindex="0"><table class="w6 lb">
 <thead>
 <tr>
 <th>Source</th>
@@ -112,39 +79,39 @@
 </thead>
 <tbody>
 <tr>
-<td>Smoke PM2.5</td>
-<td>1.019 (1.016-1.022)</td>
-<td>3-day mean</td>
-<td>0</td>
-<td>Chen et al. 2021, Lancet Planet Health, 749 locations</td>
+<td data-l="Source"><div class="v">Smoke PM2.5</div></td>
+<td data-l="All-cause mortality RR per 10 µg/m³"><div class="v">1.019 (1.016-1.022)</div></td>
+<td data-l="Exposure"><div class="v">3-day mean</div></td>
+<td data-l="Counts above"><div class="v">0</div></td>
+<td data-l="Reference"><div class="v">Chen et al. 2021, Lancet Planet Health, 749 locations</div></td>
 </tr>
 <tr>
-<td>Other PM2.5</td>
-<td>1.0065 (1.0044-1.0086)</td>
-<td>24-hour</td>
-<td>15 (WHO 24-h)</td>
-<td>Orellano et al. 2020, Environ Int 142:105876</td>
+<td data-l="Source"><div class="v">Other PM2.5</div></td>
+<td data-l="All-cause mortality RR per 10 µg/m³"><div class="v">1.0065 (1.0044-1.0086)</div></td>
+<td data-l="Exposure"><div class="v">24-hour</div></td>
+<td data-l="Counts above"><div class="v">15 (WHO 24-h)</div></td>
+<td data-l="Reference"><div class="v">Orellano et al. 2020, Environ Int 142:105876</div></td>
 </tr>
 <tr>
-<td>Ozone</td>
-<td>1.0043 (1.0034-1.0052)</td>
-<td>MDA8</td>
-<td>100 (WHO 8-h)</td>
-<td>Orellano et al. 2020</td>
+<td data-l="Source"><div class="v">Ozone</div></td>
+<td data-l="All-cause mortality RR per 10 µg/m³"><div class="v">1.0043 (1.0034-1.0052)</div></td>
+<td data-l="Exposure"><div class="v">MDA8</div></td>
+<td data-l="Counts above"><div class="v">100 (WHO 8-h)</div></td>
+<td data-l="Reference"><div class="v">Orellano et al. 2020</div></td>
 </tr>
 <tr>
-<td>Admissions, smoke</td>
-<td>CVD 1.006 (1.000-1.012), respiratory 1.0253 (1.009-1.053)</td>
-<td>24-hour</td>
-<td>0</td>
-<td>Gould et al. 2024, meta-analysis</td>
+<td data-l="Source"><div class="v">Admissions, smoke</div></td>
+<td data-l="All-cause mortality RR per 10 µg/m³"><div class="v">CVD 1.006 (1.000-1.012), respiratory 1.0253 (1.009-1.053)</div></td>
+<td data-l="Exposure"><div class="v">24-hour</div></td>
+<td data-l="Counts above"><div class="v">0</div></td>
+<td data-l="Reference"><div class="v">Gould et al. 2024, meta-analysis</div></td>
 </tr>
 <tr>
-<td>Admissions, other PM2.5</td>
-<td>CVD 1.0091 (1.0017-1.0166), respiratory 1.0190 (0.9982-1.0402)</td>
-<td>24-hour</td>
-<td>15</td>
-<td>HRAPIE, WHO Europe 2013</td>
+<td data-l="Source"><div class="v">Admissions, other PM2.5</div></td>
+<td data-l="All-cause mortality RR per 10 µg/m³"><div class="v">CVD 1.0091 (1.0017-1.0166), respiratory 1.0190 (0.9982-1.0402)</div></td>
+<td data-l="Exposure"><div class="v">24-hour</div></td>
+<td data-l="Counts above"><div class="v">15</div></td>
+<td data-l="Reference"><div class="v">HRAPIE, WHO Europe 2013</div></td>
 </tr>
 </tbody>
 </table></div>
@@ -158,11 +125,11 @@
 </section>
 <section class="mf-sec" id="data"><h2>Data and versions</h2>
 <ul><li>GHAP daily PM2.5 (1 km)</li><li>SatPM monthly PM2.5</li><li>Daily wildfire smoke PM2.5</li><li>Copernicus CAMS ozone</li><li>Air quality stations</li></ul><p>GHAP 1 km daily PM2.5; Hu et al. 2025 smoke; SatPM V6.GL; CAMS EAC4 and CAMS Europe; Childs et al. 2022 smoke; station data from EPA AQS, EEA, OpenAQ and TOAR.</p>
-<p>Each dataset keeps its own licence and terms of use.</p></section>
+<p>Each dataset keeps its own license and terms of use.</p></section>
 <section class="mf-sec" id="regions"><h2>By region and climate zone</h2>
 <p>The method runs anywhere on global data. Where a region has something better, that replaces one step at a time. The first table is the best approach we know of. The last part is what the model does now.</p><h3>The best approach in each region</h3>
 <p><strong>Everywhere, by default:</strong> CAMS reanalysis and satellite PM2.5 with exposure-response mortality.</p>
-<div class="table-scroll" tabindex="0"><table class="w4">
+<div class="table-scroll" tabindex="0"><table class="w4 lb">
 <thead>
 <tr>
 <th>Region</th>
@@ -172,40 +139,40 @@
 </thead>
 <tbody>
 <tr>
-<td>North America</td>
-<td>EPA AQS monitors and HRRR-Smoke</td>
-<td>Regional method</td>
+<td data-l="Region"><div class="v">North America</div></td>
+<td data-l="Best method or data"><div class="v">EPA AQS monitors and HRRR-Smoke</div></td>
+<td data-l="Compared with baseline"><div class="v">Regional method</div></td>
 </tr>
 <tr>
-<td>Europe</td>
-<td>EEA monitors and CAMS regional ensemble</td>
-<td>Regional method</td>
+<td data-l="Region"><div class="v">Europe</div></td>
+<td data-l="Best method or data"><div class="v">EEA monitors and CAMS regional ensemble</div></td>
+<td data-l="Compared with baseline"><div class="v">Regional method</div></td>
 </tr>
 <tr>
-<td>Middle East</td>
-<td>Baseline; dust dominates (see dust)</td>
-<td>Global baseline</td>
+<td data-l="Region"><div class="v">Middle East</div></td>
+<td data-l="Best method or data"><div class="v">Baseline; dust dominates (see dust)</div></td>
+<td data-l="Compared with baseline"><div class="v">Global baseline</div></td>
 </tr>
 <tr>
-<td>Africa</td>
-<td>Baseline; few monitors</td>
-<td>Global baseline</td>
+<td data-l="Region"><div class="v">Africa</div></td>
+<td data-l="Best method or data"><div class="v">Baseline; few monitors</div></td>
+<td data-l="Compared with baseline"><div class="v">Global baseline</div></td>
 </tr>
 <tr>
-<td>Asia</td>
-<td>National monitors (China, India) plus baseline</td>
-<td>Regional method</td>
+<td data-l="Region"><div class="v">Asia</div></td>
+<td data-l="Best method or data"><div class="v">National monitors (China, India) plus baseline</div></td>
+<td data-l="Compared with baseline"><div class="v">Regional method</div></td>
 </tr>
 <tr>
-<td>South and Central America</td>
-<td>Baseline plus Amazon fire smoke from CAMS</td>
-<td>Baseline plus regional data</td>
+<td data-l="Region"><div class="v">South and Central America</div></td>
+<td data-l="Best method or data"><div class="v">Baseline plus Amazon fire smoke from CAMS</div></td>
+<td data-l="Compared with baseline"><div class="v">Baseline plus regional data</div></td>
 </tr>
 </tbody>
 </table></div>
 <h3>What the model does today</h3>
 <p><strong>Region</strong> picks the datasets.</p>
-<div class="table-scroll" tabindex="0"><table class="w6">
+<div class="table-scroll" tabindex="0"><table class="w6 lb">
 <thead>
 <tr>
 <th>Setup</th>
@@ -218,84 +185,84 @@
 </thead>
 <tbody>
 <tr>
-<td>global</td>
-<td>GHAP 1 km</td>
-<td>SatPM V6.GL</td>
-<td>Hu 2025</td>
-<td>CAMS EAC4</td>
-<td>OpenAQ, TOAR</td>
+<td data-l="Setup"><div class="v">global</div></td>
+<td data-l="PM2.5"><div class="v">GHAP 1 km</div></td>
+<td data-l="Monthly anchor"><div class="v">SatPM V6.GL</div></td>
+<td data-l="Smoke"><div class="v">Hu 2025</div></td>
+<td data-l="Ozone"><div class="v">CAMS EAC4</div></td>
+<td data-l="Stations / validation"><div class="v">OpenAQ, TOAR</div></td>
 </tr>
 <tr>
-<td>us</td>
-<td>GHAP 1 km (EQUATES as a check)</td>
-<td>SatPM</td>
-<td>Childs 2022</td>
-<td>CAMS EAC4</td>
-<td>EPA AQS</td>
+<td data-l="Setup"><div class="v">us</div></td>
+<td data-l="PM2.5"><div class="v">GHAP 1 km (EQUATES as a check)</div></td>
+<td data-l="Monthly anchor"><div class="v">SatPM</div></td>
+<td data-l="Smoke"><div class="v">Childs 2022</div></td>
+<td data-l="Ozone"><div class="v">CAMS EAC4</div></td>
+<td data-l="Stations / validation"><div class="v">EPA AQS</div></td>
 </tr>
 <tr>
-<td>canada</td>
-<td>GHAP</td>
-<td>SatPM</td>
-<td>Hu 2025</td>
-<td>CAMS</td>
-<td>NAPS; FireWork archive</td>
+<td data-l="Setup"><div class="v">canada</div></td>
+<td data-l="PM2.5"><div class="v">GHAP</div></td>
+<td data-l="Monthly anchor"><div class="v">SatPM</div></td>
+<td data-l="Smoke"><div class="v">Hu 2025</div></td>
+<td data-l="Ozone"><div class="v">CAMS</div></td>
+<td data-l="Stations / validation"><div class="v">NAPS; FireWork archive</div></td>
 </tr>
 <tr>
-<td>europe</td>
-<td>GHAP</td>
-<td>CAMS Europe ensemble</td>
-<td>Hu 2025</td>
-<td>CAMS Europe 0.1°</td>
-<td>EEA</td>
+<td data-l="Setup"><div class="v">europe</div></td>
+<td data-l="PM2.5"><div class="v">GHAP</div></td>
+<td data-l="Monthly anchor"><div class="v">CAMS Europe ensemble</div></td>
+<td data-l="Smoke"><div class="v">Hu 2025</div></td>
+<td data-l="Ozone"><div class="v">CAMS Europe 0.1°</div></td>
+<td data-l="Stations / validation"><div class="v">EEA</div></td>
 </tr>
 <tr>
-<td>china</td>
-<td>CHAP 1 km</td>
-<td>none</td>
-<td>Hu 2025</td>
-<td>CAMS</td>
-<td>CNEMC</td>
+<td data-l="Setup"><div class="v">china</div></td>
+<td data-l="PM2.5"><div class="v">CHAP 1 km</div></td>
+<td data-l="Monthly anchor"><div class="v">none</div></td>
+<td data-l="Smoke"><div class="v">Hu 2025</div></td>
+<td data-l="Ozone"><div class="v">CAMS</div></td>
+<td data-l="Stations / validation"><div class="v">CNEMC</div></td>
 </tr>
 <tr>
-<td>south_asia</td>
-<td>GHAP</td>
-<td>SatPM</td>
-<td>Hu 2025 (crop burning)</td>
-<td>CAMS</td>
-<td>CPCB via OpenAQ</td>
+<td data-l="Setup"><div class="v">south_asia</div></td>
+<td data-l="PM2.5"><div class="v">GHAP</div></td>
+<td data-l="Monthly anchor"><div class="v">SatPM</div></td>
+<td data-l="Smoke"><div class="v">Hu 2025 (crop burning)</div></td>
+<td data-l="Ozone"><div class="v">CAMS</div></td>
+<td data-l="Stations / validation"><div class="v">CPCB via OpenAQ</div></td>
 </tr>
 <tr>
-<td>middle_east_north_africa</td>
-<td>GHAP</td>
-<td>SatPM</td>
-<td>Hu 2025</td>
-<td>CAMS</td>
-<td>dust split <strong>required</strong></td>
+<td data-l="Setup"><div class="v">middle_east_north_africa</div></td>
+<td data-l="PM2.5"><div class="v">GHAP</div></td>
+<td data-l="Monthly anchor"><div class="v">SatPM</div></td>
+<td data-l="Smoke"><div class="v">Hu 2025</div></td>
+<td data-l="Ozone"><div class="v">CAMS</div></td>
+<td data-l="Stations / validation"><div class="v">dust split <strong>required</strong></div></td>
 </tr>
 <tr>
-<td>sub_saharan_africa</td>
-<td>GHAP</td>
-<td>SatPM</td>
-<td>Hu 2025 (savanna)</td>
-<td>CAMS</td>
-<td>AirQo low-cost sensors</td>
+<td data-l="Setup"><div class="v">sub_saharan_africa</div></td>
+<td data-l="PM2.5"><div class="v">GHAP</div></td>
+<td data-l="Monthly anchor"><div class="v">SatPM</div></td>
+<td data-l="Smoke"><div class="v">Hu 2025 (savanna)</div></td>
+<td data-l="Ozone"><div class="v">CAMS</div></td>
+<td data-l="Stations / validation"><div class="v">AirQo low-cost sensors</div></td>
 </tr>
 <tr>
-<td>south_america</td>
-<td>GHAP</td>
-<td>SatPM</td>
-<td>Hu 2025, checked against CAMS for Amazon fires</td>
-<td>CAMS</td>
-<td>CETESB, SINCA</td>
+<td data-l="Setup"><div class="v">south_america</div></td>
+<td data-l="PM2.5"><div class="v">GHAP</div></td>
+<td data-l="Monthly anchor"><div class="v">SatPM</div></td>
+<td data-l="Smoke"><div class="v">Hu 2025, checked against CAMS for Amazon fires</div></td>
+<td data-l="Ozone"><div class="v">CAMS</div></td>
+<td data-l="Stations / validation"><div class="v">CETESB, SINCA</div></td>
 </tr>
 <tr>
-<td>southeast_asia</td>
-<td>GHAP</td>
-<td>SatPM</td>
-<td>Hu 2025 (peat haze)</td>
-<td>CAMS</td>
-<td>national monitors</td>
+<td data-l="Setup"><div class="v">southeast_asia</div></td>
+<td data-l="PM2.5"><div class="v">GHAP</div></td>
+<td data-l="Monthly anchor"><div class="v">SatPM</div></td>
+<td data-l="Smoke"><div class="v">Hu 2025 (peat haze)</div></td>
+<td data-l="Ozone"><div class="v">CAMS</div></td>
+<td data-l="Stations / validation"><div class="v">national monitors</div></td>
 </tr>
 </tbody>
 </table></div>
@@ -313,7 +280,7 @@
 <p>Some health-curve and hospital-cost numbers still need checking. There is no nitrogen dioxide layer yet. Smoke from all fires is assumed to mix the same way at every city. EM-DAT barely records air quality events, so validation uses monitors and Global Burden of Disease country totals instead.</p>
 </section>
 <section class="mf-sec" id="time"><h2>Live conditions and future climate</h2>
-<p>This page covers the average-year model. The same method can also follow live conditions, or a warmer climate.</p><div class="table-scroll" tabindex="0"><table class="w4">
+<p>This page covers the average-year model. The same method can also follow live conditions, or a warmer climate.</p><div class="table-scroll" tabindex="0"><table class="w4 lb">
 <thead>
 <tr>
 <th></th>
@@ -323,23 +290,26 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>Live conditions</strong></td>
-<td>Yes</td>
-<td>CAMS forecasts</td>
+<td><div class="v"><strong>Live conditions</strong></div></td>
+<td data-l="Ready"><div class="v">Yes</div></td>
+<td data-l="How"><div class="v">CAMS forecasts</div></td>
 </tr>
 <tr>
-<td><strong>Future climate</strong></td>
-<td>Partial</td>
-<td>Depends on fire and emission scenarios</td>
+<td><div class="v"><strong>Future climate</strong></div></td>
+<td data-l="Ready"><div class="v">Partial</div></td>
+<td data-l="How"><div class="v">Depends on fire and emission scenarios</div></td>
 </tr>
 </tbody>
 </table></div>
 </section>
 <section class="mf-sec" id="papers"><h2>Papers</h2>
-<p>The 10 papers and reports the method cites.</p><ul class="mf-refs"><li><a href="https://doi.org/10.1038/s41597-023-02549-6">Beck et al. 2023.</a> High-resolution (1 km) Koppen-Geiger maps for 1901-2099 based on constrained CMIP6 projections. <em>Scientific Data 10</em></li><li><span>Long-term burden</span><a href="https://doi.org/10.1073/pnas.1803222115">Burnett et al. 2018.</a> Global estimates of mortality associated with long-term exposure to outdoor fine particulate matter. <em>Proceedings of the National Academy of Sciences</em></li><li><span>Deaths from smoke</span><a href="https://doi.org/10.1016/S2542-5196(21)00200-X">Chen et al. 2021.</a> Mortality risk attributable to wildfire-related PM2·5 pollution: a global time series study in 749 locations. <em>The Lancet Planetary Health</em></li><li><a href="https://web.stanford.edu/~mburke/papers/ChildsEtAl2022_smoke.pdf">Childs et al. 2022.</a> Daily local-level estimates of ambient wildfire smoke PM2.5 for the contiguous US. <em>Environmental Science &amp; Technology 56</em></li><li><span>Wildfire smoke</span><a href="https://doi.org/10.5194/essd-17-3741-2025">Hu, Tian, Yue et al. 2025.</a> Global high-resolution fire-sourced PM2.5 concentrations for 2000-2023. <em>ESSD 17:3741</em></li><li><a href="https://doi.org/10.5194/essd-18-2999-2026">Mu et al. 2026.</a> Improved global daily nitrogen dioxide concentrations from 2005 to 2023 derived using a deep learning approach. <em>Earth System Science Data</em></li><li><span>Deaths from particles and ozone</span><a href="https://doi.org/10.1016/j.envint.2020.105876">Orellano et al. 2020.</a> Short-term exposure to particulate matter (PM10 and PM2.5), nitrogen dioxide (NO2), and ozone (O3) and all-cause and cause-specific mortality: Systematic review and meta-analysis. <em>Environment International</em></li><li><span>Monthly PM2.5</span><a href="https://doi.org/10.1021/acsestair.3c00054">Shen et al. 2024.</a> Enhancing Global Estimation of Fine Particulate Matter Concentrations by Including Geophysical a Priori Information in Deep Learning. <em>ACS ES&amp;T Air</em></li><li><span>Daily PM2.5</span><a href="https://doi.org/10.1038/s41467-023-43862-3">Wei, Li, Lyapustin et al. 2023.</a> First close insight into global daily gapless 1 km PM2.5 pollution, variability, and health impact. <em>Nature Communications 14:8349</em></li><li><a href="https://doi.org/10.3389/feart.2024.1320170">Wilson, Pope, Melecio-Vazquez et al. 2024.</a> Climate adjusted projections of the distribution and frequency of poor air quality days for the contiguous United States. <em>Frontiers in Earth Science 12:1320170</em></li></ul></section>
-</div></div>
-<nav class="wrap mf-next" aria-label="Other methods"><a href="wildfire.html"><span>Previous method</span>Wildfire</a><a href="../04-global-risk-methods.html"><span>Front page</span>All methods</a><a href="dust.html"><span>Next method</span>Dust and sand storm</a></nav>
-</main><footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
-<script src="../assets/methods.js?v=072e688b" defer></script>
-</body>
-</html>
+<p>The 10 papers and reports the method cites.</p><ul class="mf-refs"><li><a href="https://doi.org/10.1038/s41597-023-02549-6">Beck et al. 2023.</a> High-resolution (1 km) Koppen-Geiger maps for 1901-2099 based on constrained CMIP6 projections. <em>Scientific Data 10</em></li><li><span>Long-term burden</span><a href="https://doi.org/10.1073/pnas.1803222115">Burnett et al. 2018.</a> Global estimates of mortality associated with long-term exposure to outdoor fine particulate matter. <em>Proceedings of the National Academy of Sciences</em></li><li><span>Deaths from smoke</span><a href="https://doi.org/10.1016/S2542-5196(21)00200-X">Chen et al. 2021.</a> Mortality risk attributable to wildfire-related PM2, 5 pollution: a global time series study in 749 locations. <em>The Lancet Planetary Health</em></li><li><a href="https://web.stanford.edu/~mburke/papers/ChildsEtAl2022_smoke.pdf">Childs et al. 2022.</a> Daily local-level estimates of ambient wildfire smoke PM2.5 for the contiguous US. <em>Environmental Science &amp; Technology 56</em></li><li><span>Wildfire smoke</span><a href="https://doi.org/10.5194/essd-17-3741-2025">Hu, Tian, Yue et al. 2025.</a> Global high-resolution fire-sourced PM2.5 concentrations for 2000-2023. <em>ESSD 17:3741</em></li><li><a href="https://doi.org/10.5194/essd-18-2999-2026">Mu et al. 2026.</a> Improved global daily nitrogen dioxide concentrations from 2005 to 2023 derived using a deep learning approach. <em>Earth System Science Data</em></li><li><span>Deaths from particles and ozone</span><a href="https://doi.org/10.1016/j.envint.2020.105876">Orellano et al. 2020.</a> Short-term exposure to particulate matter (PM10 and PM2.5), nitrogen dioxide (NO2), and ozone (O3) and all-cause and cause-specific mortality: Systematic review and meta-analysis. <em>Environment International</em></li><li><span>Monthly PM2.5</span><a href="https://doi.org/10.1021/acsestair.3c00054">Shen et al. 2024.</a> Enhancing Global Estimation of Fine Particulate Matter Concentrations by Including Geophysical a Priori Information in Deep Learning. <em>ACS ES&amp;T Air</em></li><li><span>Daily PM2.5</span><a href="https://doi.org/10.1038/s41467-023-43862-3">Wei, Li, Lyapustin et al. 2023.</a> First close insight into global daily gapless 1 km PM2.5 pollution, variability, and health impact. <em>Nature Communications 14:8349</em></li><li><a href="https://doi.org/10.3389/feart.2024.1320170">Wilson, Pope, Melecio-Vazquez et al. 2024.</a> Climate adjusted projections of the distribution and frequency of poor air quality days for the contiguous United States. <em>Frontiers in Earth Science 12:1320170</em></li></ul></section>
+</div></div><nav aria-label="Other methods" class="wrap mf-next"><a href="../methods/wildfire.html"><span>Previous method</span>Wildfire</a><a href="../04-global-risk-methods.html"><span>Front page</span>All methods</a><a href="../methods/dust.html"><span>Next method</span>Dust and sand storm</a></nav></div></div><footer class="win foot"><section class="end"><h2>Read the other methods</h2><div><p>23 hazards, one page each.</p><div class="acts"><a class="pill light" href="../04-global-risk-methods.html">All methods</a><a class="pill line" href="../04-global-risk.html">Global Risk</a></div></div></section><div class="foot-in"><div class="foot-top"><a class="mark" href="../index.html" aria-label="Platform Inventory overview"><img class="on-dark" src="../assets/site/servir-white.svg" alt="SERVIR" width="174" height="34"></a><p class="about">Engineering draft for review, not a final build commitment. It is a working record of three shared platforms and the services behind them.</p></div>
+<nav class="foot-links" aria-label="Footer">
+<div><h3>Platforms</h3><ul><li><a href="../04-global-risk.html">Global Risk</a></li><li><a href="../05-food-security.html">Food Security</a></li><li><a href="../06-nrm.html">Natural Resource Management</a></li></ul></div>
+<div><h3>Services</h3><ul><li><a href="../platform-services.html">Platform services</a></li><li><a href="../09-services.html">Hub services</a></li><li><a href="../10-nasa.html">NASA assets</a></li></ul></div>
+<div><h3>Architecture</h3><ul><li><a href="../01-architecture.html">How to build this</a></li><li><a href="../02-gateway.html">Gateway and repositories</a></li><li><a href="../07-shared-infra.html">Shared parts</a></li></ul></div>
+<div><h3>Plan and sources</h3><ul><li><a href="../08-decisions.html">Decisions and roadmap</a></li><li><a href="../11-appendix.html">Sources</a></li><li><a href="../full-plan.html">The plan on one page</a></li></ul></div></nav>
+<p class="note">The Global Secretariat is hosted by SIG-NAL. Earth imagery: NASA Earth Observatory. The hub network is drawn over land outlines from Natural Earth.</p></div></footer></main>
+<dialog class="sheet" id="sheet" aria-label="Menu"><div class="sheet-bar"><span class="mark"><img src="../assets/site/servir-white.svg" alt="SERVIR" width="174" height="34"></span><button type="button" class="close" id="shut">Close</button></div><nav aria-label="Main, phone"><a href="../index.html">Overview</a><details open><summary>Platforms</summary><ul><li><a href="../04-global-risk.html">Global Risk</a></li><li class="s2"><a href="../04-global-risk-methods.html">Methods</a></li><li class="s2"><a href="../04-global-risk-engineering.html">Engineering detail</a></li><li><a href="../05-food-security.html">Food Security</a></li><li class="s2"><a href="../05-food-security-engineering.html">Engineering detail</a></li><li><a href="../06-nrm.html">Natural Resource Management</a></li><li class="s2"><a href="../06-nrm-themes.html">Themes in detail</a></li><li class="s2"><a href="../06-nrm-engineering.html">Engineering detail</a></li></ul></details><a href="../platform-services.html">SERVIR MCP</a><details><summary>Services</summary><ul><li><a href="../09-services.html">Hub services</a></li><li><a href="../10-nasa.html">NASA assets</a></li></ul></details><details><summary>Architecture</summary><ul><li><a href="../01-architecture.html">How to build this</a></li><li><a href="../02-gateway.html">Gateway</a></li><li><a href="../03-geoai.html">GeoAI strategy</a></li><li><a href="../07-shared-infra.html">Shared parts</a></li></ul></details><details><summary>Plan and sources</summary><ul><li><a href="../08-decisions.html">Decisions and roadmap</a></li><li><a href="../11-appendix.html">Sources and terms</a></li><li><a href="../full-plan.html">The plan on one page</a></li></ul></details></nav></dialog>
+<script src="../assets/site/inventory.js?v=f383e360"></script></body></html>

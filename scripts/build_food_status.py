@@ -5,8 +5,10 @@
 
 Edit the JSON when a status changes, then run this. The build stops if
 the picture leaves out an item. It fills the parts of
-05-food-security.html between "food-status" comments, and copies both Food
+source/05-food-security.html between "food-status" comments, and copies both Food
 Security sections into full-plan.html with links that stay on that page.
+
+Then run site-builder/build.py, which makes the public pages from source/.
 """
 
 import json
@@ -18,8 +20,8 @@ from pathlib import Path
 from status_words import word
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGE = ROOT / "05-food-security.html"
-DETAIL = ROOT / "05-food-security-engineering.html"
+PAGE = ROOT / "source/05-food-security.html"
+DETAIL = ROOT / "source/05-food-security-engineering.html"
 FULL = ROOT / "full-plan.html"
 
 # state: label, colour class, meaning

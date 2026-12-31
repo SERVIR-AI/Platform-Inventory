@@ -1,66 +1,33 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wildfire: full method | SERVIR Platform Inventory</title>
-<meta name="description" content="The yearly chance that each map cell burns, simulated fires that match it, and yearly losses for homes, other buildings, people and land, each kept apart.">
-<link rel="stylesheet" href="../assets/style.css?v=cb8390a2">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../assets/methods.css?v=71f7454c">
-</head>
-<body>
-<header class="servir-header">
-  <img class="servir-header__logo" src="../assets/servir-logo.png" alt="SERVIR — Global Collaborative">
-  <div class="servir-header__rule" aria-hidden="true"></div>
-  <div>
-    <div class="servir-header__domain">Platform Ecosystem &mdash; Engineering Plan</div>
-    <div class="servir-header__scope">Global Risk &middot; Food Security &middot; Natural Resource Management</div>
-  </div>
-</header>
-<nav class="topnav"><div class="topnav-inner">
-<span class="topnav-brand">Platform Inventory</span>
-<a href="../index.html">Overview</a>
-<a href="../01-architecture.html">Build</a>
-<a href="../02-gateway.html">Gateway</a>
-<a href="../03-geoai.html">GeoAI</a>
-<a href="../04-global-risk.html" class="active">Global Risk</a>
-<a href="../05-food-security.html">Food Security</a>
-<a href="../06-nrm.html">NRM</a>
-<a href="../platform-services.html">MCP</a>
-<a href="../07-shared-infra.html">Shared</a>
-<a href="../08-decisions.html">Decisions</a>
-<a href="../09-services.html">Services</a>
-<a href="../10-nasa.html">NASA</a>
-<a href="../11-appendix.html">Sources</a>
-<a href="../full-plan.html">One page</a>
-</div></nav>
-<main class="mf">
-<header class="mf-hero"><div class="wrap"><div class="mf-hero-t">
+<!DOCTYPE html>
+<!-- Made by site-builder from source/methods/wildfire.html. Edit that file, then run: python site-builder/build.py -->
+<html lang="en"><head><meta charset="utf-8"><title>Wildfire, SERVIR Platform Inventory</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="The yearly chance that each map cell burns, simulated fires that match it, and yearly losses for homes, other buildings, people and land, each kept apart."><meta name="color-scheme" content="light"><link rel="icon" href="../assets/site/globe-mark.svg">
+<link rel="stylesheet" href="../assets/site/tokens.css?v=da4bf234"><link rel="stylesheet" href="../assets/site/servir.css?v=98876e72"><link rel="stylesheet" href="../assets/site/kept.css?v=55af0eda"><link rel="stylesheet" href="../assets/site/inventory.css?v=87946044"><link rel="stylesheet" href="../assets/site/v2.css?v=c34f3261"><link rel="stylesheet" href="../assets/site/v3.css?v=b0d8454b"></head>
+<body data-theme="website"><a class="skip" href="#m-wildfire">Skip to content</a>
+<header class="nav" id="bar"><a class="mark" href="../index.html" aria-label="Platform Inventory overview"><img class="on-dark" src="../assets/site/servir-white.svg" alt="SERVIR" width="174" height="34"><img class="on-light" src="../assets/site/servir-full-color.png" alt="SERVIR" width="155" height="34"></a><nav aria-label="Main"><a href="../index.html">Overview</a><details class="drop here"><summary>Platforms</summary><div class="drop-panel p3"><ul><li><a class="drop-link" href="../04-global-risk.html"><span>Global Risk<small>23 natural hazards</small></span></a><div class="subl"><a class=drop-link href="../04-global-risk-methods.html">Methods</a><a class=drop-link href="../04-global-risk-engineering.html">Engineering detail</a></div></li><li><a class="drop-link" href="../05-food-security.html"><span>Food Security<small>From the field to the people</small></span></a><div class="subl"><a class=drop-link href="../05-food-security-engineering.html">Engineering detail</a></div></li><li><a class="drop-link" href="../06-nrm.html"><span>Natural Resource Management<small>Change on the land</small></span></a><div class="subl"><a class=drop-link href="../06-nrm-themes.html">Themes in detail</a><a class=drop-link href="../06-nrm-engineering.html">Engineering detail</a></div></li></ul></div></details><a href="../platform-services.html">SERVIR MCP</a><details class="drop"><summary>Services</summary><div class="drop-panel p3"><ul><li><a class="drop-link" href="../09-services.html"><span>Hub services<small>123 services in six hubs</small></span></a></li><li><a class="drop-link" href="../10-nasa.html"><span>NASA assets<small>34 assets to use, not rebuild</small></span></a></li></ul></div></details><details class="drop"><summary>Architecture</summary><div class="drop-panel p3"><ul><li><a class="drop-link" href="../01-architecture.html"><span>How to build this<small>The shared system, top to bottom</small></span></a></li><li><a class="drop-link" href="../02-gateway.html"><span>Gateway<small>What runs, and 262 repositories</small></span></a></li><li><a class="drop-link" href="../03-geoai.html"><span>GeoAI strategy<small>Principles, technology and skills</small></span></a></li><li><a class="drop-link" href="../07-shared-infra.html"><span>Shared parts<small>Built once for all three</small></span></a></li></ul></div></details><details class="drop"><summary>Plan and sources</summary><div class="drop-panel p3"><ul><li><a class="drop-link" href="../08-decisions.html"><span>Decisions and roadmap<small>23 decisions, to 2030</small></span></a></li><li><a class="drop-link" href="../11-appendix.html"><span>Sources and terms<small>Where each fact comes from</small></span></a></li><li><a class="drop-link" href="../full-plan.html"><span>The plan on one page<small>Every section in one long page</small></span></a></li></ul></div></details></nav><button type="button" class="menu" id="open">Menu</button></header>
+<main id="m-wildfire" class="view"><div class="keep"><div class="mf"><header class="mf-hero"><div class="wrap"><div class="mf-hero-t">
 <p class="mf-back"><a href="../04-global-risk.html">Global Risk</a> / <a href="../04-global-risk-methods.html#wildfire">Methods</a></p>
 <h1>Wildfire</h1>
 <p>The yearly chance that each map cell burns, simulated fires that match it, and yearly losses for homes, other buildings, people and land, each kept apart.</p>
-<p class="mf-status"><span class="g4-chip s-live">Checked</span> Tested on real data, not yet approved for decisions. As of 24 December 2026.</p>
-</div><svg class="mf-art" viewBox="0 0 320 150" role="img" aria-label="Fire running through trees toward a house"><path class="gd" d="M0 150V116H320V150z"/><g transform="translate(26 116) scale(1.3)"><path class="ln" d="M0 0V-10"/><path class="tr" d="M0 -32L10 -8H-10z"/></g><g transform="translate(52 116) scale(1.5)"><path class="ln" d="M0 0V-10"/><path class="tr" d="M0 -32L10 -8H-10z"/></g><path class="hz" transform="translate(92 116) scale(1.4)" d="M0 0C-18 -10 -14 -26 -4 -36C-4 -26 2 -26 4 -46C18 -34 22 -12 8 0z"/><path class="hz" transform="translate(124 116) scale(1.8)" d="M0 0C-18 -10 -14 -26 -4 -36C-4 -26 2 -26 4 -46C18 -34 22 -12 8 0z"/><path class="hz" transform="translate(156 116) scale(1.3)" d="M0 0C-18 -10 -14 -26 -4 -36C-4 -26 2 -26 4 -46C18 -34 22 -12 8 0z"/><path class="hy" transform="translate(94 116) scale(0.7)" d="M0 0C-18 -10 -14 -26 -4 -36C-4 -26 2 -26 4 -46C18 -34 22 -12 8 0z"/><path class="hy" transform="translate(126 116) scale(0.9)" d="M0 0C-18 -10 -14 -26 -4 -36C-4 -26 2 -26 4 -46C18 -34 22 -12 8 0z"/><path class="hy" transform="translate(158 116) scale(0.65)" d="M0 0C-18 -10 -14 -26 -4 -36C-4 -26 2 -26 4 -46C18 -34 22 -12 8 0z"/><path class="cl" d="M118 22c14 -14 34 -12 44 -2c18 -8 40 2 46 12c-30 6 -62 4 -90 -10z"/><g transform="translate(196 116) scale(1.2)"><path class="ln" d="M0 0V-10"/><path class="tr" d="M0 -32L10 -8H-10z"/></g><g transform="translate(236 116) scale(1.2)"><path class="bd" d="M0 0v-15h22V0z"/><path class="rf" d="M-3 -14L11 -25L25 -14z"/><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"/></g><path class="ar" d="M180 70L214 70M207.9 66.6L214 70L207.9 73.4"/></svg></div></header>
-<div class="mf-flowband"><div class="wrap"><h2>From data to loss</h2><ol class="mf-flow"><li><b>Burned area</b> MODIS 500 m</li><li><b>Burn probability</b> pooled by region</li><li><b>Fire-weather years</b></li><li><b>Simulated fires</b> Global Fire Atlas sizes</li><li><b>Damage</b> by vegetation burned</li><li><b>Yearly loss</b></li></ol></div></div>
-<div class="wrap mf-body"><nav class="mf-toc" aria-label="On this page"><a href="#short">In short</a><a href="#examples">Example map</a><a href="#tests">Test results</a><a href="#equations">Key equations</a><a href="#method">The method, step by step</a><a href="#maps">The maps it makes</a><a href="#data">Data and versions</a><a href="#regions">By region and climate zone</a><a href="#limits">What it cannot do yet</a><a href="#time">Live conditions and future climate</a><a href="#papers">Papers</a></nav><div>
+<p class="mf-status"><span class="g4-chip s-live">Checked</span> Tested on real data, not yet approved for decisions. As of December 24, 2026.</p>
+</div><svg aria-label="Fire running through trees toward a house" class="mf-art" role="img" viewbox="0 0 320 150"><path class="gd" d="M0 150V116H320V150z"></path><g transform="translate(26 116) scale(1.3)"><path class="ln" d="M0 0V-10"></path><path class="tr" d="M0 -32L10 -8H-10z"></path></g><g transform="translate(52 116) scale(1.5)"><path class="ln" d="M0 0V-10"></path><path class="tr" d="M0 -32L10 -8H-10z"></path></g><path class="hz" d="M0 0C-18 -10 -14 -26 -4 -36C-4 -26 2 -26 4 -46C18 -34 22 -12 8 0z" transform="translate(92 116) scale(1.4)"></path><path class="hz" d="M0 0C-18 -10 -14 -26 -4 -36C-4 -26 2 -26 4 -46C18 -34 22 -12 8 0z" transform="translate(124 116) scale(1.8)"></path><path class="hz" d="M0 0C-18 -10 -14 -26 -4 -36C-4 -26 2 -26 4 -46C18 -34 22 -12 8 0z" transform="translate(156 116) scale(1.3)"></path><path class="hy" d="M0 0C-18 -10 -14 -26 -4 -36C-4 -26 2 -26 4 -46C18 -34 22 -12 8 0z" transform="translate(94 116) scale(0.7)"></path><path class="hy" d="M0 0C-18 -10 -14 -26 -4 -36C-4 -26 2 -26 4 -46C18 -34 22 -12 8 0z" transform="translate(126 116) scale(0.9)"></path><path class="hy" d="M0 0C-18 -10 -14 -26 -4 -36C-4 -26 2 -26 4 -46C18 -34 22 -12 8 0z" transform="translate(158 116) scale(0.65)"></path><path class="cl" d="M118 22c14 -14 34 -12 44 -2c18 -8 40 2 46 12c-30 6 -62 4 -90 -10z"></path><g transform="translate(196 116) scale(1.2)"><path class="ln" d="M0 0V-10"></path><path class="tr" d="M0 -32L10 -8H-10z"></path></g><g transform="translate(236 116) scale(1.2)"><path class="bd" d="M0 0v-15h22V0z"></path><path class="rf" d="M-3 -14L11 -25L25 -14z"></path><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"></path></g><path class="ar" d="M180 70L214 70M207.9 66.6L214 70L207.9 73.4"></path></svg></div></header><div class="mf-flowband"><div class="wrap"><h2>From data to loss</h2><ol class="mf-flow"><li><b>Burned area</b> MODIS 500 m</li><li><b>Burn probability</b> pooled by region</li><li><b>Fire-weather years</b></li><li><b>Simulated fires</b> Global Fire Atlas sizes</li><li><b>Damage</b> by vegetation burned</li><li><b>Yearly loss</b></li></ol></div></div><div class="wrap mf-body"><nav aria-label="On this page" class="mf-toc"><a href="#short">In short</a><a href="#examples">Example map</a><a href="#tests">Test results</a><a href="#equations">Key equations</a><a href="#method">The method, step by step</a><a href="#maps">The maps it makes</a><a href="#data">Data and versions</a><a href="#regions">By region and climate zone</a><a href="#limits">What it cannot do yet</a><a href="#time">Live conditions and future climate</a><a href="#papers">Papers</a></nav><div>
 <section class="mf-sec" id="short"><h2>In short</h2>
 <ol class="mf-steps"><li><b>Burn probability.</b> Yearly satellite burned-area maps (500 m, 2002 to 2024). A short record is noisy, so each pixel's rate is pulled toward what burns within about 5 km and in places with the same ecoregion, land cover and number of people. People keep fire away, so towns burn less often than the land around them. Where a fire-spread model's burn probability exists (for example FSim in the US), it is used instead.</li><li><b>Fire weather.</b> Each fire region's yearly fire-weather severity (days above the local 95th percentile of the Fire Weather Index) moves fire between years without changing the long-run rate. Where the previous wet season or dry air explains fire better, that is used. A random swing covers what weather does not explain, and nearby regions share part of it.</li><li><b>Fires.</b> Each year, fires start on burnable land and grow to a size drawn from a curve fitted to the region's fires (Global Fire Atlas), so a fire can be larger than any on record. The simulation is tuned until it reproduces the observed burn probability.</li><li><b>Damage.</b> Where forest or shrub burns, 18% of wooden homes and 4% of other homes are destroyed, less in grass and none in crop fires. The shares fit homes reported lost in the US, Canada, Australia, Chile and Greece within a factor of 2. In the tropics most fires are set to clear or manage land and rarely take homes, so the share there is about 28 times smaller, set from national loss records of 16 countries. Those records are thin, so tropical losses could be 2.4 times lower or higher.</li></ol></section>
 <section class="mf-sec" id="examples"><h2>Example map</h2>
-<p>What a run looks like. These are examples to show the kind of map the model makes, not maps to plan with.</p><figure class="mf-map"><img src="../assets/maps/wildfire-portugal.jpg" alt="Map of Portugal. Chance that a piece of land burns in any year. The forested center and north burn most, and Lisbon and the Alentejo plain least." width="925" height="1357" loading="lazy"><figcaption><b>Portugal</b><p>Chance that a piece of land burns in any year. The forested center and north burn most, and Lisbon and the Alentejo plain least.</p><p>Built from fires of 2002 to 2024. Fuel, weather and fire-fighting can change the odds.</p><p class="cr">Data: Global Fire Atlas, ESA WorldCover, RESOLVE ecoregions, WorldPop.</p></figcaption></figure>
+<p>What a run looks like. These are examples to show the kind of map the model makes, not maps to plan with.</p><figure class="mf-map"><img alt="Map of Portugal. Chance that a piece of land burns in any year. The forested center and north burn most, and Lisbon and the Alentejo plain least." height="1357" loading="lazy" src="../assets/maps/wildfire-portugal.jpg" width="925"/><figcaption><b>Portugal</b><p>Chance that a piece of land burns in any year. The forested center and north burn most, and Lisbon and the Alentejo plain least.</p><p>Built from fires of 2002 to 2024. Fuel, weather and fire-fighting can change the odds.</p><p class="cr">Data: Global Fire Atlas, ESA WorldCover, RESOLVE ecoregions, WorldPop.</p></figcaption></figure>
 </section>
 <section class="mf-sec" id="tests"><h2>Test results</h2>
 <div class="mf-test"><p>104 of 108 checks pass. People in burned areas were 2.9 times too many and are now 1.2 times, on years left out of the fit.</p></div>
-<h3>New on 24 December</h3><ul><li><strong>Tested, not used.</strong> A separate setting for fire inside towns did not help, so it stays off.</li></ul><h3>Every score on record</h3><p>We have 207 scores on record for this model. A score is one number from one check, so a check run in many places gives many scores. Misses stay on the record, and options we tried but did not adopt are counted too. 202 of the 207 limits were set before the first score and 5 were set after it. A limit set after the first score shows only that the model is no worse than it was then.</p><div class="mf-tally"><div class="mf-tl"><div><b>Real data the model had not used</b><small>The only kind we count as skill</small></div><span class="mf-bar"><i class="p" style="flex:99"></i><i class="f" style="flex:15"></i></span><div class="wd"><b>99</b> met, <b>15</b> missed</div></div><div class="mf-tl"><div><b>Real data used in the fit</b><small>Shows the model can match it, no more</small></div><span class="mf-bar"><i class="p" style="flex:92"></i><i class="f" style="flex:1"></i></span><div class="wd"><b>92</b> met, <b>1</b> missed</div></div></div><p class="mf-key"><span><i class="p"></i>Met its limit</span><span><i class="f"></i>Missed</span><span><i class="n"></i>No limit set</span></p><h3>Ratios: 1 is a perfect match</h3><p>Model divided by what was recorded. Below 1 is too low, above 1 is too high. The shaded band is the limit. The line shows the spread where there are several scores, and the dot is the middle one.</p><div class="table-scroll mf-rs" tabindex="0"><table class="mf-res"><thead><tr><th scope="col">Check</th><th scope="col" class="pl"><span class="mf-ax"><i style="left:0">0.1</i><i style="left:34.9%">0.5</i><i style="left:50%">1</i><i style="left:65.1%">2</i><i style="left:100%">10</i></span></th><th scope="col">Result</th><th scope="col">Against the limit</th></tr></thead><tbody><tr><th scope="row">Homes and people in burned areas, years held out, model / real</th><td class="pl"><div class="mf-tr ra" title="Homes and people in burned areas, years held out, model / real: 1.29, from 0.12 to 2.86. Limit 0.40 to 2.50"><i class="bd" style="left:30.1%;width:39.8%"></i><i class="rg" style="left:3.8%;width:69.1%"></i><i class="pt m" style="left:55.6%"></i></div></td><td class="vl"><b>1.29</b><small>0.12 to 2.86</small></td><td class="vd"><span class="mf-v m">66 of 72 met</span><small>Limit 0.40 to 2.50</small></td></tr><tr><th scope="row">The same, typical region</th><td class="pl"><div class="mf-tr ra" title="The same, typical region: 1.34, from 1.22 to 1.46. Limit 0.67 to 1.50"><i class="bd" style="left:41.2%;width:17.6%"></i><i class="rg" style="left:54.3%;width:3.8%"></i><i class="pt p" style="left:56.3%"></i></div></td><td class="vl"><b>1.34</b><small>1.22 to 1.46</small></td><td class="vd"><span class="mf-v p">All 4 met</span><small>Limit 0.67 to 1.50</small></td></tr><tr><th scope="row">Deaths a year, records kept out of the fit, model / reported</th><td class="pl"><div class="mf-tr ra" title="Deaths a year, records kept out of the fit, model / reported: 0.83, from 0.65 to 1.12. Limit 0.50 to 2.00"><i class="bd" style="left:34.9%;width:30.1%"></i><i class="rg" style="left:40.5%;width:11.9%"></i><i class="pt p" style="left:45.9%"></i></div></td><td class="vl"><b>0.83</b><small>0.65 to 1.12</small></td><td class="vd"><span class="mf-v p">All 8 met</span><small>Limit 0.50 to 2.00</small></td></tr><tr><th scope="row">Homes a year, records kept out of the fit, model / reported</th><td class="pl"><div class="mf-tr ra" title="Homes a year, records kept out of the fit, model / reported: 1.50, from 1.13 to 1.50. Limit 0.50 to 2.00"><i class="bd" style="left:34.9%;width:30.1%"></i><i class="rg" style="left:52.7%;width:6.2%"></i><i class="pt p" style="left:58.9%"></i></div></td><td class="vl"><b>1.50</b><small>1.13 to 1.50</small></td><td class="vd"><span class="mf-v p">All 3 met</span><small>Limit 0.50 to 2.00</small></td></tr><tr><th scope="row">Tropics, homes a year in countries left out, model / recorded</th><td class="pl"><div class="mf-tr ra" title="Tropics, homes a year in countries left out, model / recorded: 3.08, from 1.01 to 5.20. Limit 1.00 to 6.00"><i class="bd" style="left:50.0%;width:38.9%"></i><i class="rg" style="left:50.1%;width:35.7%"></i><i class="pt p" style="left:74.4%"></i></div></td><td class="vl"><b>3.08</b><small>1.01 to 5.20</small></td><td class="vd"><span class="mf-v p">All 5 met</span><small>Limit 1.00 to 6.00</small></td></tr><tr><th scope="row">New records from Mexico, Mozambique and Zimbabwe, model / recorded</th><td class="pl"><div class="mf-tr ra" title="New records from Mexico, Mozambique and Zimbabwe, model / recorded: 0.50, from 0.09 to 4.15. Limit 0.50 to 2.00"><i class="bd" style="left:34.9%;width:30.1%"></i><i class="rg" style="left:0.0%;width:80.9%"></i><i class="pt m" style="left:35.0%"></i></div></td><td class="vl"><b>0.50</b><small>0.09 to 4.15</small></td><td class="vd"><span class="mf-v m">2 of 5 met</span><small>Limit 0.50 to 2.00</small></td></tr><tr><th scope="row">Average over simulated years / real years<small>Used in the fit</small></th><td class="pl"><div class="mf-tr ra" title="Average over simulated years / real years: 1.00, from 0.78 to 1.23. Limit 0.67 to 1.50"><i class="bd" style="left:41.2%;width:17.6%"></i><i class="rg" style="left:44.6%;width:9.8%"></i><i class="pt p ho" style="left:49.9%"></i></div></td><td class="vl"><b>1.00</b><small>0.78 to 1.23</small></td><td class="vd"><span class="mf-v p">All 72 met</span><small>Limit 0.67 to 1.50</small></td></tr></tbody></table></div><h3>Errors and counts</h3><p>Typical errors are better when smaller.</p><div class="table-scroll mf-rs" tabindex="0"><table class="mf-res np"><thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Against the limit</th></tr></thead><tbody><tr><th scope="row">Burn map in the US, ours minus the national model, share of fires in the top two classes</th><td class="vl"><b>+0.03</b><small>−0.10 to +0.08</small></td><td class="vd"><span class="mf-v m">5 of 6 met</span></td></tr></tbody></table></div><p class="mf-key"><span><i class="dot"></i>Data the model had not used</span><span><i class="dot ho"></i>Data used in the fit, or another model or map</span></p>
+<h3>New on December 24</h3><ul><li><strong>Tested, not used.</strong> A separate setting for fire inside towns did not help, so it stays off.</li></ul><h3>Every score on record</h3><p>We have 207 scores on record for this model. A score is one number from one check, so a check run in many places gives many scores. Misses stay on the record, and options we tried but did not adopt are counted too. 202 of the 207 limits were set before the first score and 5 were set after it. A limit set after the first score shows only that the model is no worse than it was then.</p><div class="mf-tally"><div class="mf-tl"><div><b>Real data the model had not used</b><small>The only kind we count as skill</small></div><span class="mf-bar"><i class="p" style="flex:99"></i><i class="f" style="flex:15"></i></span><div class="wd"><b>99</b> met, <b>15</b> missed</div></div><div class="mf-tl"><div><b>Real data used in the fit</b><small>Shows the model can match it, no more</small></div><span class="mf-bar"><i class="p" style="flex:92"></i><i class="f" style="flex:1"></i></span><div class="wd"><b>92</b> met, <b>1</b> missed</div></div></div><p class="mf-key"><span><i class="p"></i>Met its limit</span><span><i class="f"></i>Missed</span><span><i class="n"></i>No limit set</span></p><h3>Ratios: 1 is a perfect match</h3><p>Model divided by what was recorded. Below 1 is too low, above 1 is too high. The shaded band is the limit. The line shows the spread where there are several scores, and the dot is the middle one.</p><div class="table-scroll mf-rs" tabindex="0"><table class="mf-res"><thead><tr><th scope="col">Check</th><th class="pl" scope="col"><span class="mf-ax"><i style="left:0">0.1</i><i style="left:34.9%">0.5</i><i style="left:50%">1</i><i style="left:65.1%">2</i><i style="left:100%">10</i></span></th><th scope="col">Result</th><th scope="col">Against the limit</th></tr></thead><tbody><tr><th scope="row">Homes and people in burned areas, years held out, model / real</th><td class="pl"><div class="mf-tr ra" title="Homes and people in burned areas, years held out, model / real: 1.29, from 0.12 to 2.86. Limit 0.40 to 2.50"><i class="bd" style="left:30.1%;width:39.8%"></i><i class="rg" style="left:3.8%;width:69.1%"></i><i class="pt m" style="left:55.6%"></i></div></td><td class="vl"><b>1.29</b><small>0.12 to 2.86</small></td><td class="vd"><span class="mf-v m">66 of 72 met</span><small>Limit 0.40 to 2.50</small></td></tr><tr><th scope="row">The same, typical region</th><td class="pl"><div class="mf-tr ra" title="The same, typical region: 1.34, from 1.22 to 1.46. Limit 0.67 to 1.50"><i class="bd" style="left:41.2%;width:17.6%"></i><i class="rg" style="left:54.3%;width:3.8%"></i><i class="pt p" style="left:56.3%"></i></div></td><td class="vl"><b>1.34</b><small>1.22 to 1.46</small></td><td class="vd"><span class="mf-v p">All 4 met</span><small>Limit 0.67 to 1.50</small></td></tr><tr><th scope="row">Deaths a year, records kept out of the fit, model / reported</th><td class="pl"><div class="mf-tr ra" title="Deaths a year, records kept out of the fit, model / reported: 0.83, from 0.65 to 1.12. Limit 0.50 to 2.00"><i class="bd" style="left:34.9%;width:30.1%"></i><i class="rg" style="left:40.5%;width:11.9%"></i><i class="pt p" style="left:45.9%"></i></div></td><td class="vl"><b>0.83</b><small>0.65 to 1.12</small></td><td class="vd"><span class="mf-v p">All 8 met</span><small>Limit 0.50 to 2.00</small></td></tr><tr><th scope="row">Homes a year, records kept out of the fit, model / reported</th><td class="pl"><div class="mf-tr ra" title="Homes a year, records kept out of the fit, model / reported: 1.50, from 1.13 to 1.50. Limit 0.50 to 2.00"><i class="bd" style="left:34.9%;width:30.1%"></i><i class="rg" style="left:52.7%;width:6.2%"></i><i class="pt p" style="left:58.9%"></i></div></td><td class="vl"><b>1.50</b><small>1.13 to 1.50</small></td><td class="vd"><span class="mf-v p">All 3 met</span><small>Limit 0.50 to 2.00</small></td></tr><tr><th scope="row">Tropics, homes a year in countries left out, model / recorded</th><td class="pl"><div class="mf-tr ra" title="Tropics, homes a year in countries left out, model / recorded: 3.08, from 1.01 to 5.20. Limit 1.00 to 6.00"><i class="bd" style="left:50.0%;width:38.9%"></i><i class="rg" style="left:50.1%;width:35.7%"></i><i class="pt p" style="left:74.4%"></i></div></td><td class="vl"><b>3.08</b><small>1.01 to 5.20</small></td><td class="vd"><span class="mf-v p">All 5 met</span><small>Limit 1.00 to 6.00</small></td></tr><tr><th scope="row">New records from Mexico, Mozambique and Zimbabwe, model / recorded</th><td class="pl"><div class="mf-tr ra" title="New records from Mexico, Mozambique and Zimbabwe, model / recorded: 0.50, from 0.09 to 4.15. Limit 0.50 to 2.00"><i class="bd" style="left:34.9%;width:30.1%"></i><i class="rg" style="left:0.0%;width:80.9%"></i><i class="pt m" style="left:35.0%"></i></div></td><td class="vl"><b>0.50</b><small>0.09 to 4.15</small></td><td class="vd"><span class="mf-v m">2 of 5 met</span><small>Limit 0.50 to 2.00</small></td></tr><tr><th scope="row">Average over simulated years / real years<small>Used in the fit</small></th><td class="pl"><div class="mf-tr ra" title="Average over simulated years / real years: 1.00, from 0.78 to 1.23. Limit 0.67 to 1.50"><i class="bd" style="left:41.2%;width:17.6%"></i><i class="rg" style="left:44.6%;width:9.8%"></i><i class="pt p ho" style="left:49.9%"></i></div></td><td class="vl"><b>1.00</b><small>0.78 to 1.23</small></td><td class="vd"><span class="mf-v p">All 72 met</span><small>Limit 0.67 to 1.50</small></td></tr></tbody></table></div><h3>Errors and counts</h3><p>Typical errors are better when smaller.</p><div class="table-scroll mf-rs" tabindex="0"><table class="mf-res np"><thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Against the limit</th></tr></thead><tbody><tr><th scope="row">Burn map in the US, ours minus the national model, share of fires in the top two classes</th><td class="vl"><b>+0.03</b><small>−0.10 to +0.08</small></td><td class="vd"><span class="mf-v m">5 of 6 met</span></td></tr></tbody></table></div><p class="mf-key"><span><i class="dot"></i>Data the model had not used</span><span><i class="dot ho"></i>Data used in the fit, or another model or map</span></p>
 <h3>In more detail</h3>
 <p>Run on real data in 22 regions on six continents; 104 of 108 checks pass. On years the model never saw (2013 to 2024), people inside fires come out at 1.2 times and buildings at 1.5 times the observed number in the middle region. The failures are Butte County, California, whose 2018 Camp Fire the model could not foresee, buildings in Indonesia, and homes in Mexico, which are too high.</p>
 </section>
 <section class="mf-sec" id="equations"><h2>Key equations</h2>
-<figure class="mf-eq"><figcaption>Average yearly loss</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">L</mi></mrow><mo>=</mo><munder><mo>∑</mo><mrow><mi>c</mi><mi>e</mi><mi>l</mi><mi>l</mi><mi>s</mi></mrow></munder><mi>V</mi><mo>⋅</mo><mi>D</mi><mo>⋅</mo><msub><mi>p</mi><mrow><mi>b</mi><mi>u</mi><mi>r</mi><mi>n</mi></mrow></msub></mrow></semantics></math></div><p>V is value, D the share lost if the cell burns and p<sub>burn</sub> the chance it burns in a year.</p></figure><figure class="mf-eq"><figcaption>Fire weather, year by year</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mfrac><msup><mi>e</mi><mrow><mi>b</mi><mi>z</mi></mrow></msup><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>e</mi><mrow><mi>b</mi><mi>z</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mrow></semantics></math></div><p>z is how unusual the year’s fire weather is, and b how strongly burned area follows it.</p></figure><figure class="mf-eq"><figcaption>Flame length from satellites</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mfrac><mrow><mn>1000</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mn>0.17</mn><mo>×</mo><mn>375</mn></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>L</mi><mo>=</mo><mn>0.0775</mn><mspace width="0.167em"></mspace><msup><mi>I</mi><mn>0.46</mn></msup></mrow></semantics></math></div><p>FRP is fire radiative power in MW, I the fireline intensity in kW/m and L the flame length in m.</p></figure></section>
+<figure class="mf-eq"><figcaption>Average yearly loss</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">L</mi></mrow><mo>=</mo><munder><mo>∑</mo><mrow><mi>c</mi><mi>e</mi><mi>l</mi><mi>l</mi><mi>s</mi></mrow></munder><mi>V</mi><mo>⋅</mo><mi>D</mi><mo>⋅</mo><msub><mi>p</mi><mrow><mi>b</mi><mi>u</mi><mi>r</mi><mi>n</mi></mrow></msub></mrow></semantics></math></div><p>V is value, D the share lost if the cell burns and p<sub>burn</sub> the chance it burns in a year.</p></figure><figure class="mf-eq"><figcaption>Fire weather, year by year</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mfrac><msup><mi>e</mi><mrow><mi>b</mi><mi>z</mi></mrow></msup><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi></mrow><mrow><mo form="prefix" stretchy="true">(</mo><msup><mi>e</mi><mrow><mi>b</mi><mi>z</mi></mrow></msup><mo form="postfix" stretchy="true">)</mo></mrow></mrow></mfrac></mrow></semantics></math></div><p>z is how unusual the year’s fire weather is, and b how strongly burned area follows it.</p></figure><figure class="mf-eq"><figcaption>Flame length from satellites</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mfrac><mrow><mn>1000</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mn>0.17</mn><mo>×</mo><mn>375</mn></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>L</mi><mo>=</mo><mn>0.0775</mn><mspace width="0.167em"></mspace><msup><mi>I</mi><mn>0.46</mn></msup></mrow></semantics></math></div><p>FRP is fire radiative power in MW, I the fireline intensity in kW/m and L the flame length in m.</p></figure></section>
 <section class="mf-sec" id="method"><h2>The method, step by step</h2>
 <ol type="1">
 <li><strong>Burn probability.</strong> Fraction of each cell burned each year from MODIS MCD64A1 v061 (500 m, Nov 2000 onwards; Giglio et al., 2018). FireCCI51 (250 m) or VIIRS VNP64A1 drop in the same way. Twenty-five years is a short record for one cell, so each cell's rate is shrunk toward its fire region's mean (beta-binomial empirical Bayes, prior strength default 10). The preparation step works at the 500 m pixel and shrinks toward what burns within about 5 km and in the same ecoregion, cover and people density, because pooling whole regions put about 3 times too much fire on people and buildings. An option looks up to 20 km around where fire is rare, and holds built land to its burn rate in the last half of the record. Where a spread-model burn probability exists (Wildfire Risk to Communities or FSim in the US, an ELMFIRE run), pass it in instead: everything downstream is the same.</li>
-<li><strong>Fire weather.</strong> A yearly index per fire region, by default days above the local 95th percentile of the Fire Weather Index from the CEMS ERA5 fire danger reanalysis (Vitolo et al., 2020). Log burned area is regressed on the standardised index; the year multiplier averages to one, so it moves fire between years without changing the long-run rate. The part weather leaves unexplained is added as a mean-one lognormal swing, shared between regions a few hundred km apart, and part of a bad year goes to fire size. Slopes are capped at 2 and set to 0 where the fit is weak or negative. A shift in z (for example from NEX-GDDP-CMIP6) is the climate scenario lever.</li>
+<li><strong>Fire weather.</strong> A yearly index per fire region, by default days above the local 95th percentile of the Fire Weather Index from the CEMS ERA5 fire danger reanalysis (Vitolo et al., 2020). Log burned area is regressed on the standardized index; the year multiplier averages to one, so it moves fire between years without changing the long-run rate. The part weather leaves unexplained is added as a mean-one lognormal swing, shared between regions a few hundred km apart, and part of a bad year goes to fire size. Slopes are capped at 2 and set to 0 where the fit is weak or negative. A shift in z (for example from NEX-GDDP-CMIP6) is the climate scenario lever.</li>
 <li><strong>Fire events.</strong> Each year, each fire region gets Poisson(rate × multiplier) fires. Ignitions fall on burnable cells by an ignition weight; sizes come from the region's fire size distribution (Global Fire Atlas, Andela et al., 2019, updated through 2024), a left-truncated lognormal. On cells larger than 1 km² a fire may burn part of a cell; the fire burns the nearest burnable cells until it reaches its size. Fires stay inside their region. Given fire-day winds (wind on days above the local 93rd percentile of FWI), "nearest" is measured on an Anderson (1983) ellipse with the ignition at its rear focus, so fires run downwind and stretch with wind speed.</li>
 <li><strong>Calibration.</strong> Rates per region and ignition weights per cell are tuned in a few rounds until the simulated burn probability matches the target, the same pyrome-by-pyrome matching FSim does.</li>
 <li><strong>Damage.</strong> A mean damage ratio given the cell burns, by wildland-urban interface class (Schug et al., 2023): forest intermix highest, then interface, grassland and urban. The default numbers are placeholders that only set the order. Fitted shares are used where they exist: 18% of wooden and 4% of other homes destroyed where forest or shrub burns, 0.3 times that in grass, 0.03 in savanna, none in crop fires. One factor per region can match EM-DAT or DesInventar losses.</li>
@@ -69,7 +36,7 @@
 </section>
 <section class="mf-sec" id="maps"><h2>The maps it makes</h2>
 <p>The model maps the hazard as well as the losses. Wildfire uses yearly chance, not return periods.</p>
-<div class="table-scroll" tabindex="0"><table class="w4">
+<div class="table-scroll" tabindex="0"><table class="w4 lb">
 <thead>
 <tr>
 <th>Dimension</th>
@@ -79,50 +46,50 @@
 </thead>
 <tbody>
 <tr>
-<td>Frequency</td>
-<td><code>wildfire_prob_hit.tif</code></td>
-<td>Annual burn probability, 0 to 1</td>
+<td data-l="Dimension"><div class="v">Frequency</div></td>
+<td data-l="Layer"><div class="v"><code>wildfire_prob_hit.tif</code></div></td>
+<td data-l="Meaning"><div class="v">Annual burn probability, 0 to 1</div></td>
 </tr>
 <tr>
-<td>Extent</td>
-<td><code>wildfire_extent.tif</code></td>
-<td>1 where burn probability is above 0.1% a year</td>
+<td data-l="Dimension"><div class="v">Extent</div></td>
+<td data-l="Layer"><div class="v"><code>wildfire_extent.tif</code></div></td>
+<td data-l="Meaning"><div class="v">1 where burn probability is above 0.1% a year</div></td>
 </tr>
 <tr>
-<td>Class</td>
-<td><code>wildfire_class.tif</code></td>
-<td>1-5 on burn probability, breaks in <code>hazard_class_legend.json</code></td>
+<td data-l="Dimension"><div class="v">Class</div></td>
+<td data-l="Layer"><div class="v"><code>wildfire_class.tif</code></div></td>
+<td data-l="Meaning"><div class="v">1-5 on burn probability, breaks in <code>hazard_class_legend.json</code></div></td>
 </tr>
 <tr>
-<td>Intensity</td>
-<td><code>wildfire_frp.tif</code></td>
-<td>95th percentile radiative power of the fire pixels seen, MW</td>
+<td data-l="Dimension"><div class="v">Intensity</div></td>
+<td data-l="Layer"><div class="v"><code>wildfire_frp.tif</code></div></td>
+<td data-l="Meaning"><div class="v">95th percentile radiative power of the fire pixels seen, MW</div></td>
 </tr>
 <tr>
-<td>Intensity</td>
-<td><code>wildfire_flame_length.tif</code>, <code>_low</code>, <code>_high</code></td>
-<td>Flame length if it burns, m</td>
+<td data-l="Dimension"><div class="v">Intensity</div></td>
+<td data-l="Layer"><div class="v"><code>wildfire_flame_length.tif</code>, <code>_low</code>, <code>_high</code></div></td>
+<td data-l="Meaning"><div class="v">Flame length if it burns, m</div></td>
 </tr>
 <tr>
-<td>Season</td>
-<td><code>wildfire_peak_month.tif</code></td>
-<td>Month with most fire pixels</td>
+<td data-l="Dimension"><div class="v">Season</div></td>
+<td data-l="Layer"><div class="v"><code>wildfire_peak_month.tif</code></div></td>
+<td data-l="Meaning"><div class="v">Month with most fire pixels</div></td>
 </tr>
 <tr>
-<td>Speed</td>
-<td><code>wildfire_spread_speed.tif</code></td>
-<td>Median speed of the region's fires, km a day, when the fire size table has <code>speed_km_day</code> (Global Fire Atlas)</td>
+<td data-l="Dimension"><div class="v">Speed</div></td>
+<td data-l="Layer"><div class="v"><code>wildfire_spread_speed.tif</code></div></td>
+<td data-l="Meaning"><div class="v">Median speed of the region's fires, km a day, when the fire size table has <code>speed_km_day</code> (Global Fire Atlas)</div></td>
 </tr>
 </tbody>
 </table></div>
 <p>Cells off a regular longitude/latitude grid, such as MODIS sinusoidal pixels, are laid on one.</p>
 <p><strong>Intensity worldwide</strong>. The input is NASA FIRMS VIIRS active fires at 375 m. Fire radiative power becomes Byram's fireline intensity, then flame length (see the equations above). The radiative fraction is 0.15 to 0.20 (Johnston et al., 2017). The low and high cases vary it and the length of front in the pixel (530 and 188 m), which is an assumption, not a measurement. Values are pooled in 0.25 degree blocks toward the fire region, so intensity is coarser than burn probability.</p>
-<p><strong>It reads low; use it to compare places.</strong> Satellites pass about 01:30 and 13:30 and see flanks and smouldering ground. Flame length at the 95th percentile, one year per country: Greece 2.3 m, Portugal 2.1, Chile 1.9, Canada 1.7, Zambia 1.3, Indonesia 1.2, Ghana 1.2. The order is sensible, but crown fires in Canada and Greece reach well above these. Damage does not use it.</p>
+<p><strong>It reads low; use it to compare places.</strong> Satellites pass about 01:30 and 13:30 and see flanks and smoldering ground. Flame length at the 95th percentile, one year per country: Greece 2.3 m, Portugal 2.1, Chile 1.9, Canada 1.7, Zambia 1.3, Indonesia 1.2, Ghana 1.2. The order is sensible, but crown fires in Canada and Greece reach well above these. Damage does not use it.</p>
 <p><strong>Checked on real data:</strong> Guatemala and Honduras at 0.25 degree, GFED5 burned area 2001-2020 and 420,803 VIIRS fire pixels 2018-2023. The peak month is April in 221 of 292 cells. With the first breaks (0.1 to 2% a year) 265 of the 292 cells fell in class 5, which is why the breaks were raised to 0.1, 1, 5 and 10%. Losses from this run mean nothing (made-up values and fire sizes).</p>
 <p><strong>Not mapped:</strong> the 30-year outlook and an uncertainty range for burn probability in the global task.</p>
 </section>
 <section class="mf-sec" id="data"><h2>Data and versions</h2>
-<div class="table-scroll" tabindex="0"><table class="w4">
+<div class="table-scroll" tabindex="0"><table class="w4 lb">
 <thead>
 <tr>
 <th>Input</th>
@@ -132,52 +99,52 @@
 </thead>
 <tbody>
 <tr>
-<td>Global Fire Atlas yearly burned maps, from MODIS MCD64A1 v061</td>
-<td>v20250411</td>
-<td>500 m, yearly</td>
+<td data-l="Input"><div class="v">Global Fire Atlas yearly burned maps, from MODIS MCD64A1 v061</div></td>
+<td data-l="Version"><div class="v">v20250411</div></td>
+<td data-l="Resolution"><div class="v">500 m, yearly</div></td>
 </tr>
 <tr>
-<td>People and building volume (GHSL)</td>
-<td>R2023A</td>
-<td>about 1 km</td>
+<td data-l="Input"><div class="v">People and building volume (GHSL)</div></td>
+<td data-l="Version"><div class="v">R2023A</div></td>
+<td data-l="Resolution"><div class="v">about 1 km</div></td>
 </tr>
 <tr>
-<td>Building values, homes and wall materials (GEM)</td>
-<td>v2026.0.0</td>
-<td>by country</td>
+<td data-l="Input"><div class="v">Building values, homes and wall materials (GEM)</div></td>
+<td data-l="Version"><div class="v">v2026.0.0</div></td>
+<td data-l="Resolution"><div class="v">by country</div></td>
 </tr>
 <tr>
-<td>ESA WorldCover land cover</td>
-<td>2021 v200</td>
-<td>read at about 500 m</td>
+<td data-l="Input"><div class="v">ESA WorldCover land cover</div></td>
+<td data-l="Version"><div class="v">2021 v200</div></td>
+<td data-l="Resolution"><div class="v">read at about 500 m</div></td>
 </tr>
 <tr>
-<td>DesInventar Sendai, homes and deaths in forest and bush fires</td>
-<td>December 2026</td>
-<td>16 countries</td>
+<td data-l="Input"><div class="v">DesInventar Sendai, homes and deaths in forest and bush fires</div></td>
+<td data-l="Version"><div class="v">December 2026</div></td>
+<td data-l="Resolution"><div class="v">16 countries</div></td>
 </tr>
 <tr>
-<td>Global Fire Atlas</td>
-<td>update v20250411</td>
-<td>per fire</td>
+<td data-l="Input"><div class="v">Global Fire Atlas</div></td>
+<td data-l="Version"><div class="v">update v20250411</div></td>
+<td data-l="Resolution"><div class="v">per fire</div></td>
 </tr>
 <tr>
-<td>CEMS fire danger indices (FWI)</td>
-<td>cems-fire-historical-v1</td>
-<td>about 28 km, daily</td>
+<td data-l="Input"><div class="v">CEMS fire danger indices (FWI)</div></td>
+<td data-l="Version"><div class="v">cems-fire-historical-v1</div></td>
+<td data-l="Resolution"><div class="v">about 28 km, daily</div></td>
 </tr>
 <tr>
-<td>Global wildland-urban interface</td>
-<td>Schug et al. 2023</td>
-<td>10 m</td>
+<td data-l="Input"><div class="v">Global wildland-urban interface</div></td>
+<td data-l="Version"><div class="v">Schug et al. 2023</div></td>
+<td data-l="Resolution"><div class="v">10 m</div></td>
 </tr>
 </tbody>
 </table></div>
-<p>Each dataset keeps its own licence and terms of use.</p></section>
+<p>Each dataset keeps its own license and terms of use.</p></section>
 <section class="mf-sec" id="regions"><h2>By region and climate zone</h2>
 <p>The method runs anywhere on global data. Where a region has something better, that replaces one step at a time. The first table is the best approach we know of. The last part is what the model does now.</p><h3>The best approach in each region</h3>
 <p><strong>Everywhere, by default:</strong> Burn probability from MODIS burned area with fire-weather years; spread model where available.</p>
-<div class="table-scroll" tabindex="0"><table class="w4">
+<div class="table-scroll" tabindex="0"><table class="w4 lb">
 <thead>
 <tr>
 <th>Region</th>
@@ -187,40 +154,40 @@
 </thead>
 <tbody>
 <tr>
-<td>North America</td>
-<td>FSim burn probability and LANDFIRE 30 m fuels</td>
-<td>Regional method</td>
+<td data-l="Region"><div class="v">North America</div></td>
+<td data-l="Best method or data"><div class="v">FSim burn probability and LANDFIRE 30 m fuels</div></td>
+<td data-l="Compared with baseline"><div class="v">Regional method</div></td>
 </tr>
 <tr>
-<td>Europe</td>
-<td>FirEUrisk fuels and EFFIS burned area</td>
-<td>Regional method</td>
+<td data-l="Region"><div class="v">Europe</div></td>
+<td data-l="Best method or data"><div class="v">FirEUrisk fuels and EFFIS burned area</div></td>
+<td data-l="Compared with baseline"><div class="v">Regional method</div></td>
 </tr>
 <tr>
-<td>Middle East</td>
-<td>Baseline (fire mostly in Turkey and the Levant)</td>
-<td>Global baseline</td>
+<td data-l="Region"><div class="v">Middle East</div></td>
+<td data-l="Best method or data"><div class="v">Baseline (fire mostly in Turkey and the Levant)</div></td>
+<td data-l="Compared with baseline"><div class="v">Global baseline</div></td>
 </tr>
 <tr>
-<td>Africa</td>
-<td>Baseline; savanna fires dominate burned area but not loss</td>
-<td>Global baseline</td>
+<td data-l="Region"><div class="v">Africa</div></td>
+<td data-l="Best method or data"><div class="v">Baseline; savanna fires dominate burned area but not loss</div></td>
+<td data-l="Compared with baseline"><div class="v">Global baseline</div></td>
 </tr>
 <tr>
-<td>Asia</td>
-<td>Baseline; peat fires in Indonesia need their own treatment</td>
-<td>Global baseline</td>
+<td data-l="Region"><div class="v">Asia</div></td>
+<td data-l="Best method or data"><div class="v">Baseline; peat fires in Indonesia need their own treatment</div></td>
+<td data-l="Compared with baseline"><div class="v">Global baseline</div></td>
 </tr>
 <tr>
-<td>South and Central America</td>
-<td>Baseline plus Chile and Brazil fire data</td>
-<td>Baseline plus regional data</td>
+<td data-l="Region"><div class="v">South and Central America</div></td>
+<td data-l="Best method or data"><div class="v">Baseline plus Chile and Brazil fire data</div></td>
+<td data-l="Compared with baseline"><div class="v">Baseline plus regional data</div></td>
 </tr>
 </tbody>
 </table></div>
 <h3>Climate and ecological zones</h3>
 <p>Fire is the hazard where climate and ecosystem matter most.</p>
-<div class="table-scroll" tabindex="0"><table class="w3">
+<div class="table-scroll" tabindex="0"><table class="w3 lb">
 <thead>
 <tr>
 <th>Zone (wildfire)</th>
@@ -229,26 +196,26 @@
 </thead>
 <tbody>
 <tr>
-<td>Boreal forest</td>
-<td>Crown fire spread with Canadian fuel types (FBP) and Fire Weather Index; large lightning fires and peat burning</td>
+<td data-l="Zone (wildfire)"><div class="v">Boreal forest</div></td>
+<td data-l="Method that fits"><div class="v">Crown fire spread with Canadian fuel types (FBP) and Fire Weather Index; large lightning fires and peat burning</div></td>
 </tr>
 <tr>
-<td>Mediterranean shrub and woodland</td>
-<td>Wind-driven spread (FSim or ELMFIRE) with foehn and Santa Ana-type wind events; ember exposure for buildings at the wildland edge</td>
+<td data-l="Zone (wildfire)"><div class="v">Mediterranean shrub and woodland</div></td>
+<td data-l="Method that fits"><div class="v">Wind-driven spread (FSim or ELMFIRE) with foehn and Santa Ana-type wind events; ember exposure for buildings at the wildland edge</div></td>
 </tr>
 <tr>
-<td>Tropical savanna and grassland</td>
-<td>MODIS burned-area frequency is enough; frequent low-intensity fires, so smoke and livelihood losses matter more than buildings</td>
+<td data-l="Zone (wildfire)"><div class="v">Tropical savanna and grassland</div></td>
+<td data-l="Method that fits"><div class="v">MODIS burned-area frequency is enough; frequent low-intensity fires, so smoke and livelihood losses matter more than buildings</div></td>
 </tr>
 <tr>
-<td>Tropical moist forest and peatland</td>
-<td>Ignition comes from land clearing, not weather alone; peat fires (Indonesia) need water table and peat depth</td>
+<td data-l="Zone (wildfire)"><div class="v">Tropical moist forest and peatland</div></td>
+<td data-l="Method that fits"><div class="v">Ignition comes from land clearing, not weather alone; peat fires (Indonesia) need water table and peat depth</div></td>
 </tr>
 </tbody>
 </table></div>
 <h3>What the model does today</h3>
 <p>Each cell's method comes from two switches: its region and its fire zone. The fire zone comes from the RESOLVE biome, with the Köppen-Geiger class (Beck et al., 2023) filling gaps and giving future zones. A zone sets the method; the region keeps its data sources.</p>
-<div class="table-scroll" tabindex="0"><table class="w3">
+<div class="table-scroll" tabindex="0"><table class="w3 lb">
 <thead>
 <tr>
 <th>Region</th>
@@ -257,28 +224,28 @@
 </thead>
 <tbody>
 <tr>
-<td>United States</td>
-<td>FSim-style spread on LANDFIRE 30 m fuels, FPA FOD ignitions, MTBS, NSI structures</td>
+<td data-l="Region"><div class="v">United States</div></td>
+<td data-l="Method and data"><div class="v">FSim-style spread on LANDFIRE 30 m fuels, FPA FOD ignitions, MTBS, NSI structures</div></td>
 </tr>
 <tr>
-<td>Rest of North America</td>
-<td>Baseline plus the FWI System; boreal zone adds FBP (Canada's national FBP fuel map)</td>
+<td data-l="Region"><div class="v">Rest of North America</div></td>
+<td data-l="Method and data"><div class="v">Baseline plus the FWI System; boreal zone adds FBP (Canada's national FBP fuel map)</div></td>
 </tr>
 <tr>
-<td>Europe</td>
-<td>EFFIS burned area (perimeters to cells), FirEUrisk fuels through a crosswalk to standard fuel models (Aragoneses et al., 2023)</td>
+<td data-l="Region"><div class="v">Europe</div></td>
+<td data-l="Method and data"><div class="v">EFFIS burned area (perimeters to cells), FirEUrisk fuels through a crosswalk to standard fuel models (Aragoneses et al., 2023)</div></td>
 </tr>
 <tr>
-<td>Latin America</td>
-<td>Baseline; Chile adds CONAF fire records (ignitions and sizes), Brazil adds MapBiomas Fogo 30 m burned area and INPE active fires</td>
+<td data-l="Region"><div class="v">Latin America</div></td>
+<td data-l="Method and data"><div class="v">Baseline; Chile adds CONAF fire records (ignitions and sizes), Brazil adds MapBiomas Fogo 30 m burned area and INPE active fires</div></td>
 </tr>
 <tr>
-<td>Middle East, Africa, Asia</td>
-<td>Global baseline</td>
+<td data-l="Region"><div class="v">Middle East, Africa, Asia</div></td>
+<td data-l="Method and data"><div class="v">Global baseline</div></td>
 </tr>
 </tbody>
 </table></div>
-<div class="table-scroll" tabindex="0"><table class="w3">
+<div class="table-scroll" tabindex="0"><table class="w3 lb">
 <thead>
 <tr>
 <th>Fire zone</th>
@@ -287,20 +254,20 @@
 </thead>
 <tbody>
 <tr>
-<td>Boreal forest</td>
-<td>Crown fire spread with Canadian FBP fuel types and the FWI System; peat</td>
+<td data-l="Fire zone"><div class="v">Boreal forest</div></td>
+<td data-l="Method"><div class="v">Crown fire spread with Canadian FBP fuel types and the FWI System; peat</div></td>
 </tr>
 <tr>
-<td>Mediterranean shrub and woodland</td>
-<td>Wind-driven spread with downslope wind events and ember exposure</td>
+<td data-l="Fire zone"><div class="v">Mediterranean shrub and woodland</div></td>
+<td data-l="Method"><div class="v">Wind-driven spread with downslope wind events and ember exposure</div></td>
 </tr>
 <tr>
-<td>Tropical savanna and grassland</td>
-<td>Burned-area frequency; livelihood losses</td>
+<td data-l="Fire zone"><div class="v">Tropical savanna and grassland</div></td>
+<td data-l="Method"><div class="v">Burned-area frequency; livelihood losses</div></td>
 </tr>
 <tr>
-<td>Tropical moist forest and peatland</td>
-<td>Land-clearing ignitions; peat fires</td>
+<td data-l="Fire zone"><div class="v">Tropical moist forest and peatland</div></td>
+<td data-l="Method"><div class="v">Land-clearing ignitions; peat fires</div></td>
 </tr>
 </tbody>
 </table></div>
@@ -311,7 +278,7 @@
 <p>Simulated fires get size and clustering right, and with fire-day winds they run downwind and stretch with wind speed, but they ignore terrain and fuel breaks; a spread model (ELMFIRE) replaces this where fuels and wind data are good enough. Flame length from satellites is mapped but not used in damage. Embers and house-to-house fire are left out worldwide, so the worst town fires are too rare. US losses per fire have risen since 2012, and one setting scales them. Satellite records miss many fires smaller than about 0.2 km², which matters for agricultural burning in Central America.</p>
 </section>
 <section class="mf-sec" id="time"><h2>Live conditions and future climate</h2>
-<p>This page covers the average-year model. The same method can also follow live conditions, or a warmer climate.</p><div class="table-scroll" tabindex="0"><table class="w4">
+<p>This page covers the average-year model. The same method can also follow live conditions, or a warmer climate.</p><div class="table-scroll" tabindex="0"><table class="w4 lb">
 <thead>
 <tr>
 <th></th>
@@ -321,23 +288,26 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>Live conditions</strong></td>
-<td>Yes</td>
-<td>Fire Weather Index forecasts and active-fire detections</td>
+<td><div class="v"><strong>Live conditions</strong></div></td>
+<td data-l="Ready"><div class="v">Yes</div></td>
+<td data-l="How"><div class="v">Fire Weather Index forecasts and active-fire detections</div></td>
 </tr>
 <tr>
-<td><strong>Future climate</strong></td>
-<td>Yes</td>
-<td>Shift fire-weather years by scenario</td>
+<td><div class="v"><strong>Future climate</strong></div></td>
+<td data-l="Ready"><div class="v">Yes</div></td>
+<td data-l="How"><div class="v">Shift fire-weather years by scenario</div></td>
 </tr>
 </tbody>
 </table></div>
 </section>
 <section class="mf-sec" id="papers"><h2>Papers</h2>
 <p>The 20 papers and reports the method cites.</p><ul class="mf-refs"><li><a href="https://doi.org/10.1029/2022EF003471">Abatzoglou et al. 2023.</a> Downslope wind-driven fires in the western United States. <em>Earth's Future 11 e2022EF003471</em></li><li><span>Size and spread of single fires</span><a href="https://doi.org/10.5194/essd-11-529-2019">Andela et al. 2019.</a> The Global Fire Atlas of individual fire size, duration, speed and direction. <em>Earth System Science Data</em></li><li><a href="https://doi.org/10.5194/essd-15-1287-2023">Aragoneses et al. 2023.</a> Classification and mapping of European fuels using a hierarchical, multipurpose fuel classification system. <em>ESSD 15:1287</em></li><li><a href="https://doi.org/10.1038/s41597-023-02549-6">Beck et al. 2023.</a> High-resolution (1 km) Koppen-Geiger maps for 1901-2099 based on constrained CMIP6 projections. <em>Scientific Data 10</em></li><li><a href="https://doi.org/10.5194/essd-15-5227-2023">Chen et al. 2023.</a> Multi-decadal trends and variability in burned area from the fifth version of the Global Fire Emissions Database (GFED5). <em>ESSD 15:5227</em></li><li><a href="https://doi.org/10.1139/x05-085">Cruz, Alexander &amp; Wakimoto 2005.</a> Development and testing of models for predicting crown fire rate of spread. <em>Canadian Journal of Forest Research</em></li><li><a href="https://doi.org/10.2737/rmrs-rp-4">Finney 1998.</a> FARSITE: Fire Area Simulator (RMRS-RP-4). <em>USDA Forest Service</em></li><li><span>Satellite burned area</span><a href="https://doi.org/10.1016/j.rse.2018.08.005">Giglio et al. 2018.</a> The Collection 6 MODIS burned area mapping algorithm and product (MCD64A1). <em>Remote Sensing of Environment</em></li><li><a href="https://doi.org/10.1029/2021GL097131">Juang et al. 2022.</a> Rapid growth of large forest fires drives the exponential response of annual forest-fire area to aridity in the western United States. <em>Geophysical Research Letters</em></li><li><a href="https://doi.org/10.1890/09-1843.1">Krawchuk &amp; Moritz 2011.</a> Constraints on global fire activity vary across a resource gradient. <em>Ecology 92</em></li><li><a href="https://doi.org/10.1038/s43247-023-00881-8">Pais et al. 2023.</a> Global scale coupling of pyromes and fire regimes. <em>Communications Earth &amp; Environment 4:267</em></li><li><a href="https://doi.org/10.2737/int-rp-115">Rothermel 1972.</a> A mathematical model for predicting fire spread in wildland fuels (INT-115). <em>USDA Forest Service</em></li><li><a href="https://doi.org/10.1016/j.combustflame.2008.05.006">Sardoy et al. 2008.</a> Numerical study of ground-level distribution of firebrands. <em>Combustion and Flame</em></li><li><span>Where homes meet wild land</span><a href="https://doi.org/10.1038/s41586-023-06320-0">Schug et al. 2023.</a> The global wildland-urban interface. <em>Nature</em></li><li><a href="https://doi.org/10.2737/rmrs-gtr-153">Scott &amp; Burgan 2005.</a> Standard fire behavior fuel models (RMRS-GTR-153). <em>USDA Forest Service</em></li><li><a href="https://doi.org/10.1177/8755293019899953">Silva et al. 2020.</a> Development of a global seismic risk model. <em>Earthquake Spectra 36(1_suppl)</em></li><li><a href="https://doi.org/10.1139/x77-004">Van Wagner 1977.</a> Conditions for the start and spread of crown fire. <em>Canadian Journal of Forest Research 7:23</em></li><li><a href="https://ostrnrcan-dostrncan.canada.ca/handle/1845/228434">Van Wagner 1987.</a> Development and structure of the Canadian Forest Fire Weather Index System. <em>Canadian Forestry Service, Forestry Technical Report 35</em></li><li><span>Fire weather</span><a href="https://doi.org/10.1038/s41597-020-0554-z">Vitolo et al. 2020.</a> ERA5-based global meteorological wildfire danger maps. <em>Scientific Data</em></li><li><a href="https://doi.org/10.1038/s41467-025-63386-2">Zamanialaei et al. 2025.</a> Fire risk to structures in California's Wildland-Urban Interface. <em>Nature Communications 16</em></li></ul></section>
-</div></div>
-<nav class="wrap mf-next" aria-label="Other methods"><a href="drought.html"><span>Previous method</span>Drought</a><a href="../04-global-risk-methods.html"><span>Front page</span>All methods</a><a href="air-quality.html"><span>Next method</span>Air quality and smoke</a></nav>
-</main><footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
-<script src="../assets/methods.js?v=072e688b" defer></script>
-</body>
-</html>
+</div></div><nav aria-label="Other methods" class="wrap mf-next"><a href="../methods/drought.html"><span>Previous method</span>Drought</a><a href="../04-global-risk-methods.html"><span>Front page</span>All methods</a><a href="../methods/air-quality.html"><span>Next method</span>Air quality and smoke</a></nav></div></div><footer class="win foot"><section class="end"><h2>Read the other methods</h2><div><p>23 hazards, one page each.</p><div class="acts"><a class="pill light" href="../04-global-risk-methods.html">All methods</a><a class="pill line" href="../04-global-risk.html">Global Risk</a></div></div></section><div class="foot-in"><div class="foot-top"><a class="mark" href="../index.html" aria-label="Platform Inventory overview"><img class="on-dark" src="../assets/site/servir-white.svg" alt="SERVIR" width="174" height="34"></a><p class="about">Engineering draft for review, not a final build commitment. It is a working record of three shared platforms and the services behind them.</p></div>
+<nav class="foot-links" aria-label="Footer">
+<div><h3>Platforms</h3><ul><li><a href="../04-global-risk.html">Global Risk</a></li><li><a href="../05-food-security.html">Food Security</a></li><li><a href="../06-nrm.html">Natural Resource Management</a></li></ul></div>
+<div><h3>Services</h3><ul><li><a href="../platform-services.html">Platform services</a></li><li><a href="../09-services.html">Hub services</a></li><li><a href="../10-nasa.html">NASA assets</a></li></ul></div>
+<div><h3>Architecture</h3><ul><li><a href="../01-architecture.html">How to build this</a></li><li><a href="../02-gateway.html">Gateway and repositories</a></li><li><a href="../07-shared-infra.html">Shared parts</a></li></ul></div>
+<div><h3>Plan and sources</h3><ul><li><a href="../08-decisions.html">Decisions and roadmap</a></li><li><a href="../11-appendix.html">Sources</a></li><li><a href="../full-plan.html">The plan on one page</a></li></ul></div></nav>
+<p class="note">The Global Secretariat is hosted by SIG-NAL. Earth imagery: NASA Earth Observatory. The hub network is drawn over land outlines from Natural Earth.</p></div></footer></main>
+<dialog class="sheet" id="sheet" aria-label="Menu"><div class="sheet-bar"><span class="mark"><img src="../assets/site/servir-white.svg" alt="SERVIR" width="174" height="34"></span><button type="button" class="close" id="shut">Close</button></div><nav aria-label="Main, phone"><a href="../index.html">Overview</a><details open><summary>Platforms</summary><ul><li><a href="../04-global-risk.html">Global Risk</a></li><li class="s2"><a href="../04-global-risk-methods.html">Methods</a></li><li class="s2"><a href="../04-global-risk-engineering.html">Engineering detail</a></li><li><a href="../05-food-security.html">Food Security</a></li><li class="s2"><a href="../05-food-security-engineering.html">Engineering detail</a></li><li><a href="../06-nrm.html">Natural Resource Management</a></li><li class="s2"><a href="../06-nrm-themes.html">Themes in detail</a></li><li class="s2"><a href="../06-nrm-engineering.html">Engineering detail</a></li></ul></details><a href="../platform-services.html">SERVIR MCP</a><details><summary>Services</summary><ul><li><a href="../09-services.html">Hub services</a></li><li><a href="../10-nasa.html">NASA assets</a></li></ul></details><details><summary>Architecture</summary><ul><li><a href="../01-architecture.html">How to build this</a></li><li><a href="../02-gateway.html">Gateway</a></li><li><a href="../03-geoai.html">GeoAI strategy</a></li><li><a href="../07-shared-infra.html">Shared parts</a></li></ul></details><details><summary>Plan and sources</summary><ul><li><a href="../08-decisions.html">Decisions and roadmap</a></li><li><a href="../11-appendix.html">Sources and terms</a></li><li><a href="../full-plan.html">The plan on one page</a></li></ul></details></nav></dialog>
+<script src="../assets/site/inventory.js?v=f383e360"></script></body></html>

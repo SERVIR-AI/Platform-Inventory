@@ -1,0 +1,48 @@
+# ---------- OVERVIEW ----------
+IX=load('index');hd=IX.select_one('.site-hero');cards_={a['href'][:-5]:a for a in IX.select('.toc-card')}
+FS_=load('05-food-security')
+def pbar(P,sel): return [(next((CHIP[c] for c in x.get('class') if c in CHIP),'c-na'),int(x.get_text())) for x in P.select(sel+' .fs-bar')[0].find_all('span')]
+def keyw(P,sel): return [(int(li.b.get_text()),re.sub(r'^\s*\d+\s*','',''.join(li.find_all(string=True,recursive=True)[:0]) or (li.button or li).get_text(' ',strip=True))) for li in P.select(sel+' .fs-key')[0].find_all('li')]
+def prog(name,href,P,sel,unit):
+    b=pbar(P,sel);k=[]
+    for li in P.select(sel+' .fs-key')[0].find_all('li'):
+        z=BeautifulSoup(str(li),'html.parser');[s.extract() for s in z.select('span')];k.append(re.sub(r'^\d+\s*','',z.get_text(' ',strip=True)))
+    b=[('c-tool' if w=='SERVIR tool exists' else c,n,w) for (c,n),w in zip(b,k)];T_=sum(n for _,n,_ in b)
+    return f'<li><h4><a href="{href}">{name}</a> <small>{T_} parts: {unit}</small></h4>{sbar(b)}<ul class="ck">'+''.join(f'<li><i class="{c}"></i><b>{n}</b> {txt(w)}</li>' for c,n,w in b)+'</ul></li>'
+pg='<ul class="prog">'+prog('Global Risk','#global-risk',GR,'#gr-matrix','23 hazards on three clocks, less three that are out of scope')+prog('Food Security','#food-security',FS_,'#fs-status','from the field to the people')+prog('Natural Resource Management','#nrm',NP,'#nrm-dashboard','12 themes, from first alert to recovery')+'</ul>'
+def pc(k,pic,alt,cap,q):
+    a=cards_[k];return f'<article class="plat"><figure><img src="assets/{pic}" alt="{alt}" loading="lazy"><figcaption>{cap}</figcaption></figure><div><h3><a href="#{VIEW[k]}">{fix(a.h3.decode_contents())}</a></h3><p class="q">{q}</p><p>{fix(a.p.decode_contents())}</p><a class="go" href="#{VIEW[k]}">Open the page</a></div></article>'
+alt_=lambda P:txt(P.select_one('.g4-hero img')['alt']);cap_=lambda P:txt(P.select_one('.g4-hero figcaption').get_text(' ',strip=True));q_=lambda P:txt(P.select_one('.g4-dek').get_text(' ',strip=True))
+plats=pc('04-global-risk','hero-bengal-delta.jpg',alt_(GR),cap_(GR),q_(GR))+pc('05-food-security','hero-africa-soil-moisture.jpg',alt_(FS_),cap_(FS_),q_(FS_)).replace('class="plat"','class="plat flip"')+pc('06-nrm','hero-mekong-tree-cover.jpg',alt_(NP),cap_(NP),q_(NP))
+def full(k):
+    """The first page shortens some page descriptions. Use the page's own words in full."""
+    a=cards_[k];t=a.p.decode_contents()
+    if a.p.get_text().strip().endswith('…'):
+        d=load(k).select_one('.section-dek');t=d.decode_contents()
+    return fix(t)
+GRP=[('Services',['09-services','10-nasa']),('Architecture',['01-architecture','02-gateway','03-geoai','07-shared-infra']),('Plan and sources',['08-decisions','11-appendix'])]
+find=''.join(f'<h3 class="mid">{g}</h3><ul class="rows3">'+''.join(f'<li><h4><a href="#{VIEW[k]}">{fix(cards_[k].h3.decode_contents())}</a></h4><p>{full(k)}</p></li>' for k in ks)+'</ul>' for g,ks in GRP)
+find='<h3 class="mid">SERVIR MCP</h3><ul class="rows3"><li><h4><a href="#mcp">The SERVIR MCP</a></h4><p>What the connector holds today, and what each platform will add, led by an infographic. It also lists all 102 platform services with their test results.</p></li></ul>'+find
+S1=IX.select('section.plan-section');reg=S1[1].select('.stat');note=S1[1].select_one('.note')
+rg=''.join(f'<div><dt>{fix(x.select_one(".k").decode_contents()).replace("<br/>",", ")}</dt><dd>{x.select_one(".n").get_text()}</dd></div>' for x in reg)
+meta=''.join(f'<div><dt>{txt(m.select_one(".k").get_text(strip=True))}</dt><dd>{txt(re.sub(chr(92)+"s+"," ",m.select_one(".v").get_text(" ",strip=True)))}</dd></div>' for m in hd.select('.meta-item'))
+HC=[('sa',42),('esa',23),('tsa',22),('eap',18),('wa',12),('mac',6)]
+ticks=''.join(f'<span style="--hub:{V.HUB[k][1]};--n:{c}" title="{V.HUB[k][0]}: {c}">{"<i></i>"*c}</span>' for k,c in HC)
+hl=''.join(f'<li>{V.hub(k)} <b>{c}</b></li>' for k,c in HC)
+today='''<table class="tt"><thead><tr><th scope="col">Part</th><th scope="col">What it does</th><th scope="col">Today</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#mcp">SERVIR MCP</a></th><td data-label="What it does">Lets an AI assistant use SERVIR maps, tables and tools</td><td data-label="Today"><span class="tag is-on">In use</span></td></tr>
+<tr><th scope="row"><a href="#all-services">Platform services</a></th><td data-label="What it does">102 services that other software can call. 72 pass a test in part. Each still runs on one computer, and none is on the MCP</td><td data-label="Today"><span class="tag">In development</span></td></tr>
+<tr><th scope="row"><a href="#shared-infra">Job layer and data catalog</a></th><td data-label="What it does">Run the models, then publish results with their source and license</td><td data-label="Today"><span class="tag">In development</span></td></tr>
+<tr><th scope="row"><a href="#gateway">Gateway</a></th><td data-label="What it does">One sign-in and one address for every part</td><td data-label="Today"><span class="tag">Not built yet</span></td></tr></tbody></table>'''
+dek=txt(re.sub(r'\s+',' ',hd.select_one('.dek').get_text(' ',strip=True)));tag_=hd.select_one('.tagline').get_text(strip=True)
+foot_=txt(IX.footer.select('p')[1].get_text(' ',strip=True))
+def sec_(i,h,p,b,cls=''): return f'<section class="sec {cls}" id="{i}"><div class="head"><h2>{h}</h2><div class="head-text">{p}</div></div>{b}</section>'
+NEW['overview']=f'''<main id="overview" class="view" hidden>{opener('globe-network.webp','Platform Inventory',dek,tag_,low=False)}
+<section class="sec tight"><dl class="nums six">{rg}</dl></section>
+{sec_('platforms','Three platforms, one shared system','<p>'+fix(S1[0].select_one('.section-dek').decode_contents())+'</p>',plats)}
+{sec_('progress','How far along each platform is','<p>The same colors mean the same thing on every page. Each platform counts its own parts, so compare the shares and not the totals.</p>',pg,'tint')}
+{sec_('today','What runs today','<p>SERVIR can already answer some questions in all three areas through one connector, the SERVIR MCP. It answers from maps and tables it holds, and cannot start a model yet.</p>',today)}
+{sec_('hubs','Six hubs, 123 services','<p>Every hub is open. Each small bar is one service in the inventory.</p><a class="go" href="#services">See every service</a>',f'<div class="ticks" aria-hidden="true">{ticks}</div><ul class="hubl">{hl}</ul>','tint')}
+{sec_('find','Everything else in the inventory','<p>Each page keeps its full content, with its tables, charts and sources.</p>',find)}
+<section class="sec tight"><div class="keep plan-section bare">{fix(note)}</div><dl class="meta">{meta}</dl><p class="note">{foot_}</p></section>
+{E_('Start with a platform','Each one opens with what it can show today.',('Global Risk','#global-risk'),('Food Security','#food-security'),('Natural Resource Management','#nrm'))}</main>'''

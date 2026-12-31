@@ -7,6 +7,8 @@ It fills the "Services and the MCP" section of each platform tab, the status bar
 of the Global Risk tab, and the page platform-services.html. Then run
 build_food_status.py and build_nrm_status.py, which copy their tabs into
 full-plan.html. This script copies the Global Risk tab there itself.
+
+Then run site-builder/build.py, which makes the public pages from source/.
 """
 
 import json
@@ -18,8 +20,8 @@ from pathlib import Path
 from status_words import STEPS, WORDS
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGE = ROOT / "platform-services.html"
-RISK = ROOT / "04-global-risk.html"
+PAGE = ROOT / "source/platform-services.html"
+RISK = ROOT / "source/04-global-risk.html"
 FULL = ROOT / "full-plan.html"
 
 
@@ -145,7 +147,7 @@ def page(data: dict) -> str:
 def main() -> None:
     data = json.loads((ROOT / "data/platform-services.json").read_text())
     for p in data["platforms"]:
-        path = ROOT / p["page"]
+        path = ROOT / "source" / p["page"]
         html = fill(path.read_text(), p["id"], section(p, data))
         if path == RISK:
             html = fill(html, "risk-bar", risk_bar(html))

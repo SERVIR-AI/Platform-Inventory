@@ -13,7 +13,7 @@ on a specific claude.ai conversation.
 | Page | Section |
 |---|---|
 | [`index.html`](index.html) | Overview and contents |
-| [`01-architecture.html`](01-architecture.html) | How to build this — the shared build order |
+| [`01-architecture.html`](01-architecture.html) | How to build this: the shared system and the build order |
 | [`02-gateway.html`](02-gateway.html) | Gateway & integration architecture · 262-repo triage, and what runs today |
 | [`03-geoai.html`](03-geoai.html) | GeoAI strategy alignment |
 | [`04-global-risk.html`](04-global-risk.html) | Global Risk (RiskMap) — 23 hazards × 3 clocks |
@@ -25,6 +25,7 @@ on a specific claude.ai conversation.
 | [`06-nrm.html`](06-nrm.html) | Natural Resource Management (LCEM): status dashboard, 12 themes × 3 clocks. Statuses live in `data/nrm-status.json` |
 | [`06-nrm-themes.html`](06-nrm-themes.html) | Natural Resource Management themes in detail: how the parts fit, land cover, rights, blue carbon, the 28 services, scenarios and partners |
 | [`06-nrm-engineering.html`](06-nrm-engineering.html) | Natural Resource Management engineering detail: build matrix, data layers, contracts and agents |
+| [`platform-services.html`](platform-services.html) | The SERVIR MCP: what it holds today, what each platform will add, and all 102 platform services |
 | [`07-shared-infra.html`](07-shared-infra.html) | Cross-platform shared infrastructure |
 | [`08-decisions.html`](08-decisions.html) | 23 tracked decisions · phased roadmap |
 | [`09-services.html`](09-services.html) | 123 hub services, with status and user institution |
@@ -32,8 +33,17 @@ on a specific claude.ai conversation.
 | [`11-appendix.html`](11-appendix.html) | Terminology and the source record |
 | [`full-plan.html`](full-plan.html) | The entire plan on one page — for Ctrl-F and printing |
 
-Shared styling lives in [`assets/style.css`](assets/style.css). `.nojekyll` stops GitHub Pages
-running the files through Jekyll.
+The pages follow the SERVIR Design System. They are **built**, so do not edit them by hand:
+
+| Folder | What it holds |
+|---|---|
+| [`source/`](source/) | The words, tables, charts and pictures of each page. Edit here |
+| [`data/`](data/) | Statuses, services and the weekly sweep |
+| [`site-builder/`](site-builder/) | Puts the source pages in order, in the new look, and adds the maps and infographics |
+| [`assets/site/`](assets/site/) | Styles, script, fonts and globes of the built pages. `kept.css`, `model-map.js` and `model-map-data.js` are made by the builder |
+
+`full-plan.html`, the slides and the document export still have the earlier look, from
+[`assets/style.css`](assets/style.css). `.nojekyll` stops GitHub Pages running the files through Jekyll.
 
 ### Supporting records
 
@@ -104,10 +114,22 @@ Note for anyone re-testing from a Claude sandbox: `appcenter.servirglobal.net` i
 default egress allowlist there, so the crawl returns nothing and the first safeguard fires. That is
 the sandbox, not the script. GitHub Actions runners reach it fine.
 
+## Updating a page
+
+1. Edit the page in `source/`, for example `source/06-nrm.html`. To change a status, edit the file in `data/`
+   and run its script (below).
+2. Run `python site-builder/build.py` (needs `pip install beautifulsoup4`). It writes every page again.
+3. Run `python scripts/check_site.py`. It looks for broken links, missing parts and wording that the design system leaves out.
+4. Commit the source and the built pages together.
+
+`full-plan.html` holds its own copy of each section, so change it there too. The status scripts do that for their sections.
+
 ## Updating the Food Security status board
 
 Change a status in `data/food-security-status.json`, then run `python scripts/build_food_status.py`.
-It rewrites the picture, the four checks, the crop table, the list of pieces and the counts on the page, and in `full-plan.html`.
+It rewrites the picture, the four checks, the crop table, the list of pieces and the counts in `source/05-food-security.html`, and in `full-plan.html`.
+Then run `python site-builder/build.py`. The Natural Resource Management board and the service list work the same way,
+with `scripts/build_nrm_status.py` and `scripts/build_platform_services.py`.
 Statuses follow the status files in the private SERVIR-FSP repository, reworded for a public page.
 
 ## After changing a style or script
