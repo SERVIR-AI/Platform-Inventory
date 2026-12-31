@@ -28,6 +28,11 @@ def txt(t,svg=False):
     return us(t)
 HUBN=[('Hindu Kush','sa'),('South Asia','sa'),('Eastern & Southern','esa'),('Southern Africa','esa'),('West Africa','wa'),('Southeast','eap'),('Mekong','eap'),('Amazonia','tsa'),('Tropical South','tsa'),('Mesoamerica','mac'),('Central America','mac'),('Nepal','sa'),('Bhutan','sa'),('Zambia','esa')]
 VIEW={'index':'overview','01-architecture':'architecture','02-gateway':'gateway','03-geoai':'geoai','04-global-risk':'global-risk','04-global-risk-methods':'global-risk-methods','04-global-risk-engineering':'global-risk-engineering','05-food-security':'food-security','05-food-security-engineering':'food-security-engineering','06-nrm':'nrm','06-nrm-themes':'nrm-detail','06-nrm-engineering':'nrm-engineering','platform-services':'mcp','07-shared-infra':'shared-infra','08-decisions':'decisions','09-services':'services','10-nasa':'nasa','11-appendix':'appendix'}
+# Methods sections. One line for each: folder with one page per model, prefix of its views, front page, view of the front page.
+# A section is built when its front page is in source/.
+MSEC=[(f,p,k,v) for f,p,k,v in (('methods','m-','04-global-risk-methods','global-risk-methods'),('methods-food','mf-','05-food-security-methods','food-security-methods'),('methods-nrm','mn-','06-nrm-methods','nrm-methods')) if os.path.exists(R+k+'.html')]
+VIEW.update({k:v for _,_,k,v in MSEC})
+def msec(v): return next((s for s in MSEC if v.startswith(s[1])),None)
 def link(u,pre=''):
     """Where a link of today's site goes in the new version."""
     if u.startswith(LIVE): u=u[len(LIVE):] or 'index.html'
@@ -35,8 +40,8 @@ def link(u,pre=''):
     u=u.replace('../','')
     if u.startswith('#'): return '#'+pre+u[1:]
     p,_,h=u.partition('#');k=p.split('?')[0].removesuffix('.html')
-    if k.startswith('methods/'): m='m-'+k[8:];return '#'+(m+'-'+h if h else m)
-    if os.path.exists(R+'methods/'+k+'.html'): return '#m-'+k+('-'+h if h else '')
+    for f,x,*_ in MSEC:
+        if k.startswith(f+'/') or os.path.exists(f'{R}{f}/{k}.html'): return '#'+x+k.removeprefix(f+'/')+('-'+h if h else '')
     if k in VIEW:
         if k=='06-nrm-themes' and h=='nrm-services': h='nrm-28-services'
         if k=='05-food-security' and h=='food-services': h='food-services'

@@ -4,7 +4,7 @@
     python site-builder/build.py
 
 Reads the words, tables and pictures in source/, and the numbers in data/.
-Writes the pages at the root, methods/, and the made files in assets/site/.
+Writes the pages at the root, methods/, methods-food/ and methods-nrm/, and the made files in assets/site/.
 Edit source/, never the built pages. Running it twice gives the same files.
 """
 import contextlib,io,os,sys
