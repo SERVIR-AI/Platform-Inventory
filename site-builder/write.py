@@ -30,7 +30,7 @@ OWN={i:v for v,b in VIEWS.items() for i in re.findall(r'\sid="([^"]+)"',b)}
 def was(v,i):
     """The name a part has on its own page. In the shared build, method pages and the NRM services carry a longer one."""
     if msec(v) and i.startswith(v+'-'): return i[len(v)+1:]
-    return 'nrm-services' if i=='nrm-28-services' else i
+    return i
 def href(v,u):
     if u.startswith('#'):
         i=u[1:];o=OWN[i];t='' if i==o else '#'+was(o,i)
@@ -71,4 +71,13 @@ def write(v):
     s=re.sub(r'url\(#([^)]+)\)',lambda m:f'url(#{was(v,m[1])})',s)
     put(FILE[v],s)
 for v in VIEWS: write(v)
+# The themes page is now part of the main page. Its old address, and links to its parts, still work.
+put('06-nrm-themes.html','''<!DOCTYPE html>
+<!-- Made by site-builder. The themes are now part of 06-nrm.html. -->
+<html lang="en"><head><meta charset="utf-8"><title>Natural Resource Management themes, SERVIR Platform Inventory</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="canonical" href="06-nrm.html">
+<script>location.replace('06-nrm.html'+(location.hash==='#nrm-services'?'#nrm-28-services':location.hash||'#nrm-themes'))</script>
+<noscript><meta http-equiv="refresh" content="0; url=06-nrm.html#nrm-themes"></noscript></head>
+<body><h1>The themes have moved</h1><p>They are now part of the <a href="06-nrm.html#nrm-themes">Natural Resource Management page</a>.</p></body></html>
+''')
 print(len(VIEWS),'pages written')
