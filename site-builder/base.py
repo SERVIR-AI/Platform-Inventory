@@ -25,5 +25,5 @@ FOOT=f'''<div class="foot-in"><div class="foot-top"><a class="mark" href="#overv
 <div><h3>Platforms</h3><ul><li><a href="{L('04-global-risk.html')}">Global Risk</a></li><li><a href="#food-security">Food Security</a></li><li><a href="{L('06-nrm.html')}">Natural Resource Management</a></li></ul></div>
 <div><h3>Services</h3><ul><li><a href="{L('platform-services.html')}">Platform services</a></li><li><a href="{L('09-services.html')}">Hub services</a></li><li><a href="{L('10-nasa.html')}">NASA assets</a></li></ul></div>
 <div><h3>Architecture</h3><ul><li><a href="{L('01-architecture.html')}">How to build this</a></li><li><a href="{L('02-gateway.html')}">Gateway and repositories</a></li><li><a href="{L('07-shared-infra.html')}">Shared parts</a></li></ul></div>
-<div><h3>Plan and sources</h3><ul><li><a href="{L('08-decisions.html')}">Decisions and roadmap</a></li><li><a href="{L('11-appendix.html')}">Sources</a></li><li><a href="{L('full-plan.html')}">The plan on one page</a></li></ul></div></nav>
+<div><h3>Plan and sources</h3><ul><li><a href="{L('08-decisions.html')}">Decisions and roadmap</a></li><li><a href="{L('11-appendix.html')}">Sources</a></li></ul></div></nav>
 <p class="note">The Global Secretariat is hosted by SIG-NAL. Earth imagery: NASA Earth Observatory. The hub network is drawn over land outlines from Natural Earth.</p></div>'''

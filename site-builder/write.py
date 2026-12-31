@@ -71,6 +71,13 @@ def write(v):
     s=re.sub(r'url\(#([^)]+)\)',lambda m:f'url(#{was(v,m[1])})',s)
     put(FILE[v],s)
 for v in VIEWS: write(v)
+# The plan on one page is retired. Its old address goes to the Overview.
+put('full-plan.html','''<!DOCTYPE html>
+<!-- Made by site-builder. This page is retired, and its address goes to the Overview. -->
+<html lang="en"><head><meta charset="utf-8"><title>SERVIR Platform Inventory</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=index.html"><link rel="canonical" href="'''+LIVE+'''"></head>
+<body><p>This page has moved. <a href="index.html">Go to the Overview</a></p></body></html>
+''')
 # The themes page is now part of the main page. Its old address, and links to its parts, still work.
 put('06-nrm-themes.html','''<!DOCTYPE html>
 <!-- Made by site-builder. The themes are now part of 06-nrm.html. -->

@@ -5,8 +5,7 @@
 
 Edit the JSON when a status changes, then run this. The build stops if the
 picture leaves out a theme or a layer. It fills the parts of source/06-nrm.html
-between "nrm-status" comments, and copies all three NRM sections into
-full-plan.html with links that stay on that page.
+between "nrm-status" comments.
 
 Then run site-builder/build.py, which makes the public pages from source/.
 """
@@ -27,7 +26,6 @@ DETAIL = ROOT / "source/06-nrm-engineering.html"
 METHOD = {"land": "land-cover", "forest": "deforestation", "mining": "gold-mining", "charcoal": "charcoal", "carbon": "forest-carbon", "redd": "redd",
           "mangrove": "blue-carbon", "water": "wetlands", "species": "biodiversity", "services": "ecosystem-services", "wildlife": "wildlife-trafficking",
           "restore": "restoration"}
-FULL = ROOT / "full-plan.html"
 
 # state: label, colour class, meaning. The words and colours are shared by all three platforms.
 STATES = {
@@ -236,17 +234,6 @@ def fill(html: str, name: str, body: str) -> str:
     return html
 
 
-def section(path: Path) -> str:
-    html = path.read_text()
-    text = html[html.index('<section class="plan-section'):html.index("</section>") + len("</section>")]
-    text = re.sub(r'href="06-nrm(?:-engineering|-themes)?\.html(#[\w-]+)"', r'href="\1"', text)
-    # the one-page plan is for searching and printing, so nothing stays folded there
-    text = text.replace('<details class="nf-fold"', '<details open class="nf-fold"')
-    return (text.replace('href="06-nrm.html"', 'href="#nrm"')
-            .replace('href="06-nrm-themes.html"', 'href="#nrm-detail"')
-            .replace('href="06-nrm-engineering.html"', 'href="#nrm-engineering"'))
-
-
 def main() -> None:
     data = json.loads((ROOT / "data/nrm-status.json").read_text())
     html = PAGE.read_text()
@@ -255,11 +242,6 @@ def main() -> None:
                        ("date", f'Status on {data["as_of"]}.')):
         html = fill(html, name, body)
     PAGE.write_text(html)
-
-    full = FULL.read_text()
-    start = re.search(r'<section class="plan-section[^"]*" id="nrm">', full).start()
-    end = re.compile(r'<section class="plan-section[^"]*" id="(?!nrm)').search(full, start).start()
-    FULL.write_text(full[:start] + section(PAGE) + "\n" + section(THEMES) + "\n" + section(DETAIL) + "\n\n" + full[end:])
     print(dict(count(data)))
 
 

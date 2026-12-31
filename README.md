@@ -36,7 +36,6 @@ on a specific claude.ai conversation.
 | [`09-services.html`](09-services.html) | 123 hub services, with status and user institution |
 | [`10-nasa.html`](10-nasa.html) | 34 NASA programme assets beyond SERVIR |
 | [`11-appendix.html`](11-appendix.html) | Terminology and the source record |
-| [`full-plan.html`](full-plan.html) | The entire plan on one page — for Ctrl-F and printing |
 
 The pages follow the SERVIR Design System. They are **built**, so do not edit them by hand:
 
@@ -47,8 +46,8 @@ The pages follow the SERVIR Design System. They are **built**, so do not edit th
 | [`site-builder/`](site-builder/) | Puts the source pages in order, in the new look, and adds the maps and infographics |
 | [`assets/site/`](assets/site/) | Styles, script, fonts and globes of the built pages. `kept.css`, `model-map.js` and `model-map-data.js` are made by the builder |
 
-`full-plan.html`, the slides and the document export still have the earlier look, from
-[`assets/style.css`](assets/style.css). `.nojekyll` stops GitHub Pages running the files through Jekyll.
+The slides and the document export come from the same builder, so they have the same look. The plan on one page
+is retired: `full-plan.html` only sends visitors to the Overview. `.nojekyll` stops GitHub Pages running the files through Jekyll.
 
 ### Supporting records
 
@@ -70,11 +69,11 @@ The pages follow the SERVIR Design System. They are **built**, so do not edit th
 
 ### Other formats
 
-- [`SERVIR-Engineering-Plan.pptx`](SERVIR-Engineering-Plan.pptx) — the plan as a 74-slide deck, generated
-  from the same corrected content as the site (v5.0). Headings use Roboto Condensed where available,
-  substituting on machines without it.
-- [`SERVIR-Engineering-Plan-doc.html`](SERVIR-Engineering-Plan-doc.html) — a Google Docs–importable export
-  of the plan, with the SERVIR masthead composited onto navy for light-background use.
+- [`SERVIR-Engineering-Plan.pptx`](SERVIR-Engineering-Plan.pptx): the plan as a 152-slide deck to read, with every
+  part of the earlier 74 slides, plus the maps, charts and MCP pages of the site. Words are in `source/slides.json`,
+  pictures in `source/slides/`. It uses Plus Jakarta Sans, and another font takes its place on machines without it.
+- [`SERVIR-Engineering-Plan-doc.html`](SERVIR-Engineering-Plan-doc.html): the plan as one document that Google Docs
+  can import. Words are in `source/document.html`, and the diagrams of the site are added as pictures.
 
 ## Maintenance
 
@@ -127,12 +126,25 @@ the sandbox, not the script. GitHub Actions runners reach it fine.
 3. Run `python scripts/check_site.py`. It looks for broken links, missing parts and wording that the design system leaves out.
 4. Commit the source and the built pages together.
 
-`full-plan.html` holds its own copy of each section, so change it there too. The status scripts do that for their sections.
+The build also writes the document export from `source/document.html`.
+
+## Updating the document and the slides
+
+The document and the slides have their own words, so change a fact in `source/document.html` and `source/slides.json` too.
+
+1. Run `python site-builder/build.py`. It writes the document export with the pages.
+2. If a map or diagram changed, serve the folder that holds the repository, run
+   `node site-builder/pictures.js http://localhost:8000/Platform-Inventory/` and `python site-builder/shrink.py`,
+   and build again. This draws the pictures in `site-builder/pictures/`.
+3. Run `python site-builder/slides.py`, then `node site-builder/slides.js`. Many slides (the MCP, maps, bars and
+   decisions) are drawn from the built pages, so they follow the site.
+
+These steps need `pip install beautifulsoup4 fonttools brotli pillow` and `npm install pptxgenjs jszip playwright`.
 
 ## Updating the Food Security status board
 
 Change a status in `data/food-security-status.json`, then run `python scripts/build_food_status.py`.
-It rewrites the picture, the four checks, the crop table, the list of pieces and the counts in `source/05-food-security.html`, and in `full-plan.html`.
+It rewrites the picture, the four checks, the crop table, the list of pieces and the counts in `source/05-food-security.html`.
 Then run `python site-builder/build.py`. The Natural Resource Management board and the service list work the same way,
 with `scripts/build_nrm_status.py` and `scripts/build_platform_services.py`.
 Statuses follow the status files in the private SERVIR-FSP repository, reworded for a public page.

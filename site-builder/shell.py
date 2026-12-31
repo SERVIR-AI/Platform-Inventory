@@ -3,7 +3,7 @@ mlink=lambda v:[('#'+v,'Methods')] if v in MTH else []
 MN=[('Platforms',['global-risk','global-risk-methods','global-risk-engineering','food-security','food-security-methods','food-security-engineering','nrm','nrm-methods','nrm-engineering'],[('#global-risk','Global Risk','23 natural hazards',[('#global-risk-methods','Methods'),('#global-risk-engineering','Engineering detail')]),('#food-security','Food Security','From the field to the people',mlink('food-security-methods')+[('#food-security-engineering','Engineering detail')]),('#nrm','Natural Resource Management','Change on the land',mlink('nrm-methods')+[('#nrm-engineering','Engineering detail')])]),
 ('Services',['services','nasa'],[('#services','Hub services','123 services in six hubs',[]),('#nasa','NASA assets','34 assets to use, not rebuild',[])]),
 ('Architecture',['architecture','gateway','geoai','shared-infra'],[('#architecture','How to build this','The shared system, top to bottom',[]),('#gateway','Gateway','What runs, and 262 repositories',[]),('#geoai','GeoAI strategy','Principles, technology and skills',[]),('#shared-infra','Shared parts','Built once for all three',[])]),
-('Plan and sources',['decisions','appendix'],[('#decisions','Decisions and roadmap','23 decisions, to 2030',[]),('#appendix','Sources and terms','Where each fact comes from',[]),(LIVE+'full-plan.html','The plan on one page','Every section in one long page',[])])]
+('Plan and sources',['decisions','appendix'],[('#decisions','Decisions and roadmap','23 decisions, to 2030',[]),('#appendix','Sources and terms','Where each fact comes from',[])])]
 def dropm(t,vs,L_):
     return f'<details class="drop" data-v="{" ".join(vs)}"><summary>{t}</summary><div class="drop-panel p3"><ul>'+''.join(f'<li><a class="drop-link" href="{h}"><span>{a}<small>{b}</small></span></a>'+(f'<div class="subl">{"".join(f"<a class=drop-link href={x}>{y}</a>" for x,y in s)}</div>' if s else '')+'</li>' for h,a,b,s in L_)+'</ul></div></details>'
 NAV3='<a href="#overview" data-v="overview">Overview</a>'+dropm(*MN[0])+'<a href="#mcp" data-v="mcp">SERVIR MCP</a>'+''.join(dropm(*m) for m in MN[1:])
@@ -23,7 +23,6 @@ page=f'''<!DOCTYPE html>
 {SHEET3}
 <script src="assets/model-map-data.js"></script><script src="assets/model-map.js"></script><script src="assets/inventory.js"></script></body></html>'''
 page=re.sub(r'href="('+re.escape(LIVE)+r'[^"]*)"',lambda m:f'href="{link(m[1])}"',page)
-page=re.sub(r"href="+re.escape(LIVE)+r"full-plan.html>",'href="'+LIVE+'full-plan.html">',page)
 # phones show each row as a card, so every cell needs its column name
 def label(m):
     if 'data-l' in m[0] or re.search(r'class="[^"]*\b(dm|mf-res|wm)\b',m[0][:120]): return m[0]

@@ -4,9 +4,7 @@
     python scripts/build_platform_services.py
 
 It fills the "Services and the MCP" section of each platform tab, the status bar
-of the Global Risk tab, and the page platform-services.html. Then run
-build_food_status.py and build_nrm_status.py, which copy their tabs into
-full-plan.html. This script copies the Global Risk tab there itself.
+of the Global Risk tab, and the page platform-services.html.
 
 Then run site-builder/build.py, which makes the public pages from source/.
 """
@@ -22,7 +20,6 @@ from status_words import STEPS, WORDS
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "source/platform-services.html"
 RISK = ROOT / "source/04-global-risk.html"
-FULL = ROOT / "full-plan.html"
 
 
 def services(platform: dict) -> list[dict]:
@@ -159,14 +156,6 @@ def main() -> None:
     head = head.replace(' class="active"', "").replace('href="platform-services.html"', 'href="platform-services.html" class="active"')
     head = re.sub(r"<title>.*?</title>", "<title>Services and the SERVIR MCP — SERVIR Platform Inventory</title>", head)
     PAGE.write_text(head + '<main><section class="plan-section g4" id="platform-services">\n' + page(data) + "\n</section>" + tail)
-
-    full = FULL.read_text()
-    start = full.index('<section class="plan-section g4" id="global-risk">')
-    end = full.index("</section>", start) + len("</section>")
-    text = risk[risk.index('<section class="plan-section'):risk.index("</section>") + len("</section>")]
-    text = re.sub(r'href="04-global-risk(?:-engineering)?\.html(#[\w-]+)"', r'href="\1"', text)
-    text = text.replace('href="04-global-risk-engineering.html"', 'href="#global-risk-engineering"')
-    FULL.write_text(full[:start] + text + full[end:])
     for p in data["platforms"]:
         print(p["name"], len(services(p)), dict(Counter(s["test"] for s in services(p))))
 

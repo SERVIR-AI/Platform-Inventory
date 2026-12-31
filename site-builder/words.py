@@ -1,7 +1,7 @@
 """Words and links: US spelling, page names in place of section numbers, dates, and where each link of a source page goes."""
 from collections import Counter as C3
 SECN={1:'How to build this',2:'Gateway',3:'GeoAI strategy',4:'Global Risk',5:'Food Security',6:'Natural Resource Management',7:'Shared parts',8:'Decisions and roadmap',9:'Hub services',10:'NASA assets'}
-BR={'modelled':'modeled','modelling':'modeling','defences':'defenses','defence':'defense','catalogues':'catalogs','catalogue':'catalog','catalogued':'cataloged','labelled':'labeled','programmes':'programs','programme':'program','harmonised':'harmonized','labour':'labor','grey':'gray','metres':'meters','metre':'meter','kilometres':'kilometers','kilometre':'kilometer','centimetres':'centimeters','behaviour':'behavior','generalise':'generalize','generalised':'generalized','generalising':'generalizing','prioritisation':'prioritization','unprioritised':'unprioritized','prioritised':'prioritized','prioritises':'prioritizes','optimisation':'optimization','optimised':'optimized','colours':'colors','coloured':'colored','colour':'color','visualisation':'visualization','unauthorised':'unauthorized','authorised':'authorized','neighbouring':'neighboring','neighbours':'neighbors','organisations':'organizations','organised':'organized','organising':'organizing','summarised':'summarized','vigour':'vigor','characterisation':'characterization','finalised':'finalized','favour':'favor','licences':'licenses','licence':'license','customised':'customized','annualised':'annualized','annualisation':'annualization','analysing':'analyzing','standardised':'standardized','penalised':'penalized','acclimatised':'acclimatized','smouldering':'smoldering','ploughed':'plowed','travelled':'traveled','centre':'center','artefacts':'artifacts','artefact':'artifact'}
+BR={'modelled':'modeled','modelling':'modeling','defences':'defenses','defence':'defense','catalogues':'catalogs','catalogue':'catalog','catalogued':'cataloged','labelled':'labeled','programmes':'programs','programme':'program','harmonised':'harmonized','labour':'labor','grey':'gray','metres':'meters','metre':'meter','kilometres':'kilometers','kilometre':'kilometer','centimetres':'centimeters','behaviour':'behavior','generalise':'generalize','generalised':'generalized','generalising':'generalizing','prioritisation':'prioritization','unprioritised':'unprioritized','prioritised':'prioritized','prioritises':'prioritizes','optimisation':'optimization','optimised':'optimized','colours':'colors','coloured':'colored','colour':'color','visualisation':'visualization','unauthorised':'unauthorized','authorised':'authorized','neighbouring':'neighboring','neighbours':'neighbors','organisations':'organizations','organised':'organized','organising':'organizing','summarised':'summarized','vigour':'vigor','characterisation':'characterization','finalised':'finalized','favour':'favor','licences':'licenses','licence':'license','customised':'customized','annualised':'annualized','annualisation':'annualization','analysing':'analyzing','standardised':'standardized','penalised':'penalized','acclimatised':'acclimatized','smouldering':'smoldering','ploughed':'plowed','travelled':'traveled','centre':'center','artefacts':'artifacts','artefact':'artifact','prioritise':'prioritize','prioritising':'prioritizing','centralisation':'centralization','judgement':'judgment','judgements':'judgments'}
 KEEPW=re.compile(r'(Food|Environment|Karakoram|Centre|Labour) $')
 def us(t):
     def f(m):
@@ -19,6 +19,9 @@ def sect(t,svg=False):
 def txt(t,svg=False):
     if re.fullmatch(r'\s*[—–]\s*',t): return 'Not given'
     t=sect(t,svg)
+    # NASA–USAID is two partners. March–May is a span.
+    t=re.sub(r'(?<=[A-Za-z])–(?=([A-Z][A-Za-z]+))',lambda m:' to ' if m[1] in MONTH or m[1][:3] in {x[:3] for x in MONTH} and len(m[1])<5 else ' and ',t)
+    t=re.sub(r'to the ["“‘\']SERVIR Global Collaborative,?["”’\'],?','to a global network,',t)
     t=re.sub(r'\b(\d{1,2}) ('+'|'.join(MONTH)+r')(?: (\d{4}))?\b',lambda m:f'{m[2]} {m[1]}'+(f', {m[3]}' if m[3] else ''),t)
     t=re.sub(r'\b(\d{1,2}) (Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec) (\d{4})\b',r'\2 \1, \3',t)
     t=re.sub(r'^(\s*(?:Fig\. ?\w+|L\d|Step \d|Phase \w+|[IV]+)) — ',r'\1: ',t)
@@ -66,7 +69,10 @@ def fix(n,pre='',frm=''):
     for t in n.find_all(string=True):
         if type(t) is NavigableString:
             ps=[p.name for p in t.parents]
-            if not {'code','pre','script','style','math'}&set(ps) and 'contract' not in [c for p in t.parents for c in (p.get('class') or [])]: t.replace_with(txt(str(t),'svg' in ps))
+            if not {'code','pre','script','style','math'}&set(ps) and 'contract' not in [c for p in t.parents for c in (p.get('class') or [])]:
+                w=txt(str(t),'svg' in ps)
+                if w=='Not given' and t.parent.find(True,recursive=False) and t.parent.get_text().strip()!=str(t).strip(): w=', '
+                t.replace_with(w)
         elif type(t).__name__=='Comment': t.extract()
     for x in n.find_all(attrs={'aria-label':True}): x['aria-label']=txt(x['aria-label'])
     for x in n.find_all(title=True): x['title']=txt(x['title'])
