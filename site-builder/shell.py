@@ -35,7 +35,7 @@ def label(m):
         c=0
         for x in r.find_all(['th','td'],recursive=False):
             while sp.get(c,0)>0: sp[c]-=1;c+=1
-            if x.name=='td' and c<len(H) and H[c]: x['data-l']=H[c]
+            if x.name=='td' and not x.get('colspan') and c<len(H) and H[c]: x['data-l']=H[c]
             n=int(x.get('rowspan',1));w=int(x.get('colspan',1))
             for j in range(w): sp[c+j]=n-1
             c+=w;v=b.new_tag('div');v['class']='v'
