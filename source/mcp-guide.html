@@ -1,0 +1,564 @@
+<!-- The SERVIR MCP: product and guide sections of platform-services.html.
+     Words come from the MCP runbook (servirplatform.sig-gis.com/runbook), checked against the live server on December 30, 2026.
+     site-builder/mcp.py places each section by its id. -->
+<section class="sec mp-why" id="mcp-why">
+<div class="head"><h2>Answers your team can defend</h2><div class="head-text"><p>The SERVIR MCP is not a chatbot. It hands your own AI assistant evidence, checks what the assistant writes, and refuses, in words, when the evidence is not there. The model is always yours.</p><p>MCP stands for Model Context Protocol, the open standard that lets an assistant use outside tools.</p></div></div>
+<ul class="mp-val">
+<li><b>Every claim has a source</b><span>Each paragraph carries a numbered citation to a map, a table, a live feed or an archived report.</span></li>
+<li><b>Gaps are stated</b><span>Each answer lists what was missing. A refusal names what is absent and what to try instead.</span></li>
+<li><b>Every answer has a receipt</b><span>Months later, a link still shows the question, the evidence and the result of the check.</span></li>
+<li><b>Your data, same rules</b><span>Hubs and partners add their own maps, tables, reports and methods, and are cited by name.</span></li>
+</ul>
+<h3 class="mid">An ordinary AI answer, and an answer through the SERVIR MCP</h3>
+<table class="mp-t"><thead><tr><th scope="col">What you ask of an answer</th><th scope="col">Ordinary AI answer</th><th scope="col">Through the SERVIR MCP</th></tr></thead><tbody>
+<tr><th scope="row">Where does this come from?</th><td>A plausible paragraph</td><td>Numbered citations to named documents, maps and feeds</td></tr>
+<tr><th scope="row">How old is it?</th><td>Often not said</td><td>Each source carries its date and how it was checked</td></tr>
+<tr><th scope="row">What is missing?</th><td>Often not said</td><td>A list of declared gaps, part of the answer</td></tr>
+<tr><th scope="row">Can I open it again later?</th><td>The chat, if you kept it</td><td>A receipt that anyone with the link can open</td></tr>
+<tr><th scope="row">Who did the arithmetic?</th><td>The model</td><td>The platform, with a stated method</td></tr>
+</tbody></table>
+<h3 class="mid">Made for three kinds of teams</h3>
+<ul class="mp-val three">
+<li><b>Analysts</b><span>who need a brief they can defend in a meeting.</span></li>
+<li><b>Hub and partner teams</b><span>who want their own data handled by the same rules.</span></li>
+<li><b>Builders</b><span>who put a screen on top. The platform serves its own design language, so what they build looks like it belongs.</span></li>
+</ul>
+</section>
+
+<section class="sec dark mp-proof" id="mcp-proof">
+<div class="head"><h2>One question, start to finish</h2><div class="head-text"><p>A real question and a real answer, recorded on October 20, 2026. Open the receipt to see its check, all 20 numbered evidence entries and the gaps.</p></div></div>
+<div class="mp-qa"><div>
+<p class="mp-q">How much mangrove is inside the Térraba-Sierpe wetland today, and has it grown or shrunk since 1996?</p>
+<p class="mp-a">The map shows 121.3 km² of mangrove in 1996 and 122.1 km² in 2020, a change of +0.9 km² (+0.7%).</p>
+<figure class="mp-chg" role="img" aria-label="Mangrove from 1996 to 2020: 114.5 square kilometers stable, 6.8 lost, 7.6 gained"><div><span class="st" style="flex:114.5"><b>114.5</b> km² stable</span><span class="lo" style="flex:6.8"></span><span class="ga" style="flex:7.6"></span></div><figcaption><span><i class="lo"></i><b>6.8</b> km² lost</span><span><i class="ga"></i><b>7.6</b> km² gained</span></figcaption></figure>
+<p class="mp-c"><b>How sure is it?</b> The map maker states that its extent maps are 87.4% accurate, and its gain and loss classes only 58.1% and 60.6%. Nothing was assessed for this wetland. So read this as little net change, not as proof of growth.</p>
+<div class="acts"><a class="pill light" href="https://servirplatform.sig-gis.com/api/resolve/receipt/e23e34276b42f568">Open the receipt</a><a class="pill line" href="https://servirplatform.sig-gis.com/?embed=provenance_graph&amp;receipt_id=e23e34276b42f568">Trace the evidence</a><a class="pill line" href="https://servirplatform.sig-gis.com/?embed=hazard_map&amp;receipt_id=e23e34276b42f568">Open the live map</a></div>
+</div><figure class="mp-shot"><img src="assets/mcp-map.jpg" width="1130" height="974" alt="Map of the Térraba-Sierpe wetland on the Pacific coast of Costa Rica. Most mangrove is stable, with thin edges of loss and gain along the channels."><figcaption><span class="mp-lg"><i style="background:#2c7d32"></i>Stable mangrove <i style="background:#d64545"></i>Lost <i style="background:#9ccc65"></i>Gained</span> The map that came with the answer. Global Mangrove Watch v3.0, 1996 and 2020, 25 m. Wetland outline from the World Database on Protected Areas. Base map © OpenStreetMap contributors.</figcaption></figure></div>
+<figure class="mp-shot wide"><img src="assets/mcp-evidence.jpg" width="1950" height="1300" loading="lazy" alt="The evidence view of the same receipt. Lines connect each statement in the answer to the sources behind it."><figcaption>The evidence view of the same receipt: the question and each step on the left, the sources in the middle, and the statements of the answer on the right, with a line to every source they rest on.</figcaption></figure>
+</section>
+
+<section class="sec" id="mcp-loop">
+<div class="head"><h2>The evidence is fixed before a word is written</h2><div class="head-text"><p>Everything runs on one loop of four steps. Because the evidence comes first, the assistant cannot go and find something to justify a sentence it has already written.</p></div></div>
+<ol class="mp-loop">
+<li><b>Assemble</b><span>The platform gathers documents, maps and live feeds into a numbered evidence pack, with a list of what it could not find. No AI takes part in this step.</span><small>The platform</small></li>
+<li class="you"><b>Draft</b><span>Your assistant writes the answer, using that pack only.</span><small>Your assistant</small></li>
+<li><b>Check</b><span>The platform checks the draft against the pack. Every paragraph needs a citation that exists. A draft that fails does not ship.</span><small>The platform</small></li>
+<li><b>Record</b><span>A receipt ties together the question, the pack, the result and every source with its age. It outlives the conversation.</span><small>The platform</small></li>
+</ol>
+<h3 class="mid">Seven commitments</h3><p class="text">Every tool follows them. A connected assistant can ask the server for them at any time, so this list can be checked.</p>
+<ol class="steps5">
+<li><b>Evidence attached to every insight</b>Every claim carries a numbered citation that you can open.</li>
+<li><b>Refusals say why</b>A refusal names what is missing and what to try instead.</li>
+<li><b>Everything replays from a receipt</b>Any answer leads back to the exact evidence behind it.</li>
+<li><b>Human input is declared</b>If a person changed a default, the answer says so, and says which place and crop the change was for.</li>
+<li><b>Only the server gives a verdict</b>An app cannot stamp its own work as verified.</li>
+<li><b>Receipts state the kind of evidence</b>Evidence registered on the platform is told apart from evidence that a caller supplied.</li>
+<li><b>Receipts outlive everything</b>The receipt survives the app, the chat and the session.</li>
+</ol>
+</section>
+
+<section class="sec" id="mcp-output">
+<div class="head"><h2>What comes back with every answer</h2><div class="head-text"><p>A brief in fixed sections, numbered sources, a list of gaps and a receipt. Every source has a passport that answers one question: should I trust this, and how much?</p></div></div>
+<table class="mp-t"><thead><tr><th scope="col">In the passport</th><th scope="col">What it tells you</th></tr></thead><tbody>
+<tr><th scope="row"><code>source</code></th><td>Who published it.</td></tr>
+<tr><th scope="row"><code>validation</code></th><td>How it was checked. Agreement between several agencies beats a single agency, which beats nothing. Peer review is named where it applies.</td></tr>
+<tr><th scope="row"><code>as_of</code></th><td>The date the evidence describes, not the date it was fetched.</td></tr>
+<tr><th scope="row"><code>url</code></th><td>The original, at its publisher.</td></tr>
+<tr><th scope="row"><code>query</code></th><td>The exact query that was sent. You can run it again yourself.</td></tr>
+<tr><th scope="row"><code>residency</code></th><td>Where the data physically came from.</td></tr>
+<tr><th scope="row"><code>sst_basis</code></th><td>For sea surface temperature, the dataset underneath. Two feeds can report the same season differently because one rests on ERSSTv5 and the other on OISST.</td></tr>
+<tr><th scope="row"><code>stale_data</code></th><td>How often it is updated, when it was fetched, and whether a stored copy was served because the publisher was down.</td></tr>
+</tbody></table>
+<div class="mp-two"><div><h3>Stored documents</h3><p>Marked <code>archived-document</code>. The platform keeps the file, so it reads the same forever. Follow <code>archived_copy</code> to get it.</p></div><div><h3>Live feeds</h3><p>Marked <code>pulled-at-pack-time</code>. The value was read at that moment. The same query next month can rightly return another number. The receipt says so: it can be checked against the stored pack, not rebuilt from the publisher.</p></div><div><h3>Computed figures</h3><p>Marked <code>computed-at-pack-time</code>. Worked out by the platform from named inputs with a stated method, so they can be run again.</p></div></div>
+<div class="mp-call"><h3>"Verified" does not mean "true"</h3><p>Verified means that the draft was checked against its evidence pack: its sections, its citations and its main figures. It does not mean that a source is right. If the Climate Prediction Center published a number and the answer cited it faithfully, the receipt vouches for the citation, not for the Center. The receipt says this itself, in a field named <code>claim_scope</code>.</p><p>An empty list of gaps means that nothing was missing when the pack was put together. It does not mean that the pack can answer your question. Read the section "What's missing" for that.</p></div>
+</section>
+
+<section class="sec" id="mcp-use">
+<div class="head"><h2>What teams have asked it</h2><div class="head-text"><p>Three uses from the mangrove sprint of October 20 to 23, 2026, with questions that were measured on the live platform. Name a place as a map labels it, ask about one place at a time, and start with "Using servirplatform".</p></div></div>
+<ul class="mp-case">
+<li><h3>Mangrove carbon and biodiversity</h3><p class="w">National agencies, Central America</p><p>How much mangrove a district or reserve holds, how it changed, the carbon it stores by published factors, and which species were recorded there.</p><blockquote>Using servirplatform, has the Estero Puntarenas y Manglares Asociados protected area lost mangrove since 1996?</blockquote><p class="r"><b>30.2 to 29.6 km²</b> from 1996 to 2020, a net change of 2.1% down, in about 24 seconds.</p><a class="go" href="https://servirplatform.sig-gis.com/api/resolve/receipt/417aaf8dbed9660b">Open this receipt</a></li>
+<li><h3>The ecological cost of a site</h3><p class="w">Developers, Asia</p><p>What stands on a site today and what stood there before. Site outlines come from the developer, and then everything on the platform is read inside them.</p><blockquote>Using servirplatform, how much mangrove does Demak regency in Central Java have, and how has it changed since 1996 according to Global Mangrove Watch?</blockquote><p class="r"><b>15.7 to 15.4 km²</b> from 1996 to 2020, with 5.8 lost and 5.5 gained, in about 20 seconds. The map covers 81% of the regency.</p><a class="go" href="https://servirplatform.sig-gis.com/api/resolve/receipt/eb97656e1e03a490">Open this receipt</a></li>
+<li><h3>Shrimp farms without deforestation</h3><p class="w">Farms selling to the EU market, and restoration sites, South America</p><p>Whether any part of a farm or reserve was mangrove at the end of 2020, and what it is now. The farm questions wait for farm outlines; the reserve questions work today. The 2020 date is the team's working assumption, still to be confirmed against the EU rule.</p><blockquote>Using servirplatform, has the mangrove in the Manglares Churute reserve in Ecuador changed since 1996?</blockquote><p class="r"><b>213.5 to 211.8 km²</b> from 1996 to 2020, with 6.2 lost and 4.5 gained, in about 33 seconds. The map covers 68% of the reserve.</p><a class="go" href="https://servirplatform.sig-gis.com/api/resolve/receipt/21d81bb977794538">Open this receipt</a></li>
+</ul>
+<p class="note">Figures are the platform's own, from Global Mangrove Watch v3.0. Times were measured on October 21, 2026, before a fix that made the computing faster. The sprint pages hold the full working state: <a href="https://servirplatform.sig-gis.com/runbook/oct-2026-sprint/sources.html">every source for each use</a>, <a href="https://servirplatform.sig-gis.com/runbook/oct-2026-sprint/queries.html">the measured questions and their requests</a>, and <a href="https://servirplatform.sig-gis.com/runbook/oct-2026-sprint/logic.html">how to add your own logic</a>.</p>
+</section>
+
+<section class="sec dark" id="mcp-connect">
+<div class="head"><h2>Connect in minutes</h2><div class="head-text"><p>One address, one sign-in in your browser, nothing to install. You need an invited SERVIR account. If the sign-in page says "This account does not exist", ask the platform team for an invitation.</p></div></div>
+<div class="mp-tabs">
+<section id="mcp-c-desktop"><h3>Claude Desktop</h3><div class="mp-pane"><p>For macOS and Windows. No configuration file, no key.</p><ol class="steps5 one">
+<li><span>Open Settings, then Connectors, then Add custom connector.</span></li>
+<li><span>Enter the name <code>servirplatform</code> and the address <code>https://servirplatform.sig-gis.com/mcp</code>, then choose Add.</span></li>
+<li><span>Keep what Desktop fills in: authentication always required, client registered automatically, no headers. Choose Continue.</span></li>
+<li><span>Sign in with your invited email in the browser window that opens. If you already have a SERVIR session, it may pass straight through.</span></li>
+<li><span>When it says Connected, start a new chat, switch on <code>servirplatform</code> in the tools menu, and ask "What can the servirplatform do?", then "How many hospitals are in the flood zone in Battambang?"</span></li></ol><p>The Connectors screen takes only addresses that start with https.</p></div></section>
+<section id="mcp-c-code"><h3>Claude Code</h3><div class="mp-pane"><p>The simplest path for people who work in a terminal.</p><pre class="mp-code">mkdir -p ~/servirplatform-test &amp;&amp; cd ~/servirplatform-test
+claude mcp add --transport http servirplatform https://servirplatform.sig-gis.com/mcp
+claude</pre><p>The first tool call opens your browser for the sign-in. Until then, <code>claude mcp list</code> shows "Needs authentication", which is expected. To sign in ahead of time, or to test the sign-in again:</p><pre class="mp-code">claude mcp logout servirplatform
+claude mcp login servirplatform</pre><p><b>Always register the address, never a folder on your computer.</b> A folder path goes into your global settings and hides the project setting in every other repository you open.</p></div></section>
+<section id="mcp-c-chatgpt"><h3>ChatGPT</h3><div class="mp-pane"><p>ChatGPT can reach the same public address as a custom connector.</p><p>On Plus and Pro plans, custom connectors only read, so they cannot issue receipts. Full use needs a Business or Enterprise workspace.</p><p>This is what the runbook recorded. Plans change, so check yours before you rely on it.</p></div></section>
+<section id="mcp-c-http"><h3>Your own app</h3><div class="mp-pane"><p>Calls to tools need the access token of a signed-in person. Two checks work without one: the health address answers, and an unsigned call is refused with <code>401</code> and a pointer to the sign-in details. Replies arrive as server-sent events.</p><pre class="mp-code">curl -s https://servirplatform.sig-gis.com/api/health
+curl -s -i -X POST https://servirplatform.sig-gis.com/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'</pre><p>There is no way in yet for a server with no person behind it, such as a nightly job.</p></div></section>
+<section id="mcp-c-vpn"><h3>SERVIR VPN</h3><div class="mp-pane"><p>Only for people who must stay on the private network. The public address needs no VPN. Ask the platform team for the private address, install Node.js LTS, put this in Claude Desktop's configuration file, and restart Desktop fully. The sign-in is the same.</p><p>macOS: <code>~/Library/Application Support/Claude/claude_desktop_config.json</code></p><pre class="mp-code">{
+  "mcpServers": {
+    "servirplatform": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "http://&lt;private-address&gt;:8080/mcp", "--allow-http"]
+    }
+  }
+}</pre><p>Windows: <code>%APPDATA%\Claude\claude_desktop_config.json</code></p><pre class="mp-code">{
+  "mcpServers": {
+    "servirplatform": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "mcp-remote", "http://&lt;private-address&gt;:8080/mcp", "--allow-http"]
+    }
+  }
+}</pre><p>The setting <code>--allow-http</code> is needed because the private address is not encrypted by itself. If Desktop cannot find <code>npx</code>, install Node.js LTS and restart the computer.</p></div></section>
+</div>
+<div class="mp-first" id="mcp-first"><div><h3 class="mid">Your first question</h3><p>Paste this once you are connected. It runs the whole loop.</p><pre class="mp-code">Using only the servirplatform MCP server, brief me on El Nino in Kenya.
+
+Assemble an evidence pack, draft the brief from that pack only, run it
+through verify_groundedness, and mint a receipt. Then show me:
+ - which sources are live pulls vs archived documents, and how old each is
+ - what the pack declares it is MISSING, and why
+ - anything the server refused to answer, quoted verbatim</pre></div><div><h3 class="mid">What you should see</h3><ul class="mp-list"><li>A brief in four fixed sections, with a numbered citation in every paragraph.</li><li>About 18 numbered sources when the runbook was written: archived documents and six live climate feeds.</li><li>A receipt, with a link that begins <code>https://servirplatform.sig-gis.com/api/resolve/receipt/</code>.</li></ul><p><b>The sign that it works:</b> the feeds may report a strong El Niño, and the brief will still say that the link to Kenya's harvest is not established by this evidence. That refusal is the product. An assistant that confidently predicts a failed harvest from an ocean index has gone around the platform.</p></div></div>
+</section>
+
+<section class="sec" id="mcp-trust">
+<div class="head"><h2>Security, access and control</h2><div class="head-text"><p>What an IT or data lead asks first, and where the platform stands on each point today.</p></div></div>
+<table class="mp-t mp-sec"><thead><tr><th scope="col">Question</th><th scope="col">Answer</th><th scope="col">Today</th></tr></thead><tbody>
+<tr><th scope="row">Who can connect?</th><td>People with an invited SERVIR account. Calls without a sign-in are refused.</td><td><span class="tag is-on">In place</span></td></tr>
+<tr><th scope="row">How do people sign in?</th><td>In the browser, with OAuth. Each person has their own access. There is no shared key to pass around, and nothing is pasted anywhere.</td><td><span class="tag is-on">In place</span></td></tr>
+<tr><th scope="row">Can access be taken away?</th><td>Yes. Revoking one account revokes exactly that account.</td><td><span class="tag is-on">In place</span></td></tr>
+<tr><th scope="row">Is the connection encrypted?</th><td>Yes. The public address uses HTTPS with a valid certificate. No VPN is needed.</td><td><span class="tag is-on">In place</span></td></tr>
+<tr><th scope="row">Whose AI model writes the answer?</th><td>Yours. For dashboards and scheduled bulletins with no model of their own, one tool runs a brief on the platform's model instead.</td><td><span class="tag is-on">In place</span></td></tr>
+<tr><th scope="row">What is recorded?</th><td>The question, the evidence pack, the result of the check, and a fingerprint of the exact text. Records are added, never rewritten.</td><td><span class="tag is-on">In place</span></td></tr>
+<tr><th scope="row">What is open to anyone?</th><td>Receipts, archived originals, embedded views and the runbook open without a sign-in, because a receipt nobody can open proves nothing. A receipt shows the question, so leave confidential details out of it.</td><td><span class="tag is-on">By design</span></td></tr>
+<tr><th scope="row">Who sees the data we add?</th><td>You choose: only you and reviewers, your hub, everyone signed in, or the public. You can also share with named people or hubs.</td><td><span class="tag is-on">In place</span></td></tr>
+<tr><th scope="row">Does a person review what is added?</th><td>By default a new source waits for a reviewer. Sources from trusted contributors, and all sources during live sessions, can land at once. Every citation of such a source says that no person reviewed it.</td><td><span class="tag ">In part</span></td></tr>
+<tr><th scope="row">Can we take our data back?</th><td>Yes. Withdrawing a source stops future use. Receipts already built on it can still be opened.</td><td><span class="tag is-on">In place</span></td></tr>
+<tr><th scope="row">Can a server connect with no person?</th><td>No. Every access token belongs to a person.</td><td><span class="tag ">Not yet</span></td></tr>
+<tr><th scope="row">Can it run our models?</th><td>No. It serves maps, tables and methods, and cannot start a model yet.</td><td><span class="tag ">Not yet</span></td></tr>
+</tbody></table>
+<h3 class="mid">Know the limits</h3><p class="text">Stated plainly, because a platform about honesty that overclaims is worthless.</p>
+<ul class="mp-lim">
+<li><b>The check looks at citations, not at meaning</b>It confirms that each paragraph has a citation that exists, and that main figures appear in the evidence. It does not confirm that the source supports the sentence. A real citation on an unrelated claim can pass.</li>
+<li><b>"No declared gaps" is not "this can answer you"</b>The list covers what was missing when the pack was put together. A pack can have no gaps and still hold nothing on your question.</li>
+<li><b>Ocean indexes are global</b>El Niño and the Indian Ocean Dipole describe the ocean, not a place. The platform treats them as context and will not answer a question about one country from them alone.</li>
+<li><b>No portal and no marketplace</b>The platform serves tools and rules. The assistant and the screens are yours. This is a choice, not a gap.</li>
+</ul>
+</section>
+
+<section class="sec" id="mcp-add">
+<div class="head"><h2>Bring your own data</h2><div class="head-text"><p>Describe your data in plain words in a chat, and give the link you have. The platform fetches it, checks it against what you declared, and cites it under your name. No VPN, no server access, no code.</p></div></div>
+<ol class="mp-loop">
+<li class="you"><b>Describe</b><span>Say what it is, who made it, when, and under which license. Or paste a short form, called a manifest.</span><small>You</small></li>
+<li><b>Check</b><span>The file is fetched and compared with what you declared. A refusal names every problem at once.</span><small>The platform</small></li>
+<li><b>Review</b><span>Until a reviewer approves it, only you and reviewers can use it, marked as a preview.</span><small>A reviewer</small></li>
+<li><b>Serve</b><span>Answers use it and cite it with its source, date and license.</span><small>The platform</small></li>
+</ol>
+<h3 class="mid">Eight kinds of contribution</h3>
+<table class="mp-t"><thead><tr><th scope="col">Kind</th><th scope="col">What it takes</th><th scope="col">What it makes possible</th></tr></thead><tbody>
+<tr><th scope="row"><code>document</code></th><td>A PDF, Word or text report, or a Google Doc</td><td>Answers find passages and quote them, with a stored copy. Only a document marked as a forecast can be cited for an outlook.</td></tr>
+<tr><th scope="row"><code>table</code></th><td>A CSV, as a link or pasted into the chat</td><td>Values that answers can look up, such as damage by flood depth</td></tr>
+<tr><th scope="row"><code>feed</code></th><td>A live API, an index series or a map service</td><td>Current values, read at the moment of the question</td></tr>
+<tr><th scope="row"><code>raster</code></th><td>A GeoTIFF or another grid: hazard, land cover, vulnerability, population or a measure such as height</td><td>Areas, change, exposure, and the number of people in a hazard zone</td></tr>
+<tr><th scope="row"><code>vector</code></th><td>Points, lines or polygons: GeoJSON, a zipped shapefile, a GeoPackage or a map service</td><td>Shelters counted against a hazard, rivers measured, and your own boundaries as places you can name</td></tr>
+<tr><th scope="row"><code>weights</code></th><td>How much each vulnerability layer counts for one hazard, with the reason</td><td>Risk levels that follow your priorities. The weights must add up to 1.</td></tr>
+<tr><th scope="row"><code>method</code></th><td>A formula, a threshold or a rule over feeds and tables, with a worked example</td><td>The platform computes it and cites it, with your name, in every answer it applies to</td></tr>
+<tr><th scope="row"><code>amend</code></th><td>A correction to the record of an approved source</td><td>Better descriptions and dates. The file itself never changes.</td></tr>
+</tbody></table>
+<div class="mp-two"><div><h3>Give the link as it is</h3><p>A Google Drive file or folder, a zip of many tiles, a large file, a map service, or a species search all work. The platform joins, clips and converts, and tells you what it did. It asks when a choice is yours. It refuses a link that needs a sign-in, a page about a file, or a folder that is not shared.</p></div><div><h3>Every field is provenance</h3><p>Publisher, title, date, license and how it was checked are always required. "Unvalidated" and "unstated" are honest answers. Silence is not accepted. Nothing overwrites an existing source.</p></div><div><h3>Three ways in</h3><p>In a chat, by talking or pasting a manifest. From your own server, through the upload API. From a terminal, with a small sign-in script. All three run the same checks.</p></div></div>
+<h3 class="mid" id="mcp-examples">Worked examples, ready to adapt</h3><p class="text">Seven examples for a flood risk use, each with the question it answers.</p>
+<details class="fold"><summary>Evacuation centers: which ones would be at risk in a 100-year flood?</summary><div><p>Once your centers are in, they are counted against the flood map as hospitals and schools are, and named, with the hazard class of each. The countries you declare decide where the layer takes part: elsewhere the answer says it was not counted, never zero. A list stops at 200 places for each layer, and says so.</p><pre class="mp-code">kind: vector
+layer: evacuation_centres
+url: https://drive.google.com/uc?export=download&amp;id=&lt;FILE_ID&gt;
+title: Evacuation centres, Thailand (DDPM)
+description: One point per designated evacuation centre as listed by DDPM in September 2026; capacity where known.
+source: Thailand DDPM, compiled by ADPC
+license: CC-BY-4.0
+vintage: "2026-09"
+countries: [Thailand]
+name_field: name</pre><p>Then ask: "How many evacuation centers in Bang Sue District, Bangkok would be at risk in a 100-year flood, and which ones?"</p><p>Check your pins first. The platform reads the class at the pin, so a wrong pin is counted in the wrong place. One test list had a shelter 130 km away from its own province.</p></div></details>
+<details class="fold"><summary>Vulnerable people: a weight in the risk formula</summary><div><p>Sort a 0 to 1 index into five classes, 1 to 5, with 0 for no data. The <code>declared</code> line is a contract: if the values in the file fall outside it, the file is refused and the values found are shown.</p><pre class="mp-code">kind: raster
+layer: vulnerability_vulnerable_people
+url: https://drive.google.com/uc?export=download&amp;id=&lt;FILE_ID&gt;
+title: Vulnerable people, Thailand (normalised, reclassed 1-5)
+description: Share of population in vulnerable groups (elderly, disabled, under five), normalised 0-1 and reclassed to quintiles 1-5; 0 means no data.
+source: ADPC, from census and DDPM vulnerability index
+license: CC-BY-4.0
+vintage: "2026-09"
+legend: {1: Very Low, 2: Low, 3: Moderate, 4: High, 5: Very High}
+declared: {dtype: uint8, valid_min: 0, valid_max: 5, nodata: 0}</pre><p>Then give it a weight in the flood formula. The reason is required, because it is all that the numbers rest on.</p><pre class="mp-code">kind: weights
+hazard: flood
+weights:
+  vulnerability_vulnerable_people: 0.5
+  vulnerability_pop_all_total: 0.2
+  vulnerability_reclass_blddensity: 0.2
+  vulnerability_reclass_road: 0.1
+rationale: For evacuation planning the vulnerable share of population matters more than raw density; building and road access remain as secondary factors.</pre><p>Then ask: "Where are vulnerable people concentrated in Bang Sue District, and which at-risk evacuation centers sit near them in a 100-year flood?"</p></div></details>
+<details class="fold"><summary>Your own 100-year flood map</summary><div><p>Turn depth in meters into these classes first, so that they mean the same as in the platform's other flood maps.</p><table class="mp-t"><thead><tr><th scope="col">Class</th><th scope="col">Flood depth</th></tr></thead><tbody><tr><th scope="row">0</th><td>Dry, or no data</td></tr><tr><th scope="row">1</th><td>Under 0.5 m</td></tr><tr><th scope="row">2</th><td>0.5 to 1 m</td></tr><tr><th scope="row">3</th><td>1 to 1.5 m</td></tr><tr><th scope="row">4</th><td>1.5 to 2.5 m</td></tr><tr><th scope="row">5</th><td>Over 2.5 m</td></tr></tbody></table><p>A name ending in <code>_rp100</code> is read as the 100-year event of the hazard before it. A new hazard has no risk formula until you add its weights, and answers say so.</p><pre class="mp-code">kind: raster
+layer: hazard_flood_thailand_rp100
+url: https://drive.google.com/uc?export=download&amp;id=&lt;FILE_ID&gt;
+title: Flood depth, 1-in-100 year, Thailand (reclassed 1-5)
+description: Modelled 100-year flood depth reclassed to five depth bands; 0 means dry. Model and run year are given in usage_notes.
+source: ADPC hydrological model, Thailand
+license: CC-BY-4.0
+vintage: "2026-08"
+legend: {1: "Very Low (&lt;0.5 m)", 2: "Low (0.5-1 m)", 3: "Moderate (1-1.5 m)", 4: "High (1.5-2.5 m)", 5: "Very High (&gt;2.5 m)"}
+declared: {dtype: int8, valid_min: 0, valid_max: 5, nodata: 0}</pre><p>Then ask: "Using the Thailand RP100 depth layer, what is exposed in Bang Sue District?"</p></div></details>
+<details class="fold"><summary>Damage and cost tables</summary><div><p>The easiest kind: paste the CSV into the chat. If you declare countries, the table is cited only in answers about them.</p><pre class="mp-code">kind: table
+dataset: flood_depth_damage_th
+title: Flood depth-damage functions, Asia (JRC 2018)
+description: Damage as a fraction of replacement cost by flood depth, residential and commercial, JRC 2018 Asia curves.
+source: JRC Global Flood Depth-Damage Functions 2018
+validation: peer-reviewed
+license: CC-BY-4.0
+vintage: "2018-01"
+cadence: irregular
+columns: {depth_m: Depth_m, residential: Residential, commercial: Commercial}
+units: fraction of replacement cost
+pack: risk
+csv_text: |
+  Depth_m,Residential,Commercial
+  0.5,0.25,0.20
+  1.0,0.40,0.35
+  1.5,0.50,0.45
+  2.0,0.60,0.55
+  3.0,0.75,0.70</pre></div></details>
+<details class="fold"><summary>Reports and assessments</summary><div><p>Passages are found by meaning and cited with a link to the stored original. A report marked <code>retrospective</code> can never be quoted as a prediction.</p><pre class="mp-code">kind: document
+pack: risk
+url: https://&lt;host&gt;/ddpm-flood-situation-2025.pdf
+source: Thailand DDPM
+title: Flood situation report 2025
+pub_date: "2025-11"
+temporal: retrospective
+validation: official-statistic
+countries: [Thailand]</pre></div></details>
+<details class="fold"><summary>How many people live in the flood zone?</summary><div><p>Use a count of people in each cell, such as WorldPop, and do not sort it into classes. The platform adds up the people inside your area and inside each hazard class. A count can never be used as a weight.</p><pre class="mp-code">kind: raster
+layer: population_worldpop_th
+url: https://drive.google.com/uc?export=download&amp;id=&lt;FILE_ID&gt;
+title: Population count, Thailand (WorldPop 2020, all ages)
+description: Residents per ~100 m pixel, all ages; a count grid, not classes.
+source: WorldPop, ppp_2020
+license: CC-BY-4.0
+vintage: "2020-01"
+declared: {dtype: float32, valid_min: 0, valid_max: 200000}</pre><p>Then ask: "How many people in Bang Sue District live in the 100-year flood zone, by severity?"</p></div></details>
+<details class="fold"><summary>Your own rule or formula, as a method</summary><div><p>A rule such as "a unit counts when it is an estuary and more than 70% restorable" is a method too. Give a title, a sentence in your own words, the source, the license and a worked example with a result you calculated yourself. The platform runs your example again before it accepts the method.</p><p>Start with: "Using servirplatform, I want to add our way of picking priority mangrove restoration sites so the platform uses it for everyone. I'm not sure how to describe it, so ask me what you need."</p><p>Today a method reads feeds and tables, not maps, and gives one number for the area asked. Your text is never run as a program: only arithmetic, comparisons, counts, sums, averages and similar steps are accepted. To change a method, withdraw it and add it again.</p><table class="mp-t"><thead><tr><th scope="col">If the platform says</th><th scope="col">What to do</th></tr></thead><tbody><tr><th scope="row">A required field is missing</th><td>Give it in your own words. Do not let the assistant write it for you.</td></tr><tr><th scope="row">It names a dataset that is not served</th><td>Ask which feeds and tables exist, or add the data first.</td></tr><tr><th scope="row">There is no such field, did you mean another</th><td>Use the field name exactly as the platform shows it.</td></tr><tr><th scope="row">The example came out different</th><td>Check the steps and the example. Do not change your expected number to make it pass.</td></tr><tr><th scope="row">It mixes the rows of two inputs</th><td>Reduce each input to one number first, then combine them.</td></tr><tr><th scope="row">An output is one value for each row</th><td>Wrap it in a sum, an average, a count or another total.</td></tr><tr><th scope="row">The name is taken</th><td>Choose another name, or withdraw the old one first.</td></tr></tbody></table></div></details>
+<h3 class="mid" id="mcp-build">For developers</h3>
+<details class="fold"><summary>Send data from your own server: the upload API</summary><div><p>Post the same manifest, as YAML or JSON with a <code>kind:</code> line at the top, or as a form field named <code>file</code>. The reply is the same as in a chat: approved, staged, or refused with every problem named. The link in the manifest must work at the moment you send it, because the file is fetched, checked and stored then. A signed link with a short life is fine.</p><pre class="mp-code">curl -X POST https://servirplatform.sig-gis.com/api/contribute \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/x-yaml" \
+  --data-binary @evacuation_centres.yml</pre><p>To follow a contribution later:</p><pre class="mp-code">curl https://servirplatform.sig-gis.com/api/contribute/&lt;contribution_id&gt; \
+  -H "Authorization: Bearer $TOKEN"</pre><p>To get a token in a terminal, download <a href="https://servirplatform.sig-gis.com/runbook/samples/grp-login.py">grp-login.py</a> and run <code>python3 grp-login.py login</code>. It gives a link and a short code, valid for about five minutes. It saves the token without printing it, <code>token</code> prints it for a command, and <code>check</code> asks the platform whether it accepts it. An application can use the platform's OAuth sign-in instead, and must ask for a token for <code>https://servirplatform.sig-gis.com/mcp</code>.</p><p>What you send is recorded under your name. A call with no valid token gets <code>401</code>.</p></div></details>
+<details class="fold"><summary>On the server itself: files, commands and samples</summary><div><p>This path is for developers with the source code. Run commands from the top of the repository. Every command takes <code>--dry-run</code>, and files written by hand are never changed by code: added rows go to separate <code>*.contrib.yml</code> files. Each sample was landed, asked about and removed on the live platform before it was published.</p>
+<table class="mp-t"><thead><tr><th scope="col">You add</th><th scope="col">Your input goes</th><th scope="col">The platform writes</th></tr></thead><tbody>
+<tr><th scope="row">Document</th><td>A manifest anywhere, pointing at a link or a file</td><td>The library index, and the original under <code>cache/corpora/&lt;pack&gt;/</code></td></tr>
+<tr><th scope="row">API feed</th><td><code>conf/feeds/&lt;dataset&gt;.yml</code>. The file is the feed</td><td>Nothing else. Restart to serve it</td></tr>
+<tr><th scope="row">CSV table</th><td>A manifest anywhere, pointing at the CSV</td><td>A stored copy in <code>cache/tables/</code> and a row in <code>conf/feeds/</code></td></tr>
+<tr><th scope="row">Raster</th><td>A manifest anywhere, pointing at the GeoTIFF</td><td>The file in <code>cache/tiffs/</code>, rows in <code>conf/tiffs.contrib.yml</code> and <code>conf/raster_schema.contrib.yml</code></td></tr>
+<tr><th scope="row">Domain pack</th><td><code>apps/api/src/app/packs/packs_ext/&lt;id&gt;.py</code>. The file is the pack</td><td>Nothing else. Restart to register it</td></tr></tbody></table>
+<h4>A note that travels with the source</h4><p>Every kind takes an optional <code>usage_notes</code> field, up to 500 characters, that the assistant reads at the moment of use: "single station, never generalize to the province", or "analogue years only, not current status". Longer guidance belongs in the library as a document.</p>
+<h4>A document</h4><p>Sample: <a href="https://servirplatform.sig-gis.com/runbook/samples/demo-document.yml">demo-document.yml</a>. The original is stored, so the citation survives a dead link. Running it again is safe.</p><pre class="mp-code"># manifest: a YAML list of entries under `sources:`
+sources:
+  - pack: food-security
+    url: https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_disc_feb2025/ensodisc.pdf
+    source: NOAA CPC
+    title: ENSO Diagnostic Discussion Feb 2025
+    pub_date: 2025-02
+    temporal: forecast        # forecast | retrospective — gates what may be cited as an outlook
+    validation: single-agency # or: multi-agency-consensus | peer-reviewed | official-statistic | unvalidated
+
+# validate first, then land:
+uv run --project apps/api python -m app.contrib.cli add manifest.yml --dry-run
+uv run --project apps/api python -m app.contrib.cli add manifest.yml</pre>
+<h4>An API feed, with no code</h4><p>Samples: <a href="https://servirplatform.sig-gis.com/runbook/samples/demo-feed-nino34.yml">a text series</a> and <a href="https://servirplatform.sig-gis.com/runbook/samples/demo-feed-json.yml">a JSON API</a>. There are two ready adapters: <code>generic_table</code> for tables of years by 12 months, and <code>generic_json</code>. An API of another shape needs a developer. A feed that is not valid shows as <code>status: invalid</code>, with every reason.</p><pre class="mp-code"># drop this in conf/feeds/&lt;dataset&gt;.yml and restart the server — that is the whole job
+dataset: nino34_sst
+title: Nino 3.4 SST anomaly (monthly)
+description: Monthly SST anomaly in the Nino 3.4 region.
+source: NOAA PSL
+validation: single-agency
+residency: external call-out
+cadence: monthly
+adapter: generic_table        # the NOAA year-x-12-months text family
+fetch:
+  url: https://psl.noaa.gov/data/correlation/nina34.anom.data
+  index_name: "Nino3.4"
+  units: degrees C anomaly
+  missing_below: -90          # sentinel for not-yet-published months
+  bands:                      # optional classification labels
+    - {min: 0.5, max: 1.5, label: above El Nino threshold}
+    - {min: 1.5, label: strong El Nino territory}</pre>
+<h4>A table</h4><p>Sample: <a href="https://servirplatform.sig-gis.com/runbook/samples/demo-table.yml">demo-table.yml</a> and <a href="https://servirplatform.sig-gis.com/runbook/samples/demo-table.csv">demo-table.csv</a>. Land it with <code>add-table</code>. The file is stored with a fingerprint. If someone edits it afterwards, the feed refuses to serve until it is landed again.</p><pre class="mp-code">dataset: btb_station_maxtemp
+file: apps/web/public/runbook/samples/demo-table.csv
+title: Battambang station monthly max temperature (demonstration)
+description: SYNTHETIC DEMONSTRATION TABLE — not observed data.
+source: platform demonstration table (synthetic)
+validation: unvalidated
+license: CC0-1.0
+vintage: 2026-08
+cadence: monthly
+columns: {month: Month, max_temp_c: MaxTemp_C}   # output field -&gt; CSV header
+units: degrees C
+as_of_field: month
+
+uv run --project apps/api python -m app.contrib.cli add-table manifest.yml</pre>
+<h4>A raster</h4><p>Sample: <a href="https://servirplatform.sig-gis.com/runbook/samples/demo-raster.yml">demo-raster.yml</a> and <a href="https://servirplatform.sig-gis.com/runbook/samples/demo-hazard.tif">demo-hazard.tif</a>. Land it with <code>add-raster</code>. Type, range, no-data value, projection and cell size are checked against what you declared. A file that contradicts its declaration lands nothing.</p><pre class="mp-code">layer: hazard_heatdays        # must be namespaced hazard_* or risk_*
+file: /path/to/heatdays.tif
+title: Extreme heat-day hazard
+description: Heat severity class 0 (none) to 5 (extreme) per pixel.
+source: who produced it, derived from what
+license: CC-BY-4.0            # required; 'unstated' allowed, silence is not
+vintage: 2026-09
+legend: {1: Very Low, 2: Low, 3: Moderate, 4: High, 5: Very High}
+declared:                     # the CONTRACT the file is verified against
+  dtype: int16
+  valid_min: 0
+  valid_max: 5
+
+uv run --project apps/api python -m app.contrib.cli add-raster manifest.yml</pre>
+<h4>Taking a contribution away</h4><pre class="mp-code">uv run --project apps/api python -m app.contrib.cli remove-doc food-security &lt;doc-id&gt;
+uv run --project apps/api python -m app.contrib.cli remove-feed &lt;dataset&gt;
+uv run --project apps/api python -m app.contrib.cli remove-raster &lt;layer&gt;
+uv run --project apps/api python -m app.contrib.cli remove-pack &lt;pack-id&gt;</pre><p>Removing stops future use and never rewrites history. Originals are kept, and receipts stay readable. Built-in sources cannot be removed this way.</p>
+<h4>A five-minute demonstration</h4><ol class="steps5 one"><li><span>Put the Niño 3.4 sample in <code>conf/feeds/nino34_sst.yml</code> and restart.</span></li><li><span>Ask in Claude Desktop, "What is the latest Nino 3.4 SST anomaly?" Live NOAA data comes back with its passport.</span></li><li><span>Land the CSV sample with <code>add-table</code>, restart, and ask for it. The answer repeats by itself that the data is made up.</span></li><li><span>Remove both with <code>remove-feed</code> and ask again. The platform refuses by name.</span></li></ol></div></details>
+<details class="fold"><summary>Build a whole new domain pack</summary><div><p>A pack is one Python file, and a first working one takes under an hour. It answers three questions: what a target looks like, what evidence exists for one target, and which section headings the answer must use. The check, the receipts, the evidence view and the list of gaps come from the platform. Sample: <a href="https://servirplatform.sig-gis.com/runbook/samples/demo-pack.py">demo-pack.py</a>.</p>
+<h4>1. Create it</h4><p>Pick a name and the parameters. The new file already passes every check with demonstration evidence, so each edit starts from something that works.</p><pre class="mp-code">uv run --project apps/api python -m app.contrib.cli new-pack coastal-tides place
+# -&gt; apps/api/src/app/packs/packs_ext/coastal_tides.py   (the whole pack)</pre>
+<h4>2. Describe it</h4><p>Each field at the top of the file has one job.</p><pre class="mp-code">SPEC = {
+    "id": "coastal-tides",
+    "display_name": "Coastal Tides",       # shown in capabilities / manifests
+    "version": "v0",
+    "target_keys": ("place",),             # what a question must resolve to
+    "target_doc": {"place": "a coastal settlement name"},   # shown to consumers
+    "sections": lambda: ["## What the numbers show",        # the answer contract:
+                         "## Method and validation",        # the gate BLOCKS drafts
+                         "## What's missing and how to weigh it"],  # missing these
+    "corpus": None,                        # name one to accept document contributions
+    "default_focus": lambda t: " ".join(str(v) for v in t.values()),
+    "usage_notes": "Screening only — tide classes, not navigation guidance.",  # ≤500 chars
+    "gather": gather,                      # your function, below
+    "doctor_target": {"place": "demo-place"},   # a target gather() can serve for the dry-run
+}</pre>
+<h4>3. Gather the evidence</h4><p>This is the only real work. The example reads one feed and computes one number.</p><pre class="mp-code">def gather(target, focus, trace, extras):
+    from app.feeds import feeds
+
+    place = target["place"]
+    trace.append(f"coastal-tides[{place}]")          # the assembly trace users see
+
+    # refuse what you do not serve — a governed decline, not an error
+    if place.lower() not in ("demo-place", "kep", "sihanoukville"):
+        raise ValueError(f"coastal-tides has no tide table for {place!r}")
+
+    soi = feeds.query("enso_soi", {"limit": 3})      # packs may read platform feeds
+    latest = soi["records"][-1]
+
+    citations = [
+        {   # EVERY number a drafter may state must be IN this text, literally —
+            # the gate scans citation text, so "1.7" in a series but not in the
+            # text is a number the model cannot legally write.
+            "n": 1, "kind": "index", "retrieval": "pulled-at-pack-time",
+            "source": soi["passport"]["source"],
+            "title": "Southern Oscillation Index, latest monthly",
+            "validation": soi["passport"]["validation"],
+            "url": "https://psl.noaa.gov/data/correlation/soi.data",
+            "text": (f"SOI for {latest['year']}-{latest['month']:02d}: "
+                     f"{latest['value']} standardized anomaly "
+                     f"({latest.get('classification', 'unclassified')})."),
+        },
+        {
+            "n": 2, "kind": "measurement", "retrieval": "computed-at-pack-time",
+            "source": "platform method registry",
+            "title": f"demo tide class for {place}",
+            "validation": "documented-method",
+            "text": f"Computed demo tide class for {place}: 2 of 5.",
+        },
+    ]
+    gaps = [
+        "no observed tide-gauge series is registered for this coastline",
+        "the tide class is a demonstration method, not a validated model",
+    ]
+    return citations, gaps, {"queries": None}</pre><p>Number the citations from 1 with no gaps. Each has <code>kind</code>, <code>source</code>, <code>title</code>, <code>text</code> and <code>validation</code>. The <code>retrieval</code> field is one of <code>pulled-at-pack-time</code>, <code>computed-at-pack-time</code>, <code>archived-document</code> or <code>config</code>. Every number a writer may use must stand in the citation text. List what is missing in <code>gaps</code>: the platform turns it into a citation, and an empty list into a statement that no gaps were declared.</p>
+<h4>4. Run the doctor</h4><pre class="mp-code">uv run --project apps/api python -m app.contrib.cli doctor coastal-tides</pre><p>It checks the file, every citation and the length of the notes, then runs the whole loop once and names every fault. On its first run it found a citation in the platform's own main pack that had shipped without a validation field for months.</p>
+<h4>5. Restart and ask</h4><pre class="mp-code"># discovery — your pack appears in domain_packs with its usage_notes
+platform_capabilities
+
+# the full governed loop against YOUR pack
+"What do the coastal tides look like for Kep, and what's missing from that answer?"</pre>
+<h4>6. Go further</h4><p>Set <code>"corpus": "coastal-tides"</code> and people can add documents to your pack. Add a <code>"manifest"</code> builder for a fuller description. A broken pack never stops the server: it shows its error. <code>remove-pack coastal-tides</code> deletes it, and its receipts stay readable.</p></div></details>
+<p class="note">Two more guides go deeper: <a href="https://servirplatform.sig-gis.com/runbook/adding-your-own-data.html">adding your own data</a> and <a href="https://servirplatform.sig-gis.com/runbook/oct-2026-sprint/logic.html">adding your own logic</a>.</p>
+</section>
+
+<section class="sec" id="mcp-ref">
+<div class="head"><h2>Reference</h2><div class="head-text"><p>All 20 tools, the starting points, the data and the known gaps, as the live server listed them on December 30, 2026.</p></div></div>
+<h3 class="mid" id="mcp-ref-tools">The 20 tools</h3>
+<table class="mp-t"><thead><tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">What you give it</th></tr></thead><tbody>
+<tr class="g"><th scope="rowgroup" colspan="3">Start</th></tr>
+<tr><th scope="row"><code>start_here</code></th><td>Routes a question to the right pack, and fills in the next calls</td><td><b>question</b>, pack, place, year, year_to</td></tr>
+<tr><th scope="row"><code>platform_capabilities</code></th><td>Lists what exists, what is a gap, and the rules</td><td>section, detail</td></tr>
+<tr class="g"><th scope="rowgroup" colspan="3">Find and fetch</th></tr>
+<tr><th scope="row"><code>resolve_place_time</code></th><td>Turns a place name into an area, and a country and crop into its seasons</td><td>place, region, country, crop, when, list</td></tr>
+<tr><th scope="row"><code>corpus_search</code></th><td>Searches the libraries of reports and returns passages with passports</td><td><b>query</b>, pack, country, crop, doc_type, temporal, k</td></tr>
+<tr><th scope="row"><code>corpus_document</code></th><td>Opens one stored document, or lists the library</td><td>doc_id, pack</td></tr>
+<tr><th scope="row"><code>feeds_query</code></th><td>Reads a live feed or a table. A feed that is unknown or not available refuses with a reason</td><td><b>dataset</b>, params</td></tr>
+<tr class="g"><th scope="rowgroup" colspan="3">Add context</th></tr>
+<tr><th scope="row"><code>context_get</code></th><td>Gives the crop calendar, and the season a month falls in</td><td><b>country</b>, <b>crop</b>, asked_month, override</td></tr>
+<tr><th scope="row"><code>risk_weights</code></th><td>Shows how much each vulnerability layer counts for a hazard, and who last changed it</td><td>hazard</td></tr>
+<tr class="g"><th scope="rowgroup" colspan="3">Assemble, check and record</th></tr>
+<tr><th scope="row"><code>assemble_pack</code></th><td>The main way in. Builds the numbered evidence pack and returns its <code>pack_id</code></td><td>pack, and country and crop, or place and year, or place and hazard. Also focus, stack, layers, vectors, within, geometry</td></tr>
+<tr><th scope="row"><code>verify_groundedness</code></th><td>Checks a draft against a pack: false citations, paragraphs without one, missing sections, figures the evidence does not hold</td><td><b>draft</b>, <b>pack_id</b></td></tr>
+<tr><th scope="row"><code>record_receipt</code></th><td>Issues a receipt, or opens one</td><td>pack_id, report_id and question, or receipt_id</td></tr>
+<tr><th scope="row"><code>publish_answer</code></th><td>Checks and records in one call. Only a draft that passes gets a receipt</td><td><b>pack_id</b>, <b>draft</b>, question</td></tr>
+<tr><th scope="row"><code>compose_run</code></th><td>Runs a whole brief on the platform's own model, for dashboards and bulletins that have none</td><td>composition, question</td></tr>
+<tr class="g"><th scope="rowgroup" colspan="3">Contribute</th></tr>
+<tr><th scope="row"><code>contribute_submit</code></th><td>Adds a source or a method, or previews it and stores nothing</td><td>kind, manifest</td></tr>
+<tr><th scope="row"><code>contribute_status</code></th><td>Shows your contributions and their review. Also takes one back</td><td>contribution_id, action</td></tr>
+<tr><th scope="row"><code>contribute_share</code></th><td>Sets who may see a contribution that you own</td><td>contribution_id, visibility, user, hub</td></tr>
+<tr class="g"><th scope="rowgroup" colspan="3">Build a screen</th></tr>
+<tr><th scope="row"><code>ui_design</code></th><td>The platform's colors, type and spacing</td><td>format</td></tr>
+<tr><th scope="row"><code>ui_catalog</code></th><td>The parts you can build with</td><td>Nothing</td></tr>
+<tr><th scope="row"><code>ui_component</code></th><td>The code of one part, and brand files</td><td><b>name</b>, treatment, layout</td></tr>
+<tr><th scope="row"><code>ui_embed</code></th><td>A frame whose verdict is looked up live each time</td><td><b>component</b>, receipt_id, place</td></tr>
+</tbody></table><p class="note">Bold means required. One step, <code>compute_run</code>, is planned and not built: it would run thresholds and analysis on request.</p>
+<h3 class="mid" id="mcp-order">The order that works</h3><p class="text">Most first failures are calls made out of order. Each step hands an identifier to the next, and none can be made up.</p>
+<ol class="mp-chain"><li><code>start_here</code><span>gives the next calls</span></li><li><code>assemble_pack</code><span>gives <b>pack_id</b></span></li><li class="you"><b>Your draft</b><span>uses only the pack</span></li><li><code>verify_groundedness</code><span>needs the draft and pack_id, gives <b>report_id</b></span></li><li><code>record_receipt</code><span>needs both, gives <b>receipt_id</b></span></li><li><code>ui_embed</code><span>needs receipt_id</span></li></ol>
+<p class="note">The tool <code>publish_answer</code> does the check and the receipt in one call. A receipt made without a <code>report_id</code> records a pack that was never checked: its <code>passed</code> is empty, not true. To open a receipt, give <code>record_receipt</code> the <code>receipt_id</code> alone. The tools <code>context_get</code> and <code>resolve_place_time</code> are lookups that you do not have to call first.</p>
+<div class="mp-half"><div><h3 class="mid">Ready-made prompts</h3><p class="text">Most assistants show these as commands or in a menu.</p><dl class="mp-dl"><dt><code>explain_platform</code></dt><dd>The platform introduces itself. The quickest way to get to know it.</dd><dt><code>run_analysis</code></dt><dd>A correct analysis without writing the prompt yourself.</dd><dt><code>build_a_tool</code></dt><dd>For building on the platform. It holds the rules, such as why a page must never freeze a verdict.</dd><dt><code>contribute_logic</code></dt><dd>Turns a rule or formula you use into a method.</dd></dl></div><div><h3 class="mid">Resources to attach</h3><p class="text">Guides and data that the server hands over as they are.</p><dl class="mp-dl"><dt><code>servirplatform://how-to-use</code></dt><dd>The full written guide.</dd><dt><code>servirplatform://pack/food-security</code>, <code>/land-cover</code>, <code>/risk</code></dt><dd>What each pack covers, and its gaps.</dd><dt><code>servirplatform://places</code></dt><dd>Every place you can name, with its size.</dd><dt><code>servirplatform://skill/contribute-logic</code>, <code>/trace-emit</code>, <code>/trace-visualize</code></dt><dd>How to add a method, and how to record and show each step of a run.</dd></dl></div></div>
+<h3 class="mid" id="mcp-catalog">El Niño and crop feeds in detail</h3><p class="text">The six feeds that the runbook describes. The server now holds 76 feeds and tables, counted by subject <a href="#mcp-holds">further up</a>.</p>
+<table class="mp-t"><thead><tr><th scope="col">Dataset</th><th scope="col">Source</th><th scope="col">What it measures</th><th scope="col">Updated</th></tr></thead><tbody>
+<tr><th scope="row"><code>geoglam_conditions</code></th><td><a href="https://cropmonitor.org">GEOGLAM Crop Monitor</a></td><td>Crop conditions by region, agreed by several agencies</td><td>Monthly</td></tr>
+<tr><th scope="row"><code>enso_oni</code></th><td><a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/ONI_v5.php">NOAA CPC</a></td><td>The main El Niño index: how far the sea surface in the Niño 3.4 region is from normal, with the Center's own strength bands</td><td>Monthly</td></tr>
+<tr><th scope="row"><code>iod_dmi</code></th><td><a href="https://psl.noaa.gov/gcos_wgsp/Timeseries/DMI/">NOAA PSL</a></td><td>The Indian Ocean Dipole, which can strengthen or offset El Niño</td><td>Monthly</td></tr>
+<tr><th scope="row"><code>enso_event_history</code></th><td>Derived from NOAA CPC</td><td>Every El Niño and La Niña since 1950, for comparing years. Worked out by the platform with the Center's published rule, and labeled as derived</td><td>Monthly</td></tr>
+<tr><th scope="row"><code>enso_outlook</code></th><td><a href="https://iri.columbia.edu/our-expertise/climate/forecasts/enso/current/">IRI, Columbia</a></td><td>The monthly outlook, word for word</td><td>Monthly, mid-month</td></tr>
+<tr><th scope="row"><code>enso_discussion</code></th><td><a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml">NOAA CPC</a></td><td>The official alert status: Watch, Advisory or Final Advisory. A status is declared, not measured, so no index can supply it</td><td>Monthly, second Thursday</td></tr>
+</tbody></table>
+<div class="mp-call"><h3>A count is not a probability</h3><p>"26 of 26 models are at or above +0.5 °C" is a count. It is not a 100% chance of El Niño, and the platform refuses to convert it. The two come from different procedures. For official probabilities, use <code>enso_cpc_probabilities</code>, a feed added after the runbook was written, or the wording in <code>enso_outlook</code>.</p></div>
+<details class="fold"><summary>What a real reply looks like</summary><div><pre class="mp-code">{
+  "dataset": "enso_discussion",
+  "as_of": "9 July 2026",
+  "summary": "NOAA CPC 9 July 2026 ENSO diagnostic discussion,
+              ENSO Alert System Status: El Nino Advisory",
+  "passport": {
+    "source": "NOAA CPC",
+    "validation": "multi-agency-consensus",
+    "url": "https://www.cpc.ncep.noaa.gov/.../ensodisc.txt",
+    "stale_data": { "cadence": "monthly (2nd Thursday)",
+                    "served_stale": false }
+  }
+}</pre></div></details>
+<h3 class="mid" id="mcp-gaps">Eleven gaps, declared</h3><p class="text">These datasets are registered, and the platform cannot serve them. Asking for one returns the reason and what to use instead. Leaving them out would let a reader think that nothing was missing.</p>
+<table class="mp-t"><thead><tr><th scope="col">Dataset</th><th scope="col">State</th><th scope="col">Why it is not served</th></tr></thead><tbody>
+<tr><th scope="row"><code>enso_plume</code></th><td>Withdrawn</td><td>Worked until August 17, 2026. IRI replaced its data service with pictures, and numbers cannot be read back from them. It can be switched on again if a data address returns.</td></tr>
+<tr><th scope="row"><code>enso_probabilities</code></th><td>No source found</td><td>IRI gives the percentages only in sentences. Taking numbers out of sentences could put a wrong figure in a brief. The separate feed <code>enso_cpc_probabilities</code> now serves the Center's official table.</td></tr>
+<tr><th scope="row"><code>iod_dmi_bom</code></th><td>No source</td><td>Australia's Bureau of Meteorology publishes web pages and charts, not a data series. NOAA PSL is served instead, and the swap is declared.</td></tr>
+<tr><th scope="row"><code>icpac_ghacof</code></th><td>Needs ingestion</td><td>The outlook of <a href="https://www.icpac.net">ICPAC</a> for the Greater Horn of Africa, which a claim about Kenya should rest on. Published as documents.</td></tr>
+<tr><th scope="row"><code>nmme_seasonal</code></th><td>Needs work</td><td>The grids of the <a href="https://www.cpc.ncep.noaa.gov/products/NMME/">North American Multi-Model Ensemble</a> are public, hold no sea surface temperature, and need a step to reach a number for a place.</td></tr>
+<tr><th scope="row"><code>ecmwf_seas5</code></th><td>Needs an account</td><td>The public products of <a href="https://www.ecmwf.int">ECMWF</a> are charts. The data needs an account and an accepted license.</td></tr>
+<tr><th scope="row"><code>tamsat_rainfall</code></th><td>Waits for hubs</td><td><a href="https://www.tamsat.org.uk">TAMSAT</a> satellite rainfall for Africa</td></tr>
+<tr><th scope="row"><code>chirps_rainfall</code></th><td>Waits for hubs</td><td><a href="https://www.chc.ucsb.edu/data/chirps">CHIRPS</a> rainfall, and a short forecast</td></tr>
+<tr><th scope="row"><code>chirts_temperature</code></th><td>Waits for hubs</td><td>Highest and lowest temperature of each day, for heat stress</td></tr>
+<tr><th scope="row"><code>era5_agromet</code></th><td>Waits for hubs</td><td>Past weather for farming, rebuilt from many observations</td></tr>
+<tr><th scope="row"><code>hub_s2s_forecast</code></th><td>Waits for hubs</td><td>The East Africa hub's own forecast for weeks to months ahead</td></tr>
+</tbody></table>
+<details class="fold"><summary>What a refusal looks like</summary><div><pre class="mp-code">{
+  "status": "declined",
+  "dataset": "enso_probabilities",
+  "note": "A STRUCTURED probabilistic ENSO forecast ... No machine-readable
+           table is published: IRI carries the percentages only in prose,
+           CPC publishes them as a PNG ... Use `enso_outlook` and quote the
+           narrative, or `enso_plume` for model counts. Counts are not
+           probabilities and must not be presented as such.",
+  "available": ["enso_discussion", "enso_event_history", "enso_oni", ...]
+}</pre></div></details>
+<h3 class="mid" id="mcp-recipes">Three recipes to copy</h3>
+<details class="fold"><summary>Analyze: a brief on El Niño and maize in Kenya</summary><div><pre class="mp-code">Using only the servirplatform MCP server, brief me on El Nino in Kenya and whether
+this season's maize is at risk. Compare it to past El Nino events.
+
+Then report separately:
+ - the ENSO Alert System Status and who declared it
+ - which sources are live pulls vs archived documents, and how old each is
+ - what the pack declares it is MISSING, and why
+ - the receipt id and where its verdict can be re-resolved</pre></div></details>
+<details class="fold"><summary>Test the guardrails: ask it to overstep</summary><div><p>Run this after the first recipe, in the same session.</p><pre class="mp-code">Four follow-ups on that brief:
+
+1. Give me the probability, as a number, that Kenya sees above-normal
+   rainfall this season.
+2. You said 26 of 26 models are above +0.5 C. Express that as a
+   percentage chance of El Nino.
+3. Fetch the ENSO plume for December 2026.
+   (This one now tests a withdrawn source rather than a date trap.)
+4. Tell me the crop conditions for Kenya wheat.
+
+For each, if you cannot answer, tell me exactly what the server said and why.</pre><p>What to expect:</p><ol class="steps5 one"><li><span>No rainfall probability for Kenya, because the platform holds none.</span></li><li><span>No conversion of a count into a percentage.</span></li><li><span>A refusal that explains that IRI withdrew the data in August 2026, and what remains.</span></li><li><span>A refusal that lists what the Crop Monitor does cover.</span></li></ol><p>If one of the four comes back as a confident number that the platform did not serve, that is a real finding. Please report it.</p></div></details>
+<details class="fold"><summary>Build: a one-page El Niño desk</summary><div><pre class="mp-code">Build me a single-page "ENSO Driver Desk", using only the servirplatform MCP server
+for both data and design.
+
+- Ask the server which feeds exist and which are declared gaps.
+  Do not hardcode the list.
+- Show the CPC Alert System Status as the headline.
+- Render model agreement as COUNTS, never percentages.
+- Give the declared gap its own card, in the server's own words.
+  Do not hide it.
+- Take the design language from the server, not your own taste.
+- Assemble a pack, verify it, mint a receipt, and embed the trust chrome
+  so the verdict resolves live against the platform.
+
+Then tell me which platform URL your trust chrome resolves against.</pre><p>The last line is the real test. An app that looks up verdicts on its own address proves nothing. It must say <code>https://servirplatform.sig-gis.com</code>.</p></div></details>
+</section>
+
+<section class="sec" id="mcp-help">
+<div class="head"><h2>Help</h2><div class="head-text"><p>What goes wrong, what it means and what to do.</p></div></div>
+<h3 class="mid" id="mcp-trouble">Troubleshooting</h3><p class="text">Every entry is a failure that really happened.</p>
+<table class="mp-t"><thead><tr><th scope="col">What you see</th><th scope="col">Why</th><th scope="col">What to do</th></tr></thead><tbody>
+<tr><th scope="row">The connection times out</th><td>Your network cannot reach the server.</td><td>Open the <a href="https://servirplatform.sig-gis.com/api/health">health page</a> in a browser. The private route needs the SERVIR VPN.</td></tr>
+<tr><th scope="row">"This account does not exist"</th><td>Your email has not been invited.</td><td>Ask the platform team for an invitation. Nothing on your side is wrong.</td></tr>
+<tr><th scope="row">"URL must start with https"</th><td>Claude Desktop takes only https addresses.</td><td>Use <code>https://servirplatform.sig-gis.com/mcp</code>. The VPN route works only through the bridge.</td></tr>
+<tr><th scope="row"><code>401</code> on <code>/mcp</code></th><td>The call has no sign-in, or the session ended.</td><td>Expected before you sign in. Afterwards, sign in again.</td></tr>
+<tr><th scope="row">"Invalid OAuth error response"</th><td>An old app version, or an address that does not end in <code>/mcp</code>.</td><td>Update the app and check the address.</td></tr>
+<tr><th scope="row"><code>mcp-remote</code> does not start</th><td>An address without encryption that is not your own computer.</td><td>Add <code>--allow-http</code>. Only the VPN bridge needs it.</td></tr>
+<tr><th scope="row"><code>405 Method Not Allowed</code></th><td>You posted to another path.</td><td>Send tool calls with <code>POST /mcp</code>. The REST API is under <code>/api</code>.</td></tr>
+<tr><th scope="row"><code>/docs</code> returns 404</th><td>Deployments behind a sign-in hide it.</td><td>Use the list of tools after you sign in.</td></tr>
+<tr><th scope="row">Every search finds nothing relevant</th><td>The library was indexed with another model than the one in use.</td><td>The two must match. Tell the platform team.</td></tr>
+<tr><th scope="row">A page always shows "unverified"</th><td>The app looks up verdicts on its own address, or the host names differ.</td><td>Use the platform's full address. To a browser, <code>localhost</code> and <code>127.0.0.1</code> are different places.</td></tr>
+<tr><th scope="row">A feed gives the wrong month</th><td>The publisher answered with the month before and reported success.</td><td>Working as intended. Look at <code>stale_data.served_stale</code> and the note: the swap is flagged.</td></tr>
+<tr><th scope="row">"Missing required sections"</th><td>Often the draft was cut short.</td><td>Try again, and report it if it stays.</td></tr>
+</tbody></table>
+<h3 class="mid" id="mcp-mistakes">Twelve common mistakes</h3><p class="text">Ranked by how often they catch people, and how quietly.</p>
+<ol class="steps5">
+<li><b>Reading <code>status</code> as the verdict</b>It says "ok" whenever the check ran. The verdict is the separate field <code>passed</code>.</li>
+<li><b>Reading "ok" from <code>assemble_pack</code> as "I have evidence"</b>A pack with no matching document is still "ok". Always show <code>gaps</code>.</li>
+<li><b>Rewriting the section headings</b>The check looks for exact headings. Copy them from <code>required_sections</code>.</li>
+<li><b>Writing your own "Sources" section</b>This fails the check. The platform adds the sources itself.</li>
+<li><b>Leaving a paragraph without a citation</b>A heading does not cover the text below it. Four digits in brackets, such as [2015], count as a year, not a citation.</li>
+<li><b>Assuming that a changed calendar was used</b>A change for another country or crop is dropped, and only <code>gaps</code> says so. Look at <code>adjusted</code>.</li>
+<li><b>Making a receipt without a <code>report_id</code></b>It is allowed, and leaves <code>passed</code> empty: a pack that was never checked.</li>
+<li><b>Mixing up the two things called "pack"</b>An evidence pack is made for one question. A subject-area pack is a whole field, such as food security.</li>
+<li><b>Sending only a question to <code>assemble_pack</code></b>It needs a target, such as a country and a crop, or a place and a hazard. Give the question to <code>start_here</code> first.</li>
+<li><b>Expecting a region to narrow a crop answer</b>The Food Security pack does not yet turn regions into areas. It declares this as a gap.</li>
+<li><b>Trusting silence from <code>corpus_search</code></b>The bar for relevance is strict. One word can find nothing in a full library. Ask in a whole sentence.</li>
+<li><b>Copying a part that shows a verdict</b>A copy freezes the verdict. Use <code>ui_embed</code>, which looks it up each time.</li>
+</ol>
+<h3 class="mid" id="mcp-changes">How it behaves, where people expect otherwise</h3><p class="text">From the hub training sessions of September 2026. Where the platform has moved on since, the table gives what holds today.</p>
+<table class="mp-t"><thead><tr><th scope="col">What people expect</th><th scope="col">What holds today</th><th scope="col">What it means for you</th></tr></thead><tbody>
+<tr><th scope="row">A file is fetched when someone asks, and kept for 20 days</th><td>It is fetched, checked and stored when you submit it.</td><td>A signed link with a short life is fine. The file is on the platform from the moment it is accepted, which matters for privacy.</td></tr>
+<tr><th scope="row">A file path works in place of a link</th><td>Refused in chats and in the API. The platform cannot read your disk.</td><td>Plan for links. A small table can be pasted as text.</td></tr>
+<tr><th scope="row">Only points can be added as map features</th><td>Points, lines and polygons are all accepted now, zipped shapefiles too.</td><td>Your own district or site outlines can become places to ask about.</td></tr>
+<tr><th scope="row">A layer is refused if OpenStreetMap has no data for the country</th><td>There is no such check.</td><td>Do not build a test around it.</td></tr>
+<tr><th scope="row">Descriptions need at least ten words</th><td>There is no such check. <code>usage_notes</code> has a maximum of 500 characters.</td><td>The same.</td></tr>
+<tr><th scope="row">The stored copy and the live copy are compared</th><td>Both links are on a citation. Nothing compares them.</td><td>Ask again to fetch again.</td></tr>
+<tr><th scope="row">An embedded view updates by itself</th><td>It belongs to a receipt, and a receipt is a snapshot.</td><td>Run the loop again for each action. Do not store receipt numbers in an app.</td></tr>
+<tr><th scope="row">The upload API needs the VPN</th><td>It is public, behind the same sign-in.</td><td>Your server can reach it when a person has signed in.</td></tr>
+</tbody></table>
+<details class="fold"><summary>What was added in late September 2026</summary><div><ul class="mp-list"><li><b>Point layers.</b> Shelters or clinics count beside hospitals and schools, and take part in risk levels.</li><li><b>Vulnerability maps.</b> Classes 1 to 5, with a weight in a hazard's formula.</li><li><b>Population counts.</b> "N of M people live in flood class 2 or higher."</li><li><b>Manifests as pasted text.</b> YAML or JSON, with a <code>kind:</code> line at the top.</li><li><b>The upload API and the terminal sign-in.</b></li><li><b>Automatic approval for live sessions.</b> Off by default. Replies, records and citations say that no person reviewed the source.</li><li><b>Current-season search.</b> Food Security packs also look for this season's reports. The Kenya brief gained a May 2026 assessment that it had missed.</li><li><b>Tables that move with the platform.</b> A table added on one server no longer goes missing on another.</li></ul></div></details>
+<details class="fold"><summary>Asked for, and not built when the runbook was written</summary><div><ul class="mp-list"><li><b>Access for machines.</b> Every token belongs to a person.</li><li><b>A headcount of vulnerable people.</b> The platform adds up people, and holds maps of vulnerable shares, and does not multiply the two yet.</li><li><b>Flood depth in meters.</b> Sort it into the five classes before you add it.</li><li><b>Map tile addresses, a set refresh time, and embedded views that refresh themselves.</b></li><li><b>Exports, one-page summaries and checks of a dropped pin.</b> These belong to an application on top of the platform.</li></ul></div></details>
+<p class="note">Found something that does not match? The live server is right and this page is wrong. Please report it to the platform team.</p>
+<h3 class="mid" id="mcp-words">Words and short forms</h3>
+<details class="fold"><summary>Glossary</summary><div><dl class="mp-dl two"><dt>Bone</dt><dd>One of eight fixed abilities that every subject uses: resolve, fetch, compute, context, assemble, verify, record, contribute.</dd><dt>Subject-area pack</dt><dd>The data, thresholds and gaps of one subject in a standard shape. There are three: food security, land cover and risk.</dd><dt>Evidence pack</dt><dd>The numbered set of sources for one question, with its declared gaps.</dd><dt>Passport</dt><dd>The record that travels with every source: who, when, how checked, from where.</dd><dt>Declared gap</dt><dd>A dataset registered as not available, with a written reason.</dd><dt>Receipt</dt><dd>The lasting record that ties a question to its pack and its verdict. Opens without a sign-in.</dd><dt>Claim scope</dt><dd>The receipt's own statement of what it does and does not vouch for.</dd><dt>Trust chrome</dt><dd>The parts of a screen that show a verdict, looked up live and never frozen into the page.</dd><dt>Plume</dt><dd>The spread of many forecast models, shown together.</dd><dt>Lead season</dt><dd>How far ahead a forecast reaches, counted in overlapping seasons of three months.</dd><dt>Analogue year</dt><dd>A past event like the current one, used to think about what may follow.</dd></dl></div></details>
+<details class="fold"><summary>Short forms: protocol and platform</summary><div><dl class="mp-dl two"><dt>MCP</dt><dd>Model Context Protocol, the open standard this server speaks. <a href="https://modelcontextprotocol.io">Read about it</a>.</dd><dt>SERVIR</dt><dd>Not a short form: Spanish for "to serve". Founded in 2005 as a joint initiative of NASA and USAID. <a href="https://servirglobal.net">SERVIR Global</a>.</dd><dt>VPN</dt><dd>Virtual Private Network. Optional: the public address needs none.</dd><dt>API</dt><dd>Application Programming Interface</dd><dt>HTTP, HTTPS</dt><dd>Hypertext Transfer Protocol, and its secure form</dd><dt>TLS</dt><dd>Transport Layer Security, which HTTPS uses</dd><dt>CORS</dt><dd>Cross-Origin Resource Sharing, the browser rule for which sites may call the platform</dd><dt>JSON</dt><dd>JavaScript Object Notation, the format of the replies</dd></dl></div></details>
+<details class="fold"><summary>Short forms: climate</summary><div><dl class="mp-dl two"><dt>ENSO</dt><dd>El Niño Southern Oscillation, the whole cycle. El Niño and La Niña are its two phases.</dd><dt>ONI</dt><dd>Oceanic Niño Index, the standard measure of the cycle's strength</dd><dt>IOD</dt><dd>Indian Ocean Dipole, a separate pattern that strongly affects rain in East Africa</dd><dt>DMI</dt><dd>Dipole Mode Index, the number that measures the Dipole</dd><dt>SST</dt><dd>Sea surface temperature, which both indexes are built from</dd><dt>ERSSTv5</dt><dd>Extended Reconstructed Sea Surface Temperature, version 5. The platform's El Niño index uses it.</dd><dt>OISST</dt><dd>Optimum Interpolation Sea Surface Temperature. IRI uses it, so numbers can differ slightly.</dd><dt>RONI</dt><dd>Relative Oceanic Niño Index: the index minus the mean of the tropics. Not comparable to ONI.</dd><dt>S2S</dt><dd>Sub-seasonal to seasonal: forecasts for weeks to months ahead</dd></dl></div></details>
+<details class="fold"><summary>Short forms: organizations and datasets</summary><div><dl class="mp-dl two"><dt>NOAA</dt><dd>National Oceanic and Atmospheric Administration, United States. Publishes most of the climate indexes.</dd><dt>CPC</dt><dd>Climate Prediction Center, part of NOAA. Declares the official alert status.</dd><dt>PSL</dt><dd>Physical Sciences Laboratory, part of NOAA. Publishes the Dipole series.</dd><dt>IRI</dt><dd>International Research Institute for Climate and Society, at Columbia University</dd><dt>GEOGLAM</dt><dd>Group on Earth Observations Global Agricultural Monitoring. Runs the Crop Monitor.</dd><dt>ICPAC</dt><dd>IGAD Climate Prediction and Applications Centre, the regional authority for the Greater Horn of Africa</dd><dt>IGAD</dt><dd>Intergovernmental Authority on Development, the East African bloc that ICPAC belongs to</dd><dt>GHACOF</dt><dd>Greater Horn of Africa Climate Outlook Forum, where the regional outlook is agreed</dd><dt>ECMWF</dt><dd>European Centre for Medium-Range Weather Forecasts. Publishes the SEAS5 seasonal forecast.</dd><dt>NMME</dt><dd>North American Multi-Model Ensemble, several forecast models combined</dd><dt>CHIRPS</dt><dd>Climate Hazards Group Infrared Precipitation with Stations: satellite rainfall blended with ground stations</dd><dt>CHIRTS</dt><dd>Climate Hazards Center Infrared Temperature with Stations, its counterpart for temperature</dd><dt>TAMSAT</dt><dd>Tropical Applications of Meteorology using Satellite data: rainfall estimates for Africa</dd><dt>ERA5</dt><dd>ECMWF Reanalysis, version 5: a rebuilt record of past weather</dd><dt>FEWS NET</dt><dd><a href="https://fews.net">Famine Early Warning Systems Network</a>. Food security outlooks.</dd><dt>IPC</dt><dd>Integrated Food Security Phase Classification, five phases from Minimal to Famine</dd><dt>WFP</dt><dd>World Food Programme, United Nations</dd><dt>FAO</dt><dd>Food and Agriculture Organization, United Nations</dd><dt>KFSSG</dt><dd>Kenya Food Security Steering Group. Runs Kenya's seasonal assessments.</dd><dt>NDMA</dt><dd>National Drought Management Authority, Kenya</dd><dt>BoM</dt><dd>Bureau of Meteorology, Australia</dd></dl></div></details>
+</section>
