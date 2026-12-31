@@ -23,6 +23,10 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "source/06-nrm.html"
 THEMES = ROOT / "source/06-nrm-themes.html"
 DETAIL = ROOT / "source/06-nrm-engineering.html"
+# The full method page of each theme, in source/methods-nrm/.
+METHOD = {"land": "land-cover", "forest": "deforestation", "mining": "gold-mining", "charcoal": "charcoal", "carbon": "forest-carbon", "redd": "redd",
+          "mangrove": "blue-carbon", "water": "wetlands", "species": "biodiversity", "services": "ecosystem-services", "wildlife": "wildlife-trafficking",
+          "restore": "restoration"}
 FULL = ROOT / "full-plan.html"
 
 # state: label, colour class, meaning. The words and colours are shared by all three platforms.
@@ -179,6 +183,7 @@ def matrix(data: dict) -> str:
             more = "".join(f"<div><b>{name}</b>" + "".join(f"<p>{lead}{escape(t[k][f])}</p>" for f, lead in (("works", ""), ("limit", "<i>Limit:</i> "))
                                                            if t[k].get(f)) + "</div>" for k, name in CLOCKS.items())
             more += f'<div><b>Starts from</b><p>{escape(t["from"])}</p></div>'
+            more += f'<p class="g4-method"><a href="methods-nrm/{METHOD[t["id"]]}.html">Read the full method</a></p>'
             out.append(f'<details class="g4-haz"><summary><span class="g4-name">{t["n"]} {escape(t["name"])}<small>{escape(t["result"])}</small></span>{chips}'
                        f'</summary>\n<div class="g4-more"><div><b>Known weak spot</b><p>{escape(t["weak"])}</p><b>Next step</b>'
                        f'<p>{escape(t["next"])}</p></div>{more}</div></details>')
