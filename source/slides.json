@@ -1842,6 +1842,15 @@
     "sub": "121 maps can be made now, 13 in part, and 16 are still to come. The label n/a means the measure does not apply."
    },
    {
+    "site": "risk-who"
+   },
+   {
+    "site": "risk-covered"
+   },
+   {
+    "site": "risk-steps"
+   },
+   {
     "blocks": [
      {
       "t": "gallery",
@@ -2617,7 +2626,7 @@
         "Social vulnerability",
         "WorldPop age/sex and Meta Relative Wealth Index",
         "100 m, 2.4 km",
-        "Which index is authoritative, unresolved"
+        "No index chosen yet. We propose to count each group on its own first"
        ],
        [
         "Nature",
@@ -2652,7 +2661,7 @@
         "Critical infrastructure",
         "OpenStreetMap, roads, health, schools, power",
         "Vector, continuous",
-        "Completeness varies; needs a coverage flag"
+        "Completeness varies; needs a coverage flag. First results for roads and power"
        ]
       ]
      },

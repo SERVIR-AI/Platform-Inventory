@@ -123,6 +123,16 @@ def site(k):
                 x=X0+(i%4)*291;z=y+(i//4)*(ch+12);f=INK if c==YEL else 'FFFFFF';cw=570 if i==len(L)-1 and i%4<3 else 279;r+=[R(x,z,cw,ch,c,'decision '+a),T(x+14,z+8,60,30,a,16,f,wt=500),T(x+70,z+12,cw-84,22,s,10,f,al='right'),T(x+14,z+42,cw-28,ch-46,t,11 if hh(t,cw-28,11)<ch-46 else 10,f)]
             return r
         return dict(title=h+(', 1 to 12' if k[-1]=='1' else ', 13 to 23'),sub=p,blocks=[dict(t='raw',h=460,draw=d)])
+    if k=='risk-who':
+        n,h,p=head('04-global-risk','#gr-counted');c=n.select('.g4-uc')
+        return dict(title='Who and what is at risk',sub=h+'. '+p,blocks=[dict(t='table',head=['']+[gt(q) for q in c[0].select('dt')],rows=[[gt(u.h4)]+[gt(q) for q in u.select('dd')] for u in c])])
+    if k=='risk-covered':
+        n,h,p=head('04-global-risk','#gr-covered');d=json.load(open(ROOT+'data/risk-coverage.json',encoding='utf-8'));w={'yes':'Counted','part':'In part','no':'Not yet'}
+        return dict(title=h,sub=p,blocks=[dict(t='matrix',tight=1,head=['Hazard','People','Vulnerable groups','Infrastructure','Environment'],rows=[[r['name']]+[dict(t='cell',s=w[r[q][0]],text='') for q in('people','vulnerable','infrastructure','environment')] for r in d['hazards']]),dict(t='note',lead='',text='"In part" means only some of it, or kept apart from the total. Checked on '+d['as_of']+'. The methods pages say what each hazard counts.')])
+    if k=='risk-steps':
+        n,h,p=head('04-global-risk','#gr-at-risk-plan');it=[]
+        for i,l in enumerate(n.select('ol li')): b=gt(l.b);it.append(dict(n=str(i+1),head=b,body=gt(l)[len(b):].strip()))
+        return dict(title=h,sub=p,blocks=[dict(t='steps',items=it)])
     raise SystemExit('no slide called '+k)
 class R_uns(str):
     """Table text that keeps its colored squares."""
