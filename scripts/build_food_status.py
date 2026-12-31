@@ -35,12 +35,22 @@ CLOCKS = {"map": "Where it grows", "now": "How it is doing", "season": "What it 
 SCALES = {"global": "Every country", "regional": "Several countries", "local": "One country or smaller"}
 COVERS = {"field": "Field, crop", "farm": "Farm care", "pests": "Pests", "harvest": "Harvest", "chain": "Mills, roads",
           "people": "People", "climate": "Warmer climate"}
+METHODS = {"Pasture": "rangeland", "Roads and markets": "roads-trade-and-prices", "Irrigation": "farm-management",
+           "Fertilizer": "farm-management", "Till or no till": "farm-management", "Pests and disease": "disease-and-pests",
+           "Where crops will suit": "crops-in-a-warmer-climate"}
 VERBS = {"live": "live", "passed": "pass in part", "runs": "run", "held": "failed", "started": "waiting for data",
          "none": "not built", "na": "not planned"}
 
 
 def label(state: str) -> tuple[str, str]:
     return NOT_PLANNED if state == "na" else STATES[state][:2]
+
+
+def method(name: str, link: str = "Read the full method") -> str:
+    """The methods page of a crop or block, where there is one."""
+    slug = METHODS.get(name, re.sub(r"\W+", "-", name.lower()))
+    there = (ROOT / f"source/methods-food/{slug}.html").exists()
+    return f'<p class="g4-method"><a href="methods-food/{slug}.html">{link}</a></p>' if there else ""
 
 
 def count(data: dict) -> Counter:
@@ -208,7 +218,7 @@ def picture(data: dict) -> str:
                      f'<h5>As the climate changes</h5><p>{escape(climate["question"])}</p>')
         panels.append(f'<div class="fs-panel" id="{slug}" popover><button type="button" popovertarget="{slug}" '
                       f'popovertargetaction="hide">Close</button><h4>{escape(block["title"])}</h4><p>{escape(block["does"])}</p>'
-                      f'{scale_bar(parts)}<h5>Status</h5><ul>{rowset}</ul>{extra}</div>')
+                      f'{scale_bar(parts)}<h5>Status</h5><ul>{rowset}</ul>{extra}{method(block["title"])}</div>')
         if groups[0][0] == block["title"]:  # the block is its only part, so the block itself takes the color
             text, cls = label(parts[0]["state"])
             return (f'<button type="button" class="fs-block fs-part {cls}" data-s="{parts[0]["state"]}" popovertarget="{slug}">'
@@ -246,7 +256,7 @@ def matrix(data: dict) -> str:
                                                         if c[k].get(f)) + "</div>" for k, t in CLOCKS.items())
             out.append(f'<details class="g4-haz"><summary><span class="g4-name">{escape(c["name"])}<small>{escape(c["result"])}</small></span>{chips}'
                        f'</summary>\n<div class="g4-more"><div><b>Known weak spot</b><p>{escape(c["weak"])}</p><b>Next step</b>'
-                       f'<p>{escape(c["next"])}</p></div>{more}</div></details>')
+                       f'<p>{escape(c["next"])}</p></div>{more}{method(c["name"])}</div></details>')
     out.append("</div>")
     return "\n".join(out)
 
