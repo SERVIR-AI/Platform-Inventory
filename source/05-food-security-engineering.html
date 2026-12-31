@@ -43,7 +43,7 @@
 <p>Twenty-three hub-submitted cases already sit behind this platform's PDD. The <a href="05-food-security.html#fs-users">twelve on the Food Security page</a> are the ones documented publicly with a named institution and a named decision, which makes them the strongest evidence of real demand.</p>
 <div class="table-scroll">
 <table>
-<thead><tr><th>Use case</th><th>Where it sits in the build matrix</th></tr></thead>
+<thead><tr><th>Use case</th><th>Where it sat in the September 2026 matrix</th></tr></thead>
 <tbody>
 <tr><td>Crop mapping and condition: Senegal</td><td>Sorghum &amp; millet × Clocks 1–2 · Backbone</td></tr>
 <tr><td>In-season wheat mapping: Afghanistan</td><td>Wheat × Clocks 1–2 — <em>the cell already marked "built"</em></td></tr>
@@ -80,8 +80,57 @@
 <div class="card"><span class="tag">Yield test</span><h4>Four simple guesses to beat</h4><p>The average, the last known yield, the trend, and the mean of the last three. Each past year is forecast with only what was known then.</p></div>
 <div class="card"><span class="tag">Food shock</span><h4>Harvest to price to family</h4><p>The model moves food along real roads from surplus to shortage, finds the price in each place, and then asks which households can still afford it.</p></div>
 </div>
-<h3 class="subhead" id="fs-matrix-plan">Fig. 4 — The build matrix</h3>
-<p>This is the build plan from September 2026: what each cell would be made from. For what has been built and tested since, see the <a href="05-food-security.html#fs-crops">status of each crop</a>.</p>
+<h3 class="subhead" id="fs-elements">Fig. 4 — The 34 elements to build and improve</h3>
+<p>Each element runs on its own. It never calls another one. It writes a dated result to a shared shelf, and other elements read the newest result they need from there, so any element can be improved without breaking the rest. On December 30, 2026, 33 of the 34 ran in a private preview. The services counted on the main page are a different unit: questions that other software can ask. Running is not the same as right, so read the trust column first.</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th>Element</th><th>Reads from</th><th>Hands over</th><th>How far to trust it</th><th>Next step</th></tr></thead>
+<tbody>
+<tr><th colspan="5" scope="colgroup">Data products</th></tr>
+<tr><td><b>Shared harvests and weather</b><br/><code>shared_data</code></td><td>No other element</td><td>Harvests, places, crop area and monthly weather</td><td>Rain holds up against gauges. Use temperature as a change from usual, not in raw degrees</td><td>Switch to the new African rain record and repeat the tests that use it</td></tr>
+<tr><td><b>Crop calendars</b><br/><code>crop_calendars</code></td><td>No other element</td><td>Planting and harvest dates, and a second set for the gaps</td><td>Planting is within about two weeks on African maize. Western Kenya fails, and 95% of the gap dates are untested</td><td>Check the gap dates</td></tr>
+<tr><td><b>Mills, stores and markets</b><br/><code>food_sites</code></td><td>No other element</td><td>Site locations</td><td>Shows where known sites are, not how many exist. Failed against seven outside lists</td><td>Add national lists, with capacity</td></tr>
+<tr><td><b>Soil moisture</b><br/><code>soil_moisture</code></td><td>Calendars</td><td>Dryness by province, every ten days</td><td>Saw eight of nine months of known drought, two months late</td><td>Mark places outside their growing season</td></tr>
+<tr><td><b>Productivity</b><br/><code>productivity</code></td><td>No other element</td><td>Growth per hectare against the best similar land</td><td>One place from year to year. Never a yield</td><td>Not chosen yet</td></tr>
+<tr><td><b>Field boundaries</b><br/><code>field_boundaries</code></td><td>No other element</td><td>Field outlines for test areas</td><td>Finds farmland in lowland Cambodia and Vietnam. Not for single fields anywhere</td><td>Compare with a map drawn from sharper images</td></tr>
+<tr><td><b>Trade between countries</b><br/><code>trade</code></td><td>No other element</td><td>Trade flows, 1995 to 2024</td><td>Who buys from whom, not who will lose imports</td><td>Not chosen yet</td></tr>
+<tr><td><b>Food prices</b><br/><code>food_prices</code></td><td>No other element</td><td>Market prices in seven areas</td><td>Three of four prices are within 10% of a second source</td><td>Not chosen yet</td></tr>
+<tr><td><b>Hunger ratings</b><br/><code>hunger_ratings</code></td><td>No other element</td><td>Analysts’ ratings, unchanged, for the team only</td><td>As good as the analysts’ own ratings. We add none</td><td>Agree how new ratings may be copied</td></tr>
+<tr><th colspan="5" scope="colgroup">Hybrids: a data product with a model</th></tr>
+<tr><td><b>Climate-adjusted calendars</b><br/><code>climate_calendars</code></td><td>Calendars</td><td>Shifted planting and harvest dates</td><td>Seasons get shorter. Do not use the planting shift</td><td>Not chosen yet</td></tr>
+<tr><td><b>Farm management</b><br/><code>farm_management</code></td><td>Shared data</td><td>Nitrogen, irrigation and crop residue</td><td>Nitrogen from a region’s last farm survey. Irrigation fails outside Tanzania</td><td>Match survey regions to platform places</td></tr>
+<tr><td><b>Roads</b><br/><code>roads</code></td><td>Food sites</td><td>Road links, distances and access</td><td>Distances: 41 of 45 within 10%. Travel hours failed and are not given</td><td>Not chosen yet</td></tr>
+<tr><td><b>Global food shock watch</b><br/><code>global_watch</code></td><td>Trade</td><td>Countries and provinces with an early alert</td><td>Maize outside Africa only. No alert never means safe</td><td>Find a signal that works in Africa</td></tr>
+<tr><td><b>Maize</b><br/><code>maize</code></td><td>Shared data, calendars</td><td>Greenness, season weather and yield</td><td>Only Somalia’s main season beats simple guesses, provisionally</td><td>Test the season now in the ground in Zambia</td></tr>
+<tr><td><b>Rice</b><br/><code>rice</code></td><td>Shared data</td><td>Season weather and test scores</td><td>Nothing passes yet, so no yield is given</td><td>Replace the map rule with one that reads the whole season</td></tr>
+<tr><td><b>Wheat</b><br/><code>wheat</code></td><td>Shared data</td><td>Season weather and growth stages</td><td>Weather and flowering dates. No yield is given</td><td>Look for a better sign of the harvest than greenness or rain</td></tr>
+<tr><td><b>Sorghum and millet</b><br/><code>sorghum_millet</code></td><td>Shared data</td><td>Greenness and season length</td><td>Nothing proven yet, so no yield is given</td><td>Get a crop map for the Sahel</td></tr>
+<tr><td><b>Cassava</b><br/><code>cassava</code></td><td>Shared data, Thailand</td><td>Rain since planting, and where the climate suits</td><td>Where rain is far from usual. No yield is given</td><td>Look for a better sign of a poor harvest than rain</td></tr>
+<tr><td><b>Soy</b><br/><code>soy</code></td><td>Shared data, calendars</td><td>Greenness, ripening and yield</td><td>Yield in four southern Brazilian states, mostly in droughts</td><td>Rebuild the estimate on measured rain alone</td></tr>
+<tr><td><b>Cocoa</b><br/><code>cocoa</code></td><td>No other element</td><td>Climate score, and a map of Ghana</td><td>Nothing yet. Both parts failed</td><td>Test the newest tree crop map in Ghana</td></tr>
+<tr><td><b>Coffee</b><br/><code>coffee</code></td><td>No other element</td><td>Climate score, and how far uphill coffee moves</td><td>The direction of change for arabica only</td><td>Load the tree crop map</td></tr>
+<tr><td><b>Rubber</b><br/><code>rubber</code></td><td>No other element</td><td>Climate score</td><td>Nothing yet. The score failed</td><td>Load the tree crop map</td></tr>
+<tr><td><b>Palm oil</b><br/><code>palm_oil</code></td><td>No other element</td><td>Climate score, and planted area</td><td>Planted area in Asia and the Americas. The score failed</td><td>Load the tree crop map</td></tr>
+<tr><td><b>Rangeland</b><br/><code>rangeland</code></td><td>No other element</td><td>Grazing now, and an outlook</td><td>Poor grazing in Kenya, and the late December outlook</td><td>Try it in Senegal and Zambia</td></tr>
+<tr><td><b>Pests and disease</b><br/><code>disease_pests</code></td><td>No other element</td><td>Nothing</td><td>Switched off. Nothing from it may be used</td><td>Decide whether to bring it back, and find outbreak records to test it</td></tr>
+<tr><th colspan="5" scope="colgroup">Analytics: models that answer a question</th></tr>
+<tr><td><b>Crops by 2050</b><br/><code>climate_yield</code></td><td>Calendars, shared data</td><td>Yield change for six crops</td><td>The direction of change, not a future harvest</td><td>Finish the fresh world run and score it</td></tr>
+<tr><td><b>Food shock model</b><br/><code>food_shock</code></td><td>Roads, and the tables of each place</td><td>Harvest, trade and stocks after a shock</td><td>Nothing proven yet. Price rises are hidden</td><td>Test whether prices just after harvest tell how the season ends</td></tr>
+<tr><td><b>Zambia maize, with Malawi</b><br/><code>zambia_maize</code></td><td>Maize, shared data</td><td>Food gap, and tables for the food shock model</td><td>The national food gap. Not any district</td><td>Run this season with target dates</td></tr>
+<tr><td><b>Ecuador rice</b><br/><code>ecuador_rice</code></td><td>Trade</td><td>Flood loss, and tables for the food shock model</td><td>Not tested. Shown as a range inside the team</td><td>Find a local reviewer</td></tr>
+<tr><td><b>Dry Corridor maize and coffee</b><br/><code>dry_corridor</code></td><td>No other element</td><td>Reported losses, and tables for the food shock model</td><td>Reported losses and harvests. Modeled prices failed</td><td>Find a local reviewer</td></tr>
+<tr><td><b>Niger and Burkina Faso</b><br/><code>sahel_sorghum</code></td><td>Roads, shared data</td><td>Food balance, and tables for the food shock model</td><td>Harvests. They do not show who goes hungry</td><td>Find a local reviewer</td></tr>
+<tr><td><b>Nepal wheat</b><br/><code>nepal_wheat</code></td><td>Prices, roads, trade</td><td>Food balance, and tables for the food shock model</td><td>The national balance. Too high in the far western hills</td><td>Find a local reviewer</td></tr>
+<tr><td><b>Thailand cassava</b><br/><code>thailand_cassava</code></td><td>No other element</td><td>Harvests and prices</td><td>The record of the 2025 border closure. No forecast passed</td><td>Find a local reviewer</td></tr>
+<tr><td><b>Deforestation evidence</b><br/><code>eudr_evidence</code></td><td>No other element, on purpose</td><td>Nothing. Its store is locked</td><td>Works on made-up farms only. A flag is never proof</td><td>Legal review before any real farm goes in</td></tr>
+</tbody>
+</table>
+</div>
+<div class="note">
+<strong>How an element is improved.</strong> Write the pass mark down and save it before scoring. Run the new version beside the current one, on the same records. Switch only if it passes. A repair may take a pass away, but never give one. Two or three elements are improved at a time.
+    </div>
+<details class="fs-pieces" id="fs-matrix-plan"><summary>The build matrix of September 2026, kept for the record</summary>
+<p>What each cell would be made from, as planned in September 2026. The table above replaces it. For test results, see the <a href="05-food-security.html#fs-crops">status of each crop</a>.</p>
 <div class="mx-wrap">
 <div class="mx mx-4">
 <div class="mx-corner"></div>
@@ -144,9 +193,10 @@
 <div class="note">
 <strong>What the plan said at a glance, September 2026.</strong> The cereals column is in good shape — wheat is nearly complete, maize and rice are close. <b>The build weight sits in two places</b>: the six commodities that need a crop-type layer built from scratch through <code>servir-aces</code> (Decision #20, unprioritised), and Clock 3 across the board, which depends entirely on the DSSAT-versus-PCSE/WOFOST bake-off that has not been scoped (Decision #13). Cassava is the honest failure — a staple for hundreds of millions with no usable EO method on any clock.
     </div>
+</details>
 <h3 class="subhead">Fig. 5 — How the elements interact</h3>
 <div class="diagram-wrap">
-<svg aria-label="Interaction diagram: climate and EO sources feed ingestion, a field-boundary backbone keys every layer, commodity modules emit one field-observation schema, three clocks compute in-season, seasonal and climate-adjusted answers, agents register with Agent2Agent, and the orchestrator routes to both an open access layer and a restricted EUDR compliance channel." height="auto" role="img" viewbox="0 0 1060 700" width="100%">
+<svg aria-label="Interaction diagram: climate and EO sources feed ingestion, a shared list of places keys every layer, commodity modules emit one field-observation schema, three clocks compute in-season, seasonal and climate-adjusted answers, agents register with Agent2Agent, and the orchestrator routes to both an open access layer and a restricted EUDR compliance channel." height="auto" role="img" viewbox="0 0 1060 700" width="100%">
 <defs>
 <marker id="ar5" markerheight="9" markerwidth="9" orient="auto" refx="7" refy="4.5">
 <path class="dg-arrow" d="M0,1 L7,4.5 L0,8 Z"></path>
@@ -173,8 +223,8 @@
 <text class="dg-label" text-anchor="end" x="1020" y="102">§07 SHARED LAYER</text>
 <line class="dg-line" marker-end="url(#ar5)" x1="530" x2="530" y1="118" y2="140"></line>
 <rect class="dg-box-gold" height="48" rx="8" width="1020" x="20" y="142"></rect>
-<text class="dg-title" text-anchor="middle" x="530" y="163">Field-boundary backbone — Fields of the World, 10 m, ~3.17 B polygons</text>
-<text class="dg-label" text-anchor="middle" x="530" y="181">EVERY LAYER BELOW IS A VALUE ATTACHED TO A FIELD POLYGON — NOT A STANDALONE MAP</text>
+<text class="dg-title" text-anchor="middle" x="530" y="163">Shared list of places: districts, provinces, grid cells, tested fields</text>
+<text class="dg-label" text-anchor="middle" x="530" y="181">EVERY LAYER BELOW IS A VALUE ATTACHED TO A PLACE. FIELDS ONLY WHERE THE MAP PASSES</text>
 <line class="dg-line" marker-end="url(#ar5)" x1="530" x2="530" y1="190" y2="212"></line>
 <rect class="dg-box-accent" height="78" rx="8" width="1020" x="20" y="214"></rect>
 <text class="dg-title" x="40" y="238">Commodity modules — eleven crops, three clocks each</text>
@@ -213,7 +263,7 @@
 <text class="dg-title" x="725" y="456">Clock 3 — climate-adjusted</text>
 <text class="dg-sub" x="725" y="475">Calendar shift, suitability shift.</text>
 <text class="dg-sub" x="725" y="491">Answers: what to plant, and when.</text>
-<text class="dg-label-accent" text-anchor="middle" x="530" y="518">one field-keyed data model, three computations (F2)</text>
+<text class="dg-label-accent" text-anchor="middle" x="530" y="518">one place-keyed data model, three computations (F2)</text>
 <line class="dg-line" marker-end="url(#ar5)" x1="530" x2="530" y1="524" y2="544"></line>
 <rect class="dg-box-accent" height="76" rx="8" width="1020" x="20" y="546"></rect>
 <text class="dg-title" x="40" y="570">Domain agents, MCP-wrapped (F4) — registered in the Agent2Agent registry (§02)</text>
@@ -233,17 +283,17 @@
 <text class="dg-title" text-anchor="middle" x="888" y="668">EUDR compliance channel</text>
 <text class="dg-label" text-anchor="middle" x="888" y="684">RESTRICTED ACCESS · LEGAL EVIDENTIARY RECORD</text>
 </svg>
-<p class="diagram-caption">Fig. 5 — The field polygon is the join key for everything above it, and the EUDR path is the one output that leaves under different access rules.</p>
+<p class="diagram-caption">Fig. 5 — The place is the join key for everything above it. A field is used only where the field map passes its test. The EUDR path is the one output that leaves under different access rules.</p>
 </div>
 <h3 class="subhead">The backbone and exposure layers</h3>
-<p><b>Field boundaries are the spatial backbone.</b> Every other layer in this platform is a value attached to a field polygon, not a standalone map — which means the field-boundary layer's quality caps everything built on top of it. Each layer also carries a maturity flag through to the API and UI (detection vs. estimation vs. proxy) rather than presenting uniform confidence.</p>
+<p><b>Places are the spatial backbone, and districts come first.</b> Every layer is a value attached to a place: a district, a province, a grid cell or, where the map allows it, a field. The September plan tied everything to field outlines. Our tests changed that. The open field map finds 85% of farmed land in lowland Cambodia, 81% in Vietnam and 67% in South Africa, but misses 93% in the other African countries tested, and whole outlines fail everywhere. So no value is tied to a single field yet. Each layer also carries a maturity flag through to the API and UI (detection vs. estimation vs. proxy) rather than presenting uniform confidence.</p>
 <div class="table-scroll">
 <table>
 <thead><tr><th>Stack</th><th>Layer</th><th>Source &amp; licence</th><th>Resolution / currency</th><th>Open question</th></tr></thead>
 <tbody>
-<tr><td rowspan="3"><b>Backbone</b><br/><span style="font-size:0.85em;color:var(--ink-faint);">the join key</span></td><td>Field boundaries</td><td><b>Fields of the World</b> (Taylor Geospatial / Microsoft AI for Good) — CC BY-SA 4.0</td><td>10 m, ~3.17 B polygons, 2024–25</td><td>None — adopt directly</td></tr>
+<tr><td rowspan="3"><b>Backbone</b><br/><span style="font-size:0.85em;color:var(--ink-faint);">the join key</span></td><td>Field boundaries</td><td><b>Fields of the World</b> (Taylor Geospatial / Microsoft AI for Good) — CC BY-SA 4.0</td><td>10 m, ~3.17 B polygons, 2024–25</td><td>Fails in most of Africa. Use districts or grid cells there, and test each new country first</td></tr>
 <tr><td>Crop type</td><td><b>WorldCereal</b> (cereals) + <b>Forest Data Partnership</b> (tree crops) + <b><code>servir-aces</code></b> (everything else)</td><td>10 m, seasonal / annual</td><td>Which six commodities get built first (Decision #20)</td></tr>
-<tr><td>Crop calendars</td><td><b>GEOGLAM Crop Monitor</b>; <b>FAO GIEWS</b></td><td>Sub-national, maintained</td><td>None — strong and operational</td></tr>
+<tr><td>Crop calendars</td><td><b>GEOGLAM Crop Monitor</b>; <b>FAO GIEWS</b></td><td>Sub-national, maintained</td><td>Planting dates hold within about two weeks on African maize. Harvest dates are no better than a month</td></tr>
 <tr><td rowspan="2"><b>People</b><br/><span style="font-size:0.85em;color:var(--ink-faint);">who goes hungry</span></td><td>Food insecurity classification</td><td><b>FEWS NET Data Warehouse (FDW API)</b>, with <b>WFP VAM</b> / <b>FAO GIEWS</b> fallback</td><td>Sub-national, monthly outlook</td><td>Coverage is intermittent by design of the outage — see F5</td></tr>
 <tr><td>Population &amp; smallholder vulnerability</td><td><b>WorldPop</b> + <b>HarvestStat</b> — shared with §04's People stack</td><td>100 m gridded, annual</td><td>None — same service as Global Risk</td></tr>
 <tr><td><b>Environment</b><br/><span style="font-size:0.85em;color:var(--ink-faint);">what the crop costs</span></td><td>Deforestation alerts</td><td><b>GFW Integrated Deforestation Alerts</b> — GLAD-L/S2, RADD, DIST-ALERT</td><td>10–30 m, 1–12 day latency</td><td>None — shared straight from §06, not built twice</td></tr>
@@ -255,9 +305,9 @@
 <h3 class="subhead">Build detail — the six seams</h3>
 <div class="elem accent">
 <h4><span class="eid">F1</span> The FieldObservation contract</h4>
-<p>The counterpart to Global Risk's <code>HazardFootprint</code>, and the same discipline: every commodity module on every clock emits one object, keyed to a field polygon. A crop-type classification, a yield estimate and a calendar shift are three values on the same key — which is what makes them composable into an answer rather than three separate maps a person has to overlay by eye.</p>
+<p>The counterpart to Global Risk's <code>HazardFootprint</code>, and the same discipline: every commodity module on every clock emits one object, keyed to a place. A crop-type classification, a yield estimate and a calendar shift are three values on the same key — which is what makes them composable into an answer rather than three separate maps a person has to overlay by eye.</p>
 <div class="contract">FieldObservation
-  field_id       FTW polygon reference   # the join key
+  place_id       district | province | grid cell | field   # the join key; field only where the map passes
   commodity      enum(11)                # the matrix row
   clock          enum(in_season|seasonal|climate)
   measure        crop_type | condition | yield | calendar | practice
@@ -269,7 +319,7 @@
 </div>
 <div class="elem accent">
 <h4><span class="eid">F2</span> The three-clock crop engine</h4>
-<p>Clock 1 is observation, Clock 2 is regression on observation, Clock 3 is a process-based crop model. They are different kinds of computation — but they share the field key and the calendar, so the engine is one pipeline with three exit points rather than three pipelines. Clock 3's engine choice is <b>unresolved and blocking</b>: DSSAT and PCSE/WOFOST are both genuinely open, APSIM Next-Gen is <em>not</em> redistributable, and the bake-off that decides it has not been scoped (Decision #13).</p>
+<p>Clock 1 is observation, Clock 2 is regression on observation, Clock 3 is a process-based crop model. They are different kinds of computation — but they share the place key and the calendar, so the engine is one pipeline with three exit points rather than three pipelines. Clock 3 no longer waits for an engine: a first version runs on DSSAT for six crops worldwide. On past years only wheat, by country, clearly beats plain rain. DSSAT and PCSE/WOFOST are both genuinely open, APSIM Next-Gen is <em>not</em> redistributable, and the comparison between the first two has not been run (Decision #13).</p>
 <div class="contract">clock 1  →  EO composite → classify → condition index
 clock 2  →  clock 1 + calendar + practice → yield regression → production
 clock 3  →  DSSAT | PCSE/WOFOST, forced by CMIP6 → shifted calendar
@@ -345,7 +395,7 @@ on outage or country exclusion
 <thead><tr><th>Gap</th><th>Status</th><th>Partner</th></tr></thead>
 <tbody>
 <tr><td>Crop-type: rice, sorghum, millet, cassava, palm oil, soy</td><td><span class="pill pill-build">Partner + Build</span></td><td><b>servir-aces</b> (internal, HKH) — working EE+TensorFlow toolkit, Bhutan rice precedent; needs regional training effort, not a new tool.</td></tr>
-<tr><td>Field-boundary layer</td><td><span class="pill pill-partner">Partner</span></td><td><b>Fields of the World</b> (Taylor Geospatial / Microsoft AI for Good) — open, CC BY-SA 4.0, ~3.17B polygons.</td></tr>
+<tr><td>Field-boundary layer</td><td><span class="pill pill-partner">Partner</span></td><td><b>Fields of the World</b> (Taylor Geospatial / Microsoft AI for Good) — open, CC BY-SA 4.0, ~3.17B polygons. Fails in most of Africa, so districts come first there.</td></tr>
 <tr><td>EUDR tree-crop coverage</td><td><span class="pill pill-partner">Partner</span></td><td><b>Google Earth AI / Forest Data Partnership</b> — open pan-tropical maps for <b>cocoa, coffee, palm and rubber</b> (all four), CC BY 4.0, 10 m. The <b>trained models are downloadable</b> (<code class="mono">google/forest-data-partnership</code>, MIT), so these can be <i>retrained</i> on hub reference data rather than only consumed — see F7.</td></tr>
 <tr><td>Climate-adjusted crop calendars</td><td><span class="pill pill-build">Partner + Build</span></td><td><b>DSSAT</b> or <b>PCSE/WOFOST</b> (both genuinely open) — APSIM Next-Gen is <b>not</b> redistributable.</td></tr>
 <tr><td>EUDR compliance/due-diligence workflow</td><td><span class="pill pill-build">Partner + Adopt</span></td><td><b>Whisp</b> — <code class="mono">forestdatapartnership/whisp</code>, MIT, on PyPI as <code class="mono">openforis-whisp</code> (Open Foris / FAO-associated, AIM4Forests). <b>Callable today:</b> live API at <code>whisp.openforis.org/api/docs</code> up to 5,000 geometries, plus a QGIS plugin and a TypeScript app. "Convergence of evidence" zonal stats producing <code>Risk_PCrop</code> / <code>Risk_ACrop</code> / <code>Risk_Timber</code>. Satelligence/Nadar.earth/Agridence for full workflow features.</td></tr>

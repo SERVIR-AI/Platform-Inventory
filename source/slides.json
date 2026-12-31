@@ -3055,7 +3055,7 @@
     ],
     "notes": "",
     "title": "What is built, and what is not",
-    "sub": "79 parts: 1 live, 27 pass in part, 13 are built but not tested, 23 failed, 3 wait for data, 12 not built."
+    "sub": "79 parts: none live, 27 pass in part, 14 are built but not tested, 23 failed, 3 wait for data, 12 not built."
    },
    {
     "blocks": [
@@ -3530,7 +3530,7 @@
         "Field boundaries",
         "Fields of the World (Taylor Geospatial / Microsoft AI for Good), CC BY-SA 4.0",
         "10 m, about 3.17 B polygons",
-        "None, adopt directly"
+        "Fails in most of Africa, so districts come first"
        ],
        [
         "",
@@ -3591,7 +3591,7 @@
     ],
     "notes": "",
     "title": "The field-boundary backbone",
-    "sub": "Every layer is a value attached to a field polygon, not a standalone map, so the boundary layer's quality caps everything above it."
+    "sub": "Every layer is a value attached to a place. Districts come first, because the open field map fails in most of Africa."
    },
    {
     "blocks": [
@@ -3601,7 +3601,7 @@
        {
         "n": "F1",
         "head": "The FieldObservation contract",
-        "body": "Every commodity, every clock, one object keyed to an FTW field polygon: commodity, clock, measure, value, provenance, maturity enum."
+        "body": "Every commodity, every clock, one object keyed to a place: commodity, clock, measure, value, provenance, maturity enum."
        },
        {
         "n": "F2",

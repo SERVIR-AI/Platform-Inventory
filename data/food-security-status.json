@@ -344,6 +344,17 @@
           "limit": "It does not show which districts went short better than last year's map, rain or distance south. No district result is published."
         },
         {
+          "name": "Zambia and Malawi: shock inputs",
+          "state": "runs",
+          "note": "Places, harvests, stocks and settings for the food shock model",
+          "scale": [
+            "local"
+          ],
+          "where": "Zambia and Malawi",
+          "works": "One command makes places, harvests, stocks and settings for each country, with the closing stock worked out from the tables.",
+          "limit": "Storage cost, price cap and some other market settings are placeholders until they have a source."
+        },
+        {
           "name": "Ecuador: rice",
           "state": "runs",
           "note": "Sizes a flood loss. Not tested",
@@ -406,17 +417,6 @@
       "name": "Getting it used",
       "question": "How does a planner see the answer?",
       "items": [
-        {
-          "name": "Food security answers",
-          "state": "live",
-          "note": "On the SERVIR platform for maize in Kenya and Zambia, and rice in Ecuador",
-          "scale": [
-            "local"
-          ],
-          "where": "Maize in Kenya and Zambia, and rice in Ecuador",
-          "works": "Gives a cited answer about one country and one crop, with a receipt that anyone can open.",
-          "limit": "It answers from evidence already on the platform. No new model result feeds it yet."
-        },
         {
           "name": "New results on the platform",
           "state": "started",
@@ -1521,7 +1521,8 @@
           "does": "The sharpest test this season, from field to people.",
           "parts": [
             "Zambia: maize",
-            "Malawi: the same chain"
+            "Malawi: the same chain",
+            "Zambia and Malawi: shock inputs"
           ]
         },
         {
@@ -1569,7 +1570,6 @@
           "does": "Puts results that pass on the SERVIR platform.",
           "parts": [
             "New results on the platform",
-            "Food security answers",
             "Help to farmers"
           ]
         },
