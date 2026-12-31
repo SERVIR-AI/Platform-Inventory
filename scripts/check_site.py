@@ -26,7 +26,7 @@ def text_of(page: str) -> str:
 
 
 def main() -> int:
-    everything = {p: p.read_text(encoding="utf-8") for p in [*ROOT.glob("*.html"), *ROOT.glob("methods/*.html")]}
+    everything = {p: p.read_text(encoding="utf-8") for p in [*ROOT.glob("*.html"), *ROOT.glob("methods*/*.html")]}
     ids = {p: set(re.findall(r'\s(?:id|name)="([^"]+)"', t)) for p, t in everything.items()}
     built = {p: t for p, t in everything.items() if BUILT.search(t[:300])}
     wrong = []
