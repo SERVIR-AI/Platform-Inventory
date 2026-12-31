@@ -84,7 +84,7 @@ def checks(data: dict) -> str:
     rows = [(n["live"] + n["passed"] + n["runs"] + n["held"], "It runs on real data",
              "In at least one real place. The rest have run only on sample data, or are not built."),
             (n["live"], "It runs inside SERVIR",
-             "Only the answers already on the SERVIR platform. The new models run in a development workspace for now."),
+             "The models run in a private preview for now. The food security answers already on the SERVIR platform come from other sources, so they are not counted here."),
             (n["passed"], "It passes its own test",
              "All of these pass only in part, meaning in some places, seasons or crops. None passes everywhere."),
             (n["live"], "It goes live",
