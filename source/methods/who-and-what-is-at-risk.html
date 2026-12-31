@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../../methods/"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who and what is at risk: full method | SERVIR Platform Inventory</title>
+<meta name="description" content="How people, vulnerable groups, infrastructure and environment are counted inside a hazard zone: what each model does today, the data and method for each, first results, and what comes next.">
+<link rel="stylesheet" href="../assets/style.css?v=cb8390a2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/methods.css?v=71f7454c">
+</head>
+<body>
+<header class="servir-header">
+  <img class="servir-header__logo" src="../assets/servir-logo.png" alt="SERVIR — Global Collaborative">
+  <div class="servir-header__rule" aria-hidden="true"></div>
+  <div>
+    <div class="servir-header__domain">Platform Ecosystem &mdash; Engineering Plan</div>
+    <div class="servir-header__scope">Global Risk &middot; Food Security &middot; Natural Resource Management</div>
+  </div>
+</header>
+<nav class="topnav"><div class="topnav-inner">
+<span class="topnav-brand">Platform Inventory</span>
+<a href="../index.html">Overview</a>
+<a href="../01-architecture.html">Build</a>
+<a href="../02-gateway.html">Gateway</a>
+<a href="../03-geoai.html">GeoAI</a>
+<a href="../04-global-risk.html" class="active">Global Risk</a>
+<a href="../05-food-security.html">Food Security</a>
+<a href="../06-nrm.html">NRM</a>
+<a href="../platform-services.html">MCP</a>
+<a href="../07-shared-infra.html">Shared</a>
+<a href="../08-decisions.html">Decisions</a>
+<a href="../09-services.html">Services</a>
+<a href="../10-nasa.html">NASA</a>
+<a href="../11-appendix.html">Sources</a>
+<a href="../full-plan.html">One page</a>
+</div></nav>
+<main class="mf">
+<header class="mf-hero"><div class="wrap"><div class="mf-hero-t">
+<p class="mf-back"><a href="../04-global-risk.html">Global Risk</a> / <a href="../04-global-risk-methods.html#who-and-what-is-at-risk">Methods</a></p>
+<h1>Who and what is at risk</h1>
+<p>How we count the people, services and nature inside a hazard zone, what each model covers today, and what comes next.</p>
+<p class="mf-status"><span class="g4-chip fs-test">Started</span> People are counted in most models. The rest is early work, not ready for decisions. As of 30 December 2026.</p>
+</div><svg class="mf-art" viewBox="0 0 320 150" role="img" aria-label="People, a home, a clinic, a power line and trees beside rising water"><path class="gd" d="M0 150V104H206C232 104 236 122 262 122H320V150z"/><path class="wa" d="M196 104H320V122H262C236 122 232 104 206 104z"/><g transform="translate(24 104)"><path class="ln" d="M0 0V-46M-11 -40H11M-8 -32H8"/></g><g transform="translate(92 104)"><path class="ln" d="M0 0V-46M-11 -40H11M-8 -32H8"/></g><path class="ln" d="M13 64Q47 78 81 64"/><path class="ln" d="M35 64Q69 78 103 64"/><g transform="translate(112 104)"><path class="bd" d="M0 0v-30h34V0z"/><path class="hz" d="M14 -25h6v5h5v6h-5v5h-6v-5h-5v-6h5z"/></g><g transform="translate(47 104)"><path class="bd" d="M0 0v-15h22V0z"/><path class="rf" d="M-3 -14L11 -25L25 -14z"/><path class="wn" d="M4 -10h5v5H4zM13 -10h5V0h-5z"/></g><g transform="translate(160 104)"><circle class="wn" cx="0" cy="-23" r="3.6"/><path class="wn" d="M-4 -18h8v10h-2V0h-4v-8h-2z"/></g><g transform="translate(174 104)"><circle class="wn" cx="0" cy="-15" r="2.8"/><path class="wn" d="M-3 -11h6v6h-1.500V0h-3v-5h-1.500z"/></g><g transform="translate(188 104)"><circle class="wn" cx="0" cy="-23" r="3.6"/><path class="wn" d="M-3 -18h6L6 -6H2V0h-4v-6h-4z"/></g><g transform="translate(276 122)"><path class="ln" d="M0 0V-20M0 -6L-8 0M0 -6L8 0"/><path class="tr" d="M-18 -20C-18 -40 18 -40 18 -20z"/></g><g transform="translate(304 122)"><path class="ln" d="M0 0V-14M0 -5L-7 0M0 -5L7 0"/><path class="tr" d="M-14 -14C-14 -30 14 -30 14 -14z"/></g></svg></div></header>
+<div class="mf-flowband"><div class="wrap"><h2>From a hazard map to a count</h2><ol class="mf-flow"><li><b>Hazard zone</b> strength and yearly chance</li><li><b>Who and what is there</b> people, services, nature</li><li><b>One count for each</b> never blended</li><li><b>Added up</b> by district and country</li><li><b>Average year</b> and rare bad years</li></ol></div></div>
+<div class="wrap mf-body"><nav class="mf-toc" aria-label="On this page"><a href="#short">In short</a><a href="#today">What each model counts</a><a href="#people">Vulnerable people</a><a href="#infrastructure">Infrastructure</a><a href="#environment">Environment</a><a href="#mcp">On the SERVIR MCP today</a><a href="#plan">The plan</a><a href="#limits">What it cannot do yet</a><a href="#papers">Papers</a></nav><div>
+<section class="mf-sec" id="short"><h2>In short</h2>
+<p>A hazard map says where water, wind or fire can reach. This page is about the next question: who and what is there.</p>
+<div data-risk="sums"></div>
+<ol class="mf-steps"><li><b>People</b> come from one shared population map for 2025, about 90 m wide per cell, scaled to United Nations totals. Every hazard can use the same people.</li><li><b>Vulnerable groups</b> are not counted on their own yet. This is the largest gap.</li><li><b>Infrastructure</b> has a first model for roads, main power lines and substations.</li><li><b>Environment</b> is measured in a few models, by area. The land cover maps to do more already exist in Natural Resource Management.</li></ol>
+</section>
+<section class="mf-sec" id="today"><h2>What each model counts</h2>
+<p>Buildings are counted in most models and are left out of this table. &ldquo;Counted&rdquo; means the model gives a number. It does not mean that the number has passed every test: each hazard page has its own test results.</p>
+<div data-risk="table"></div>
+</section>
+<section class="mf-sec" id="people"><h2>Vulnerable people</h2>
+<p>The same flood is not the same danger for everyone. Small children and older people are at risk in shallower water. Older people die more often in heat. Poorer households have less to rebuild with.</p>
+<h3>What exists today</h3>
+<ul><li><b>Flood maps.</b> Class 3, from 0.5 to 1.2 m of water, is the level that Australian flood guidance calls unsafe for children and older people. The map shows the place, not how many of them live there.</li><li><b>Heat, cold, dust and air quality.</b> The starting number of deaths can come from United Nations rates for eight age bands, from under 5 to 85 and over. The models then report one total.</li></ul>
+<h3>How we plan to count them</h3>
+<ol class="mf-steps"><li><b>Start from the same people.</b> Keep the shared 2025 population map, so totals do not change.</li><li><b>Split by age and sex.</b> Use the shares in WorldPop, an open map at about 100 m: children under 5, people of 65 and over, women and men.</li><li><b>Read the hazard at each cell.</b> Count each group above the damaging level, and its yearly chance.</li><li><b>Add relative wealth.</b> The Relative Wealth Index gives a rank inside each country at 2.4 km. It cannot compare two countries.</li><li><b>Report by district.</b> Small areas are guesses at this detail, and a street-level map of vulnerable people could do harm.</li></ol>
+<figure class="mf-eq"><figcaption>People of one group in a hazard zone</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>N</mi><mi>g</mi></msub><mo>=</mo><munder><mo>∑</mo><mi>c</mi></munder><msub><mi>P</mi><mi>c</mi></msub><mo>⋅</mo><msub><mi>s</mi><mrow><mi>g</mi><mi>c</mi></mrow></msub><mo>⋅</mo><msub><mi>z</mi><mi>c</mi></msub></mrow></math></div><p>P is the people in cell c, s the share of them in group g, and z is 1 where the hazard passes the damaging level and 0 elsewhere. Use the yearly chance in place of z to get the average year.</p></figure>
+<p><b>Why no single score.</b> An index that mixes age, income and roads into one number hides who is affected and depends on the weights someone chose. We give each count first. A hub or a ministry can then weight them for its own decision.</p>
+</section>
+<section class="mf-sec" id="infrastructure"><h2>Infrastructure</h2>
+<p>A first model gives the length and the yearly damage of paved roads, main power lines and substations. It covers river flood and cyclone wind, and has run for Jamaica and Guatemala. No hazard adds it to its total yet.</p>
+<h3>The method, step by step</h3>
+<ol class="mf-steps"><li><b>Where.</b> Roads, lines and substations come from Overture Maps, cut into pieces of up to 90 m. The hazard is read at each piece. Bridges and tunnels take no flood damage.</li><li><b>Damage.</b> Published curves for each kind of road, tower and substation, with a low, a middle and a high version.</li><li><b>Value.</b> Length times a cost to rebuild, moved between countries by income. That rule is untested for roads and lines.</li><li><b>Average year.</b> Small and large events added up by how likely each is, with flood defenses, as in the river flood and cyclone wind models.</li></ol>
+<figure class="mf-eq"><figcaption>Average yearly damage to one piece</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>D</mi><mo>=</mo><mi>L</mi><mo>⋅</mo><mi>C</mi><mo>⋅</mo><munderover><mo>∫</mo><mn>0</mn><mn>1</mn></munderover><mi>d</mi><mo>(</mo><msub><mi>h</mi><mi>p</mi></msub><mo>)</mo><mspace width="0.2em"></mspace><mi>dp</mi></mrow></math></div><p>L is the length of the piece and C its cost to rebuild. d is the share damaged at hazard strength h, which is passed with a chance of p each year.</p></figure>
+<h3>First results</h3>
+<div class="table-scroll" tabindex="0"><table class="w3"><thead><tr><th>What</th><th>Jamaica</th><th>Guatemala</th></tr></thead><tbody>
+<tr><td>Paved roads</td><td>19,800 km</td><td>103,800 km</td></tr>
+<tr><td>Roads under more than 0.3 m of water in a 100-year river flood</td><td>580 km, 3 in every 100</td><td>4,140 km, 4 in every 100</td></tr>
+<tr><td>Main power lines on the map</td><td>720 km, about 60% of the published length</td><td>2,740 km, about half of the published length</td></tr></tbody></table></div>
+<p>Map data from OpenStreetMap contributors and Overture Maps.</p>
+<h3>How good it is</h3>
+<ul><li><b>Roads.</b> On the same flood maps, the yearly damage is close to a global study in Guatemala and about eight times higher in Jamaica. The study uses the same curves, so this checks the arithmetic and not the truth. No record of road damage has tested it.</li><li><b>Power.</b> We replayed Hurricane Melissa, which hit Jamaica in 2025. Mapped lines alone give about a sixth of the assessed damage, which also includes power stations. With local lines estimated along streets, the middle result is 1.6 times too high, and the range is very wide.</li></ul>
+<h3>What we add next</h3>
+<ul><li><b>Hospitals, clinics and schools.</b> A count inside each hazard zone, from OpenStreetMap, with a note on how complete the map is in each country.</li><li><b>Landslides on roads.</b> In a global study, landslides cost Guatemala's roads about three times as much as river floods.</li><li><b>Coastal flood and storm surge on roads.</b></li></ul>
+</section>
+<section class="mf-sec" id="environment"><h2>Environment</h2>
+<p>Nature is at risk from hazards, and it also protects people from them. Mangroves slow storm waves, forests hold slopes, and wetlands store floods.</p>
+<h3>What exists today</h3>
+<ul><li><b>Wildfire</b> gives burned forest, shrub, grass and cropland in square kilometers.</li><li><b>Landslide</b> gives forest and cropland covered, in hectares.</li><li><b>Windstorm and ice storm</b> have first forest damage curves. The windstorm result is known to about a factor of three, and the ice curve is a placeholder.</li><li><b>Water stress</b> keeps 30 to 60% of the normal monthly flow in the river for nature.</li></ul>
+<h3>How we plan to count it</h3>
+<ol class="mf-steps"><li><b>Take the land cover we already have.</b> <a href="../methods-nrm/land-cover.html">Land cover</a>, <a href="../methods-nrm/wetlands.html">wetlands</a> and <a href="../methods-nrm/blue-carbon.html">mangroves</a> come from Natural Resource Management, so both platforms use the same map.</li><li><b>Lay it over the hazard.</b> Add up the hectares of each kind of land above the damaging level.</li><li><b>Mark protected land.</b> The terms of use of the world map of protected areas have to be settled first.</li><li><b>Add protection.</b> Join coastal flood and surge maps to the <a href="../methods-nrm/service-storm-protection.html">storm protection</a> that mangroves give.</li></ol>
+<figure class="mf-eq"><figcaption>Nature inside a hazard zone</figcaption><div class="mf-m" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>H</mi><mi>k</mi></msub><mo>=</mo><munder><mo>∑</mo><mi>c</mi></munder><msub><mi>A</mi><mi>c</mi></msub><mo>⋅</mo><msub><mi>f</mi><mrow><mi>k</mi><mi>c</mi></mrow></msub><mo>⋅</mo><msub><mi>z</mi><mi>c</mi></msub></mrow></math></div><p>A is the area of cell c in hectares, f the share of it covered by land of kind k, such as mangrove, and z is 1 inside the hazard zone.</p></figure>
+<p><b>Area in a hazard zone is not harm.</b> Floodplains need floods, and many savannas need fire. So the first number is hectares, not dollars and not damage. Harm comes later, one ecosystem at a time, where good studies exist.</p>
+</section>
+<section class="mf-sec" id="mcp"><h2>On the SERVIR MCP today</h2>
+<p>The <a href="../platform-services.html">SERVIR MCP</a> already answers some of these questions in Southeast Asia, Taiwan and Ecuador, with hazard maps made by others.</p>
+<ul><li><b>Counts.</b> People, roads, hospitals, schools and buildings inside a mapped hazard.</li><li><b>A vulnerability score.</b> For its nine hazards it uses three layers: people, how dense the buildings are, and roads. Roads make up 25 to 35% of the score.</li><li><b>Loaded and waiting.</b> Layers for age, sex, children, older people, income, tree cover and protected areas can be given a weight. None has one today.</li></ul>
+<p>Anyone can propose new weights, with a reason, and a reviewer decides. Our counts would sit beside this score, not replace it. Read from the live server on 30 December 2026.</p>
+</section>
+<section class="mf-sec" id="plan"><h2>The plan</h2>
+<div class="table-scroll" tabindex="0"><table class="w4"><thead><tr><th>Step</th><th>What a planner gets</th><th>Open data</th><th>How we will check it</th></tr></thead><tbody>
+<tr><td><b>1. Show what is covered</b></td><td>A clear list on every hazard page</td><td>This page</td><td>Done with this page. Updated when a model changes</td></tr>
+<tr><td><b>2. Vulnerable people</b></td><td>Children, older people and women in each hazard zone, then relative wealth</td><td>WorldPop age and sex, Relative Wealth Index</td><td>Against census tables by district, in countries not used to make the maps where we can</td></tr>
+<tr><td><b>3. Infrastructure</b></td><td>Hospitals and schools in each zone, then landslides and coastal floods on roads</td><td>OpenStreetMap, Overture Maps</td><td>Against official lists of health facilities and schools, and road damage reports after past events</td></tr>
+<tr><td><b>4. Environment</b></td><td>Hectares of mangrove, forest and protected land in each zone</td><td>Regional land cover, Global Mangrove Watch</td><td>Against national land cover, and mapped damage after past storms and fires</td></tr></tbody></table></div>
+<p>Steps 2 to 4 are planned, not built. We will start with one country and one hazard, test it, and then widen.</p>
+</section>
+<section class="mf-sec" id="limits"><h2>What it cannot do yet</h2>
+<ul><li>It cannot say how many children, older people or poorer households are in a hazard zone.</li><li>People with disabilities, migrants and informal settlements are badly covered in open data, so counts will miss them. Local partners know more than these maps do.</li><li>It counts homes at night. People at work, in school or on the road are not moved.</li><li>Damage to a road or clinic is not yet turned into what follows, such as a village cut off or a hospital without power.</li><li>Water supply, telecoms, railways and power stations are not covered.</li><li>OpenStreetMap is far more complete in some countries than in others.</li></ul>
+</section>
+<section class="mf-sec" id="papers"><h2>Papers</h2>
+<ul class="mf-refs"><li><a href="https://doi.org/10.1073/pnas.2113658119">Chi et al. 2022.</a> Microestimates of wealth for all low- and middle-income countries. <em>Proceedings of the National Academy of Sciences 119(3)</em></li><li><a href="https://doi.org/10.1038/s41598-020-61136-6">Menéndez et al. 2020.</a> The global flood protection benefits of mangroves. <em>Scientific Reports 10:4404</em></li><li><a href="https://doi.org/10.5194/nhess-24-4341-2024">Nirandjan et al. 2024.</a> Physical vulnerability database for critical infrastructure hazard risk assessments. <em>Natural Hazards and Earth System Sciences 24:4341</em></li><li><a href="https://doi.org/10.1038/s41467-022-30727-4">Rentschler, Salhab &amp; Jafino 2022.</a> Flood exposure and poverty in 188 countries. <em>Nature Communications 13:3527</em></li><li><a href="https://doi.org/10.5194/nhess-21-1011-2021">van Ginkel et al. 2021.</a> Flood risk assessment of the European road network. <em>Natural Hazards and Earth System Sciences 21:1011</em></li></ul>
+</section>
+</div></div>
+</main><footer><div class="wrap"><p>SERVIR Platform Ecosystem — Engineering Plan · Prepared by Claude with David, SIG-NAL</p><p style="color:var(--ink-faint);">Engineering draft for review — not a final build commitment. Reflects Master Architecture v1.7 and the GeoAI Strategy as of September 2026, with Global Risk, gateway and shared infrastructure updated in December 2026; all are living documents. Updated weekly by an automated capability sweep.</p></div></footer>
+<script src="../assets/methods.js?v=072e688b" defer></script>
+</body>
+</html>
