@@ -19,6 +19,7 @@ on a specific claude.ai conversation.
 | [`04-global-risk.html`](04-global-risk.html) | Global Risk (RiskMap) — 23 hazards × 3 clocks |
 | [`04-global-risk-methods.html`](04-global-risk-methods.html) | Global Risk methods: the front page to the full method of every hazard model |
 | [`methods/`](methods/) | One full page per hazard: example map, test results, method, equations, data, regional rules, limits and papers |
+| [`methods/who-and-what-is-at-risk.html`](methods/who-and-what-is-at-risk.html) | People, vulnerable groups, infrastructure and environment: what each hazard model counts. Statuses live in `data/risk-coverage.json` |
 | [`04-global-risk-engineering.html`](04-global-risk-engineering.html) | Global Risk engineering detail, and notes on the use cases |
 | [`05-food-security.html`](05-food-security.html) | Food Security (AgriNexus): status dashboard, 11 crops × 4 questions |
 | [`05-food-security-methods.html`](05-food-security-methods.html) | Food Security methods: the front page to the full method of every part and crop |

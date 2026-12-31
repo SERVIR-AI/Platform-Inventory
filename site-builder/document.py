@@ -10,7 +10,7 @@ PICT={1:[('The shared system','diagram','shared-system','The shared system, from
 8:[('Decisions 1','before','decisions','23 decisions, at a glance.'),('Four-phase roadmap','start','roadmap','The four phases.')],
 9:[('Status across','start','hub-status',"What each hub's own pages say. Counted from the tables below."),('The six hubs','start','hub-services','123 services in six hubs. Colored where a hub names the country for at least one service.')],
 10:[('Global Risk','before','nasa-gaps','Which gap each asset fills. Drawn from the tables below.')]}
-SQC={'Live':'2F5E12','Passes in part':'4B7A1C','Operational':'4B7A1C','Resolved':'4B7A1C','In place':'4B7A1C','Wrap as MCP':'4B7A1C','Partly live':'4B7A1C','In testing':'7B5EB8','Active':'3F78AE','Partner':'3F78AE','Partner has it':'3F78AE','Migrate':'3F78AE','SERVIR tool exists':'1D4F7C','Existing tool':'1D4F7C','Built, not tested':'E9A93A','Partly built':'E9A93A','Partly live':'E9A93A','In development':'E9A93A','In build':'E9A93A','Review':'E9A93A','Waiting for data':'9DB0C2','Design only':'9DB0C2','Failed its test':'B5312B','Open':'B5312B','Gap':'B5312B','No longer active':'B5312B'}
+SQC={'Live':'2F5E12','Counted':'4B7A1C','In part':'FFAB40','Passes in part':'4B7A1C','Operational':'4B7A1C','Resolved':'4B7A1C','In place':'4B7A1C','Wrap as MCP':'4B7A1C','Partly live':'4B7A1C','In testing':'7B5EB8','Active':'3F78AE','Partner':'3F78AE','Partner has it':'3F78AE','Migrate':'3F78AE','SERVIR tool exists':'1D4F7C','Existing tool':'1D4F7C','Built, not tested':'E9A93A','Partly built':'E9A93A','Partly live':'E9A93A','In development':'E9A93A','In build':'E9A93A','Review':'E9A93A','Waiting for data':'9DB0C2','Design only':'9DB0C2','Failed its test':'B5312B','Open':'B5312B','Gap':'B5312B','No longer active':'B5312B'}
 FF="font-family:'Plus Jakarta Sans',Arial,sans-serif"
 pic=lambda n:'data:image/png;base64,'+base64.b64encode(open(f'{HERE}/pictures/{n}.png','rb').read()).decode()
 def figure(n,cap,w=640):
@@ -95,6 +95,18 @@ def mcp_chapter():
         if n.name!='p' or n.get('class')!=['cap']: del n['class']
         del n['id']
     return str(x)+''.join(str(tidy(n)) for n in part(7,'Services and the SERVIR MCP'))
+def at_risk_part():
+    """Who and what is at risk, from the Global Risk page and data/risk-coverage.json, so both follow the site."""
+    p=B(open(R+'04-global-risk.html',encoding='utf-8').read(),'html.parser');a,b=p.select_one('#gr-counted'),p.select_one('#gr-at-risk-plan');W={'yes':'Counted','part':'In part','no':'Not yet'}
+    hd=lambda n:n.select_one('.g4-head h3').get_text();ld=lambda n:n.select_one('.g4-head p').decode_contents();c=a.select('.g4-uc')
+    o=f'<h2>Who and what is at risk</h2><p><b>{hd(a)}.</b> {ld(a)}</p><table><tr><th>Who or what</th>'+''.join(f'<th>{q.get_text()}</th>' for q in c[0].select('dt'))+'</tr>'
+    o+=''.join(f'<tr><td><b>{u.h4.get_text()}</b></td>'+''.join(f'<td>{q.decode_contents()}</td>' for q in u.select('dd'))+'</tr>' for u in c)+'</table>'
+    o+=f'<p>The website has <a href="{LIVE}methods/who-and-what-is-at-risk.html">the data, the method and the first results for each</a>.</p>'
+    o+=f'<h3>What each hazard model counts today</h3><p>Counted: the model gives a number. In part: only some of it, or kept apart from the total. Checked on {RC["as_of"]}.</p><table><tr><th>Hazard</th>'+''.join(f'<th>{t}</th>' for _,t in RK)+'</tr>'
+    o+=''.join(f'<tr><td><b>{h["name"]}</b></td>'+''.join(f'<td><b>[{W[h[k][0]]}]</b><br/>{V.e(h[k][1])}</td>' for k,_ in RK)+'</tr>' for h in RH)+'</table>'
+    o+=f'<h3>{hd(b)}</h3><p>{ld(b)}</p><ol>'+''.join(f'<li><b>{l.b.get_text()}:</b> {l.decode_contents().split("</b>",1)[1]}</li>' for l in b.select('ol li'))+'</ol>'
+    return [n for n in B(o,'html.parser').find_all(True,recursive=False)]
+i=next(i for i,n in enumerate(chap[4]) if n.name=='h2' and n.get_text().startswith('3. What you get'));chap[4][i:i]=at_risk_part()
 mcpc=mcp_chapter()
 out=[];used=set()
 for name,k,i in DOCN:

@@ -89,3 +89,11 @@
 .keep code,.keep th code,.keep td code{font-size:max(13px,.9em)!important}
 /* The menu sits on the picture, so the top of every picture is shaded, as in the design system. */
 .view>.win.open::after{content:"";position:absolute;inset:0 0 auto;height:200px;z-index:-1;background:linear-gradient(rgb(5 8 13/.84),rgb(5 8 13/.66) 64px,transparent);pointer-events:none}
+/* Who and what is at risk: full, half and empty squares, so the state never rests on color alone. */
+.q-yes{--k:#1f5c86;--b:#1f5c86;--t:#fff}.q-part{--k:linear-gradient(to top,#8fbbd8 50%,#fff 50%);--b:#1f5c86;--t:#111a23}.q-no{--k:#fff;--b:#8a98a4;--t:#111a23}
+.wr-g .hgl li a{color:inherit;text-decoration-color:var(--line)}
+.wr-w{display:flex;align-items:center;gap:7px;font-weight:600;margin-bottom:3px}.wr-w i{width:14px;height:14px;flex:none;background:var(--k);border:1.5px solid var(--b)}
+.keep .wr-l{margin:0 0 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px}.keep .wr-l>div{border-top:2px solid var(--line);padding-top:12px}.keep .wr-l dt{font-weight:600;font-size:17px;margin-bottom:6px}.keep .wr-l dd{margin:0;color:var(--ink-soft)}.wr-l .wr-w{color:var(--ink)}
+.keep .wr-sum{list-style:none;margin:22px 0 26px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px}.wr-sum h4{margin:0 0 6px;font-size:17px}.wr-sum p{margin:6px 0 0;font-size:15px;color:var(--ink-soft)}.wr-sum .cb span{background:var(--k);color:var(--t);box-shadow:inset 0 0 0 1.5px var(--b)}
+.keep .wr-t td{vertical-align:top}.keep .wr-t tbody th{text-align:left;font-weight:600;vertical-align:top}.keep .wr-t .wr-gr th{background:#e1eaf1;font-size:15px}
+@media (max-width:700px){.keep .wr-l,.keep .wr-sum{grid-template-columns:minmax(0,1fr)}}
