@@ -1051,6 +1051,11 @@
 @media (max-width:560px){.nx-hb > div{grid-template-columns:minmax(0,1fr) 66px;} .nx-hb > div > span{grid-column:1 / -1;} .nx-m dl{margin-left:0;} .nx-m dl > div{grid-template-columns:minmax(0,1fr);} .nx-m summary{grid-template-columns:18px minmax(0,1fr);} .nx-m summary .mf-v{grid-column:2; white-space:normal;}}
 .nx-fig figcaption{display:block !important;} .nx-fig figcaption b, .nx-fig figcaption p{float:none !important; width:auto;}
 @media (max-width:860px){.mf-res.nx .ng td:not(.pl){display:none !important;} .mf-res.nx .ng > *{border-top:0; padding-left:10px !important; padding-right:10px !important;} .mf-res.nx tr:not(.ng) th{padding-left:0;}}
+.nx-index{margin:22px 0 0; border-top:1px solid #c9d3dd; font-size:15px;}
+.nx-index p{display:flex; flex-wrap:wrap; gap:4px 20px; margin:0; padding:10px 0; border-bottom:1px solid #c9d3dd; max-width:none;}
+.nx-index b{flex:0 0 170px;}
+@media (max-width:600px){.nx-index b{flex-basis:100%;}}
+.nx-lead{margin:34px 0 -10px;}
 
 
 .mf-art{display:block; width:100%; height:auto; --mf-gd:#b9b09f; --mf-gl:#8d8371; --mf-wa:#4c9fce; --mf-hz:#e0672a; --mf-hy:#f3b63f; --mf-bd:#fdfefe; --mf-rf:#7c4a3a; --mf-tr:#5c8a4a; --mf-cl:#9aa8b5; --mf-sn:#ffffff; --mf-ln:#3c4753; --mf-br:#84684a; --mf-du:#d3aa6b;}
