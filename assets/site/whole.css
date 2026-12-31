@@ -1,0 +1,21 @@
+/* The whole plan on one page: the openings are lower, and the page prints on white. */
+#plan .win.open{min-height:380px}
+#plan .open-in .h1{max-width:12em;margin-top:40px;font-size:clamp(40px,5vw,72px);letter-spacing:-.045em;line-height:1}
+.whole-in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px;padding:56px;background:#fff}
+.whole-in h2{margin:0 0 12px;font-size:18px;font-weight:600}
+.whole-in ul{margin:0;padding:0;list-style:none}
+.whole-in li{padding:9px 0;border-top:1px solid var(--border-default,#c6d2dd);font-size:15px}
+#plan .keep .tall{max-height:none}
+@media(max-width:960px){.whole-in{grid-template-columns:repeat(2,minmax(0,1fr));padding:32px 20px}}
+@media(max-width:480px){.whole-in{grid-template-columns:minmax(0,1fr)}}
+@media print{
+.nav,.sheet,.skip,.jump,.foot{display:none!important}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+#plan .win.open{min-height:0;padding:24px;background:#fff!important;color:#111a23}
+#plan .win.open *{color:#111a23!important}
+#plan .win.open::before,#plan .win.open::after,.pic-cap{display:none!important}
+.view{break-before:page}
+tr,figure,li{break-inside:avoid}
+}
+@media print{html,body{background:#fff!important}}
+#plan .view{scroll-margin-top:0!important}

@@ -1,10 +1,10 @@
 {
-  const $ = (id) => document.getElementById(id), view = document.querySelector('.view'), bar = $('bar'), sheet = $('sheet');
+  const $ = (id) => document.getElementById(id), view = $('plan') || document.querySelector('.view'), bar = $('bar'), sheet = $('sheet');
   // An address can name a part of the page. Open the rows that hold it, then go there.
   const show = () => {
     let target;
     try { target = $(decodeURIComponent(location.hash.slice(1))); } catch {}
-    if (target && target !== view) {
+    if (target && target !== view && !(target.matches('.view') && !$('plan'))) {
       const row = target.querySelector(':scope > .wrap > details.nf-fold') || target.closest('details'); if (row) row.open = true;
       target.scrollIntoView({ behavior: 'instant' });
     }

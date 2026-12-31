@@ -71,4 +71,42 @@ def write(v):
     s=re.sub(r'url\(#([^)]+)\)',lambda m:f'url(#{was(v,m[1])})',s)
     put(FILE[v],s)
 for v in VIEWS: write(v)
-print(len(VIEWS),'pages written')
+# ---------- the whole plan on one page ----------
+WHOLE=[('Overview',['overview']),('Platforms',['global-risk','global-risk-methods','global-risk-engineering','food-security','food-security-engineering','nrm','nrm-detail','nrm-engineering']),('SERVIR MCP',['mcp']),('Services',['services','nasa']),('Architecture',['architecture','gateway','geoai','shared-infra']),('Plan and sources',['decisions','appendix'])]
+def whole():
+    head1=lambda v:re.sub(r'<[^>]+>','',re.search(r'<h1>(.*?)</h1>',VIEWS[v],re.S)[1])
+    f='full-plan.html';here=[v for _,vs in WHOLE for v in vs]
+    assert set(here)=={v for v in VIEWS if not v.startswith('m-')}
+    con=''.join(f'<div><h2>{t}</h2><ul>'+''.join(f'<li><a href="#{v}">{head1(v)}</a></li>' for v in vs)+'</ul></div>' for t,vs in WHOLE if vs!=['overview'])
+    parts=''
+    for v in here:
+        b=re.sub(r'<footer class="win foot">.*?</footer>','',VIEWS[v],flags=re.S).replace('<main id=','<section id=',1).replace('</main>','</section>')
+        b=re.sub(r'<h1>(.*?)</h1>',r'<h2 class="h1">\1</h2>',b,flags=re.S) if v!='overview' else b.replace('<h1>Platform Inventory</h1>','<h1>The whole plan on one page</h1>').replace('</section>',f'</section><nav class="whole-in" aria-label="Contents">{con}</nav>',1)
+        parts+=re.sub(r'<details\b(?! open)(?=[^>]*nf-fold)','<details open',b)+'\n'
+    css=''.join(f'<link rel="stylesheet" href="assets/{x}.css">' for x in('tokens','servir','kept','inventory','v2','v3','whole'))
+    js=''.join(f'<script src="assets/{x}.js"></script>' for x in('model-map-data','model-map','inventory'))
+    nav=re.sub(r' data-v="[^"]*"','',bar_).replace(f'<a href="{LIVE}full-plan.html">','<a aria-current="page" href="#plan">')
+    s=f'''<!DOCTYPE html>
+<!-- Made by site-builder from every page in source/. Edit those, then run: python site-builder/build.py -->
+<html lang="en"><head><meta charset="utf-8"><title>The whole plan on one page, SERVIR Platform Inventory</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Every section of the SERVIR Platform Inventory on one page, to search and to print."><meta name="color-scheme" content="light"><link rel="icon" href="assets/globe-mark.svg">
+{css}</head>
+<body data-theme="website"><a class="skip" href="#plan">Skip to content</a>
+{{NAV}}
+<main id="plan">{parts}</main>
+<footer class="win foot">{V.FOOT}</footer>
+{{SHEET}}
+{js}</body></html>
+'''
+    s=s.replace('{NAV}','@@NAV').replace('{SHEET}','@@SHEET')
+    def go(u,inside):
+        if u.startswith('#'):
+            i=u[1:];o=OWN.get(i)
+            if i=='plan' or (inside and o in here): return u
+            return FILE[o]+('' if i==o else '#'+was(o,i))
+        return u[len(LIVE):] or 'index.html'
+    link_=lambda s,inside:re.sub(r'href="?((?:#|'+re.escape(LIVE)+r')[^"\s>]*)"?',lambda m:f'href="{go(m[1],inside)}"',s)
+    s=link_(s,True).replace('@@NAV',link_(nav,False)).replace('@@SHEET',link_(SHEET3,False))
+    put(f,re.sub(r'((?:src|href)="|url\()assets/([^"/)]+)',lambda m:m[1]+asset('overview',m[2]),s))
+whole()
+print(len(VIEWS)+1,'pages written')

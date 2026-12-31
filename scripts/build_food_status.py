@@ -5,8 +5,7 @@
 
 Edit the JSON when a status changes, then run this. The build stops if
 the picture leaves out an item. It fills the parts of
-source/05-food-security.html between "food-status" comments, and copies both Food
-Security sections into full-plan.html with links that stay on that page.
+source/05-food-security.html between "food-status" comments.
 
 Then run site-builder/build.py, which makes the public pages from source/.
 """
@@ -21,8 +20,6 @@ from status_words import word
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "source/05-food-security.html"
-DETAIL = ROOT / "source/05-food-security-engineering.html"
-FULL = ROOT / "full-plan.html"
 
 # state: label, colour class, meaning
 STATES = {
@@ -262,14 +259,6 @@ def fill(html: str, name: str, body: str) -> str:
     return html
 
 
-def section(path: Path) -> str:
-    html = path.read_text()
-    text = html[html.index('<section class="plan-section'):html.index("</section>") + len("</section>")]
-    text = re.sub(r'href="05-food-security(?:-engineering)?\.html(#[\w-]+)"', r'href="\1"', text)
-    return (text.replace('href="05-food-security.html"', 'href="#food-security"')
-            .replace('href="05-food-security-engineering.html"', 'href="#food-security-engineering"'))
-
-
 def main() -> None:
     data = json.loads((ROOT / "data/food-security-status.json").read_text())
     html = PAGE.read_text()
@@ -278,11 +267,6 @@ def main() -> None:
                        ("date", f'Status on {data["as_of"]}.')):
         html = fill(html, name, body)
     PAGE.write_text(html)
-
-    full = FULL.read_text()
-    start = re.search(r'<section class="plan-section[^"]*" id="food-security">', full).start()
-    end = re.search(r'<section class="plan-section[^"]*" id="nrm">', full).start()
-    FULL.write_text(full[:start] + section(PAGE) + "\n" + section(DETAIL) + "\n\n" + full[end:])
     print(dict(count(data)))
 
 
