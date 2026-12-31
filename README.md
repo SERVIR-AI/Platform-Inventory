@@ -69,7 +69,7 @@ is retired: `full-plan.html` only sends visitors to the Overview, and the two ol
 
 ### Other formats
 
-- [`SERVIR-Engineering-Plan.pptx`](SERVIR-Engineering-Plan.pptx): the plan as a 148-slide deck to read, with every
+- [`SERVIR-Engineering-Plan.pptx`](SERVIR-Engineering-Plan.pptx): the plan as a 152-slide deck to read, with every
   part of the earlier 74 slides, plus the maps, charts and MCP pages of the site. Words are in `source/slides.json`,
   pictures in `source/slides/`. It uses Plus Jakarta Sans, and another font takes its place on machines without it.
 - [`SERVIR-Engineering-Plan-doc.html`](SERVIR-Engineering-Plan-doc.html): the plan as one document that Google Docs
