@@ -47,7 +47,7 @@ def site(k):
         for f in n.find_all('figure'): bl+=[dict(t='head',text=gt(f.figcaption)),dict(t='bars',rh=52,rows=[[gt(q.span),[[int(gt(q.b)),'C2551B' if q.select_one('.hot') else '7BB6DD','bar']],gt(q.b)] for q in f.select('.hb')])]
         return dict(title=h,sub=p,blocks=bl+[dict(t='note',lead='',text=gt(n.select_one('.g4-after')))])
     if k in('nrm-layers','nrm-rules'):
-        n=page('06-nrm-themes').select_one('#nrm-fit');la=k=='nrm-layers';L=n.select('.nf-layers li') if la else n.select('.nf-rules > div');c=len(L);g=40;w=(W-g*(c-1))/c;ih=w*.6 if la else w*110/240
+        n=page('06-nrm').select_one('#nrm-fit');la=k=='nrm-layers';L=n.select('.nf-layers li') if la else n.select('.nf-rules > div');c=len(L);g=40;w=(W-g*(c-1))/c;ih=w*.6 if la else w*110/240
         P_=[[gt(q) for q in l.find_all(['b','h5','h4','p','span','small']) if not q.find(['b','h5','p'])] for l in L];h1=max(hh(q[0],w,13,600) for q in P_)
         def d(y):
             r=[]
