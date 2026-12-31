@@ -31,7 +31,6 @@ on a specific claude.ai conversation.
 | [`09-services.html`](09-services.html) | 123 hub services, with status and user institution |
 | [`10-nasa.html`](10-nasa.html) | 34 NASA programme assets beyond SERVIR |
 | [`11-appendix.html`](11-appendix.html) | Terminology and the source record |
-| [`full-plan.html`](full-plan.html) | The entire plan on one page — for Ctrl-F and printing |
 
 The pages follow the SERVIR Design System. They are **built**, so do not edit them by hand:
 
@@ -42,8 +41,8 @@ The pages follow the SERVIR Design System. They are **built**, so do not edit th
 | [`site-builder/`](site-builder/) | Puts the source pages in order, in the new look, and adds the maps and infographics |
 | [`assets/site/`](assets/site/) | Styles, script, fonts and globes of the built pages. `kept.css`, `model-map.js` and `model-map-data.js` are made by the builder |
 
-`full-plan.html`, the slides and the document export come from the same builder, so they have the same look and
-the same words. `.nojekyll` stops GitHub Pages running the files through Jekyll.
+The slides and the document export come from the same builder, so they have the same look. The plan on one page
+is retired: `full-plan.html` only sends visitors to the Overview. `.nojekyll` stops GitHub Pages running the files through Jekyll.
 
 ### Supporting records
 
@@ -122,7 +121,7 @@ the sandbox, not the script. GitHub Actions runners reach it fine.
 3. Run `python scripts/check_site.py`. It looks for broken links, missing parts and wording that the design system leaves out.
 4. Commit the source and the built pages together.
 
-The build also writes `full-plan.html` from the pages, and the document export from `source/document.html`.
+The build also writes the document export from `source/document.html`.
 
 ## Updating the document and the slides
 
