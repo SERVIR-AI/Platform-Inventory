@@ -52,7 +52,7 @@ def write(v):
     title='SERVIR Platform Inventory' if v=='overview' else h1+', SERVIR Platform Inventory'
     nav=re.sub(r'(<(?:a|details)\b[^>]*?) data-v="([^"]*)"',lambda m:m[1]+(' data-here' if tab in m[2].split() else ''),bar_)
     nav=re.sub(r'<a ([^>]*?) data-here>',r'<a class="here" \1 aria-current="page">',nav);nav=nav.replace('<details class="drop" data-here>','<details class="drop here">')
-    css=''.join(f'<link rel="stylesheet" href="assets/{x}.css">' for x in('tokens','servir','kept','inventory','v2','v3',*(['mcp'] if v=='mcp' else [])))
+    css=''.join(f'<link rel="stylesheet" href="assets/{x}.css">' for x in('tokens','servir','kept','inventory','v2','v3',*(['mcp'] if v=='mcp' else []),*(['plan'] if v in('decisions','appendix') else [])))
     js=''.join(f'<script src="assets/{x}.js"></script>' for x in((['model-map-data','model-map'] if 'id="mm-svg"' in b else [])+['inventory']+(['mcp'] if v=='mcp' else [])))
     s=f'''<!DOCTYPE html>
 <!-- Made by site-builder from source/{FILE[v]}. Edit that file, then run: python site-builder/build.py -->
@@ -71,12 +71,13 @@ def write(v):
     s=re.sub(r'url\(#([^)]+)\)',lambda m:f'url(#{was(v,m[1])})',s)
     put(FILE[v],s)
 for v in VIEWS: write(v)
-# The plan on one page is retired. Its old address goes to the Overview.
-put('full-plan.html','''<!DOCTYPE html>
-<!-- Made by site-builder. This page is retired, and its address goes to the Overview. -->
-<html lang="en"><head><meta charset="utf-8"><title>SERVIR Platform Inventory</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=index.html"><link rel="canonical" href="'''+LIVE+'''"></head>
-<body><p>This page has moved. <a href="index.html">Go to the Overview</a></p></body></html>
+# Addresses that changed. Each old one sends the visitor on, to the same part of the page where there is one.
+for old,new,t in(('full-plan.html','index.html','Overview'),('08-decisions.html','roadmap.html','Roadmap to 2030'),('11-appendix.html','sources.html','Sources and naming')):
+    put(old,f'''<!DOCTYPE html>
+<!-- Made by site-builder. This page has a new address. -->
+<html lang="en"><head><meta charset="utf-8"><title>{t}, SERVIR Platform Inventory</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><link rel="canonical" href="{LIVE+new.replace('index.html','')}">{"" if new=="index.html" else f"<script>location.replace('{new}'+location.hash)</script>"}<meta http-equiv="refresh" content="0; url={new}"></head>
+<body><p>This page has moved. <a href="{new}">Go to {t if new!="index.html" else "the Overview"}</a></p></body></html>
 ''')
 # The themes page is now part of the main page. Its old address, and links to its parts, still work.
 put('06-nrm-themes.html','''<!DOCTYPE html>

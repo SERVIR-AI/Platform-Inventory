@@ -153,14 +153,6 @@ def load(k):
             t=h.find(string=True,recursive=False)
             for o,n in (('Hindu Kush Himalaya','South Asia: Hindu Kush Himalaya'),('Southeast Asia','East Asia and the Pacific: Southeast Asia'),('Eastern & Southern Africa','Eastern and Southern Africa'),('Central America','Mesoamerica and the Caribbean: Central America')):
                 if t and t.strip()==o: t.replace_with(n+' ')
-    if k=='11-appendix' or k.endswith('appendix'):
-        h=[x for x in P.select('h3') if 'ource' in x.get_text()][-1];ps=[]
-        for q in h.find_next_siblings():
-            if q.name!='p' or not q.find(['b','strong']): break
-            ps.append(q)
-        if len(ps)>3:
-            d=P.new_tag('div');d['class']=['srcs'];h.insert_after(d)
-            for q in ps: d.append(q.extract())
     return P
 NEW['services']=plain('09-services','services','globe-africa.webp','Every service the hubs have completed, started or retired.',order=[2,1,3,4,5,6,7,8,0,9],labels={2:'Status',1:'The six hubs',3:'South Asia',4:'East Asia and the Pacific',5:'West Africa',6:'Eastern and Southern Africa',7:'Tropical South America',8:'Mesoamerica and the Caribbean',0:'Worth restarting',9:'What it changes'},ins={'start':s1+s2},nums=onum([(123,'services in six hubs'),(24,'operational'),(50,'active'),(6,'retired or dormant, and worth a second look')]),end_=E_('See what NASA already offers','34 assets that the platforms can use instead of building their own.',('NASA assets','#nasa'),('SERVIR MCP','#mcp')))
 # ---------- NASA ----------
@@ -197,7 +189,7 @@ arch_=[('Architecture','#architecture')]
 NEW['gateway']=plain('02-gateway','gateway','globe-network.webp','One way in for every model, alert and map.',labels={0:'Wrap once',1:'Gateway parts',2:'What runs today',5:'Being built now',6:'The live server',3:'Moving the code',4:'Any AI model',7:'All 262 repositories'},order=[0,1,2,5,6,4,3,7],ins={('before',7):g1},parent=arch_,h1='Gateway and integration',end_=E_('See what the live server holds','What is in the SERVIR MCP today, and what each platform adds.',('SERVIR MCP','#mcp'),('Shared parts','#shared-infra')))
 G3=load('03-geoai');tt=G3.select('table')[2]
 st_='<ol class="stair">'+''.join(f'<li><b>{txt(r.find_all("td")[0].get_text(strip=True))}</b><p>{fix(r.find_all("td")[1].decode_contents())}</p></li>' for r in tt.select('tbody tr'))+'</ol>'
-g=plain('03-geoai','geoai','globe-horizon.webp','The principles that every platform is built against.',labels={0:'Six principles',1:'Six pillars',2:'Technology',3:'Safeguards',4:'Building skills'},parent=arch_,h1='GeoAI strategy',end_=E_('See the roadmap','Four phases, 2026 to 2030, and 23 tracked decisions.',('Decisions and roadmap','#decisions')))
+g=plain('03-geoai','geoai','globe-horizon.webp','The principles that every platform is built against.',labels={0:'Six principles',1:'Six pillars',2:'Technology',3:'Safeguards',4:'Building skills'},parent=arch_,h1='GeoAI strategy',end_=E_('See the roadmap','Four phases, 2026 to 2030, and 23 tracked decisions.',('Roadmap to 2030','#decisions')))
 gx=BeautifulSoup(g,'html.parser');tx=next(t for t in gx.select('table') if t.th and t.th.get_text()=='Tier');tx.find_parent(class_='table-scroll').replace_with(BeautifulSoup(st_,'html.parser'));NEW['geoai']=str(gx)
 g=plain('07-shared-infra','shared-infra','globe-network.webp','Built once, and used by all three platforms.',labels={0:'Five shared signals',1:'Shared parts',2:'Who it is for',3:'Hubs'},parent=arch_,h1='Shared parts',end_=E_('See how it all fits','The shared system from top to bottom.',('Architecture','#architecture'),('Gateway','#gateway')))
 gx=BeautifulSoup(g,'html.parser');tx=gx.select('table')[0];tx['class']=['sig']
@@ -207,21 +199,3 @@ for r in tx.select('tbody tr'):
         if z in('Not given','—'): c.string='Not used';c['class']=['no']
         else: c['class']=['yes']
 NEW['shared-infra']=str(gx)
-# ---------- PLAN AND SOURCES ----------
-D8=load('08-decisions');td_=D8.select('table');DC=[]
-for t in td_[:2]:
-    for r in t.select('tbody tr'):
-        c=[x.get_text(' ',strip=True) for x in r.find_all('td')];DC.append((c[0],txt(c[1]),c[2]))
-assert len(DC)==23
-dk={'Resolved':'c-pass','Resolved to a process':'c-pass','Part-resolved':'c-built','Open':'c-fail','New':'c-test'}
-dc=C3('Settled' if s.startswith('Resolved') else s for *_,s in DC);print(dict(dc))
-d1=graf('decisions-board','23 decisions, at a glance',f'{dc["Settled"]} have an agreed direction. {dc["Open"]} are open, one is settled in part and one is new. Settled does not mean finished: most still have a next step.','<ol class="dq">'+''.join(f'<li class="{dk[s]}"><b>{n}</b><span>{t}</span><small>{txt(s)}</small></li>' for n,t,s in DC)+'</ol>'+skey([('c-pass','Resolved'),('c-built','Resolved in part'),('c-fail','Open'),('c-test','New')]))
-tl_='<ol class="road">'
-YR={'I':(0,1),'II':(1,2),'III':(2,2),'IV':(3,2)}
-for r in td_[2].select('tbody tr'):
-    c=r.find_all('td');n,t=re.split(' — ',c[0].get_text(' ',strip=True));a,b=YR[n]
-    tl_+=f'<li style="--a:{a};--b:{b}"><div class="rb"><b>{n}</b> {txt(c[1].decode_contents() and c[1].get_text(" ",strip=True))}</div><h4>{txt(t)}</h4><p>{fix(c[2].decode_contents())}</p></li>'
-tl_+='</ol>'
-g=plain('08-decisions','decisions','globe-horizon.webp','What is settled, what is open, and what happens when.',labels={2:'Roadmap',0:'Decisions 1 to 14',1:'Decisions 15 to 23'},order=[2,0,1],ins={'start':d1},parent=[('Plan and sources','')],h1='Decisions and roadmap',nums=onum([(23,'tracked decisions'),(dc['Settled'],'with an agreed direction'),(dc['Open'],'still open'),(4,'phases to 2030')]),end_=E_('Check where a fact comes from','Terms, documents, code and catalogs behind this plan.',('Sources','#appendix')))
-gx=BeautifulSoup(g,'html.parser');tx=next(t for t in gx.select('table') if t.th.get_text()=='Phase');tx.find_parent(class_='table-scroll').replace_with(BeautifulSoup(tl_,'html.parser'));NEW['decisions']=str(gx)
-NEW['appendix']=plain('11-appendix','appendix','globe-horizon.webp','Where each fact comes from, and which word to use.',labels={0:'Which term to use',1:'Source documents'},parent=[('Plan and sources','')],h1='Sources and terms',end_=E_('Read the plan as one document','The plan in one file, to read, print or import to Google Docs.',('The plan as a document',LIVE+'SERVIR-Engineering-Plan-doc.html'),('Overview','#overview')))

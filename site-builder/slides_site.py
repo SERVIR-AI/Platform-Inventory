@@ -116,7 +116,7 @@ def site(k):
     if k=='built-today':
         n,h,p=head('01-architecture','#architecture-now');return dict(title=h,sub=p,blocks=[dict(t='table',head=['Part','Today'],rows=[[gt(l.b),gt(l.span)] for l in n.select('.lad li')]),dict(t='note',lead='',text='Status on December 21, 2026.')])
     if k in('decisions-1','decisions-2'):
-        n,h,p=head('08-decisions','#decisions-board');L=[(gt(l.b),gt(l.span),gt(l.small),CC.get(l['class'][0],PUR)) for l in n.select('.dq li')];L=L[:12] if k[-1]=='1' else L[12:];cw=279;ch=144
+        n,h,p=head('roadmap','#decisions-board');L=[(gt(l.b),gt(l.span),gt(l.small),CC.get(l['class'][0],PUR)) for l in n.select('.dq li')];L=L[:12] if k[-1]=='1' else L[12:];cw=279;ch=144
         def d(y):
             r=[]
             for i,(a,t,s,c) in enumerate(L):

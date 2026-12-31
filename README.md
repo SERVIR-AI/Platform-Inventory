@@ -32,10 +32,10 @@ on a specific claude.ai conversation.
 | [`methods-nrm/`](methods-nrm/) | One full page per theme, plus the change detector and the shared tools: maps, charts, test results, equations, every method in full, data, limits and papers |
 | [`platform-services.html`](platform-services.html) | The SERVIR MCP: what it holds today, what each platform will add, and all 102 platform services |
 | [`07-shared-infra.html`](07-shared-infra.html) | Cross-platform shared infrastructure |
-| [`08-decisions.html`](08-decisions.html) | 23 tracked decisions · phased roadmap |
+| [`roadmap.html`](roadmap.html) | Roadmap to 2030: what comes first, four phases, 23 tracked decisions (was `08-decisions.html`) |
 | [`09-services.html`](09-services.html) | 123 hub services, with status and user institution |
 | [`10-nasa.html`](10-nasa.html) | 34 NASA programme assets beyond SERVIR |
-| [`11-appendix.html`](11-appendix.html) | Terminology and the source record |
+| [`sources.html`](sources.html) | Sources and naming: the source record, and which words to use (was `11-appendix.html`) |
 
 The pages follow the SERVIR Design System. They are **built**, so do not edit them by hand:
 
@@ -47,7 +47,7 @@ The pages follow the SERVIR Design System. They are **built**, so do not edit th
 | [`assets/site/`](assets/site/) | Styles, script, fonts and globes of the built pages. `kept.css`, `model-map.js` and `model-map-data.js` are made by the builder |
 
 The slides and the document export come from the same builder, so they have the same look. The plan on one page
-is retired: `full-plan.html` only sends visitors to the Overview. `.nojekyll` stops GitHub Pages running the files through Jekyll.
+is retired: `full-plan.html` only sends visitors to the Overview, and the two old addresses above send them to the new pages. `.nojekyll` stops GitHub Pages running the files through Jekyll.
 
 ### Supporting records
 
