@@ -44,7 +44,13 @@ The pages follow the SERVIR Design System. They are **built**, so do not edit th
 | [`source/`](source/) | The words, tables, charts and pictures of each page. Edit here |
 | [`data/`](data/) | Statuses, services and the weekly sweep |
 | [`site-builder/`](site-builder/) | Puts the source pages in order, in the new look, and adds the maps and infographics |
-| [`assets/site/`](assets/site/) | Styles, script, fonts and globes of the built pages. `kept.css`, `model-map.js` and `model-map-data.js` are made by the builder |
+| [`assets/site/`](assets/site/) | Styles, script, fonts and globes of the built pages. `kept.css`, `modes.css`, `model-map.js` and `model-map-data.js` are made by the builder |
+
+The site has a light and a dark mode, after the Dark mode section of the SERVIR Design System. It follows the visitor's device,
+and the switch in the menu bar overrides that and is remembered. Write plain colors, such as `background:#d6e6f1`, for light mode:
+the builder ([`site-builder/modes.py`](site-builder/modes.py)) gives each one a dark partner and lists both in `assets/site/modes.css`.
+To set a dark color by hand, add it to `SET` in that file. The design system's own dark values are in `data/design-tokens-dark.json`.
+Pictures and maps saved as image files look the same in both modes, and so do the slides and the document.
 
 The slides and the document export come from the same builder, so they have the same look. The plan on one page
 is retired: `full-plan.html` only sends visitors to the Overview, and the two old addresses above send them to the new pages. `.nojekyll` stops GitHub Pages running the files through Jekyll.

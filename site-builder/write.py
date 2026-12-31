@@ -1,6 +1,8 @@
 """Write the files: one page per view at its public address, with its own title, links and scripts."""
 import hashlib
 SITE=ROOT+'assets/site/'
+# Before anything is drawn: the mode the visitor chose, or else the one their device uses.
+MODE="<script>{const d=document,q=matchMedia('(prefers-color-scheme: dark)');let s;try{s=localStorage.getItem('mode')}catch{}d.documentElement.classList.add('js');d.body.dataset.theme=(s?s==='dark':q.matches)?'website-dark':'website'}</script>"
 def put(f,s):
     os.makedirs(os.path.dirname(ROOT+f) or '.',exist_ok=True)
     open(ROOT+f,'w',encoding='utf-8').write(s)
@@ -16,7 +18,10 @@ c=re.sub(r'font-size:\s*(\d+(?:\.\d+)?)px',lambda m:f'font-size:{max(13,float(m[
 c=re.sub(r'border-radius:\s*(?!50%)[^;}]+','border-radius:0',c)
 c=re.sub(r'(?<![\w-])section\.plan-section','.plan-section',c);c=re.sub(r'\.open(?![\w-])','.nt-open',c)
 c=re.sub(r'@font-face\s*\{[^}]*\}|@import[^;]*;','',c)
-put('assets/site/kept.css','/* Made by site-builder/write.py from assets/style.css, nrm.css and methods.css. Do not edit. */\n.keep{\n'+c+'\n}\n')
+put('assets/site/kept.css','/* Made by site-builder/write.py from assets/style.css, nrm.css and methods.css. Do not edit. */\n.keep{\n'+turn(c)+'\n}\n')
+# The styles of this site keep their place; a color that is new in them gets its two values here.
+for f in('inventory','v2','v3','mcp','plan'): put(f'assets/site/{f}.css',turn(open(ROOT+f'assets/site/{f}.css',encoding='utf-8').read()))
+VIEWS_CSS=[open(ROOT+f'assets/site/{f}.css',encoding='utf-8').read() for f in('kept','inventory','v2','v3','mcp','plan')]
 for f in('model-map-data.js','model-map.js'):
     s=us(open(ROOT+'assets/'+f,encoding='utf-8').read()).replace('Not modelled','Not modeled')
     put('assets/site/'+f,'// Made by site-builder/write.py from assets/'+f+'. Do not edit.\n'+re.sub(r'(?<=\d)–(?=\d)',' to ',s).replace(' — ',', ').replace(' · ',', '))
@@ -50,16 +55,17 @@ def write(v):
     if msec(v): d=txt(load(FILE[v][:-5]).find('meta',attrs={'name':'description'})['content'])
     else: d=' '.join(html.unescape(re.sub(r'<[^>]+>','',lead[1])).split())
     title='SERVIR Platform Inventory' if v=='overview' else h1+', SERVIR Platform Inventory'
-    nav=re.sub(r'(<(?:a|details)\b[^>]*?) data-v="([^"]*)"',lambda m:m[1]+(' data-here' if tab in m[2].split() else ''),bar_)
+    nav=bar_.replace('<button type="button" class="menu"','<button type="button" class="mode">Dark mode</button><button type="button" class="menu"')
+    nav=re.sub(r'(<(?:a|details)\b[^>]*?) data-v="([^"]*)"',lambda m:m[1]+(' data-here' if tab in m[2].split() else ''),nav)
     nav=re.sub(r'<a ([^>]*?) data-here>',r'<a class="here" \1 aria-current="page">',nav);nav=nav.replace('<details class="drop" data-here>','<details class="drop here">')
-    css=''.join(f'<link rel="stylesheet" href="assets/{x}.css">' for x in('tokens','servir','kept','inventory','v2','v3',*(['mcp'] if v=='mcp' else []),*(['plan'] if v in('decisions','appendix') else [])))
+    css=''.join(f'<link rel="stylesheet" href="assets/{x}.css">' for x in('tokens','modes','servir','kept','inventory','v2','v3',*(['mcp'] if v=='mcp' else []),*(['plan'] if v in('decisions','appendix') else [])))
     js=''.join(f'<script src="assets/{x}.js"></script>' for x in((['model-map-data','model-map'] if 'id="mm-svg"' in b else [])+['inventory']+(['mcp'] if v=='mcp' else [])))
     s=f'''<!DOCTYPE html>
 <!-- Made by site-builder from source/{FILE[v]}. Edit that file, then run: python site-builder/build.py -->
 <html lang="en"><head><meta charset="utf-8"><title>{e(title)}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{e(d)}"><meta name="color-scheme" content="light"><link rel="icon" href="assets/globe-mark.svg">
 {css}</head>
-<body data-theme="website"><a class="skip" href="#{v}">Skip to content</a>
+<body data-theme="website">{MODE}<a class="skip" href="#{v}">Skip to content</a>
 {nav}
 {b}
 {SHEET3}
@@ -70,6 +76,8 @@ def write(v):
     for a in('id','for','aria-labelledby','aria-controls','popovertarget'): s=re.sub(rf'(\s{a}=")([^"]+)"',lambda m:m[1]+was(v,m[2])+'"',s)
     s=re.sub(r'url\(#([^)]+)\)',lambda m:f'url(#{was(v,m[1])})',s)
     put(FILE[v],s)
+VIEWS={v:turn_page(b) for v,b in VIEWS.items()}
+put('assets/site/modes.css',write_modes([*VIEWS_CSS,*VIEWS.values()]))
 for v in VIEWS: write(v)
 # Addresses that changed. Each old one sends the visitor on, to the same part of the page where there is one.
 for old,new,t in(('full-plan.html','index.html','Overview'),('08-decisions.html','roadmap.html','Roadmap to 2030'),('11-appendix.html','sources.html','Sources and naming')):

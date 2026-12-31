@@ -18,18 +18,18 @@ main a:not([class]){text-underline-offset:4px;color:var(--text-link)}.win a:not(
 .jump{position:sticky;top:69px;z-index:3;display:flex;gap:6px 28px;overflow-x:auto;padding:0 var(--side,24px);background:var(--surface-card);border-bottom:1px solid var(--border-default);scrollbar-width:none}
 .jump{padding-inline:max(var(--web-gap),50% - 46.5rem)}
 .jump a{flex:none;padding:15px 0 13px;font-size:14px;line-height:1.2;color:var(--text-muted);text-decoration:none;border-bottom:2px solid transparent}
-.jump a:hover,.jump a.on{color:var(--ink);border-color:var(--ink)}
+.jump a:hover,.jump a.on{color:var(--text-strong);border-color:var(--text-strong)}
 /* status: a square is data, always beside its word */
-.sq{display:inline-block;width:14px;height:14px;flex:none;border:1.5px solid var(--blue-700);background:none}
-.sq.live,.sbar .live{background:var(--blue-700)}
-.sq.passed{background:linear-gradient(90deg,var(--blue-700) 50%,transparent 50%)}
+.sq{display:inline-block;width:14px;height:14px;flex:none;border:1.5px solid var(--text-link);background:none}
+.sq.live,.sbar .live{background:var(--text-link)}
+.sq.passed{background:linear-gradient(90deg,var(--text-link) 50%,transparent 50%)}
 .sq.held{border-color:var(--status-danger);background:linear-gradient(45deg,transparent 44%,var(--status-danger) 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,var(--status-danger) 44% 56%,transparent 56%)}
 .sq.started{border-color:var(--cool-500);background:var(--cool-400)}
 .sq.none{border:1.5px dashed var(--cool-500)}.sq.na{border-color:transparent;background:linear-gradient(var(--cool-500),var(--cool-500)) 50%/8px 1.5px no-repeat}
-.stat{display:inline-flex;gap:9px;align-items:center;font-size:14px;line-height:1.35;color:var(--ink)}
+.stat{display:inline-flex;gap:9px;align-items:center;font-size:14px;line-height:1.35;color:var(--text-strong)}
 .squares{display:inline-flex;flex-wrap:wrap;gap:4px}
 .sbar{display:flex;gap:2px;height:28px;margin-bottom:20px}.sbar .passed{background:var(--data-seq-4)}.sbar .runs{background:var(--data-seq-2)}.sbar .held{background:var(--status-danger)}.sbar .started{background:var(--cool-400)}.sbar .none{box-shadow:inset 0 0 0 1.5px var(--cool-500)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;border:0}.chip b{font-weight:600}.chip input:checked+span .sq{outline:2px solid var(--paper);background-color:var(--paper)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;border:0}.chip b{font-weight:600}.chip input:checked+span .sq{outline:2px solid var(--action-on-primary);background-color:var(--action-on-primary)}
 .chip input{min-height:44px}#cnt{margin:0;min-height:42px;font-weight:400;color:var(--text-muted)}
 /* figures */
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px clamp(20px,3vw,48px);margin:clamp(40px,5vw,72px) 0 32px}
@@ -46,7 +46,7 @@ main a:not([class]){text-underline-offset:4px;color:var(--text-link)}.win a:not(
 details[open]>summary::after{background-size:100% 1.5px,1.5px 0!important}
 summary:hover{color:var(--text-link)}.fold>div{padding:4px 0 36px}.fold>div>p{max-width:42em;margin-bottom:24px;font-size:16px}.fold h4{margin:28px 0 8px}
 /* the board */
-.inv-stage{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:12px 48px;padding:36px 0 20px;border-top:1px solid var(--ink)}
+.inv-stage{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:12px 48px;padding:36px 0 20px;border-top:1px solid var(--text-strong)}
 .inv-stage-h h4{font-size:var(--web-h4);font-weight:500;letter-spacing:-.02em}.inv-stage-h p{margin-top:6px;font-size:16px;color:var(--text-muted);line-height:1.45}
 .blk{border-top:1px solid var(--border-default)}.inv-stage>div>.blk:first-child{border-top:0}
 .blk>summary{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.5fr) 13px;gap:4px 24px;align-items:center;padding:15px 0;font-size:16px;line-height:1.4}
@@ -72,17 +72,17 @@ h5 .stat{font-weight:400}.dots li{margin-bottom:6px;font-size:14px;color:var(--t
 .sec .note{margin:20px 0 32px;max-width:60em}
 /* maps */
 .maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 32px}.map img{display:block;width:100%;height:auto;aspect-ratio:10/7;object-fit:contain;background:var(--surface-card)}
-.map figcaption{padding-top:16px;color:var(--ink);font-size:16px}.map h4{font-size:20px;margin-bottom:6px}.map p{margin:8px 0;line-height:1.5}.map small{font-size:13px;line-height:1.45;color:var(--text-muted);display:block}
+.map figcaption{padding-top:16px;color:var(--text-strong);font-size:16px}.map h4{font-size:20px;margin-bottom:6px}.map p{margin:8px 0;line-height:1.5}.map small{font-size:13px;line-height:1.45;color:var(--text-muted);display:block}
 table td:last-child{white-space:normal}td .stat,td .tag{margin-bottom:4px}
-.bars{display:grid;gap:14px;margin-top:20px;max-width:56rem}.bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;font-size:16px;line-height:1.4}.bars li span b{font-weight:600}.bars li span{color:var(--text-muted)}.bars li span b{color:var(--ink)}
-.bars strong{font-weight:600;font-variant-numeric:tabular-nums}.bars i{grid-column:1/-1;height:8px;background:linear-gradient(var(--blue-700),var(--blue-700)) 0/var(--w) 100% no-repeat,var(--cool-200)}.bars i.dim{background:linear-gradient(var(--cool-500),var(--cool-500)) 0/var(--w) 100% no-repeat,var(--cool-200)}
+.bars{display:grid;gap:14px;margin-top:20px;max-width:56rem}.bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;font-size:16px;line-height:1.4}.bars li span b{font-weight:600}.bars li span{color:var(--text-muted)}.bars li span b{color:var(--text-strong)}
+.bars strong{font-weight:600;font-variant-numeric:tabular-nums}.bars i{grid-column:1/-1;height:8px;background:linear-gradient(var(--text-link),var(--text-link)) 0/var(--w) 100% no-repeat,var(--border-default)}.bars i.dim{background:linear-gradient(var(--cool-500),var(--cool-500)) 0/var(--w) 100% no-repeat,var(--border-default)}
 /* places, steps */
 .place{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:16px 48px;padding:26px 0;border-top:1px solid var(--border-default)}.place>div{display:grid;gap:10px;justify-items:start;align-content:start;font-size:14px}.place h4{font-size:20px}.place .inv-facts>div{grid-template-columns:9rem minmax(0,1fr)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px;margin-top:36px;font-size:16px}.two h4{font-size:20px;margin-bottom:14px}
 .steps5{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;font-size:16px;line-height:1.5}.steps5.one{grid-template-columns:1fr}.steps5 li{padding:16px 0;border-top:1px solid var(--border-default)}.steps5 b{display:block;font-size:18px;line-height:1.35;margin-bottom:4px}.steps5 li span b{display:inline;font-size:inherit}
 ol.steps5{counter-reset:s}ol.steps5>li{counter-increment:s;padding-left:44px;position:relative}ol.steps5>li::before{content:counter(s);position:absolute;left:0;top:15px;font-size:18px;font-weight:500;color:var(--text-muted);font-variant-numeric:tabular-nums}
 .ten{margin-bottom:40px}
-.abc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}.abc li{border-top:2px solid var(--ink);padding-top:18px;font-size:16px;line-height:1.5}.abc h4{font-size:20px}.abc p{margin:8px 0 14px}.after+.fold{margin-top:40px}
+.abc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}.abc li{border-top:2px solid var(--text-strong);padding-top:18px;font-size:16px;line-height:1.5}.abc h4{font-size:20px}.abc p{margin:8px 0 14px}.after+.fold{margin-top:40px}
 /* platforms */
 .plat{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px clamp(32px,5vw,80px);align-items:center;padding:36px 0}.plat.flip figure{order:2}.plat.flip{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
 .plat img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}.plat figcaption{margin-top:10px;font-size:13px;line-height:1.45;color:var(--text-muted)}
@@ -97,11 +97,23 @@ ol.steps5{counter-reset:s}ol.steps5>li{counter-increment:s;padding-left:44px;pos
 .win.open{background-size:auto 72%;background-position:50% -90px!important}.win.open::before{background:linear-gradient(transparent 25%,rgb(5 8 13/.88) 62%)!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .chip .sq{border-radius:0;width:13px;height:13px}
-.say.poor{color:var(--ink);margin-top:56px}
+.say.poor{color:var(--text-strong);margin-top:56px}
 .rows .row{grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,4fr)}.rows .row p{justify-self:start;text-align:left;max-width:none}
 .foot-top{margin-bottom:40px}
 .sec .fold+.note{margin-top:24px}.keyl+.mid,.fold+.mid{margin-top:72px!important}
 @media(max-width:640px){.rows .row{grid-template-columns:minmax(0,1fr)}}
-.jump{top:var(--bar,69px)!important}.jump a:not(.on){color:var(--text-muted)!important}.jump a.on{color:var(--ink)!important}
+.jump{top:var(--bar,69px)!important}.jump a:not(.on){color:var(--text-muted)!important}.jump a.on{color:var(--text-strong)!important}
 .pv{max-width:20em;line-height:1.5}
 @media(min-width:641px){.win.open::before{background:linear-gradient(transparent 45%,rgb(5 8 13/.72) 88%),linear-gradient(90deg,rgb(5 8 13/.5),transparent 60%)!important}}
+/* light and dark mode. The colors are in modes.css; here is only what is not a color, and the switch */
+.mode{min-height:44px;padding:0;border:0;background:none;color:inherit;font:500 14px/1 var(--font-body);white-space:nowrap;cursor:pointer}.mode:hover{text-decoration:underline;text-underline-offset:6px}
+.nav .mode{margin-left:auto}.nav nav+.mode{margin-left:0}.sheet .mode{font-size:16px;margin-left:auto;margin-right:20px}
+html:not(.js) .mode{display:none}
+@media(max-width:860px){.nav .mode{display:none}}
+[data-theme="website-dark"] .nav.solid .mark .on-light{display:none}[data-theme="website-dark"] .nav.solid .mark .on-dark{display:block}
+[data-theme="website-dark"] .mm{--mm-none:#20303f}
+[data-theme="website-dark"] .nx-world img{filter:brightness(.28)}
+@media(min-width:861px) and (max-width:960px){.nav{gap:12px;padding-inline:20px}.nav nav{gap:13px}}
+/* words on a color that stays the same in dark mode stay dark, and words on a raised blue or green turn dark */
+[data-theme="website-dark"] :is(.nd text,.mf-map text[fill="var(--t-ffffff)"],.pl .num){fill:var(--action-on-primary)}
+[data-theme="website-dark"] :is(.nl b,.nx-big a,.ls-g :is(.ru,.rn),.fs-matrix .g4-chip.fs-live span){color:var(--action-on-primary)!important}

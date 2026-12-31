@@ -10,6 +10,7 @@ Edit source/, never the built pages. Running it twice gives the same files.
 import contextlib,io,os,sys
 HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE);sys.dont_write_bytecode=True
 # The parts share one set of names, and run in this order.
+from modes import turn,turn_page,write_modes
 for part in('food','mcp','words','nrm_themes','at_risk','pages','plan','overview','shell','write','document'):
     path=f'{HERE}/{part}.py'
     with contextlib.redirect_stdout(io.StringIO() if part!='write' else sys.stdout):
