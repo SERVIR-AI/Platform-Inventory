@@ -105,7 +105,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Framed buildings use 1.5 times the engineering medians and the survey's piled curve. Loss ratios are repair cost over building value from Costa et al. (2020): 0.5, 2.2, 7.9 and 27.5 % for the four states. Run each branch alone for the low and high estimate. The equal weights are a judgement.</p>
+<p>Framed buildings use 1.5 times the engineering medians and the survey's piled curve. Loss ratios are repair cost over building value from Costa et al. (2020): 0.5, 2.2, 7.9 and 27.5 % for the four states. Run each branch alone for the low and high estimate. The equal weights are a judgment.</p>
 <p><strong>Annualization.</strong> A rate has no return period. The model uses a repair cycle of 30 years: distortion grows linearly, and the expected damage at the end of the cycle divided by its length is the average annual loss. Future rates carry a spread of 0.5 because published rates change by about a factor of 2 within one or two decades.</p>
 <h3>Clay shrink-swell</h3>
 <p>InSAR barely sees clay shrink-swell, so it is driven by drought. A 500 mm bucket water balance gives each year's soil moisture deficit; the driver is its anomaly, in standard deviations of the local record. The curve is 5.83e-4 × class factor × anomaly^1.5, flat above 4, with factors 0.14, 0.40 and 1.0 for low, medium and high clay classes. It is fitted to French Cat Nat drought claims. It transfers with a factor: 1.0 France, 0.2 UK (one year of claims), 0.5 to 0.7 elsewhere (a guess inside that range). Simulated years are whole historical years resampled; pass the drought model's year index so clay and drought crop losses fall in the same years.</p>

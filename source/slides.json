@@ -1,0 +1,6469 @@
+[
+ {
+  "section": "Overview",
+  "slides": [
+   {
+    "title": "Platform Ecosystem Engineering Plan",
+    "sub": "One shared system: Global Risk, Food Security and Natural Resource Management.\nWhat has to be built, on three clocks, and how the pieces interoperate.",
+    "more": [
+     "“Connecting space to village.”",
+     "3 platforms, 1 gateway, 23 decisions, 262 repos, 123 hub services, 34 NASA assets",
+     "Prepared September 2, 2026, updated December 30, 2026, Claude with David, SIG-NAL, Source of record: Master Architecture v1.7"
+    ],
+    "blocks": [],
+    "notes": "",
+    "kind": "section"
+   },
+   {
+    "blocks": [
+     {
+      "t": "cards",
+      "cols": 4,
+      "items": [
+       [
+        {
+         "text": "Three platform sections",
+         "sz": 13,
+         "b": true
+        },
+        {
+         "text": "Global Risk, Food Security and Natural Resource Management. Build matrix, interaction diagram, companion layers, build seams and documented use cases.",
+         "sz": 10,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "The SERVIR MCP",
+         "sz": 13,
+         "b": true
+        },
+        {
+         "text": "What an AI assistant can use today, and what each platform adds.",
+         "sz": 10,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "Hub services and NASA assets",
+         "sz": 13,
+         "b": true
+        },
+        {
+         "text": "123 services in six hubs, and 34 NASA assets.",
+         "sz": 10,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "How to build this",
+         "sz": 13,
+         "b": true
+        },
+        {
+         "text": "Four principles; one shared stack, three domains on top.",
+         "sz": 10,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "Gateway and integration",
+         "sz": 13,
+         "b": true
+        },
+        {
+         "text": "Wrap-once pattern, plus the complete 262-repo migration inventory.",
+         "sz": 10,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "GeoAI strategy alignment",
+         "sz": 13,
+         "b": true
+        },
+        {
+         "text": "Six principles, six pillars, the shared stack, the capacity ladder.",
+         "sz": 10,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "Shared infrastructure",
+         "sz": 13,
+         "b": true
+        },
+        {
+         "text": "Five sharing points; the three contracts that make sharing real.",
+         "sz": 10,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "Decisions and roadmap",
+         "sz": 13,
+         "b": true
+        },
+        {
+         "text": "23 decisions, four phases, consistency ledger and sources.",
+         "sz": 10,
+         "b": false
+        }
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "The organizing idea",
+      "text": "every platform answers the same question on three different clocks, what is happening now, what the annual baseline is, and how that baseline moves under climate change."
+     }
+    ],
+    "notes": "",
+    "title": "What this deck covers",
+    "sub": "Each platform follows the same shape: the matrix, the wiring, the seams, the evidence."
+   }
+  ]
+ },
+ {
+  "section": "Global Risk",
+  "slides": [
+   {
+    "title": "Global Risk Platform",
+    "sub": "RiskMap. 23 hazards × three clocks. Open annual models exist for all 23, and 21 have been checked on real data. No outside review yet.",
+    "more": [],
+    "blocks": [],
+    "notes": "",
+    "kind": "section"
+   },
+   {
+    "blocks": [
+     {
+      "t": "cards",
+      "cols": 3,
+      "items": [
+       [
+        {
+         "text": "East Asia and the Pacific",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Flood emergency preparedness, Myanmar",
+         "sz": 12,
+         "b": true
+        },
+        {
+         "text": "User: Dept of Disaster Management, Min. of Social Welfare\nDecision: Where to pre-position supplies, shelters and personnel",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Flood × clock 2, people and assets",
+         "sz": 8,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "South Asia, ICIMOD",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "HIWAT severe weather, Bangladesh",
+         "sz": 12,
+         "b": true
+        },
+        {
+         "text": "User: Bangladesh Meteorological Department\nDecision: Whether and when to issue severe-weather warnings in monsoon season",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Storm × clock 1, people",
+         "sz": 8,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "South Asia, ICIMOD",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Streamflow and flash flood, Nepal",
+         "sz": 12,
+         "b": true
+        },
+        {
+         "text": "User: Dept of Hydrology and Meteorology\nDecision: What goes into DHM's daily monsoon flood bulletin and its forecast-based financing",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Flood × clock 1, people",
+         "sz": 8,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "South Asia",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Satellite flood forecasting, Bangladesh",
+         "sz": 12,
+         "b": true
+        },
+        {
+         "text": "User: BWDB Flood Forecasting & Warning Centre\nDecision: Warning lead time, extended from 3 to 5 days to 8 days for about 80 M people",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Flood × clock 1, people",
+         "sz": 8,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "Eastern and Southern Africa, RCMRD",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Community flood early warning, Malawi",
+         "sz": 12,
+         "b": true
+        },
+        {
+         "text": "User: DoDMA, DWR, DCCMS, Malawi Red Cross\nDecision: When to activate warnings, Cyclone Ana lead time went from hours to days",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Flood × clock 1, people",
+         "sz": 8,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "East Asia and the Pacific, ADPC",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Air Quality Explorer, Thailand, Laos",
+         "sz": 12,
+         "b": true
+        },
+        {
+         "text": "User: Thai PCD, GISTDA, Laos MONRE, UN ESCAP\nDecision: How authorities regulate and time agricultural burning during haze episodes",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Air pollution × clock 1, people",
+         "sz": 8,
+         "b": false
+        }
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "Six more",
+      "text": "forest fire (Nepal), air quality (El Salvador, Costa Rica), anticipatory action and reservoirs (Mekong), river forecasts (Colombia; Peru, Ecuador, Brazil). Eleven of the twelve need near-real-time answers. The models so far answer the average-year question, so forecasts come next, starting with floods."
+     }
+    ],
+    "notes": "",
+    "title": "Global Risk, documented use cases from the SERVIR archive",
+    "sub": "Named institution, named decision. These are the acceptance tests for the matrix."
+   },
+   {
+    "site": "risk-where"
+   },
+   {
+    "blocks": [
+     {
+      "t": "cards",
+      "cols": 3,
+      "items": [
+       [
+        {
+         "text": "Clock 1",
+         "sz": 9,
+         "b": false
+        },
+        {
+         "text": "Near-real-time",
+         "sz": 19,
+         "b": true
+        },
+        {
+         "text": "What is happening now?",
+         "sz": 12,
+         "b": false
+        },
+        {
+         "text": "Event-triggered, minutes to days. Answers: who is affected, right now. Feeds warnings and anticipatory action.",
+         "sz": 10,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "Clock 2",
+         "sz": 9,
+         "b": false
+        },
+        {
+         "text": "Annualized baseline",
+         "sz": 19,
+         "b": true
+        },
+        {
+         "text": "What does it cost in an average year?",
+         "sz": 12,
+         "b": false
+        },
+        {
+         "text": "AAL, PML, exceedance curves over an historical event set. Answers: what to plan and finance against.",
+         "sz": 10,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "Clock 3",
+         "sz": 9,
+         "b": false
+        },
+        {
+         "text": "Climate-adjusted",
+         "sz": 19,
+         "b": true
+        },
+        {
+         "text": "How does the baseline move?",
+         "sz": 12,
+         "b": false
+        },
+        {
+         "text": "Clock 2, forced by CMIP6 / ISIMIP and tagged with a scenario and horizon. Not a third engine, a different forcing dataset.",
+         "sz": 10,
+         "b": false
+        }
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "Why it matters structurally",
+      "text": "near-real-time and annualized risk are different computations that must share one data model. CLIMADA already shows the shape, Hazard / Exposure / Impact classes shared, with a separate Forecast class for the event path."
+     },
+     {
+      "t": "note",
+      "lead": "The practical test",
+      "text": "adding a peril to Clock 3 should be a configuration and a dataset, not a new codebase. If it isn't, the HazardFootprint contract has been violated upstream."
+     }
+    ],
+    "notes": "",
+    "title": "The three clocks",
+    "sub": "The same structure repeats in Food Security and Natural Resource Management. It is the organizing grammar of the whole plan."
+   },
+   {
+    "blocks": [
+     {
+      "t": "stats",
+      "items": [
+       {
+        "n": "21",
+        "text": "Passes in part: in some places, not in others"
+       },
+       {
+        "n": "2",
+        "text": "In testing: ran on real data, no verdict yet"
+       },
+       {
+        "n": "5",
+        "text": "Built, not tested: code runs, no test yet"
+       },
+       {
+        "n": "4",
+        "text": "Existing tool: a tool to start from"
+       },
+       {
+        "n": "14",
+        "text": "Waiting for data: data or science not there yet"
+       },
+       {
+        "n": "20",
+        "text": "Not built yet: planned, no code yet"
+       },
+       {
+        "n": "3",
+        "text": "Out of scope: left out on purpose"
+       }
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "Status on December 24, 2026: tested, not yet approved for decisions",
+      "text": "21 of 23 hazards have been checked against real records, by the team that built the models. Air quality and dust have had their first real runs. No outside review yet. Do not use the loss figures for decisions."
+     },
+     {
+      "t": "note",
+      "lead": "The annual column is full; the other two are next",
+      "text": "16 of 23 hazards can extend to near real time and 13 of 23 to climate-adjusted runs. Tornado is still weak outside the US and Europe, where few reports exist to calibrate against."
+     },
+     {
+      "t": "note",
+      "lead": "The gap this fills",
+      "text": "we know of no open platform that joins near-real-time monitoring with average-year and climate-adjusted risk for this many hazards. Alert services have no yearly baseline, global risk indexes do not follow events, and emergency mapping starts only on request."
+     }
+    ],
+    "notes": "",
+    "title": "What the Global Risk matrix says"
+   },
+   {
+    "blocks": [
+     {
+      "t": "matrix",
+      "head": [
+       "Hazard",
+       "Clock 1, near real time",
+       "Clock 2, average year",
+       "Clock 3, climate adjusted"
+      ],
+      "rows": [
+       [
+        "River flood",
+        {
+         "t": "cell",
+         "s": "Existing tool",
+         "text": "GEOGloWS, GloFAS and HydraFloods"
+        },
+        {
+         "t": "cell",
+         "s": "Passes in part",
+         "text": "JRC depth maps and FLOPROS"
+        },
+        {
+         "t": "cell",
+         "s": "Not built yet",
+         "text": "CMIP6 / ISIMIP flow factors"
+        }
+       ],
+       [
+        "Pluvial and flash flood",
+        {
+         "t": "cell",
+         "s": "Not built yet",
+         "text": "Satellite or radar rain"
+        },
+        {
+         "t": "cell",
+         "s": "Passes in part",
+         "text": "Design storms, rain-on-grid"
+        },
+        {
+         "t": "cell",
+         "s": "Not built yet",
+         "text": "Scale rain with temperature"
+        }
+       ],
+       [
+        "Coastal flood and storm surge",
+        {
+         "t": "cell",
+         "s": "Not built yet",
+         "text": "Advisory tracks, NOAA STOFS-2D"
+        },
+        {
+         "t": "cell",
+         "s": "Passes in part",
+         "text": "COAST-RP and cyclone surge"
+        },
+        {
+         "t": "cell",
+         "s": "Built, not tested",
+         "text": "AR6 sea level rise"
+        }
+       ],
+       [
+        "Extreme precipitation",
+        {
+         "t": "cell",
+         "s": "Not built yet",
+         "text": "Observed rain vs return levels"
+        },
+        {
+         "t": "cell",
+         "s": "Passes in part",
+         "text": "Fitted return levels"
+        },
+        {
+         "t": "cell",
+         "s": "Not built yet",
+         "text": "Temperature scaling"
+        }
+       ],
+       [
+        "Sea level rise",
+        {
+         "t": "cell",
+         "s": "Out of scope",
+         "text": "Trend, not event"
+        },
+        {
+         "t": "cell",
+         "s": "Passes in part",
+         "text": "AR6 minus land motion"
+        },
+        {
+         "t": "cell",
+         "s": "Not built yet",
+         "text": "AR6 by scenario and year"
+        }
+       ],
+       [
+        "Water stress",
+        {
+         "t": "cell",
+         "s": "Waiting for data",
+         "text": "Monthly status only"
+        },
+        {
+         "t": "cell",
+         "s": "Passes in part",
+         "text": "Demand vs supply shortfall"
+        },
+        {
+         "t": "cell",
+         "s": "Not built yet",
+         "text": "Aqueduct 2030 to 2080"
+        }
+       ],
+       [
+        "Tropical cyclone wind",
+        {
+         "t": "cell",
+         "s": "Not built yet",
+         "text": "NHC / JTWC tracks"
+        },
+        {
+         "t": "cell",
+         "s": "Passes in part",
+         "text": "STORM tracks and Holland wind"
+        },
+        {
+         "t": "cell",
+         "s": "Built, not tested",
+         "text": "STORM future tracks"
+        }
+       ],
+       [
+        "Hail and severe convective storm",
+        {
+         "t": "cell",
+         "s": "Waiting for data",
+         "text": "HIWAT, radar, reports"
+        },
+        {
+         "t": "cell",
+         "s": "Passes in part",
+         "text": "ERA5 and SPC / ESWD reports"
+        },
+        {
+         "t": "cell",
+         "s": "Waiting for data",
+         "text": "CMIP6 CAPE and shear"
+        }
+       ],
+       [
+        "Non-tropical windstorm",
+        {
+         "t": "cell",
+         "s": "Not built yet",
+         "text": "Forecast gust footprints"
+        },
+        {
+         "t": "cell",
+         "s": "Passes in part",
+         "text": "C3S footprints, ERA5 gusts"
+        },
+        {
+         "t": "cell",
+         "s": "Waiting for data",
+         "text": "Uncertain signal"
+        }
+       ],
+       [
+        "Extreme heat",
+        {
+         "t": "cell",
+         "s": "Not built yet",
+         "text": "Forecasts, same indices"
+        },
+        {
+         "t": "cell",
+         "s": "Passes in part",
+         "text": "ERA5 heat indices"
+        },
+        {
+         "t": "cell",
+         "s": "Built, not tested",
+         "text": "Bias-adjusted CMIP6"
+        }
+       ],
+       [
+        "Cold and frost",
+        {
+         "t": "cell",
+         "s": "Not built yet",
+         "text": "Forecasts, same indices"
+        },
+        {
+         "t": "cell",
+         "s": "Passes in part",
+         "text": "ERA5 cold indices"
+        },
+        {
+         "t": "cell",
+         "s": "Built, not tested",
+         "text": "Bias-adjusted CMIP6"
+        }
+       ],
+       [
+        "Drought",
+        {
+         "t": "cell",
+         "s": "Existing tool",
+         "text": "ClimateSERV rain, SPI / SPEI"
+        },
+        {
+         "t": "cell",
+         "s": "Passes in part",
+         "text": "SPI / SPEI, D0 to D4"
+        },
+        {
+         "t": "cell",
+         "s": "Not built yet",
+         "text": "CMIP6 rain and ET factors"
+        }
+       ],
+       [
+        "Wildfire",
+        {
+         "t": "cell",
+         "s": "Existing tool",
+         "text": "FIRMS and pyretechnics"
+        },
+        {
+         "t": "cell",
+         "s": "Passes in part",
+         "text": "Burn probability"
+        },
+        {
+         "t": "cell",
+         "s": "Built, not tested",
+         "text": "Shifted fire-weather years"
+        }
+       ],
+       [
+        "Air quality and smoke",
+        {
+         "t": "cell",
+         "s": "Existing tool",
+         "text": "AQ Explorer and Sentinel-5P, CAMS"
+        },
+        {
+         "t": "cell",
+         "s": "In testing",
+         "text": "1 km PM2.5 and ozone"
+        },
+        {
+         "t": "cell",
+         "s": "Waiting for data",
+         "text": "Depends on emissions"
+        }
+       ],
+       [
+        "Dust and sand storm",
+        {
+         "t": "cell",
+         "s": "Not built yet",
+         "text": "CAMS / WMO dust forecasts"
+        },
+        {
+         "t": "cell",
+         "s": "In testing",
+         "text": "MERRA-2, CAMS, MONARCH"
+        },
+        {
+         "t": "cell",
+         "s": "Waiting for data",
+         "text": "Poorly simulated"
+        }
+       ],
+       [
+        "Earthquake",
+        {
+         "t": "cell",
+         "s": "Not built yet",
+         "text": "USGS ShakeMap"
+        },
+        {
+         "t": "cell",
+         "s": "Passes in part",
+         "text": "GEM, Vs30, PAGER"
+        },
+        {
+         "t": "cell",
+         "s": "Out of scope",
+         "text": "Not climate-driven"
+        }
+       ],
+       [
+        "Tsunami",
+        {
+         "t": "cell",
+         "s": "Not built yet",
+         "text": "Scenario lookup"
+        },
+        {
+         "t": "cell",
+         "s": "Passes in part",
+         "text": "PTHA18 offshore curves"
+        },
+        {
+         "t": "cell",
+         "s": "Waiting for data",
+         "text": "Sea level rise only"
+        }
+       ],
+       [
+        "Volcano",
+        {
+         "t": "cell",
+         "s": "Waiting for data",
+         "text": "Ash forecasts after onset"
+        },
+        {
+         "t": "cell",
+         "s": "Passes in part",
+         "text": "GVP eruption rates"
+        },
+        {
+         "t": "cell",
+         "s": "Out of scope",
+         "text": "Not climate-driven"
+        }
+       ],
+       [
+        "Landslide",
+        {
+         "t": "cell",
+         "s": "Not built yet",
+         "text": "NASA LHASA nowcast"
+        },
+        {
+         "t": "cell",
+         "s": "Passes in part",
+         "text": "LHASA-style annual rates"
+        },
+        {
+         "t": "cell",
+         "s": "Waiting for data",
+         "text": "Rainfall triggers, low confidence"
+        }
+       ],
+       [
+        "Land subsidence",
+        {
+         "t": "cell",
+         "s": "Waiting for data",
+         "text": "Radar every few months"
+        },
+        {
+         "t": "cell",
+         "s": "Passes in part",
+         "text": "InSAR and clay shrink-swell"
+        },
+        {
+         "t": "cell",
+         "s": "Waiting for data",
+         "text": "Drought scenarios only"
+        }
+       ],
+       [
+        "Glacial lake outburst flood",
+        {
+         "t": "cell",
+         "s": "Waiting for data",
+         "text": "Lake monitoring"
+        },
+        {
+         "t": "cell",
+         "s": "Passes in part",
+         "text": "Lake inventories, routed floods"
+        },
+        {
+         "t": "cell",
+         "s": "Not built yet",
+         "text": "Future lake growth"
+        }
+       ],
+       [
+        "Snow avalanche",
+        {
+         "t": "cell",
+         "s": "Waiting for data",
+         "text": "Danger bulletins"
+        },
+        {
+         "t": "cell",
+         "s": "Passes in part",
+         "text": "Flow-Py runout"
+        },
+        {
+         "t": "cell",
+         "s": "Waiting for data",
+         "text": "Snowfall change"
+        }
+       ],
+       [
+        "Ice storm and freezing rain",
+        {
+         "t": "cell",
+         "s": "Not built yet",
+         "text": "Forecast precipitation type"
+        },
+        {
+         "t": "cell",
+         "s": "Passes in part",
+         "text": "ERA5 and Jones ice model"
+        },
+        {
+         "t": "cell",
+         "s": "Not built yet",
+         "text": "Regional climate runs"
+        }
+       ]
+      ]
+     }
+    ],
+    "notes": "",
+    "title": "Fig. 2: The Global Risk build matrix"
+   },
+   {
+    "blocks": [
+     {
+      "t": "matrix",
+      "tight": 1,
+      "head": [
+       "Model",
+       "Strength",
+       "Extent",
+       "Yearly chance",
+       "Class",
+       "Duration",
+       "Speed or arrival",
+       "Season"
+      ],
+      "rows": [
+       [
+        "River flood",
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Not yet",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Not yet",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Not yet",
+         "text": ""
+        }
+       ],
+       [
+        "Flash flood",
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Not yet",
+         "text": ""
+        }
+       ],
+       [
+        "Surface water flood",
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Not yet",
+         "text": ""
+        }
+       ],
+       [
+        "Coastal flood",
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Not yet",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "n/a",
+         "text": ""
+        }
+       ],
+       [
+        "Cyclone surge",
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Not yet",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        }
+       ],
+       [
+        "Extreme rain",
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "n/a",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        }
+       ],
+       [
+        "Sea level rise",
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "n/a",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "In part",
+         "text": ""
+        }
+       ],
+       [
+        "Water stress",
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "n/a",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        }
+       ],
+       [
+        "Cyclone wind",
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "In part",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Not yet",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "In part",
+         "text": ""
+        }
+       ],
+       [
+        "Hail, storm wind and tornado",
+        {
+         "t": "cell",
+         "s": "In part",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "In part",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "In part",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "In part",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "n/a",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "n/a",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "In part",
+         "text": ""
+        }
+       ],
+       [
+        "Winter windstorm",
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Not yet",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "n/a",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        }
+       ],
+       [
+        "Extreme heat",
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "n/a",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        }
+       ],
+       [
+        "Cold and frost",
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "n/a",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        }
+       ],
+       [
+        "Drought",
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "n/a",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "n/a",
+         "text": ""
+        }
+       ],
+       [
+        "Wildfire",
+        {
+         "t": "cell",
+         "s": "In part",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "n/a",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "In part",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "In part",
+         "text": ""
+        }
+       ],
+       [
+        "Air quality and smoke",
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "n/a",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        }
+       ],
+       [
+        "Dust and sand storm",
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "n/a",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        }
+       ],
+       [
+        "Earthquake",
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Not yet",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "n/a",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "n/a",
+         "text": ""
+        }
+       ],
+       [
+        "Tsunami",
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "n/a",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "In part",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "n/a",
+         "text": ""
+        }
+       ],
+       [
+        "Volcano",
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Not yet",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Not yet",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "n/a",
+         "text": ""
+        }
+       ],
+       [
+        "Landslide",
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "n/a",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Not yet",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Not yet",
+         "text": ""
+        }
+       ],
+       [
+        "Land subsidence",
+        {
+         "t": "cell",
+         "s": "In part",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "n/a",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "n/a",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "n/a",
+         "text": ""
+        }
+       ],
+       [
+        "Glacial lake flood",
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Not yet",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        }
+       ],
+       [
+        "Snow avalanche",
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "n/a",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Not yet",
+         "text": ""
+        }
+       ],
+       [
+        "Ice storm",
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "n/a",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Yes",
+         "text": ""
+        }
+       ]
+      ]
+     }
+    ],
+    "notes": "",
+    "title": "What each model can map today",
+    "sub": "121 maps can be made now, 13 in part, and 16 are still to come. The label n/a means the measure does not apply."
+   },
+   {
+    "blocks": [
+     {
+      "t": "gallery",
+      "per": 5,
+      "items": [
+       {
+        "img": "p18-2.jpg",
+        "alt": "coastal-flood-bangladesh.jpg",
+        "head": "Coastal flood, Bangladesh: depth in a 1-in-100-year storm tide",
+        "cap": ""
+       },
+       {
+        "img": "p18-4.jpg",
+        "alt": "landslide-costa-rica.jpg",
+        "head": "Landslides, Costa Rica",
+        "cap": ""
+       },
+       {
+        "img": "p18-6.jpg",
+        "alt": "ice-storm-china-2008.jpg",
+        "head": "Ice storm, southern China",
+        "cap": ""
+       },
+       {
+        "img": "p18-8.jpg",
+        "alt": "water-stress-kenya.jpg",
+        "head": "Water stress, Kenya",
+        "cap": ""
+       },
+       {
+        "img": "p18-10.jpg",
+        "alt": "avalanche-davos.jpg",
+        "head": "Snow avalanche, Davos, Switzerland",
+        "cap": ""
+       }
+      ]
+     }
+    ],
+    "notes": "",
+    "title": "What the maps look like",
+    "sub": "Samples from five of the models, for discussion. These are not official hazard maps."
+   },
+   {
+    "blocks": [
+     {
+      "t": "gallery",
+      "per": 6,
+      "items": [
+       {
+        "img": "p19-2.jpg",
+        "alt": "Example map: River flood, Houston, Texas",
+        "head": "River flood",
+        "cap": "Houston, Texas"
+       },
+       {
+        "img": "p19-4.jpg",
+        "alt": "Example map: Surface water flood, Kingston, Jamaica",
+        "head": "Surface water flood",
+        "cap": "Kingston, Jamaica"
+       },
+       {
+        "img": "p19-6.jpg",
+        "alt": "Example map: Flash flood, Roseau and the valleys around it, Dominica",
+        "head": "Flash flood",
+        "cap": "Roseau and the valleys around it, Dominica"
+       },
+       {
+        "img": "p19-8.jpg",
+        "alt": "Example map: Coastal flood, Bengal delta around Barisal, Bangladesh",
+        "head": "Coastal flood",
+        "cap": "Bengal delta around Barisal, Bangladesh"
+       },
+       {
+        "img": "p19-10.jpg",
+        "alt": "Example map: Cyclone storm surge, Belize City and the coast of Belize",
+        "head": "Cyclone storm surge",
+        "cap": "Belize City and the coast of Belize"
+       },
+       {
+        "img": "p19-12.jpg",
+        "alt": "Example map: Sea level rise, Fort Myers to the Ten Thousand Islands, Florida",
+        "head": "Sea level rise",
+        "cap": "Fort Myers to the Ten Thousand Islands, Florida"
+       },
+       {
+        "img": "p19-14.jpg",
+        "alt": "Example map: Tsunami, San Juan del Sur coast, Nicaragua",
+        "head": "Tsunami",
+        "cap": "San Juan del Sur coast, Nicaragua"
+       },
+       {
+        "img": "p19-16.jpg",
+        "alt": "Example map: Glacial lake outburst flood, Lunana to Punakha, northern Bhutan",
+        "head": "Glacial lake outburst flood",
+        "cap": "Lunana to Punakha, northern Bhutan"
+       },
+       {
+        "img": "p19-18.jpg",
+        "alt": "Example map: Water stress, Kenya",
+        "head": "Water stress",
+        "cap": "Kenya"
+       },
+       {
+        "img": "p19-20.jpg",
+        "alt": "Example map: Tropical cyclone wind, Greater Antilles",
+        "head": "Tropical cyclone wind",
+        "cap": "Greater Antilles"
+       },
+       {
+        "img": "p19-22.jpg",
+        "alt": "Example map: Non-tropical windstorm, Storm Ciarán, northwest Europe, November 2023",
+        "head": "Non-tropical windstorm",
+        "cap": "Storm Ciarán, northwest Europe, November 2023"
+       },
+       {
+        "img": "p19-24.jpg",
+        "alt": "Example map: Hail, thunderstorm wind and tornado, Houston and southeast Texas",
+        "head": "Hail, thunderstorm wind and tornado",
+        "cap": "Houston and southeast Texas"
+       }
+      ]
+     }
+    ],
+    "notes": "",
+    "title": "An example map for every hazard: water and wind",
+    "sub": "One run of each model in a real place. These are examples, not maps to plan with. Some are not checked against local records."
+   },
+   {
+    "blocks": [
+     {
+      "t": "gallery",
+      "per": 6,
+      "items": [
+       {
+        "img": "p20-2.jpg",
+        "alt": "Example map: Ice storm and freezing rain, Southern China, January and February 2008",
+        "head": "Ice storm and freezing rain",
+        "cap": "Southern China, January and February 2008"
+       },
+       {
+        "img": "p20-4.jpg",
+        "alt": "Example map: Extreme heat, cold and frost, and extreme rain, Phoenix and Maricopa County, Arizona",
+        "head": "Extreme heat, cold and frost, and extreme rain",
+        "cap": "Phoenix and Maricopa County, Arizona"
+       },
+       {
+        "img": "p20-6.jpg",
+        "alt": "Example map: Drought, Central and eastern Kenya",
+        "head": "Drought",
+        "cap": "Central and eastern Kenya"
+       },
+       {
+        "img": "p20-8.jpg",
+        "alt": "Example map: Wildfire, Portugal",
+        "head": "Wildfire",
+        "cap": "Portugal"
+       },
+       {
+        "img": "p20-10.jpg",
+        "alt": "Example map: Air quality and smoke, Delhi, Punjab and the Himalayan foothills",
+        "head": "Air quality and smoke",
+        "cap": "Delhi, Punjab and the Himalayan foothills"
+       },
+       {
+        "img": "p20-12.jpg",
+        "alt": "Example map: Dust and sand storm, Southern Iraq, Kuwait and western Iran",
+        "head": "Dust and sand storm",
+        "cap": "Southern Iraq, Kuwait and western Iran"
+       },
+       {
+        "img": "p20-14.jpg",
+        "alt": "Example map: Earthquake, Nepal and its neighbors",
+        "head": "Earthquake",
+        "cap": "Nepal and its neighbors"
+       },
+       {
+        "img": "p20-16.jpg",
+        "alt": "Example map: Volcano, El Salvador, Honduras and Nicaragua",
+        "head": "Volcano",
+        "cap": "El Salvador, Honduras and Nicaragua"
+       },
+       {
+        "img": "p20-18.jpg",
+        "alt": "Example map: Landslide, Costa Rica: how often",
+        "head": "Landslide",
+        "cap": "Costa Rica: how often"
+       },
+       {
+        "img": "p20-20.jpg",
+        "alt": "Example map: Land subsidence, Houston, Texas",
+        "head": "Land subsidence",
+        "cap": "Houston, Texas"
+       },
+       {
+        "img": "p20-22.jpg",
+        "alt": "Example map: Snow avalanche, Davos, Switzerland",
+        "head": "Snow avalanche",
+        "cap": "Davos, Switzerland"
+       }
+      ]
+     }
+    ],
+    "notes": "",
+    "title": "An example map for every hazard: ice, heat, air and earth",
+    "sub": "The windstorm, hail and subsidence maps show weather or radar records the models use, not final output."
+   },
+   {
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "What",
+       "Compared with",
+       "Model ÷ record",
+       "Spread"
+      ],
+      "rows": [
+       [
+        "Cyclone surge",
+        "20 past US hurricanes",
+        "1.04×",
+        "One figure"
+       ],
+       [
+        "Flash flood size",
+        "100-year flood at 1,033 river gauges",
+        "1.04×",
+        "One figure"
+       ],
+       [
+        "Short, heavy rain",
+        "100-year, 3-hour rain at 3,559 gauges",
+        "0.94×",
+        "One figure"
+       ],
+       [
+        "Strong wind gusts",
+        "365 weather stations in six regions",
+        "0.97×",
+        "0.90 to 0.99"
+       ],
+       [
+        "Large tsunami waves",
+        "Heights of 8 m or more since 1900",
+        "0.86×",
+        "One figure"
+       ],
+       [
+        "Glacial lake flood",
+        "Peak flow of a 2023 Himalayan flood",
+        "0.87×",
+        "One figure"
+       ],
+       [
+        "Large eruptions",
+        "Worldwide rate since 1900",
+        "1.21×",
+        "One figure"
+       ],
+       [
+        "European windstorm losses",
+        "12 storms, insured losses",
+        "1.42×",
+        "0.35 to 8.60"
+       ],
+       [
+        "Cyclone wind losses",
+        "Middle of 27 countries",
+        "0.63×",
+        "One figure"
+       ],
+       [
+        "Landslide deaths",
+        "National records in 11 countries",
+        "0.48×",
+        "0.16 to 1.68"
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "Close on rain, wind and water; wider on losses",
+      "text": "Losses and deaths spread more because buildings, defenses and loss records are less well known. A good middle value can hide large misses in single places. Results for all 23 hazards are on the Global Risk page."
+     }
+    ],
+    "notes": "",
+    "title": "How well the models do today",
+    "sub": "Model divided by the record, so 1.00 is a match. Spread runs from the lowest to the highest place or event."
+   },
+   {
+    "blocks": [
+     {
+      "t": "steps",
+      "items": [
+       {
+        "n": "1",
+        "head": "Score first, fit second",
+        "body": "New data tests the model before anyone tunes to it."
+       },
+       {
+        "n": "2",
+        "head": "Keep something back",
+        "body": "Part of the best data stays out of development."
+       },
+       {
+        "n": "3",
+        "head": "Set the limit before the score",
+        "body": "So far this holds for about four in ten scored tests. Most earlier limits came after a first look."
+       },
+       {
+        "n": "4",
+        "head": "Earn the switch",
+        "body": "A new version takes over only when it beats the old one on the same records."
+       },
+       {
+        "n": "5",
+        "head": "Keep the failures",
+        "body": "Failed tests and rejected methods stay in the record, so nobody repeats them."
+       }
+      ]
+     },
+     {
+      "t": "pct",
+      "items": [
+       {
+        "head": "On data the model had not seen",
+        "text": "71% pass (836 of 1,183)"
+       },
+       {
+        "head": "On data used to set the model",
+        "text": "83% pass (1,175 of 1,412)"
+       }
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "Newest tests, both ways",
+      "text": "US hail, gust and tornado maps now cover 48 states and pass every national test. The coastal flood map still misses its mark, now on seven surveyed coasts. The full record holds 4,280 results for all 25 models, repeat runs and rejected options included, and 682 of them are fails. The 71% was 67% a day earlier; without the new US hail, gust and tornado maps it is 65%."
+     }
+    ],
+    "notes": "",
+    "title": "How we test, and why failures stay on record",
+    "sub": "Share of scored tests that pass. The gap shows how far the models lean on the data they were built with."
+   },
+   {
+    "blocks": [
+     {
+      "t": "shares",
+      "head": [
+       "Hazard",
+       "Share of scores, real data the model had not used",
+       "Met",
+       "Missed",
+       "No limit"
+      ],
+      "keys": [
+       "Met its limit",
+       "Missed",
+       "No limit set"
+      ],
+      "rows": [
+       [
+        "River flood",
+        10,
+        4,
+        20
+       ],
+       [
+        "Surface water flood",
+        16,
+        0,
+        0
+       ],
+       [
+        "Flash flood",
+        31,
+        21,
+        158
+       ],
+       [
+        "Coastal flood",
+        21,
+        10,
+        12
+       ],
+       [
+        "Cyclone storm surge",
+        77,
+        37,
+        55
+       ],
+       [
+        "Sea level rise",
+        24,
+        0,
+        46
+       ],
+       [
+        "Tsunami",
+        8,
+        6,
+        2
+       ],
+       [
+        "Glacial lake outburst flood",
+        2,
+        5,
+        16
+       ],
+       [
+        "Water stress",
+        23,
+        9,
+        33
+       ],
+       [
+        "Tropical cyclone wind",
+        28,
+        66,
+        172
+       ],
+       [
+        "Non-tropical windstorm",
+        9,
+        1,
+        4
+       ],
+       [
+        "Hail, thunderstorm wind and tornado",
+        222,
+        15,
+        22
+       ],
+       [
+        "Ice storm and freezing rain",
+        44,
+        18,
+        15
+       ],
+       [
+        "Extreme heat, cold and frost, and extreme rain",
+        39,
+        22,
+        47
+       ],
+       [
+        "Drought",
+        59,
+        54,
+        90
+       ],
+       [
+        "Wildfire",
+        99,
+        15,
+        0
+       ],
+       [
+        "Air quality and smoke",
+        12,
+        3,
+        57
+       ],
+       [
+        "Dust and sand storm",
+        15,
+        32,
+        9
+       ],
+       [
+        "Earthquake",
+        1,
+        1,
+        5
+       ],
+       [
+        "Volcano",
+        18,
+        0,
+        11
+       ],
+       [
+        "Landslide",
+        18,
+        9,
+        31
+       ],
+       [
+        "Land subsidence",
+        26,
+        5,
+        2
+       ],
+       [
+        "Snow avalanche",
+        34,
+        14,
+        8
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "Don’t rank hazards by this",
+      "text": "Some are harder to test, and one check run in many places gives many scores."
+     }
+    ],
+    "notes": "",
+    "title": "Test scores for every hazard",
+    "sub": "On real data the models had not used, 836 scores met their limit, 347 missed and 815 have no limit yet."
+   },
+   {
+    "blocks": [
+     {
+      "t": "gallery",
+      "per": 4,
+      "items": [
+       {
+        "img": "p25-2.png",
+        "alt": "World map of the cyclone wind model version used in each country",
+        "head": "Cyclone wind",
+        "cap": ""
+       },
+       {
+        "img": "p25-4.png",
+        "alt": "World map of the water stress model version used in each country",
+        "head": "Water stress",
+        "cap": ""
+       },
+       {
+        "img": "p25-6.png",
+        "alt": "World map of the drought model version used in each country",
+        "head": "Drought",
+        "cap": ""
+       },
+       {
+        "img": "p25-8.png",
+        "alt": "World map of the ice storm model version used in each country",
+        "head": "Ice storm",
+        "cap": ""
+       }
+      ],
+      "h": 164
+     },
+     {
+      "t": "key",
+      "items": [
+       [
+        "Closer, independent records",
+        "257DE0"
+       ],
+       [
+        "Closer, weaker test",
+        "86B6EE"
+       ],
+       [
+        "Local check only",
+        "00B894"
+       ],
+       [
+        "Not tested yet",
+        "F47230"
+       ],
+       [
+        "Tried, global kept",
+        "76838A"
+       ],
+       [
+        "Global model",
+        "C3ccd0"
+       ]
+      ]
+     }
+    ],
+    "notes": "",
+    "title": "Which model fits each country",
+    "sub": "Fifteen of 141 regional versions beat the global model on independent records. 118 still need that test. Hatched means not in a standard run yet."
+   },
+   {
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "What matters",
+       "Commercial models, in general",
+       "SERVIR-GRP",
+       "Where we stand"
+      ],
+      "rows": [
+       [
+        "Range of hazards",
+        "Usually fewer, chosen for insured property",
+        "23 hazards on one shared set of simulated years",
+        "Ahead"
+       ],
+       [
+        "Openness",
+        "Results are sold; methods are described in part",
+        "Published methods and mostly open data, with the source of each input recorded. The code stays private while it is tested",
+        "Ahead in part"
+       ],
+       [
+        "What is counted",
+        "Mostly buildings and insured losses",
+        "People, deaths, homes, other buildings, crops and land, each kept apart",
+        "Ahead"
+       ],
+       [
+        "Detail",
+        "Single buildings, where the data is licensed",
+        "Map cells from 30 m to about 10 km, depending on the hazard",
+        "Behind"
+       ],
+       [
+        "Tuning to losses",
+        "Large sets of insurance claims",
+        "Open disaster records, which are thinner",
+        "Behind"
+       ],
+       [
+        "Track record",
+        "Years of use in insurance and finance",
+        "New. No outside review yet",
+        "Behind"
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "Against other published estimates",
+      "text": "European earthquake losses 1.00× on the same inputs, river flood losses 0.70×, coastal flood losses 2.12×, earthquake losses elsewhere 1.61×. No commercial loss figure is shown, because our runs use different building values and would not compare like with like."
+     }
+    ],
+    "notes": "",
+    "title": "How it compares with the industry",
+    "sub": "Commercial risk models as a group, from their public documents. No company is named."
+   },
+   {
+    "notes": "The live server answers from maps it already holds. SERVIR-GRP results do not reach it yet. The detail is in section 04 of the site, Fig. 3a.",
+    "title": "How Global Risk runs on the shared platform",
+    "sub": "Fig. 3. Three stages: run a model, publish a public map, answer a question. Only the last one is live. The gateway in front is not built.",
+    "blocks": [
+     {
+      "t": "lanes",
+      "cols": [
+       {
+        "head": "A. Run a model",
+        "items": [
+         {
+          "s": "Partly built",
+          "head": "Job layer",
+          "body": "Starts the model’s container and stores the outputs."
+         },
+         {
+          "s": "In testing",
+          "head": "SERVIR-GRP hazard models",
+          "body": "All 23 hazards have their run command."
+         },
+         {
+          "s": "Used by the models",
+          "head": "Open data, read where it lives",
+          "body": "JRC, GEM, STORM, ERA5, CHIRPS, WorldPop."
+         }
+        ]
+       },
+       {
+        "head": "B. Publish a public map",
+        "items": [
+         {
+          "s": "Proposed",
+          "head": "SERVIR private cloud storage",
+          "body": "Holds run outputs and loss tables."
+         },
+         {
+          "s": "Partly built",
+          "head": "SERVIR data catalog",
+          "body": "Public maps with license, source and legend."
+         }
+        ]
+       },
+       {
+        "head": "C. Answer a question",
+        "items": [
+         {
+          "s": "Live",
+          "head": "Risk pack on the MCP server",
+          "body": "Counts people, buildings and roads at risk."
+         },
+         {
+          "s": "Live",
+          "head": "Checked answer with a receipt",
+          "body": "Drafted by the assistant, checked by the server."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "Two halves, not yet joined",
+      "text": "No SERVIR-GRP result has traveled the whole route. The parts between the models and the live server are proposals under review."
+     }
+    ]
+   },
+   {
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Part",
+       "Call",
+       "What happens"
+      ],
+      "rows": [
+       [
+        "A. Run a model",
+        "POST /processes/servir-grp.river_flood_annual/execution",
+        "The job layer starts the task in the SERVIR-GRP container. The caller gets the job’s address."
+       ],
+       [
+        "A. Follow it",
+        "GET /jobs/{id}, then /jobs/{id}/results",
+        "Outputs, a manifest and a provenance record with inputs, licenses, settings and seed"
+       ],
+       [
+        "B. Publish a map",
+        "servir-catalog ingest, build, publish",
+        "After review: a 1 to 5 class map with a legend, on Source Cooperative"
+       ],
+       [
+        "C. Gather evidence",
+        "start_here to assemble_pack(pack=\"risk\", place, hazard)",
+        "Clips the map to the place, counts what is exposed, numbers the evidence"
+       ],
+       [
+        "C. Check the answer",
+        "publish_answer(pack_id, draft, question)",
+        "A receipt anyone can open, or the reasons the draft was blocked"
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "How close each hazard is",
+      "text": "All 23 have a command and a task card. The next steps are to release the container, run one task on the job layer, and publish the first hazard map."
+     }
+    ],
+    "notes": "Run and publish are designed and partly built. Answer is live with the maps the server already holds.",
+    "title": "The calls, end to end",
+    "sub": "Fig. 3b. River flood in one country, from starting the model to a cited answer. Only part C is live today."
+   },
+   {
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Stack",
+       "Layer",
+       "Source & license",
+       "Currency",
+       "Open question"
+      ],
+      "rows": [
+       [
+        "People",
+        "Population count & density",
+        "WorldPop, CC BY 4.0",
+        "100 m, annual",
+        "Refresh cadence not agreed (Decision #17)"
+       ],
+       [
+        "",
+        "Social vulnerability",
+        "WorldPop age/sex and Meta Relative Wealth Index",
+        "100 m, 2.4 km",
+        "Which index is authoritative, unresolved"
+       ],
+       [
+        "Nature",
+        "Protected areas & species range",
+        "WDPA / IUCN via IBAT (paid) or open GBIF and Planetary Computer",
+        "Vector, quarterly",
+        "Genuine license-vs-build decision"
+       ],
+       [
+        "",
+        "Ecosystem extent",
+        "RLCMS and ESA CCI, shared straight from Natural Resource Management",
+        "10 to 30 m, annual",
+        "None, NRM owns this pipeline"
+       ],
+       [
+        "Assets",
+        "Building footprints",
+        "Google Open Buildings and Microsoft GlobalML",
+        "Footprint-level",
+        "Dedup where both cover an area"
+       ],
+       [
+        "",
+        "Economic value proxy",
+        "LitPop, nightlights × population, CLIMADA-native",
+        "about 1 km, periodic",
+        "None, comes free with Clock 2"
+       ],
+       [
+        "",
+        "Critical infrastructure",
+        "OpenStreetMap, roads, health, schools, power",
+        "Vector, continuous",
+        "Completeness varies; needs a coverage flag"
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "The exposure layer is the reuse point, not the hazard layer",
+      "text": "SERVIR-AI/global-platform already overlays OpenStreetMap exposure against hazard rasters under the guarantee that 'every number is computed from real data, never generated by the model.' That element is already running in Southeast Asia, Taiwan and Ecuador, the build is generalizing it, not inventing it."
+     }
+    ],
+    "notes": "",
+    "title": "The companion exposure layer",
+    "sub": "The matrix answers what hazard, on what clock. Exposure is not a per-peril question, it is joined against all 69 cells."
+   },
+   {
+    "blocks": [
+     {
+      "t": "steps",
+      "items": [
+       {
+        "n": "E1",
+        "head": "The HazardFootprint contract",
+        "body": "Every cell emits the same object: peril, clock, geometry, intensity and unit, time, provenance, confidence. The single most load-bearing decision, it is what lets the join, the engine and the agents be written once instead of 23 times."
+       },
+       {
+        "n": "E2",
+        "head": "Two-clock risk engine, one data model",
+        "body": "impact = f(HazardFootprint, ExposureBundle, VulnerabilityCurve). Clock 1 = one footprint now; Clock 2 = event set and frequencies; Clock 3 = Clock 2 under CMIP6 forcing with a scenario tag."
+       },
+       {
+        "n": "E3",
+        "head": "The exposure join service",
+        "body": "A service, not a table. Returns the intersection with provenance and currency attached, so an agent says '1.2 M people, WorldPop 2024, 100 m' rather than an unsourced number. Shared with Food Security and Natural Resource Management."
+       },
+       {
+        "n": "E4",
+        "head": "The peril-agent contract",
+        "body": "Tools, resources, an agent card (peril, clocks served, data currency, limitations) and a groundedness gate. The Flood Agent reconciles forecast against observed extent and flags divergence, that logic is the domain expertise."
+       },
+       {
+        "n": "E5",
+        "head": "Confidence and provenance envelope",
+        "body": "14 of 69 cells are only partly possible. Credibility depends on those being visibly different all the way to the UI and API, generalizing global-platform's replayable receipt, not reinventing it."
+       },
+       {
+        "n": "E6",
+        "head": "The access layer",
+        "body": "MCP for agents; curated APIs for dashboards and national systems. CAP is the format that carries an alert into a national warning channel, the difference between a risk platform and a warning system."
+       }
+      ]
+     }
+    ],
+    "notes": "",
+    "title": "The six seams that make 69 cells interoperate",
+    "sub": "Everything else is a peril specialist's business."
+   },
+   {
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Agent",
+       "MCP-wrapped tools",
+       "Workflow it encodes"
+      ],
+      "rows": [
+       [
+        "Flood Risk Agent",
+        "HydraFloods (extent) and GEOGloWS (discharge)",
+        "Forecast to observed extent to reconcile to overlay exposure to flag divergence for review"
+       ],
+       [
+        "Wildfire Risk Agent",
+        "Pyregence / Pyrecast",
+        "Fuel and weather inputs to spread forecast to overlay exposure to escalate past threshold"
+       ],
+       [
+        "Probabilistic Loss Agent",
+        "SERVIR-GRP models and CLIMADA (same interface contract)",
+        "Take H-E-V bundle to run SERVIR-GRP models to cross-check CLIMADA to surface material disagreement"
+       ],
+       [
+        "Global Alert Watch Agent",
+        "GDACS feed",
+        "Poll to dedupe against native hazard agents to surface only new signals"
+       ],
+       [
+        "Global Risk Orchestrator",
+        "SERVIR-GRP and CLIMADA and IBF-system (RiskMap's NL interface)",
+        "Parse query to call peril agents via A2A to fuse to route through IBF triggers to cite sources and limitations to human-approval checkpoint, never autonomous"
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "Note the last row",
+      "text": "The orchestrator never publishes autonomously. Every answer stops at a human-approval checkpoint, the governance mechanism from GeoAI strategy made concrete in the agent's own workflow."
+     }
+    ],
+    "notes": "",
+    "title": "Global Risk domain agents",
+    "sub": "Five agents, by design. Each is MCP-wrapped and callable by the other platforms once the gateway is built."
+   }
+  ]
+ },
+ {
+  "section": "Food Security",
+  "slides": [
+   {
+    "title": "Food Security Platform",
+    "sub": "Where will food run short, when, for whom, and how sure are we? AgriNexus follows a shock from the field to stores, roads and people, and into a warmer climate.",
+    "more": [],
+    "blocks": [],
+    "notes": "",
+    "kind": "section"
+   },
+   {
+    "site": "food-need"
+   },
+   {
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "",
+       "Choice",
+       "What it means"
+      ],
+      "rows": [
+       [
+        "1",
+        "Keep it inside SERVIR",
+        "The data and the analysis sit on SERVIR platforms. Partners add knowledge, local data and review. If a partner's website goes dark, the platform still answers."
+       ],
+       [
+        "2",
+        "Join the links",
+        "Others are strong on the crop, the farm or the hunger. We follow one shock through all of it, district by district."
+       ],
+       [
+        "3",
+        "Build everything, publish only what passes",
+        "Every block is being built now. A result reaches users only after it beats simple guesses on past years."
+       ],
+       [
+        "4",
+        "Prove it in Zambia this season",
+        "One real maize season makes the blocks work together, and shows quickly where they do not."
+       ],
+       [
+        "5",
+        "Put climate change in every block",
+        "Each block should answer two questions: what is happening now, and what changes by 2050."
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "Two scales at once",
+      "text": "A global watch flags where to look. Six local places explain it, and what they learn improves the global view."
+     }
+    ],
+    "notes": "",
+    "title": "The strategy in five choices",
+    "sub": "The goal: say which districts will run short of food, and why, before the official harvest figures come out."
+   },
+   {
+    "blocks": [
+     {
+      "t": "cards",
+      "cols": 3,
+      "items": [
+       [
+        {
+         "text": "West Africa, ICRISAT",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Crop type & condition, Senegal",
+         "sz": 12,
+         "b": true
+        },
+        {
+         "text": "User: Min. of Agriculture and Rural Infrastructure; DAPSA\nDecision: National crop area estimation and yield forecasting, replacing ground-only surveys",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Sorghum/millet × clocks 1 to 2",
+         "sz": 8,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "South Asia, ICIMOD",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "In-season wheat mapping, Afghanistan",
+         "sz": 12,
+         "b": true
+        },
+        {
+         "text": "User: Min. of Agriculture, Irrigation and Livestock\nDecision: Yearly national wheat production estimates for food-security planning",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Wheat × clocks 1 to 2, already built",
+         "sz": 8,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "Eastern and Southern Africa, RCMRD",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Kenya National Crop Monitor",
+         "sz": 12,
+         "b": true
+        },
+        {
+         "text": "User: Min. of Agriculture, Irrigation, Livestock & Fisheries\nDecision: Early warning of drought-related crop failure, a comparable Uganda case released $4 M",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Maize × clocks 1 to 2, people",
+         "sz": 8,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "Eastern and Southern Africa",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Crop insurance payout targeting, Kenya",
+         "sz": 12,
+         "b": true
+        },
+        {
+         "text": "User: RCMRD, NASA Harvest, Swiss Re Foundation\nDecision: Which farms are identified as failing and receive payouts, 425,000 farmers in 2019",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Maize × clock 1, people and assets",
+         "sz": 8,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "West Africa",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "P-LOCUST, desert locust risk",
+         "sz": 12,
+         "b": true
+        },
+        {
+         "text": "User: AGRHYMET Regional Centre, CLCPRO, CIRAD\nDecision: Where to concentrate monitoring and preventive control before an outbreak",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Sorghum/millet × clock 1, environment",
+         "sz": 8,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "West Africa, ICRISAT",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "WENDOU, pastoral water, Senegal",
+         "sz": 12,
+         "b": true
+        },
+        {
+         "text": "User: AVSF; Jokalante (radio/SMS delivery)\nDecision: Where pastoralists move livestock around seasonal pond availability",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Rangeland forage × clock 1, people",
+         "sz": 8,
+         "b": false
+        }
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "Hub-sequencing mismatch, restated against the evidence",
+      "text": "The PDD names South Asia, Tropical South America and Mesoamerica as associated hubs, but documented demand clusters in Eastern & Southern Africa and West Africa, matching the 9 and 3 hub-submitted cases. Decision #8's residual."
+     }
+    ],
+    "notes": "",
+    "title": "Food Security, documented use cases",
+    "sub": "Twelve of twenty-three hub-submitted cases are publicly documented with a named institution."
+   },
+   {
+    "site": "food-where"
+   },
+   {
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Step",
+       "Passes in part, or built",
+       "Failed, or waiting for data",
+       "Not built yet"
+      ],
+      "rows": [
+       [
+        "The field",
+        "Crop maps: maize, soy, rubber, palm oil; Crop calendars; Field boundaries",
+        "Crop maps: rice, cassava, cocoa, coffee",
+        "Crop maps: wheat, sorghum and millet"
+       ],
+       [
+        "Farm management and threats",
+        "Fertilizer; Crop residue; Disease weather; Pest weather",
+        "Irrigation",
+        "Tillage"
+       ],
+       [
+        "The harvest",
+        "Condition: maize, soy, pasture. Yield: the same three; Global maize watch; Soil moisture watch; Land productivity",
+        "Condition: 4 crops. Yield: 5 crops",
+        "None"
+       ],
+       [
+        "Infrastructure",
+        "Road network; Trade between countries; Market prices",
+        "Map of food sites",
+        "Storage and mill capacity"
+       ],
+       [
+        "The people",
+        "Hunger ratings",
+        "Food shock model; Food aid and hunger surveys; Crop stress index",
+        "Household income; Help to farmers"
+       ],
+       [
+        "Climate change",
+        "Warmer climate: 8 crops; Crop growth model; Shifted seasons",
+        "Warmer climate: cocoa, rubber, palm oil",
+        "Climate and farm care; Climate, pests and disease; Climate and mills; Climate and roads; Climate and food shocks"
+       ],
+       [
+        "Six places",
+        "Zambia; Ecuador; Niger and Burkina Faso; Nepal",
+        "Malawi; Dry Corridor; Thailand",
+        "None"
+       ],
+       [
+        "Getting it used",
+        "Food security answers (live)",
+        "New results on the platform; Deforestation-free supply records; Whisp plot screening",
+        "AI agents"
+       ],
+       [
+        "Shared base",
+        "One shared results table; Shared weather and harvest data",
+        "None",
+        "None"
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "Every step has started, and none is proven everywhere",
+      "text": "No local expert has reviewed a result yet. Status on December 25, 2026."
+     }
+    ],
+    "notes": "",
+    "title": "What is built, and what is not",
+    "sub": "79 parts: 1 live, 27 pass in part, 12 are built but not tested, 23 failed, 4 wait for data, 12 not built."
+   },
+   {
+    "blocks": [
+     {
+      "t": "matrix",
+      "head": [
+       "Crop",
+       "Where it grows",
+       "How it is doing",
+       "What it will give",
+       "As it warms"
+      ],
+      "rows": [
+       [
+        "Maize",
+        {
+         "t": "cell",
+         "s": "Passes in part",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Passes in part",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Passes in part",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Built, not tested",
+         "text": ""
+        }
+       ],
+       [
+        "Rice",
+        {
+         "t": "cell",
+         "s": "Failed its test",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Failed its test",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Failed its test",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Built, not tested",
+         "text": ""
+        }
+       ],
+       [
+        "Wheat",
+        {
+         "t": "cell",
+         "s": "Not built yet",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Failed its test",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Failed its test",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Built, not tested",
+         "text": ""
+        }
+       ],
+       [
+        "Sorghum and millet",
+        {
+         "t": "cell",
+         "s": "Not built yet",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Failed its test",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Failed its test",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Built, not tested",
+         "text": ""
+        }
+       ],
+       [
+        "Cassava",
+        {
+         "t": "cell",
+         "s": "Failed its test",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Failed its test",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Failed its test",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Built, not tested",
+         "text": ""
+        }
+       ],
+       [
+        "Soy",
+        {
+         "t": "cell",
+         "s": "Passes in part",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Passes in part",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Passes in part",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Built, not tested",
+         "text": ""
+        }
+       ],
+       [
+        "Pasture",
+        {
+         "t": "cell",
+         "s": "Not planned",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Passes in part",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Passes in part",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Built, not tested",
+         "text": ""
+        }
+       ],
+       [
+        "Cocoa",
+        {
+         "t": "cell",
+         "s": "Failed its test",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Not planned",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Not planned",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Failed its test",
+         "text": ""
+        }
+       ],
+       [
+        "Coffee",
+        {
+         "t": "cell",
+         "s": "Failed its test",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Not planned",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Not planned",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Passes in part",
+         "text": ""
+        }
+       ],
+       [
+        "Rubber",
+        {
+         "t": "cell",
+         "s": "Passes in part",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Not planned",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Not planned",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Failed its test",
+         "text": ""
+        }
+       ],
+       [
+        "Palm oil",
+        {
+         "t": "cell",
+         "s": "Passes in part",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Not planned",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Failed its test",
+         "text": ""
+        },
+        {
+         "t": "cell",
+         "s": "Failed its test",
+         "text": ""
+        }
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "",
+      "text": "\"Built, not tested\" means it gives results on real data that have not been tested yet. A pass holds in some places, seasons or crops, and not in others."
+     }
+    ],
+    "notes": "",
+    "title": "Eleven crops, four questions each"
+   },
+   {
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Block",
+       "The question for 2050",
+       "Where we are",
+       "Status"
+      ],
+      "rows": [
+       [
+        "Crop calendars",
+        "When will planting and harvest shift?",
+        "Maize worldwide, and wheat in Africa. Seasons get shorter almost everywhere, while planting barely moves. On real fields, late rains delayed planting less than assumed.",
+        "Built, not tested"
+       ],
+       [
+        "Crops and yield",
+        "Which crops will still suit a place, and what will they yield?",
+        "Suitability for tree crops, as a direction only. For cocoa, rubber and palm it does no better than simple rules. Yield change runs for six crops, but only wheat by country clearly beats plain rain.",
+        "Passes in part"
+       ],
+       [
+        "Rangeland",
+        "How will grazing change?",
+        "First version for Kenya's 23 dryland counties. Not checked on the ground.",
+        "Built, not tested"
+       ],
+       [
+        "Farm management",
+        "Where will crops need irrigation, and is there water for it?",
+        "First step: water demand from the same climate runs.",
+        "Not built yet"
+       ],
+       [
+        "Pests and disease",
+        "Where will new risks appear?",
+        "First step: insect generations, which need only temperature.",
+        "Not built yet"
+       ],
+       [
+        "Mills, stores and roads",
+        "Which sites and roads face more flooding and heat?",
+        "First step: lay our site and road maps over the flood and heat maps from Global Risk.",
+        "Not built yet"
+       ],
+       [
+        "Food shocks",
+        "How often will a year as bad as 2024 return?",
+        "First step: run the shock model with future harvests.",
+        "Not built yet"
+       ],
+       [
+        "People",
+        "Which districts face several of these at once?",
+        "Last, once the others pass their tests.",
+        "Not built yet"
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "Each block has a clear first step",
+      "text": "The climate runs already in hand can feed most of them."
+     }
+    ],
+    "notes": "",
+    "title": "What changes by 2050, block by block",
+    "sub": "The thinnest part of the work: three of eight blocks have a first version."
+   },
+   {
+    "blocks": [
+     {
+      "t": "gallery",
+      "per": 2,
+      "items": [
+       {
+        "img": "p37-3.jpg",
+        "alt": "arabica-2050.jpg",
+        "head": "Land suited to arabica coffee by mid-century",
+        "cap": ""
+       },
+       {
+        "img": "p37-5.jpg",
+        "alt": "zambia-luangwa-bridge.jpg",
+        "head": "Zambia: 316 km longer if one bridge closes",
+        "cap": ""
+       },
+       {
+        "img": "p37-7.jpg",
+        "alt": "food-sites-africa.jpg",
+        "head": "Mills, stores and markets on the open map",
+        "cap": ""
+       },
+       {
+        "img": "p37-9.jpg",
+        "alt": "soil-moisture-world.jpg",
+        "head": "Soil moisture under crops, September to November 2026 (not tested)",
+        "cap": ""
+       }
+      ],
+      "h": 390
+     }
+    ],
+    "notes": "",
+    "title": "What the maps look like",
+    "sub": "Four samples from December 2026, for discussion. These are not official forecasts."
+   },
+   {
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Crop",
+       "Tried on",
+       "Result",
+       "Status"
+      ],
+      "rows": [
+       [
+        "Soy",
+        "Four states in southern Brazil, 27 years",
+        "19% closer than the best simple guess",
+        "Passes in part"
+       ],
+       [
+        "Pasture",
+        "23 dryland counties in Kenya",
+        "Beats every simple guess late in both rainy seasons",
+        "Passes in part"
+       ],
+       [
+        "Maize",
+        "27 series in 21 countries",
+        "Passed in Somalia's main season only, by 9%",
+        "Passes in part"
+       ],
+       [
+        "Sorghum and millet",
+        "240 settings in the Sahel",
+        "One pass, as luck would give",
+        "Failed its test"
+       ],
+       [
+        "Rice",
+        "64 runs in Africa, 4 in Ecuador",
+        "No pass",
+        "Failed its test"
+       ],
+       [
+        "Wheat",
+        "16 settings in four countries",
+        "No pass",
+        "Failed its test"
+       ],
+       [
+        "Cassava",
+        "Eight countries",
+        "No pass",
+        "Failed its test"
+       ],
+       [
+        "Palm oil",
+        "30 settings in three areas",
+        "No pass",
+        "Failed its test"
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "Watching works better",
+      "text": "40% of early maize alerts were followed by a poor harvest, against 18% in a usual year. They caught 21% of all poor harvests. No past food shock is reproduced yet, out of six tried."
+     }
+    ],
+    "notes": "",
+    "title": "Do harvest forecasts beat a simple guess?",
+    "sub": "Each forecast must beat the average, the last known yield, the trend and the three-year mean."
+   },
+   {
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Stack",
+       "Layer",
+       "Source & license",
+       "Currency",
+       "Open question"
+      ],
+      "rows": [
+       [
+        "Backbone",
+        "Field boundaries",
+        "Fields of the World (Taylor Geospatial / Microsoft AI for Good), CC BY-SA 4.0",
+        "10 m, about 3.17 B polygons",
+        "None, adopt directly"
+       ],
+       [
+        "",
+        "Crop type",
+        "WorldCereal (cereals) and Forest Data Partnership (tree crops) and servir-aces (rest)",
+        "10 m, seasonal",
+        "Which six commodities first (Decision #20)"
+       ],
+       [
+        "",
+        "Crop calendars",
+        "GEOGLAM Crop Monitor; FAO GIEWS",
+        "Sub-national",
+        "None, strong and operational"
+       ],
+       [
+        "People",
+        "Food insecurity classification",
+        "FEWS NET FDW API, with WFP VAM / FAO GIEWS fallback",
+        "Monthly outlook",
+        "Coverage intermittent, see F5"
+       ],
+       [
+        "",
+        "Population & vulnerability",
+        "WorldPop and HarvestStat, shared with Global Risk",
+        "100 m, annual",
+        "None, same service as Global Risk"
+       ],
+       [
+        "Environment",
+        "Deforestation alerts",
+        "GFW Integrated Alerts, GLAD-L/S2, RADD, DIST-ALERT",
+        "10 to 30 m, 1 to 12 days",
+        "None, shared from Natural Resource Management, not built twice"
+       ],
+       [
+        "Assets",
+        "Official production statistics",
+        "USDA FAS PSD; FAOSTAT; HarvestStat",
+        "Monthly to annual",
+        "EO reconciliation rule unwritten"
+       ],
+       [
+        "",
+        "Management practice",
+        "OpenET and Sen4CAP and USGS LANID method",
+        "Field-level, in-season",
+        "No tool does tillage, irrigation and fertilizer together"
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "Maturity travels with every value",
+      "text": "A WorldCereal classification is 'detection'. A NASA Harvest in-season yield is 'estimation'. A disaggregated FAOSTAT cassava figure is 'proxy'. Presenting all three at one confidence is the fastest way to lose a ministry's trust."
+     }
+    ],
+    "notes": "",
+    "title": "The field-boundary backbone",
+    "sub": "Every layer is a value attached to a field polygon, not a standalone map, so the boundary layer's quality caps everything above it."
+   },
+   {
+    "blocks": [
+     {
+      "t": "steps",
+      "items": [
+       {
+        "n": "F1",
+        "head": "The FieldObservation contract",
+        "body": "Every commodity, every clock, one object keyed to an FTW field polygon: commodity, clock, measure, value, provenance, maturity enum."
+       },
+       {
+        "n": "F2",
+        "head": "The three-clock crop engine",
+        "body": "Clock 1 observes, Clock 2 regresses on it, Clock 3 runs a process-based crop model, whose output feeds back into Clock 2's calendar input next season. A calendar that only renders on a dashboard has not been integrated."
+       },
+       {
+        "n": "F3",
+        "head": "The exposure and outcome join",
+        "body": "The same service Global Risk uses. The distinctive requirement: the outcome layer is not platform-derived, it comes from FEWS NET or IPC, human-analyst products. The join must carry that distinction."
+       },
+       {
+        "n": "F4",
+        "head": "The crop-agent contract",
+        "body": "Agronomic expertise encoded: low-confidence classifications go to an agronomy team, not to publication; the Yield Agent passes its estimate downstream as an input, never as a final answer."
+       },
+       {
+        "n": "F5",
+        "head": "Graceful degradation, the distinctive one",
+        "body": "FEWS NET reporting is halted for Somalia, Afghanistan and Yemen as of August 2026. The agent falls back to EO indices and GIEWS and mVAM and says so, with a DEGRADED flag, never presenting a fallback as an IPC phase."
+       },
+       {
+        "n": "F6",
+        "head": "The EUDR compliance envelope",
+        "body": "Plot geolocation to tree-crop map to GFW alert intersection since the Dec 31, 2020 cutoff to immutable evidence bundle to due-diligence statement on a restricted, audit-logged channel. An evidentiary legal record, not a monitoring product."
+       }
+      ]
+     }
+    ],
+    "notes": "",
+    "title": "Food Security, the six seams",
+    "sub": "F1 to F4 mirror Global Risk. F5 and F6 are what make this platform structurally different."
+   },
+   {
+    "blocks": [
+     {
+      "t": "matrix",
+      "head": [
+       "Crop",
+       "Clock 1, in season",
+       "Clock 2, seasonal outlook",
+       "Clock 3, climate adjusted"
+      ],
+      "rows": [
+       [
+        "Maize",
+        {
+         "t": "cell",
+         "s": "Built, reuse",
+         "text": "WorldCereal and NDVI condition"
+        },
+        {
+         "t": "cell",
+         "s": "Adopt a partner",
+         "text": "NASA Harvest yield"
+        },
+        {
+         "t": "cell",
+         "s": "New build work",
+         "text": "DSSAT / PCSE calendar shift"
+        }
+       ],
+       [
+        "Rice",
+        {
+         "t": "cell",
+         "s": "New build work",
+         "text": "servir-aces and S1 flooding"
+        },
+        {
+         "t": "cell",
+         "s": "New build work",
+         "text": "Transfer Harvest method"
+        },
+        {
+         "t": "cell",
+         "s": "New build work",
+         "text": "DSSAT rice, monsoon onset"
+        }
+       ],
+       [
+        "Wheat",
+        {
+         "t": "cell",
+         "s": "Built, reuse",
+         "text": "ICIMOD GEE, >85% midseason"
+        },
+        {
+         "t": "cell",
+         "s": "Built, reuse",
+         "text": "Same pipeline at harvest"
+        },
+        {
+         "t": "cell",
+         "s": "New build work",
+         "text": "DSSAT, heat at grain fill"
+        }
+       ],
+       [
+        "Sorghum & millet",
+        {
+         "t": "cell",
+         "s": "New build work",
+         "text": "servir-aces regional training"
+        },
+        {
+         "t": "cell",
+         "s": "Adopt a partner",
+         "text": "FEWS NET / GIEWS stats"
+        },
+        {
+         "t": "cell",
+         "s": "New build work",
+         "text": "DSSAT, Sahel matters most"
+        }
+       ],
+       [
+        "Cassava",
+        {
+         "t": "cell",
+         "s": "Gap, flag it",
+         "text": "No open product"
+        },
+        {
+         "t": "cell",
+         "s": "Gap, flag it",
+         "text": "FAOSTAT only"
+        },
+        {
+         "t": "cell",
+         "s": "Gap, flag it",
+         "text": "Thin model support"
+        }
+       ],
+       [
+        "Soy",
+        {
+         "t": "cell",
+         "s": "Adopt a partner",
+         "text": "Strong in Brazil/Argentina"
+        },
+        {
+         "t": "cell",
+         "s": "Adopt a partner",
+         "text": "USDA FAS and Harvest"
+        },
+        {
+         "t": "cell",
+         "s": "Adopt a partner",
+         "text": "DSSAT soy, well calibrated"
+        }
+       ],
+       [
+        "Cocoa",
+        {
+         "t": "cell",
+         "s": "Adopt a partner",
+         "text": "Forest Data Partnership"
+        },
+        {
+         "t": "cell",
+         "s": "Different question",
+         "text": "Compliance, not yield"
+        },
+        {
+         "t": "cell",
+         "s": "Adopt a partner",
+         "text": "West Africa belt shift"
+        }
+       ],
+       [
+        "Coffee",
+        {
+         "t": "cell",
+         "s": "Adopt a partner",
+         "text": "Forest Data Partnership"
+        },
+        {
+         "t": "cell",
+         "s": "Different question",
+         "text": "Compliance, not yield"
+        },
+        {
+         "t": "cell",
+         "s": "Adopt a partner",
+         "text": "Altitude-band shift"
+        }
+       ],
+       [
+        "Rubber",
+        {
+         "t": "cell",
+         "s": "Adopt a partner",
+         "text": "Forest Data Partnership"
+        },
+        {
+         "t": "cell",
+         "s": "Different question",
+         "text": "Compliance, not yield"
+        },
+        {
+         "t": "cell",
+         "s": "Gap, flag it",
+         "text": "Little published work"
+        }
+       ],
+       [
+        "Palm oil",
+        {
+         "t": "cell",
+         "s": "New build work",
+         "text": "FDP's missing fourth crop"
+        },
+        {
+         "t": "cell",
+         "s": "Different question",
+         "text": "Compliance, not yield"
+        },
+        {
+         "t": "cell",
+         "s": "Adopt a partner",
+         "text": "Driver literature exists"
+        }
+       ],
+       [
+        "Rangeland forage",
+        {
+         "t": "cell",
+         "s": "Built, reuse",
+         "text": "RDST, operational, Zambia"
+        },
+        {
+         "t": "cell",
+         "s": "New build work",
+         "text": "CHIRPS and ENSO outlook"
+        },
+        {
+         "t": "cell",
+         "s": "New build work",
+         "text": "CMIP6 productivity"
+        }
+       ]
+      ]
+     }
+    ],
+    "notes": "",
+    "title": "Fig. 4: The original build plan, September 2026"
+   },
+   {
+    "blocks": [
+     {
+      "t": "note",
+      "lead": "The cereals column is in good shape",
+      "text": "Wheat is nearly complete, ICIMOD's Afghanistan pipeline already fills two of its three cells at >85% and about 90% accuracy. Maize and rice are close behind."
+     },
+     {
+      "t": "note",
+      "lead": "The build weight sits in exactly two places",
+      "text": "First: the six commodities needing a crop-type layer built from scratch through servir-aces, Decision #20, still unprioritized. Second: Clock 3 across the whole matrix, which depends entirely on the DSSAT-versus-PCSE/WOFOST bake-off that has not been scoped (Decision #13). Two unresolved decisions gate roughly half the matrix."
+     },
+     {
+      "t": "note",
+      "lead": "Cassava is the honest failure",
+      "text": "A staple for hundreds of millions, with no usable EO method on any of the three clocks. The perennial canopy signal is genuinely hard and the open crop models barely support it. Better to state that than to ship a disaggregated FAOSTAT figure as if it were a measurement."
+     },
+     {
+      "t": "note",
+      "lead": "Tree crops answer a different question",
+      "text": "For cocoa, coffee, rubber and palm the operative Clock 2 question is not yield, it is EUDR compliance. Those four cells route to the F6 compliance envelope instead, which is why they read 'different question' rather than 'gap'."
+     }
+    ],
+    "notes": "",
+    "title": "What the build plan said, September 2026"
+   }
+  ]
+ },
+ {
+  "section": "Natural Resource Management",
+  "slides": [
+   {
+    "title": "Natural Resource Management",
+    "sub": "What is changing on the land, what can people do about it, and did it work? Twelve themes, built side by side. The platform measures, and never issues carbon credits.",
+    "more": [],
+    "blocks": [],
+    "notes": "",
+    "kind": "section"
+   },
+   {
+    "site": "nrm-layers"
+   },
+   {
+    "site": "nrm-rules"
+   },
+   {
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Choice",
+       "What it means"
+      ],
+      "rows": [
+       [
+        "Learn from what exists, then run our own",
+        "Start from the tools that work in one country, and make them work in more. Then test our own version beside them, so that no theme depends on a single outside service."
+       ],
+       [
+        "Build all 12 themes at once",
+        "Every theme gets a first version, then a full review. The shared change record comes first, so the themes fit together."
+       ],
+       [
+        "Prove it in Peru and Nepal",
+        "Peru has live mining alerts. Nepal has a national land cover system in use."
+       ],
+       [
+        "Report change, not guilt",
+        "Every alert says \"allowed: unknown\" unless a dated official boundary settles it. A person approves anything that is sent out."
+       ],
+       [
+        "Stop at the evidence",
+        "The platform measures. It never issues, registers or guarantees a carbon credit."
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "Protect, manage, restore, and one test for all three",
+      "text": "Each action should make wildlife, carbon, water or daily life better. Did it do better than similar land where nobody acted?"
+     }
+    ],
+    "notes": "",
+    "title": "The strategy in five choices",
+    "sub": "SERVIR is strongest at spotting change. It is weakest at saying whether the change was allowed, and what comes next."
+   },
+   {
+    "blocks": [
+     {
+      "t": "cards",
+      "cols": 3,
+      "items": [
+       [
+        {
+         "text": "South Asia, ICIMOD",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "National Land Cover Monitoring, Nepal",
+         "sz": 12,
+         "b": true
+        },
+        {
+         "text": "User: Forest Research and Training Centre (FRTC)\nDecision: Tracking forest change and preparing Nepal's long-term NDC strategy",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Land cover × clock 2, starting hub",
+         "sz": 8,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "East Asia and the Pacific, ADPC",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Protected Area Alerts, Cambodia",
+         "sz": 12,
+         "b": true
+        },
+        {
+         "text": "User: Ministry of Environment; Provincial Dept; UNDP\nDecision: Where rangers patrol, prioritizing scarce resources at Prey Lang",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Biodiversity × clock 1, enforcement",
+         "sz": 8,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "Tropical South America",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "RAMI, radar mining monitoring, Peru",
+         "sz": 12,
+         "b": true
+        },
+        {
+         "text": "User: MINAM; Conservación Amazónica; Alliance CIAT; SIG\nDecision: Where to target eradication of illegal mining and monitor permitted concessions",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Mining × clock 1, concessions",
+         "sz": 8,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "Tropical South America",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "CoMiMo, Colombian mining monitoring",
+         "sz": 12,
+         "b": true
+        },
+        {
+         "text": "User: Min. of Environment; ANLA; Univ. del Rosario\nDecision: Which municipalities and sites environmental authorities investigate",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Mining × clock 1, community validation",
+         "sz": 8,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "East Asia and the Pacific",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Regional Land Cover Monitoring System",
+         "sz": 12,
+         "b": true
+        },
+        {
+         "text": "User: USAID/Cambodia; CI; WCS; WWF; FFI; DENR Philippines\nDecision: Carbon emissions reporting for UN REDD+; Vietnam rice extent for water allocation",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "The N2 fork, already in production",
+         "sz": 8,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "Tropical South America",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Forest change & ecosystem services, Acre/Ucayali",
+         "sz": 12,
+         "b": true
+        },
+        {
+         "text": "User: SEMAPI-Acre; CPI-Acre; Gobierno Regional de Ucayali\nDecision: Trade-offs of a transnational transport corridor against forest and hydrological services",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Ecosystem services × clock 3",
+         "sz": 8,
+         "b": false
+        }
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "The hub-footprint mismatch, again",
+      "text": "LCEM starts in South Asia and its Nepal flagship is genuinely strong, but eight of twelve documented cases sit in Amazonia, where the mining, mangrove and scenario assets that fill the hardest cells were built. Worth deciding deliberately rather than inheriting."
+     }
+    ],
+    "notes": "",
+    "title": "NRM, documented use cases",
+    "sub": "The best-documented platform in the archive: seventeen of nineteen cases name an institution, most at ministry level."
+   },
+   {
+    "site": "nrm-where"
+   },
+   {
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Theme",
+       "Alerts",
+       "Each year",
+       "Looking ahead",
+       "Starts in"
+      ],
+      "rows": [
+       [
+        "Land cover and change",
+        "Partner has it",
+        "Live",
+        "Not built yet",
+        "Nepal"
+       ],
+       [
+        "Deforestation and logging",
+        "Partner has it",
+        "Partner has it",
+        "Not built yet",
+        "Peru"
+       ],
+       [
+        "Illegal gold mining",
+        "SERVIR tool exists",
+        "Not built yet",
+        "Not planned",
+        "Peru, with South Asia alongside"
+       ],
+       [
+        "Charcoal and fuelwood",
+        "Built, not tested",
+        "In testing",
+        "Waiting for data",
+        "Ghana"
+       ],
+       [
+        "Forest carbon stock",
+        "Not planned",
+        "Partner has it",
+        "Not built yet",
+        "Peru and Nepal"
+       ],
+       [
+        "REDD+ activity data",
+        "Not planned",
+        "Partner has it",
+        "Partner has it",
+        "Peru and Nepal"
+       ],
+       [
+        "Blue carbon and coasts",
+        "Partner has it",
+        "SERVIR tool exists",
+        "Not built yet",
+        "Gulf of Nicoya, Costa Rica"
+       ],
+       [
+        "Wetlands and inland water",
+        "SERVIR tool exists",
+        "SERVIR tool exists",
+        "Not built yet",
+        "Peru or Nepal"
+       ],
+       [
+        "Biodiversity",
+        "SERVIR tool exists",
+        "Partner has it",
+        "Waiting for data",
+        "Peru or Nepal"
+       ],
+       [
+        "Ecosystem services and valuation",
+        "Not planned",
+        "Partner has it",
+        "Built, not tested",
+        "Peru (Ucayali)"
+       ],
+       [
+        "Wildlife trafficking",
+        "Partner has it",
+        "Partner has it",
+        "Not planned",
+        "To be chosen with a park authority"
+       ],
+       [
+        "Restoration",
+        "In testing",
+        "In testing",
+        "Partner has it",
+        "Peru or Nepal"
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "All 12 themes have run on real data somewhere, and none is confirmed yet",
+      "text": "No outside reviewer has checked a result. This table shows 31 of the 49 parts. The rest are shared layers, such as park boundaries. Status on December 30, 2026."
+     }
+    ],
+    "notes": "",
+    "title": "Where the twelve themes stand",
+    "sub": "49 parts in the plan: 1 live, 8 with a SERVIR tool, 17 with a partner tool, 5 in testing, 3 built but not tested, 4 waiting for data, 11 not built yet."
+   },
+   {
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Block",
+       "The question for 2050",
+       "Where we are",
+       "Status"
+      ],
+      "rows": [
+       [
+        "Land use",
+        "What will the land look like under different plans?",
+        "Land use scenarios have to be built. TerraClass and InVEST show the pattern.",
+        "Not built yet"
+       ],
+       [
+        "Pressure on forests",
+        "Which forests come under pressure next?",
+        "First step: scenarios driven by roads, crops and prices.",
+        "Not built yet"
+       ],
+       [
+        "Forest carbon",
+        "How much carbon will forests hold as it warms?",
+        "Published methods set the baselines for REDD+. Growth in a warmer climate has to be built.",
+        "Not built yet"
+       ],
+       [
+        "Coasts",
+        "Where can mangroves move, and where will they drown?",
+        "First step: join the mangrove maps to the sea level maps from Global Risk.",
+        "Not built yet"
+       ],
+       [
+        "Rivers and wetlands",
+        "How will river flow change?",
+        "Open climate runs of river flow exist. A first test on them in Peru gave nothing ready to use.",
+        "Not built yet"
+       ],
+       [
+        "Wildlife",
+        "What will species lose as it warms?",
+        "The science is still research, and not ready to guide a decision.",
+        "Waiting for data"
+       ],
+       [
+        "What nature gives people",
+        "Which benefits change if the land or the climate changes?",
+        "Earlier SERVIR work in Acre and Ucayali weighed a planned transport corridor against forest and water. We have to confirm what is left of it.",
+        "Built, not tested"
+       ],
+       [
+        "Restoration",
+        "Which places are worth restoring?",
+        "FAO's se.plan maps suitable places in 139 countries, with expected benefits and costs.",
+        "Partner has it"
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "Climate change is a second look at every plan",
+      "text": "Would the same choice still make sense in 2050?"
+     }
+    ],
+    "notes": "",
+    "title": "What a warmer climate changes, theme by theme",
+    "sub": "The thinnest part of the work: two of the eight blocks have something to start from."
+   },
+   {
+    "blocks": [
+     {
+      "t": "gallery",
+      "per": 2,
+      "items": [
+       {
+        "img": "p50-2.jpg",
+        "alt": "Land cover map of Nepal. Trees cover the middle hills, cropland fills the southern plains, and snow, grass and bare ground cover the high mountains.",
+        "head": "",
+        "cap": "Land cover, Nepal, 2021. A second opinion to compare with Nepal’s own yearly maps."
+       },
+       {
+        "img": "p50-4.jpg",
+        "alt": "Map of tree loss in the Central Highlands of Vietnam. Forest stands around Da Lat. Loss from three periods surrounds it and spreads to the east and west.",
+        "head": "",
+        "cap": "Tree loss, Central Highlands, Vietnam. It counts planted trees cut for harvest too, so it does not show the cause."
+       },
+       {
+        "img": "p50-6.jpg",
+        "alt": "Map of mangroves at Ca Mau, the southern tip of Vietnam. Mangroves line the south and east coast, cut by many channels. Ponds and farmland lie behind them.",
+        "head": "",
+        "cap": "Mangroves at Ca Mau, Vietnam, 2021. Where they stand, and not what was lost."
+       },
+       {
+        "img": "p50-8.jpg",
+        "alt": "Close map of tree loss around La Pampa, Peru. Long solid bands of loss from 2011 to 2020 run south from the river, with newer loss from 2021 to 2025 along their edges.",
+        "head": "",
+        "cap": "Gold mining country, La Pampa, Peru. Tree loss. RAMI adds radar alerts while mining is under way."
+       }
+      ],
+      "h": 290
+     },
+     {
+      "t": "note",
+      "lead": "",
+      "text": "Credits. © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium. Tree loss: Hansen/UMD/Google/USGS/NASA, Global Forest Change v1.13. Both CC BY 4.0. Borders imply no position on status."
+     }
+    ],
+    "notes": "",
+    "title": "Four maps from the data we would start with",
+    "sub": "Drawn in December 2026 from open partner data. They show what is possible, and are not results of this platform."
+   },
+   {
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Theme",
+       "Passed a first test",
+       "Failed or undecided"
+      ],
+      "rows": [
+       [
+        "Land cover",
+        "In Nepal, a model taught with local labels told forest from other land on about nine plots in ten.",
+        "None of ten existing maps reached the mark for forest in Nepal. A cropland map that passed in Rwanda failed in Zambia."
+       ],
+       [
+        "Deforestation",
+        "Our own detector found nearly all the clearings that Peru's forest service mapped in its Amazon.",
+        "The same detector fell short in western Brazil and failed in Nepal. Most logging is missed."
+       ],
+       [
+        "Gold mining",
+        "With local labels, small mines in the eastern Democratic Republic of the Congo were found, as places to look at.",
+        "Our own alerts for new mines are undecided in Peru and in the eastern Brazilian Amazon."
+       ],
+       [
+        "Charcoal",
+        "A model of tree density held in northern Malawi, once it was refitted there.",
+        "Most damage in the dry forests of Central Africa was missed."
+       ],
+       [
+        "Forest carbon",
+        "Plots measured twice showed carbon gained or lost in a place, in Mexico only.",
+        "A global carbon map was about 40% too low in Nepal and 40% too high in Gabon."
+       ],
+       [
+        "REDD+",
+        "The margin of error for a change between two periods held on labeled places in the Amazon and Nepal.",
+        "No way of setting a baseline passed both of its tests in Peru."
+       ],
+       [
+        "Blue carbon",
+        "Five or more soil sites, picked by chance, gave a fair range for the carbon in a coast's soil.",
+        "No map tried could reliably show mangroves turned into ponds. Our own detector of mangrove loss failed too."
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "Each result has to beat a simple guess on data it has never seen",
+      "text": "The pass mark is written down before scoring, and failures stay on record."
+     }
+    ],
+    "notes": "",
+    "title": "What the first NRM tests found: land, forest and carbon",
+    "sub": "One pass and one failure for each theme, out of many tests. A pass holds only for the place named."
+   },
+   {
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Theme",
+       "Passed a first test",
+       "Failed or undecided"
+      ],
+      "rows": [
+       [
+        "Wetlands and water",
+        "In the United States, satellites showed whether a known reservoir had gained or lost a fifth or more of its water.",
+        "High wetlands in the Andes and mud in rivers. Most of the first tests failed."
+       ],
+       [
+        "Biodiversity",
+        "In the United States, we can say how many places a bird survey has to visit to see a change.",
+        "Open species records found only about a third of the real changes in birds."
+       ],
+       [
+        "Ecosystem services",
+        "A year's river water came within about 15% of the gauges in southern Brazil and the Alps.",
+        "Borrowing a published value from another place, even inside one country."
+       ],
+       [
+        "Wildlife trafficking",
+        "A check that a park can run itself, on how well the photo sorter keeps pictures of animals.",
+        "Naming deer in camera trap photos."
+       ],
+       [
+        "Restoration",
+        "Nothing firm yet. In Brazil, open land near standing trees seems to return to forest more often.",
+        "Following planted sites by height, greenness or radar."
+       ],
+       [
+        "Did it work?",
+        "Over many countries together, the shared check rarely claimed a change where nothing had been done.",
+        "It missed more than half of the cases where forest loss was cut by half in small areas."
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "Too few labeled places holds most themes back",
+      "text": "The next step is to have people label the places we test on, with local reviewers."
+     }
+    ],
+    "notes": "",
+    "title": "What the first NRM tests found: water, nature and recovery",
+    "sub": "We ran and read these tests ourselves, so none of them is ready to act on."
+   },
+   {
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Stack",
+       "Layer",
+       "Source",
+       "Open question"
+      ],
+      "rows": [
+       [
+        "Backbone",
+        "Land cover & change",
+        "RLCMS and Collect Earth Online, harmonized with ESA CCI / Esri LULC",
+        "None, SERVIR's strongest existing asset"
+       ],
+       [
+        "People",
+        "Indigenous & community territories",
+        "RAISG (Amazon) and national cadastres, the TerraOnTrack precedent",
+        "No global layer; Amazon-strong, elsewhere thin"
+       ],
+       [
+        "",
+        "Enforcement footprint",
+        "SMART patrol coverage and effort data",
+        "Held by PA authorities, not openly published"
+       ],
+       [
+        "Environment",
+        "Protected areas",
+        "WDPA / IUCN, the same layer Global Risk joins as its Nature stack",
+        "One license decision covers both platforms"
+       ],
+       [
+        "",
+        "Biodiversity & species range",
+        "IBAT (paid, STAR) or GBIF and Planetary Computer (open)",
+        "Genuine build-vs-license decision, still open"
+       ],
+       [
+        "Assets",
+        "Carbon stock",
+        "ESA CCI Biomass and NASA GEDI",
+        "Usable today; underused in official FREL submissions"
+       ],
+       [
+        "",
+        "Concessions & licenses",
+        "National mining and forestry registries",
+        "The weakest layer in the platform"
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "The concession-boundary problem, named out loud",
+      "text": "Every enforcement claim the platform makes, 'this logging is illegal', 'this mine is outside its license', rests on a concession layer that is national, inconsistently published, and in several countries not public at all. The platform can detect change with high confidence and still be unable to say whether it was permitted. Until that layer is sourced country by country, Protect Nature outputs should read as 'unattributed change detected', not as an allegation. In the N1 contract, authorized: unknown is the honest default."
+     }
+    ],
+    "notes": "",
+    "title": "The rights and accounting layers",
+    "sub": "Global Risk asks who is exposed. NRM asks whose land this is, who may change it, and what the change was worth."
+   },
+   {
+    "blocks": [
+     {
+      "t": "note",
+      "lead": "N6, why the boundary is architectural, not editorial",
+      "text": "A 2023 investigation (The Guardian, Die Zeit, SourceMaterial) found more than 90% of Verra's rainforest REDD+ credits likely did not represent genuine emissions reductions, largely through inflated deforestation baselines. Verra disputed it, then substantially overhauled its methodology; its CEO resigned shortly after. That history is the direct reason the MRV output path terminates at a report, and no agent in the system has a tool that mints a credit."
+     },
+     {
+      "t": "note",
+      "lead": "N4, the Wildlife Trafficking Signal Agent is not an EO detector",
+      "text": "Remote sensing cannot meaningfully detect the trade or movement of wildlife products. That module is a data-integration layer over ground-based systems, MegaDetector inference on camera-trap imagery, SMART for case management. Scoping it as another detector is the mistake to avoid; Decision #4 sequences it behind mining and logging for exactly this reason."
+     },
+     {
+      "t": "table",
+      "head": [
+       "Agent",
+       "Tools",
+       "Workflow"
+      ],
+      "rows": [
+       [
+        "Land Cover & Change",
+        "RLCMS and CEO and GLAD/GFW",
+        "Classify to detect change to tag each event for Protect Nature or NbS consumption"
+       ],
+       [
+        "Illegal Mining Detection",
+        "CoMiMo and RAMI and mining-detector",
+        "Candidate change to score against the tool with regional authority to route to enforcement"
+       ],
+       [
+        "Illegal Logging / Deforestation",
+        "GFW stack (shared with Food Security's EUDR agent)",
+        "Alerts to cross-reference PA and concession to unauthorized to enforcement, authorized to MRV"
+       ],
+       [
+        "REDD+ / MRV",
+        "SEPAL and FAO Open Foris methodology",
+        "Activity data per NFMS methodology to MRV report in the receiving registry's format"
+       ],
+       [
+        "Biodiversity & Valuation",
+        "IBAT or GBIF+PC stack and InVEST",
+        "Run STAR (or open approximation) and InVEST to attach limitations and currency disclosure"
+       ]
+      ]
+     }
+    ],
+    "notes": "",
+    "title": "The credibility guardrail, and the one architecturally different agent"
+   },
+   {
+    "blocks": [
+     {
+      "t": "matrix",
+      "head": [
+       "Theme",
+       "Clock 1, change alerts",
+       "Clock 2, annual accounting",
+       "Clock 3, scenario and climate"
+      ],
+      "rows": [
+       [
+        "Land cover & change",
+        {
+         "t": "cell",
+         "s": "Built, reuse",
+         "text": "RLCMS and GLAD / GFW alerts"
+        },
+        {
+         "t": "cell",
+         "s": "Built, reuse",
+         "text": "RLCMS annual and CEO"
+        },
+        {
+         "t": "cell",
+         "s": "New build work",
+         "text": "Land-use change scenarios"
+        }
+       ],
+       [
+        "Deforestation & logging",
+        {
+         "t": "cell",
+         "s": "Adopt a partner",
+         "text": "GFW integrated alerts"
+        },
+        {
+         "t": "cell",
+         "s": "Adopt a partner",
+         "text": "Annual forest-loss area"
+        },
+        {
+         "t": "cell",
+         "s": "New build work",
+         "text": "Driver-based scenarios"
+        }
+       ],
+       [
+        "Illegal gold mining",
+        {
+         "t": "cell",
+         "s": "Built, reuse",
+         "text": "CoMiMo and RAMI, SAR"
+        },
+        {
+         "t": "cell",
+         "s": "New build work",
+         "text": "Mined-area accounting"
+        },
+        {
+         "t": "cell",
+         "s": "Out of scope",
+         "text": "Price-driven, not climate"
+        }
+       ],
+       [
+        "Charcoal & fuelwood",
+        {
+         "t": "cell",
+         "s": "Built, reuse",
+         "text": "Ghana CERSGIS portal"
+        },
+        {
+         "t": "cell",
+         "s": "New build work",
+         "text": "Degradation accounting"
+        },
+        {
+         "t": "cell",
+         "s": "Gap, flag it",
+         "text": "Needs household-energy data"
+        }
+       ],
+       [
+        "Forest carbon stock",
+        {
+         "t": "cell",
+         "s": "Out of scope",
+         "text": "A stock, not an event"
+        },
+        {
+         "t": "cell",
+         "s": "Adopt a partner",
+         "text": "CCI Biomass and GEDI"
+        },
+        {
+         "t": "cell",
+         "s": "New build work",
+         "text": "Regrowth under climate"
+        }
+       ],
+       [
+        "REDD+ activity data",
+        {
+         "t": "cell",
+         "s": "Out of scope",
+         "text": "Annual cycle by design"
+        },
+        {
+         "t": "cell",
+         "s": "Adopt a partner",
+         "text": "SEPAL (FAO Open Foris)"
+        },
+        {
+         "t": "cell",
+         "s": "Adopt a partner",
+         "text": "FREL setting, GFOI/OpenMRV"
+        }
+       ],
+       [
+        "Mangroves & coastal",
+        {
+         "t": "cell",
+         "s": "New build work",
+         "text": "SAR loss alerting"
+        },
+        {
+         "t": "cell",
+         "s": "Built, reuse",
+         "text": "MANGLEE and GuyMIS"
+        },
+        {
+         "t": "cell",
+         "s": "New build work",
+         "text": "Migration under SLR"
+        }
+       ],
+       [
+        "Wetlands & inland water",
+        {
+         "t": "cell",
+         "s": "Built, reuse",
+         "text": "HydraFloods surface water"
+        },
+        {
+         "t": "cell",
+         "s": "Built, reuse",
+         "text": "Extent and iSWIM quality"
+        },
+        {
+         "t": "cell",
+         "s": "New build work",
+         "text": "CMIP6 via GEOGloWS"
+        }
+       ],
+       [
+        "Biodiversity",
+        {
+         "t": "cell",
+         "s": "Built, reuse",
+         "text": "Cambodia PA alerts"
+        },
+        {
+         "t": "cell",
+         "s": "Adopt a partner",
+         "text": "IBAT STAR or open GBIF"
+        },
+        {
+         "t": "cell",
+         "s": "Gap, flag it",
+         "text": "Range shift research-grade"
+        }
+       ],
+       [
+        "Ecosystem services",
+        {
+         "t": "cell",
+         "s": "Out of scope",
+         "text": "Analysis, not a signal"
+        },
+        {
+         "t": "cell",
+         "s": "Adopt a partner",
+         "text": "InVEST on SERVIR cover"
+        },
+        {
+         "t": "cell",
+         "s": "Built, reuse",
+         "text": "Acre/Ucayali scenarios"
+        }
+       ],
+       [
+        "Wildlife trafficking",
+        {
+         "t": "cell",
+         "s": "Adopt a partner",
+         "text": "MegaDetector to SMART"
+        },
+        {
+         "t": "cell",
+         "s": "Adopt a partner",
+         "text": "SMART case aggregation"
+        },
+        {
+         "t": "cell",
+         "s": "Out of scope",
+         "text": "Not remote sensing"
+        }
+       ],
+       [
+        "NbS & restoration",
+        {
+         "t": "cell",
+         "s": "New build work",
+         "text": "Restoration change detection"
+        },
+        {
+         "t": "cell",
+         "s": "New build work",
+         "text": "Area and survival accounting"
+        },
+        {
+         "t": "cell",
+         "s": "New build work",
+         "text": "Projected benefit"
+        }
+       ]
+      ]
+     }
+    ],
+    "notes": "",
+    "title": "Fig. 6: The original build plan, September 2026"
+   },
+   {
+    "blocks": [
+     {
+      "t": "note",
+      "lead": "Strongest platform on Clock 1",
+      "text": "SERVIR owns working alerting assets for land cover, mining, charcoal, water and protected areas. Five of those 'built' cells are regional, Ecuador, Guyana, Ghana, Cambodia, Acre/Ucayali. Generalizing five regional tools is a different, and easier, job than building five new ones."
+     },
+     {
+      "t": "note",
+      "lead": "Weakest on Clock 3, and that is the column funders ask about",
+      "text": "Nine of twelve scenario cells are build-or-gap, while scenario projection is precisely what a REDD+ or TFFF conversation needs. The Acre/Ucayali ecosystem-services service is the one strong scenario cell and the template for the rest of that column."
+     },
+     {
+      "t": "head",
+      "text": "N2: one change-detection pipeline, read two ways"
+     },
+     {
+      "t": "fork",
+      "root": "detect(change) returns LandCoverChange",
+      "items": [
+       [
+        "Read as enforcement",
+        "Cross-reference protected area, concession and territory to unauthorized? to route to enforcement"
+       ],
+       [
+        "Read as accounting",
+        "Authorized change to activity data to NFMS methodology to MRV report (N5)"
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "",
+      "text": "An illegal-mining alert and a REDD+ activity-data update are the same signal, read for two purposes. Building them separately duplicates the expensive part, detection, to avoid duplicating the cheap part, routing."
+     }
+    ],
+    "notes": "",
+    "title": "What the build plan said, and the one pipeline behind it"
+   }
+  ]
+ },
+ {
+  "section": "The SERVIR MCP",
+  "slides": [
+   {
+    "title": "The SERVIR MCP",
+    "sub": "One connector lets an AI assistant use SERVIR's maps, tables and tools. Here is what it holds today, and what each platform adds.",
+    "more": [],
+    "blocks": [],
+    "notes": "",
+    "kind": "section"
+   },
+   {
+    "site": "mcp"
+   },
+   {
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Platform",
+       "On the MCP today, from other sources",
+       "What comes next"
+      ],
+      "rows": [
+       [
+        "Global Risk",
+        "Hazard maps for Southeast Asia, Taiwan and Ecuador, from partners and public sources: floods, drought, fire, landslides, cyclones, storms, tsunami and earthquakes.",
+        "Release the container and register it on the shared platform. Publish the first country map, so answers can cite it."
+       ],
+       [
+        "Food Security",
+        "Maize in Kenya and Zambia and rice in Ecuador, from outside reports, climate indexes and crop calendars.",
+        "Register the service card, which is written. Send the first crop calendars. Drafts for 32 countries are ready."
+       ],
+       [
+        "Natural Resource Management",
+        "Land cover for the Himalaya region and 12 other countries, with mapped mining, mangroves and restoration areas made by hubs and partners.",
+        "Write a service card, which NRM does not have yet. Choose one service that passed, and publish its map or table."
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "What could go on it now, once a person approves it",
+      "text": "maps, tables, simple formulas and test results. Live feeds need a web address first. Models that run on request have to wait until the MCP can run jobs."
+     }
+    ],
+    "notes": "",
+    "title": "What the MCP holds, and what comes next",
+    "sub": "Our own results would widen the places and topics it can answer for."
+   },
+   {
+    "site": "mcp-where"
+   },
+   {
+    "site": "mcp-feeds"
+   },
+   {
+    "site": "mcp-steps"
+   },
+   {
+    "site": "mcp-risk"
+   },
+   {
+    "site": "mcp-food"
+   },
+   {
+    "site": "mcp-nrm"
+   },
+   {
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Platform",
+       "1. In code",
+       "2. Callable",
+       "3. Registered",
+       "4. Data on MCP",
+       "5. Runs from MCP",
+       "Pass in part"
+      ],
+      "rows": [
+       [
+        "What the step means",
+        "Someone on the team can run it",
+        "It has a named command or service, on one computer",
+        "It is packaged and listed on the shared platform",
+        "Its map, table or formula can be cited in an answer",
+        "A question can start the job",
+        "Passed somewhere, not everywhere"
+       ],
+       [
+        "Global Risk",
+        "0",
+        "37",
+        "0",
+        "0",
+        "0",
+        "25 of 37"
+       ],
+       [
+        "Food Security",
+        "0",
+        "9",
+        "0",
+        "0",
+        "0",
+        "8 of 9"
+       ],
+       [
+        "Natural Resource Management",
+        "0",
+        "56",
+        "0",
+        "0",
+        "0",
+        "39 of 56"
+       ],
+       [
+        "All three",
+        "0",
+        "102",
+        "0",
+        "0",
+        "0",
+        "72 of 102"
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "Every service still runs on one computer",
+      "text": "The MCP answers from what it already holds, and it cannot start a model yet. So a finished map can reach it sooner than the service that made it. None has been reviewed by outside experts. Status on December 30, 2026."
+     }
+    ],
+    "notes": "",
+    "title": "102 services, and none on the SERVIR MCP yet",
+    "sub": "The MCP is the connector that lets an AI assistant use SERVIR’s maps, tables and tools."
+   },
+   {
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Platform",
+       "Group",
+       "Services",
+       "Pass in part",
+       "Examples"
+      ],
+      "rows": [
+       [
+        "Global Risk",
+        "Floods, coasts and water",
+        "9",
+        "9",
+        "River flood maps; River flood losses; Flash flood maps; Surface water flood maps"
+       ],
+       [
+        "Global Risk",
+        "Storms and wind",
+        "4",
+        "4",
+        "Tropical cyclone wind maps; Tropical cyclone wind losses"
+       ],
+       [
+        "Global Risk",
+        "Heat, cold, drought and fire",
+        "10",
+        "4",
+        "Extreme heat; Cold and frost; Heat, cold and rain layers for the United States"
+       ],
+       [
+        "Global Risk",
+        "Air and dust",
+        "2",
+        "0",
+        "Air quality and smoke; Dust and sand storms"
+       ],
+       [
+        "Global Risk",
+        "Earth hazards",
+        "5",
+        "5",
+        "Earthquake losses; Tsunami maps; Volcano; Landslides; Land subsidence"
+       ],
+       [
+        "Global Risk",
+        "Snow, ice and glaciers",
+        "3",
+        "3",
+        "Glacial lake floods; Snow avalanches; Ice storms and freezing rain"
+       ],
+       [
+        "Global Risk",
+        "Across all hazards",
+        "4",
+        "0",
+        "All hazards on one timeline; Hazard by district, province and country"
+       ],
+       [
+        "Food Security",
+        "The field",
+        "1",
+        "1",
+        "Field outlines"
+       ],
+       [
+        "Food Security",
+        "The harvest",
+        "4",
+        "3",
+        "Crop condition this season; Harvest forecast; Land and water productivity"
+       ],
+       [
+        "Food Security",
+        "Infrastructure and trade",
+        "2",
+        "2",
+        "Roads and detours; Crop trade between countries"
+       ],
+       [
+        "Food Security",
+        "The people",
+        "2",
+        "2",
+        "Hunger ratings; Global shock watch"
+       ],
+       [
+        "NRM",
+        "Forest and mining",
+        "9",
+        "7",
+        "Find change in a place; Did a flagged patch of forest really become barer?"
+       ],
+       [
+        "NRM",
+        "Land maps and areas",
+        "10",
+        "4",
+        "Forest map of Nepal, 2017 to 2025; Cropland map of Rwanda, Malawi, Ethiopia and Uganda"
+       ],
+       [
+        "NRM",
+        "Carbon",
+        "11",
+        "7",
+        "Tonnes of CO2 from cleared forest; Were emissions lower than in an earlier period?"
+       ],
+       [
+        "NRM",
+        "Did it work?",
+        "6",
+        "4",
+        "Did one place change because of what was done?; Did an action at many places work?"
+       ],
+       [
+        "NRM",
+        "Water, heat and daily life",
+        "13",
+        "11",
+        "Did a reservoir gain or lose water?; Did water come where wetlands were restored?"
+       ],
+       [
+        "NRM",
+        "Wildlife and restoration",
+        "7",
+        "6",
+        "What has trees already, before planting; How many places a wildlife survey must visit"
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "The counts are not like for like",
+      "text": "Global Risk has a service for each hazard, while one Food Security service covers several crops."
+     }
+    ],
+    "notes": "",
+    "title": "What the services cover",
+    "sub": "102 services in 17 groups. The full list, with each test, is on the site’s MCP page."
+   }
+  ]
+ },
+ {
+  "section": "Hub services",
+  "slides": [
+   {
+    "title": "Service inventory across the hubs",
+    "sub": "123 services completed, started or retired across six hubs, the asset base the three matrices sit on, and the demand evidence behind them.",
+    "more": [],
+    "blocks": [],
+    "notes": "",
+    "kind": "section"
+   },
+   {
+    "blocks": [
+     {
+      "t": "stats",
+      "items": [
+       {
+        "n": "123",
+        "text": "Services: across 6 hubs"
+       },
+       {
+        "n": "24",
+        "text": "Operational: handed over"
+       },
+       {
+        "n": "50",
+        "text": "Active: running"
+       },
+       {
+        "n": "13",
+        "text": "In development"
+       },
+       {
+        "n": "6",
+        "text": "Retired: or dormant"
+       },
+       {
+        "n": "30",
+        "text": "Status unclear: pages unreachable"
+       }
+      ]
+     },
+     {
+      "t": "table",
+      "head": [
+       "Hub",
+       "Lead institution",
+       "Services",
+       "Character"
+      ],
+      "rows": [
+       [
+        "South Asia (Hindu Kush Himalaya)",
+        "ICIMOD, Kathmandu",
+        "42",
+        "Largest catalog of any hub, 42 services, open and operating"
+       ],
+       [
+        "Eastern and Southern Africa",
+        "RCMRD, Nairobi",
+        "23",
+        "Thinnest web presence: 8 dead links, 8 unreachable subdomains"
+       ],
+       [
+        "Tropical South America",
+        "Alliance Bioversity & CIAT, Cali",
+        "22",
+        "Renamed from Amazonia in 2025. SIG builds 6 of these"
+       ],
+       [
+        "East Asia and the Pacific (Southeast Asia)",
+        "ADPC, Bangkok",
+        "18",
+        "9 of 16 tools still scoped to the Lower Mekong specifically"
+       ],
+       [
+        "West Africa",
+        "ICRISAT-led consortium",
+        "12",
+        "8 named consortium partners; 5 services still in development"
+       ],
+       [
+        "Mesoamerica and the Caribbean (Central America)",
+        "CATIE, Costa Rica",
+        "6",
+        "Publishes least of the six; 2 of the 6 in evidence are training"
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "Coverage is uneven by construction",
+      "text": "SERVIR-HKH publishes 42 services; Central America publishes almost nothing. That asymmetry is about documentation, not capacity."
+     }
+    ],
+    "notes": "",
+    "title": "The portfolio at a glance",
+    "sub": "Crawled from each hub's own catalog on September 3, 2026, cross-checked against the SERVIR Global App Center."
+   },
+   {
+    "site": "hub-map"
+   },
+   {
+    "site": "hub-status"
+   },
+   {
+    "blocks": [
+     {
+      "t": "note",
+      "lead": "All six hubs are open and operating",
+      "text": "Several hub sites read as though activity has wound down, SERVIR-HKH's carries wind-down language from a January 2025 phase boundary. Confirmed inside the program: that is documentation lag, not program status. Treat a hub's web presence as evidence about its publishing, never about its operations. It is also why 30 of 123 services could not be classified, the pages are stale, not the software."
+     },
+     {
+      "t": "note",
+      "lead": "SERVIR Amazonia was renamed SERVIR Tropical South America in 2025",
+      "text": "This plan and the Global Risk PDD still say 'Amazonia'. The Food Security PDD already used the new name, which is what the Shared parts hub-footprint table was actually picking up, rather than a PDD inconsistency."
+     },
+     {
+      "t": "note",
+      "lead": "SERVIR moved from a NASA and USAID partnership to a global network, with hubs now independently led",
+      "text": "Same foreign-assistance restructuring wave that produced the FEWS NET outage in Food Security. This changes the character of Decision #18: hub governance for locally-calibrated overrides is no longer an internal sign-off question, it is an agreement between independent institutions. Worth re-scoping rather than just assigning an owner."
+     },
+     {
+      "t": "note",
+      "lead": "A seventh hub existed and closed",
+      "text": "The original SERVIR Mesoamerica (Panama, 2005) closed in 2011. The 2019 Central America hub is a re-establishment, not a continuation, so Decision #11's naming equivalence holds for the current hub only."
+     }
+    ],
+    "notes": "",
+    "title": "What changed, and what did not"
+   },
+   {
+    "blocks": [
+     {
+      "t": "steps",
+      "items": [
+       {
+        "n": "11+",
+        "head": "Streamflow and flood forecasting",
+        "body": "Three Streamflow Prediction Tools and two Flash Flood tools (HKH), four GEOGloWS/Tethys portals (Tropical South America), HYDRAFloods and Historical Flood Analysis (Southeast Asia), CREST and the regional streamflow service (Eastern and Southern Africa)"
+       },
+       {
+        "n": "10+",
+        "head": "Land cover and change",
+        "body": "RLCMS in two hubs, NLCMS Nepal, four Land Cover Dynamics databases, GHG-inventory mapping (nine countries), SINCHI Cobertura, Belize national map"
+       },
+       {
+        "n": "8+",
+        "head": "Drought and crop condition",
+        "body": "RDMOS, National Agricultural Drought Watch, SEADW, ClimateSERV, RHEAS, Kenya Crop Monitor, Regional Cropland Assessment, EWX"
+       }
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "These are not twenty-nine different problems",
+      "text": "They are three capabilities, re-implemented per hub because there was no shared layer to build them into."
+     }
+    ],
+    "notes": "",
+    "title": "The duplication finding",
+    "sub": "Counting across hubs rather than within them, this is the Shared parts argument, with evidence."
+   },
+   {
+    "blocks": [
+     {
+      "t": "note",
+      "lead": "SWARM is retired",
+      "text": "Natural Resource Management carried SWARM (Vietnam water allocation, NAWAPI) as the documented Clock 3 use case for wetlands and inland water. The App Center flags it 'No Longer Active'. The finding it supported, that scenario projection is the weakest column in the NRM matrix, is not weakened by this. It is strengthened: the one operational scenario service in that row has since been switched off."
+     },
+     {
+      "t": "note",
+      "lead": "Malawi Community-Based Flood EWS is badged 'Pending'",
+      "text": "Global Risk cites it as an operational flood use case with lead time going 'from hours to days' during Cyclone Ana. Confirm status with RCMRD before presenting it to a funder as running."
+     },
+     {
+      "t": "head",
+      "text": "Also flagged 'No Longer Active' by the App Center"
+     },
+     {
+      "t": "cards",
+      "cols": 4,
+      "items": [
+       [
+        {
+         "text": "GeoPortal",
+         "sz": 13,
+         "b": true
+        },
+        {
+         "text": "Regional data portal",
+         "sz": 10,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "LULC Inventory for Africa",
+         "sz": 13,
+         "b": true
+        },
+        {
+         "text": "Pan-African dataset catalog, all 54 countries",
+         "sz": 10,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "REDD Information System",
+         "sz": 13,
+         "b": true
+        },
+        {
+         "text": "HKH forest biomass, Kayar Khola",
+         "sz": 10,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "AgriSERV",
+         "sz": 13,
+         "b": true
+        },
+        {
+         "text": "Agricultural-intervention comparison",
+         "sz": 10,
+         "b": false
+        }
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "And a documentation finding worth acting on",
+      "text": "30 of 123 services could not be classified at all because their pages were unreachable. For a portfolio being pitched as the evidence base for three platforms, that is the number to fix first."
+     }
+    ],
+    "notes": "",
+    "title": "What the inventory corrects in this plan",
+    "sub": "Two citations in Global Risk and Natural Resource Management needed fixing. Both are now flagged in place."
+   },
+   {
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Service",
+       "Hub",
+       "Fills which matrix cell",
+       "Reactivation note"
+      ],
+      "rows": [
+       [
+        "SWARM",
+        "East Asia and the Pacific",
+        "Natural Resource Management wetlands & inland water × Clock 3",
+        "Top target. Named ministry user (NAWAPI), documented method, existing code, and it fills the weakest column in the NRM matrix"
+       ],
+       [
+        "REDD Information System",
+        "South Asia",
+        "Natural Resource Management REDD+ activity data × Clock 2",
+        "Imagery only from 2009/2012, a data rebuild, but the MRV methodology carries over"
+       ],
+       [
+        "LULC Inventory for Africa",
+        "Eastern and Southern Africa",
+        "Natural Resource Management land cover × Clock 2; Shared parts discovery",
+        "A catalog, not a model, cheapest possible restart, and continental in scope"
+       ],
+       [
+        "AgriSERV",
+        "Tropical South America",
+        "Food Security outcome / impact layer",
+        "Closest existing thing to the impact-tracker work. Check overlap before rebuilding either"
+       ],
+       [
+        "EcoDash",
+        "East Asia and the Pacific",
+        "Natural Resource Management ecosystem services × Clock 2",
+        "Lives on a separate subdomain. Genuinely unclear rather than confirmed dead"
+       ],
+       [
+        "GeoPortal",
+        "Cross-cutting",
+        "Shared parts shared data layer",
+        "Pattern superseded by what Shared parts describes. Recover the catalog content, not the portal"
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "And two badged Pending rather than retired, DRIP Groundwater Use and the Malawi Community-Based Flood EWS",
+      "text": "Pending suggests in-flight, not stopped. Confirm both with the hub directly: the App Center sits in the same publishing layer that misreported hub status, so it is the best available signal, not ground truth."
+     }
+    ],
+    "notes": "",
+    "title": "Reactivation candidates",
+    "sub": "Retired is not excluded. Six dormant services stay in scope as build options, the same judgment Decision #11 already made."
+   }
+  ]
+ },
+ {
+  "section": "NASA assets",
+  "slides": [
+   {
+    "title": "NASA program assets beyond SERVIR",
+    "sub": "Most of NASA's applied-science estate is open, free and operational. Several cells marked \"new build\" have an asset behind them nobody has claimed.",
+    "more": [],
+    "blocks": [],
+    "notes": "",
+    "kind": "section"
+   },
+   {
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Asset",
+       "What it gives the matrix",
+       "Clock",
+       "Access"
+      ],
+      "rows": [
+       [
+        "NEX-GDDP-CMIP6",
+        "Bias-corrected, downscaled daily CMIP6. Replaces the generic 'CMIP6' citation in every Clock 3 cell across all three matrices at once",
+        "3",
+        "Open, AWS, GEE"
+       ],
+       [
+        "ARIA Damage Proxy Maps",
+        "InSAR post-earthquake deformation, hours to days. Fills the matrix's most visible hole, earthquake had no NRT source",
+        "1",
+        "JPL, confirm license"
+       ],
+       [
+        "Sea Level Change Portal",
+        "Location-specific AR6 SLR projections. Turns a generic citation into a named operational tool",
+        "2 to 3",
+        "Open"
+       ],
+       [
+        "Black Marble (VNP46)",
+        "Moonlight-corrected nighttime lights, the named product behind LitPop's generic nightlight input, plus outage detection",
+        "All, Assets",
+        "Open, LAADS"
+       ],
+       [
+        "GRACE-FO drought",
+        "Weekly groundwater and soil-moisture percentiles, an independent sub-surface drought signal",
+        "1",
+        "Open"
+       ],
+       [
+        "NASA POWER",
+        "Meteorology and agroclimatology REST API, an alternative or check for the heat and cold models",
+        "1 to 2",
+        "Open API"
+       ],
+       [
+        "OPERA DSWx",
+        "Global 30 m surface water, optical and SAR. Cross-validation for HydraFloods",
+        "1",
+        "Open, PO.DAAC"
+       ],
+       [
+        "NRT Global Flood and archive",
+        "NRT optical flood detection plus a 23-year historical archive, the archive is what Clock 2 needs",
+        "1 to 2",
+        "Open, LANCE"
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "Not yet real, do not count as capability",
+      "text": "OPERA DSWx-NI, HLS-LL (about 2027), Landsat Next. Degraded: SMAP radar lost 2015 (about 40 km permanent); GEDI stowed Mar 2023 to Apr 2024. Now available: calibrated NISAR L-band radar data, public since July 2026."
+     }
+    ],
+    "notes": "",
+    "title": "What NASA already runs, Global Risk",
+    "sub": "Checked for availability, not announcement."
+   },
+   {
+    "blocks": [
+     {
+      "t": "cards",
+      "cols": 3,
+      "items": [
+       [
+        {
+         "text": "Data layer",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Earthdata and earthaccess",
+         "sz": 13,
+         "b": true
+        },
+        {
+         "text": "Planet-scale archive with SSO, and an MIT-licensed Python SDK handling CMR search, auth and cloud streaming. No need to build a catalog or auth layer at all.",
+         "sz": 10,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "Compute and dashboards",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "VEDA",
+         "sz": 13,
+         "b": true
+        },
+        {
+         "text": "The one NASA asset explicitly documented to be forked and redeployed by another team, STAC API, raster API, JupyterHub, dashboards. Forking beats building.",
+         "sz": 10,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "Model layer",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Prithvi (IBM and NASA)",
+         "sz": 13,
+         "b": true
+        },
+        {
+         "text": "Apache 2.0. EO-2.0 at 300M/600M with ready flood and burn-scar heads; WxC-2300M for weather. Fine-tune a checkpoint instead of pretraining.",
+         "sz": 10,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "Compute",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "MAAP (NASA and ESA)",
+         "sz": 13,
+         "b": true
+        },
+        {
+         "text": "Cloud compute plus an algorithm environment with harmonized biomass across GEDI, BIOMASS and NISAR, the carbon-MRV workbench Natural Resource Management's N5 would otherwise build.",
+         "sz": 10,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "Capacity ladder",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "ARSET and Openscapes",
+         "sz": 13,
+         "b": true
+        },
+        {
+         "text": "100,000+ trained across 183 countries, plus a CC BY 4.0 cohort-mentorship model. Covers both ends of GeoAI strategy's ladder without authoring a curriculum.",
+         "sz": 10,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "Funding",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "ROSES A.13 and A.9",
+         "sz": 13,
+         "b": true
+        },
+        {
+         "text": "A.9 funded applications of large geospatial foundation models specifically, exactly GeoAI strategy's GeoAI work. Non-US partners join on no-exchange-of-funds.",
+         "sz": 10,
+         "b": false
+        }
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "Two to watch",
+      "text": "ROSES A.9 is the closest match between this plan and a NASA solicitation. Its 2025 round closed on January 9, 2026, so watch for a new one. Meanwhile the SERVIR-specific Applied Sciences Team line was not solicited in ROSES 2024, monitor annually rather than assuming a standing door, particularly now hubs are independently led."
+     }
+    ],
+    "notes": "",
+    "title": "Shared infrastructure, what not to build",
+    "sub": "The Shared parts argument one level down: several layers of the shared system already exist inside NASA, open-licensed."
+   },
+   {
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Matrix cell",
+       "Was",
+       "Now"
+      ],
+      "rows": [
+       [
+        "Earthquake × Clock 1 (Global Risk)",
+        "Designed for, USGS ShakeMap",
+        "Add ARIA Damage Proxy Maps, InSAR deformation, operational, purpose-built for this window"
+       ],
+       [
+        "All Clock 3 cells (the three platform pages)",
+        "Generic 'CMIP6 / ISIMIP'",
+        "NEX-GDDP-CMIP6, named, downscaled, daily, open. One substitution fixes the whole column"
+       ],
+       [
+        "Sea level rise × Clocks 2 to 3",
+        "Generic 'IPCC AR6 projections'",
+        "NASA Sea Level Change Portal, the actual operational tool"
+       ],
+       [
+        "Heat / cold index (Global Risk)",
+        "Annual models coded on ERA5",
+        "Compare with NASA POWER, and use NEX-GDDP-CMIP6 for the climate clock"
+       ],
+       [
+        "Assets exposure stack (Global Risk)",
+        "LitPop, nightlights generically",
+        "Black Marble VNP46, the named nightlight product"
+       ],
+       [
+        "Forest carbon × Clock 2 (Natural Resource Management)",
+        "CCI Biomass and GEDI",
+        "Add MAAP as the processing platform and ICESat-2 for the GEDI gap"
+       ],
+       [
+        "Mangroves × Clock 2 (Natural Resource Management)",
+        "Built, regional (Ecuador, Guyana)",
+        "ORNL DAAC global mangrove products give a global baseline under the two regional tools"
+       ],
+       [
+        "Shared capability layer (Shared parts)",
+        "To be built",
+        "VEDA fork and earthaccess and Prithvi, an integration job rather than a build"
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "The pattern across all eight rows",
+      "text": "the plan was describing capabilities generically that NASA already ships as named, open, operational products. Naming them turns build estimates into integration estimates."
+     }
+    ],
+    "notes": "",
+    "title": "What the NASA inventory changes in the matrices"
+   },
+   {
+    "site": "nasa-gaps"
+   }
+  ]
+ },
+ {
+  "section": "How to build this",
+  "slides": [
+   {
+    "title": "How to build this",
+    "sub": "Global Risk, Food Security and NRM are scoping and funding lenses, not three codebases.",
+    "more": [],
+    "blocks": [],
+    "notes": "",
+    "kind": "section"
+   },
+   {
+    "blocks": [
+     {
+      "t": "steps",
+      "items": [
+       {
+        "n": "1",
+        "head": "One system, three domains",
+        "body": "A government analyst, a hub scientist and a partner engineer all pull from the same shared layer to build whatever their problem calls for."
+       },
+       {
+        "n": "2",
+        "head": "Wrap once, reuse everywhere",
+        "body": "Every capability, internal or partner-owned, becomes an MCP server once; any authorized agent across all three domains can then call it via Agent2Agent."
+       },
+       {
+        "n": "3",
+        "head": "Vendor-agnostic by policy",
+        "body": "Agents are defined by their MCP-wrapped tools and encoded domain expertise, callable by Claude, GPT-class models, Gemini, or an open-weight model on SOCRATES. Decision #10, settled."
+       },
+       {
+        "n": "4",
+        "head": "Build toward SERVIR-AI",
+        "body": "github.com/SERVIR-AI is the confirmed consolidation org, the master gateway everything migrates into, not one option among several. Decision #14."
+       }
+      ]
+     }
+    ],
+    "notes": "",
+    "title": "Four principles the whole plan rests on"
+   },
+   {
+    "title": "One shared stack, three domains on top",
+    "notes": "",
+    "sub": "Fig. 1, the target picture. Page names point to where each layer is specified. Provenance is recorded at every layer.",
+    "blocks": [
+     {
+      "t": "layers",
+      "items": [
+       [
+        "Global Risk, Food Security, NRM",
+        "Global Risk, Food Security, Natural Resource Management, three PDDs, three sponsors, one system"
+       ],
+       [
+        "Platform Gateway, github.com/SERVIR-AI",
+        "Identity, Policy, Routing, Audit, Agent2Agent registry (Gateway)"
+       ],
+       [
+        "MCP-wrapped capabilities",
+        "Every hazard model, classifier and alert feed exposed once, resources for context, tools for action"
+       ],
+       [
+        "Compute: one job layer for every model run (partly built)",
+        "Hazard models, training, evaluation and large-area mapping run as packaged tasks"
+       ],
+       [
+        "Shared data & capability layer (Shared parts)",
+        "Alerts, climate & hazard data, land cover, GEOGloWS, NASA Harvest, hub tools, SERVIR data catalog (partly built)"
+       ]
+      ],
+      "around": "GeoAI strategy: bottom-up, open, human-centered, fair, transferable"
+     },
+     {
+      "t": "note",
+      "lead": "Read it this way",
+      "text": "the three platforms are consumers of one stack. The MCP server runs today, the job layer and catalog are partly built, and the gateway is not built."
+     }
+    ]
+   },
+   {
+    "site": "built-today"
+   }
+  ]
+ },
+ {
+  "section": "Gateway and repositories",
+  "slides": [
+   {
+    "title": "Gateway and integration architecture",
+    "sub": "Two internal documents describe the same mechanism, so GeoAI capabilities need no separate integration architecture.",
+    "more": [],
+    "blocks": [],
+    "notes": "",
+    "kind": "section"
+   },
+   {
+    "blocks": [
+     {
+      "t": "flow",
+      "items": [
+       {
+        "head": "1. MCP-wrap the capability",
+        "body": "Resources for the context it provides, tools for the actions it performs. Owner, data currency and known limitations stated up front."
+       },
+       {
+        "head": "2. Define the domain agent",
+        "body": "Encodes domain expertise (the science a specialist applies) and workflow expertise (the sequence they follow), not a thin model wrapper."
+       },
+       {
+        "head": "3. Register with the gateway",
+        "body": "Identity, policy, routing and audit handled once, centrally. Any other domain's agent can now call it via Agent2Agent."
+       },
+       {
+        "head": "4. Consume from anywhere",
+        "body": "Agent apps reach it via MCP; dashboards and national systems reach the same capability via curated APIs."
+       }
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "Coordination: Decision #12",
+      "text": "Agent builds in the three platform pages were held until SERVIR-AI/global-platform's maintainers had been contacted. That stays on the board until confirmed. The rule is the same: extend the live MCP server, do not compete with it."
+     },
+     {
+      "t": "note",
+      "lead": "What already runs there",
+      "text": "a live, invite-only MCP server with food security, risk and land cover packs. Each answer is checked against its evidence before it gets a receipt anyone can open."
+     }
+    ],
+    "notes": "",
+    "title": "The wrap-once pattern",
+    "sub": "Four steps. Every capability in the three platform pages goes through exactly these."
+   },
+   {
+    "blocks": [
+     {
+      "t": "stats",
+      "items": [
+       {
+        "n": "262",
+        "text": "Public repos: across 7 orgs"
+       },
+       {
+        "n": "52",
+        "text": "Wrap as MCP: the actual payload"
+       },
+       {
+        "n": "18",
+        "text": "Migrate: as-is"
+       },
+       {
+        "n": "78",
+        "text": "Review: before deciding"
+       },
+       {
+        "n": "22",
+        "text": "Capacity: material"
+       },
+       {
+        "n": "90",
+        "text": "Archive: dormant"
+       }
+      ]
+     },
+     {
+      "t": "table",
+      "head": [
+       "Organization",
+       "Repos",
+       "Read as",
+       "Wrap"
+      ],
+      "rows": [
+       [
+        "github.com/SERVIR-AI",
+        "4",
+        "Consolidation target. global-platform is the live MCP server; two repos stay in place",
+        "1"
+       ],
+       [
+        "github.com/SERVIR",
+        "132",
+        "General / legacy org. Fifteen years of service code; six already archived upstream",
+        "19"
+       ],
+       [
+        "github.com/Servir-Mekong",
+        "44",
+        "Deepest hydrology and land-cover bench, hydra-floods and rlcms",
+        "8"
+       ],
+       [
+        "github.com/SERVIR-Amazonia",
+        "38",
+        "Newest hub activity. 14 Tethys repos ≈ 3 codebases forked per country",
+        "4"
+       ],
+       [
+        "github.com/SERVIRSEA",
+        "7",
+        "Small and modern, two foundation-model experiments (Clay, CNN)",
+        "4"
+       ],
+       [
+        "github.com/pyregence",
+        "8",
+        "Partner wildfire org (Decision #16), active Clojure through Sept 2026",
+        "4"
+       ],
+       [
+        "github.com/geoglows",
+        "29",
+        "Partner river-forecast org, wrap, do not migrate",
+        "12"
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "The headline finding",
+      "text": "Only 52 of 262 repos carry a platform capability worth wrapping. The migration is far smaller than the repo count suggests, but it gates two of Decision #9's first three agents."
+     }
+    ],
+    "notes": "",
+    "title": "The GitHub migration inventory",
+    "sub": "Decision #14's inventory, complete. The moves have not started. Every public repo across seven organizations, triaged. Updated December 21, 2026."
+   },
+   {
+    "site": "repositories"
+   },
+   {
+    "blocks": [
+     {
+      "t": "pairs",
+      "items": [
+       [
+        "Global Risk: 31",
+        "SERVIR-AI/global-platform, Servir-Mekong/hydra-floods, lhasa, rat_mekong, SERVIR/flood_mapping_intercomparison, fierpy, RHEAS, HIWAT, hiwat_model_viewer, ClimateSERV2, ClimateSERVpy, rendvi, RX_fires, SMAP_ETL, SERVIRSEA/mrc_ffgs, pyregence/pyregence, pyretechnics, gridfire, geosync, geoglows/pygeoglows, geoglows-rest-api, river-route, model-workflows, RAPIDpy, basininflow, rfs-v2-retrospective-update, geoglows_ecflow, tdxhydro-postprocessing, hydrosos_maps, aquiferx, ggst_backend"
+       ],
+       [
+        "Food Security: 7",
+        "SERVIR/servir-aces, dssat_service, DssatWeb, ml_crop_yield_training, WENDOU, Servir-Mekong/Drought-And-Crop-Yield, SERVIRSEA/cashew"
+       ],
+       [
+        "Natural Resource Management: 14",
+        "SERVIR-Amazonia/comimo, rami-peru, VegMapper, MANGLEE, SERVIR/RLCMS, Servir-Mekong/rlcms, landcoverPortal, SARFD, GPL_forest_alert_model, SERVIR/galamsey, guyana-mangrove-app, GuyanaMangrovesWebApp, SERVIRSEA/sentinel-tree-cover, Claynge"
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "Three findings beyond the counts",
+      "text": "Only about 6 repos across the two largest hub orgs show 2025 to 26 activity, this is archaeology as much as migration. sentinel-1-pipeline exists in two orgs (Mekong copy already archived). And pyregence/geoserver and SERVIRSEA/sentinel-tree-cover need provenance checked before being treated as first-party code."
+     }
+    ],
+    "notes": "",
+    "title": "The 52 wrap-as-MCP candidates",
+    "sub": "Where the migration payload actually sits, by the platform section that consumes it."
+   },
+   {
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Repository",
+       "Role",
+       "State",
+       "How it fits this plan"
+      ],
+      "rows": [
+       [
+        "global-platform",
+        "Live MCP server: food security, risk and land cover packs",
+        "Public, live, EPL-2.0",
+        "The way in for AI assistants"
+       ],
+       [
+        "SERVIR-GRP",
+        "Open hazard and loss models for 23 hazards",
+        "Private, testing",
+        "The annual clock of Global Risk"
+       ],
+       [
+        "platform-architecture",
+        "Shared architecture and decision records",
+        "Private, proposals",
+        "How the parts connect (Shared parts)"
+       ],
+       [
+        "orbit",
+        "The job layer that runs models and tools",
+        "Private, partly built",
+        "Runs SERVIR-GRP and other batch work"
+       ],
+       [
+        "servir-data-catalog",
+        "Public SERVIR data on Source Cooperative",
+        "Private, partly built",
+        "Where public maps get published"
+       ],
+       [
+        "impact-tracker",
+        "Impact reporting",
+        "Private, prototype",
+        "Home for use cases and the Hub services inventory"
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "global-platform is live, and already sets the pattern",
+      "text": "The platform gathers the evidence, the person's own assistant drafts the answer, and a fixed check blocks uncited paragraphs and untraceable figures before issuing a receipt. Hubs can add their own documents, tables, feeds, maps and methods. That is a working version of the hub-override mechanism Decision #18 still has to govern. It does not read SERVIR-GRP results yet."
+     },
+     {
+      "t": "note",
+      "lead": "What this means for Decision #12",
+      "text": "The live server has already made design choices that Global Risk describes abstractly. New work should adopt them."
+     }
+    ],
+    "notes": "",
+    "title": "What is being built right now in SERVIR-AI",
+    "sub": "The main repositories this plan depends on. Private ones are described, not linked."
+   }
+  ]
+ },
+ {
+  "section": "GeoAI strategy",
+  "slides": [
+   {
+    "title": "GeoAI strategy alignment",
+    "sub": "Six design principles and six strategic pillars, restated as the checklist each platform section is built against.",
+    "more": [],
+    "blocks": [],
+    "notes": "",
+    "kind": "section"
+   },
+   {
+    "blocks": [
+     {
+      "t": "cards",
+      "cols": 3,
+      "items": [
+       [
+        {
+         "text": "01",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Bottom-up, case-driven",
+         "sz": 13,
+         "b": true
+        },
+        {
+         "text": "Capabilities start from a real case a hub already has, not a capability roadmap handed down centrally.",
+         "sz": 10,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "02",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Replication & transferability",
+         "sz": 13,
+         "b": true
+        },
+        {
+         "text": "A model built for one region is designed from the start to be recalibrated for another, not rebuilt.",
+         "sz": 10,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "03",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Open & FAIR science",
+         "sz": 13,
+         "b": true
+        },
+        {
+         "text": "Data and models publish through Source Cooperative and open standards, not siloed stores.",
+         "sz": 10,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "04",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Human-centered design",
+         "sz": 13,
+         "b": true
+        },
+        {
+         "text": "Practitioners shape the workflow; the model serves a decision a person already needs to make.",
+         "sz": 10,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "05",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Ethical & responsible AI",
+         "sz": 13,
+         "b": true
+        },
+        {
+         "text": "Groundedness gates, receipts and regional-sensitivity review are load-bearing, not late add-ons.",
+         "sz": 10,
+         "b": false
+        }
+       ],
+       [
+        {
+         "text": "06",
+         "sz": 8,
+         "b": false
+        },
+        {
+         "text": "Institutional capacity",
+         "sz": 13,
+         "b": true
+        },
+        {
+         "text": "A hub that adopts a capability also gains the ability to maintain and extend it.",
+         "sz": 10,
+         "b": false
+        }
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "Where these bind",
+      "text": "Principle 05 becomes the confidence enum in every contract (E1/F1/N1). Principle 02 becomes the hub-override design in Decision #18. Principle 06 becomes the 19 capacity-material repos in Gateway, routed to a training archive rather than the gateway."
+     },
+     {
+      "t": "note",
+      "lead": "",
+      "text": "Six strategic pillars: bottom-up domain-grounded development, transferability & shared tech ecosystem, operational integration, open science, human capital, infrastructure & compute sustainability"
+     }
+    ],
+    "notes": "",
+    "title": "Six design principles"
+   },
+   {
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Layer",
+       "Components"
+      ],
+      "rows": [
+       [
+        "Foundation models",
+        "Prithvi, DOFA, TerraMind, CROMA, OlmoEarth, Satlas, Tessera, Clay, AlphaEarth"
+       ],
+       [
+        "Tooling",
+        "TorchGeo, TerraTorch, Raster Vision, eo-learn, PANGAEA"
+       ],
+       [
+        "Compute",
+        "Hybrid: SIG's SOCRATES cluster and commercial core-3 (AWS / Google Cloud / Azure), chosen per workload"
+       ],
+       [
+        "Storage & publication",
+        "Source Cooperative, org instance source.coop/737847"
+       ]
+      ]
+     },
+     {
+      "t": "head",
+      "text": "Governance carried into every agent"
+     },
+     {
+      "t": "cards",
+      "cols": 3,
+      "items": [
+       [
+        {
+         "text": "Post-processing style agent",
+         "b": true,
+         "sz": 13
+        },
+        {
+         "text": "Reviews outputs for culturally and politically sensitive framing before publication.",
+         "b": false,
+         "sz": 10
+        }
+       ],
+       [
+        {
+         "text": "Permission-level sandboxing",
+         "b": true,
+         "sz": 13
+        },
+        {
+         "text": "A capability's blast radius is bounded by what its caller may see or change.",
+         "b": false,
+         "sz": 10
+        }
+       ],
+       [
+        {
+         "text": "Federated model stewardship",
+         "b": true,
+         "sz": 13
+        },
+        {
+         "text": "Hub-level stewardship, not one central authority, the named anti-centralization mitigation.",
+         "b": false,
+         "sz": 10
+        }
+       ]
+      ]
+     },
+     {
+      "t": "head",
+      "text": "The capacity ladder, each tier trains the next"
+     },
+     {
+      "t": "flow",
+      "items": [
+       {
+        "head": "Practitioner",
+        "body": "Runs the tool, reads the output, knows its limits"
+       },
+       {
+        "head": "Engineer",
+        "body": "Recalibrates and extends it for a new region or dataset"
+       },
+       {
+        "head": "Research lead",
+        "body": "Trains the next cohort, so capacity compounds"
+       }
+      ]
+     }
+    ],
+    "notes": "",
+    "title": "Shared technology stack, governance, and the capacity ladder"
+   }
+  ]
+ },
+ {
+  "section": "Shared parts",
+  "slides": [
+   {
+    "title": "Shared parts",
+    "sub": "Three organizational domains. One system.",
+    "more": [],
+    "blocks": [],
+    "notes": "",
+    "kind": "section"
+   },
+   {
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Shared signal",
+       "Global Risk",
+       "Food Security",
+       "NRM"
+      ],
+      "rows": [
+       [
+        "Deforestation / land-disturbance alerts",
+        "None",
+        "EUDR compliance module",
+        "Protect Nature module"
+       ],
+       [
+        "Climate & hazard data",
+        "Hazard models",
+        "Climate-adjusted calendars, yield forecasts",
+        "None"
+       ],
+       [
+        "Land cover & change",
+        "Exposure layer (assets and nature)",
+        "Field/crop-type layer (cropland baseline)",
+        "Platform backbone by definition"
+       ],
+       [
+        "GEOGloWS streamflow",
+        "Flood hazard module",
+        "Irrigation-water availability",
+        "Water-resource / wetland monitoring"
+       ],
+       [
+        "NASA Harvest methodology",
+        "None",
+        "In-season yield estimation (primary)",
+        "Cropland classification (adjacent)"
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "What makes the sharing real rather than aspirational",
+      "text": "the three contracts, E1 HazardFootprint, F1 FieldObservation, N1 LandCoverChange, are deliberately the same shape, and E3 = F3 = N3 is literally one join service. Every future build decision defaults to 'build this once, in the shared system, tagged with which domain scoped it.'"
+     },
+     {
+      "t": "note",
+      "lead": "Hub footprint, a real mismatch, flagged not hidden",
+      "text": "Food Security's documented demand sits in Eastern and Southern Africa and West Africa, not its named associated hubs. NRM's sits in Amazonia, not its South Asia starting hub. Sequencing capacity investment should follow where the use cases already are."
+     }
+    ],
+    "notes": "",
+    "title": "Five sharing points, built once",
+    "sub": "'Global Risk Platform' describes who scoped and funded a capability, not a separate system a user has to go find it in."
+   }
+  ]
+ },
+ {
+  "section": "Decisions and roadmap",
+  "slides": [
+   {
+    "title": "Decisions and roadmap",
+    "sub": "Twenty-three decisions, one of which now gates everything else.",
+    "more": [],
+    "blocks": [],
+    "notes": "",
+    "kind": "section"
+   },
+   {
+    "blocks": [
+     {
+      "t": "stats",
+      "items": [
+       {
+        "n": "14",
+        "text": "Resolved: with a direction"
+       },
+       {
+        "n": "9",
+        "text": "Open: or part-resolved"
+       },
+       {
+        "n": "1",
+        "text": "Remaining: upstream blocker"
+       },
+       {
+        "n": "1",
+        "text": "Closed this round: #14, the inventory"
+       }
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "One decision still gates the first agents: #12",
+      "text": "The migration inventory is complete. Confirming coordination with SERVIR-AI/global-platform's maintainers comes next, then moving the chosen repos, before Decision #9's first three agents."
+     },
+     {
+      "t": "table",
+      "head": [
+       "#",
+       "Open decision",
+       "Why it matters to the matrices"
+      ],
+      "rows": [
+       [
+        "13",
+        "Crop-model licensing, DSSAT vs PCSE/WOFOST",
+        "Clock 3 of the entire Food Security matrix waits on this bake-off; it has not been scoped"
+       ],
+       [
+        "20",
+        "Crop-type coverage prioritization for servir-aces",
+        "Six commodity rows in Fig. 4 are waiting on the prioritization"
+       ],
+       [
+        "17",
+        "Exposure-data refresh cadence & licensing",
+        "One IBAT license decision covers both Global Risk's Nature stack and Natural Resource Management's biodiversity layer"
+       ],
+       [
+        "18",
+        "Regional hub governance for local overrides",
+        "E1 makes the override technically trivial; accountability for it is the actual gap"
+       ],
+       [
+        "19",
+        "EUDR application-date reconfirmation",
+        "Checked Dec 30, 2026 (European Commission): applies from Dec 30, 2026 for large and medium companies, June 30, 2027 for most small ones"
+       ],
+       [
+        "New",
+        "Concession & license boundaries",
+        "Not yet numbered, but it blocks the authorized field in N1 and every enforcement claim"
+       ]
+      ]
+     }
+    ],
+    "notes": "",
+    "title": "Decisions status board",
+    "sub": "23 tracked decisions. The Gateway inventory for Decision #14 is complete, and the moves have not started."
+   },
+   {
+    "site": "decisions-1"
+   },
+   {
+    "site": "decisions-2"
+   },
+   {
+    "blocks": [
+     {
+      "t": "flow",
+      "items": [
+       {
+        "kick": "2026 into 2027, underway",
+        "head": "I. Platform Development",
+        "body": "Stand up the gateway and shared capability layer. Define the three contracts (E1/F1/N1) and the shared join service. Wrap the first three agents, Flood Risk, Field & Crop-Type, Land Cover & Change. Execute the Gateway migration triage."
+       },
+       {
+        "kick": "2027 to 28",
+        "head": "II. Case-Study Expansion",
+        "body": "Fill the partner and new-build cells across the three platform pages. Run the DSSAT/PCSE bake-off (#13). Prioritize servir-aces crop coverage (#20). Source concession boundaries country by country."
+       },
+       {
+        "kick": "2028 to 29",
+        "head": "III. Generalization & Integration",
+        "body": "Cross-platform Agent2Agent federation matures. Shared infrastructure fully consolidated. Regional hub overrides governed (#18). Generalize the five regional NRM tools."
+       },
+       {
+        "kick": "2029 to 30",
+        "head": "IV. Institutionalization",
+        "body": "The capacity ladder reaches research-lead cohorts across hubs. Compute and funding model (#15) settled for long-run operation."
+       }
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "Phase I is underway and carries into 2027",
+      "text": "The repository mapping is done. The gateway and the first three agents are not built. The critical path runs through Decision #12, one conversation, then the repository moves, then three agents built against three contracts."
+     }
+    ],
+    "notes": "",
+    "title": "Four-phase roadmap",
+    "sub": "Per the GeoAI Strategy, the sequencing this entire plan builds toward."
+   }
+  ]
+ },
+ {
+  "section": "Next steps",
+  "slides": [
+   {
+    "title": "What to do next",
+    "sub": "",
+    "notes": "",
+    "blocks": [
+     {
+      "t": "steps",
+      "items": [
+       {
+        "n": "1",
+        "head": "Confirm coordination with global-platform's maintainers",
+        "body": "Decision #12, the single remaining upstream blocker."
+       },
+       {
+        "n": "2",
+        "head": "Move the chosen repositories",
+        "body": "262 repos inventoried; 52 wrap candidates identified. Start with the ones two of the first three agents depend on."
+       },
+       {
+        "n": "3",
+        "head": "Scope the DSSAT / PCSE bake-off",
+        "body": "Decision #13, Clock 3 of the entire Food Security matrix waits on it."
+       },
+       {
+        "n": "4",
+        "head": "Start sourcing concession boundaries",
+        "body": "The unnumbered decision. Without it, NRM detects change but cannot say whether it was permitted."
+       }
+      ]
+     },
+     {
+      "t": "note",
+      "lead": "Source of record",
+      "text": "SERVIR Platform Ecosystem, Master Architecture v1.7, GeoAI Strategy Across the Three SERVIR Platforms"
+     },
+     {
+      "t": "note",
+      "lead": "",
+      "text": "Engineering draft for review, not a final build commitment."
+     }
+    ]
+   }
+  ]
+ }
+]

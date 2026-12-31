@@ -43,7 +43,7 @@ index.html          hero, 11 section cards, stat row
 source/               the content of each page, edited by hand
 site-builder/         makes the pages above from source/ and data/
 assets/site/          styles, script and fonts of the built pages
-assets/style.css      earlier look, still used by full-plan.html
+assets/style.css      earlier look, kept for the record
 .nojekyll            stop Jekyll reprocessing
 README.md
 .github/workflows/inventory-sweep.yml
