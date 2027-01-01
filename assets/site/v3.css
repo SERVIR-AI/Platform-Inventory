@@ -112,3 +112,19 @@
 .keep .g4-cols small.when{display:block;font-size:12px;font-weight:400;color:var(--text-muted);margin-top:2px}
 .keep .mf-status .g4-chip{border:1px solid var(--b);background:var(--k);color:var(--t)}
 .keep .mf-status .s-live{--k:var(--g-4c701a);--b:var(--l-4c701a);--t:var(--t-ffffff)}.keep .mf-status .fs-test{--k:var(--g-7a60b8);--b:var(--l-7a60b8);--t:var(--t-ffffff)}.keep .mf-status .s-build{--k:#f3c15c;--b:#b8760f;--t:#111a23}.keep .mf-status .s-gap{--k:var(--g-b8352c);--b:var(--l-b8352c);--t:var(--t-ffffff)}.keep .mf-status .s-na{--k:transparent;--b:var(--border-default);--t:var(--t-5a6670)}
+/* Phones: card groups swipe sideways, buttons share one width, status tiles line up. */
+.swipe-n{display:none}
+@media(max-width:640px){
+.keep :is(.g4-ucs,.g4-ucs.four,.g4-ucs.five,.g4-maps,.fs-maps,.g4-trio){--in:16px;display:flex;gap:12px;margin-inline:calc(-1*var(--in));padding-inline:var(--in);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--in);scrollbar-width:none}
+.keep :is(.g4-ucs,.g4-maps,.fs-maps,.g4-trio)::-webkit-scrollbar{display:none}
+.keep :is(.g4-ucs,.g4-maps,.fs-maps,.g4-trio)>*{flex:0 0 min(88%,340px);margin:0;scroll-snap-align:start}
+.keep .gx-map figcaption{align-content:start;align-items:start}.ubar:not(:has(#uinfo b)){position:static}
+.swipe-n{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:14px 0 0;font-size:15px;color:var(--text-muted)}.swipe-n span{display:flex;gap:8px}
+.swipe-n button{width:44px;height:44px;padding:0;border:1px solid var(--border-default);background:var(--surface-card);color:var(--text-strong);cursor:pointer}.swipe-n button:disabled{opacity:.35}.swipe-n svg{width:18px;height:18px;margin:auto;display:block;fill:none;stroke:currentColor;stroke-width:2}
+.acts>.pill{flex:1 1 100%;justify-content:center;text-align:center}
+.keep .ps-list summary{grid-template-columns:minmax(0,1fr) 16px;gap:2px 16px}.keep .ps-list summary span{grid-column:1;grid-row:2}.keep .ps-list summary::after{grid-column:2;grid-row:1/3}
+.keep .g4-haz summary,.keep .fs-matrix summary{align-items:stretch}.keep .g4-haz:not(.fs-matrix *) summary{grid-template-columns:repeat(3,minmax(0,1fr))}.keep .g4-haz:not(.fs-matrix *) .g4-name{padding-right:28px}.keep .g4-haz:not(.fs-matrix *) summary::after{grid-column:3;grid-row:1;justify-self:end;align-self:center;margin-right:4px}
+.keep .fs-cover td.on,.keep .fs-cover tbody td:has(.v>*){display:inline-block;width:auto;margin:6px 6px 0 0}.keep .fs-cover tfoot td{display:block}.keep .fs-cover tfoot td .v{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:baseline;width:100%;text-align:left}
+.plat .q{margin-bottom:14px}.plat .go{margin-top:16px}
+.prog h4 small{display:block;margin:6px 0 0;line-height:1.4}
+}

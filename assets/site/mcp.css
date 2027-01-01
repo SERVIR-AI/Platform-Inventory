@@ -65,3 +65,4 @@
 .mp-i{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.3}.mp-t .ico{position:relative;padding-left:40px}.ico .mp-i{position:absolute;left:0;top:14px;width:24px;height:24px}
 @media(max-width:960px){.mp-vs{grid-template-columns:minmax(0,1fr)}.mp-g.team{max-width:28rem}}@media(max-width:640px){.mp-vs li{grid-template-columns:28px minmax(0,1fr)}.mp-vs li span{grid-column:2}.ico .mp-i{top:0}}
 .sec.dark .mp-pane a:not([class]){color:var(--text-link-on-dark)}
+@media(max-width:640px){.mp-copy{min-height:44px;padding-inline:16px}}

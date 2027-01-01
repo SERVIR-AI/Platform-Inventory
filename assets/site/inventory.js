@@ -34,6 +34,18 @@
       const row = on?.parentElement; if (row && row.scrollWidth > row.clientWidth && row.dataset.on !== on.hash) { row.dataset.on = on.hash; row.scrollLeft = on.offsetLeft - row.offsetLeft - 20; }
     }
   };
+  // Phones: each group of cards swipes sideways. The line under it says where you are, with two buttons.
+  for (const row of document.querySelectorAll('.keep :is(.g4-ucs,.g4-maps,.fs-maps,.g4-trio)')) {
+    const n = row.children.length; if (n < 2) continue;
+    const arrow = (d, label) => `<button type="button" aria-label="${label}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="${d}"/></svg></button>`;
+    const line = document.createElement('div'); line.className = 'swipe-n';
+    line.innerHTML = `<b></b><span>${arrow('M12 4l-6 6 6 6', 'Previous card')}${arrow('M8 4l6 6-6 6', 'Next card')}</span>`; row.after(line);
+    const [back, next] = line.querySelectorAll('button'), step = () => row.children[1].offsetLeft - row.children[0].offsetLeft;
+    const at = () => row.scrollLeft + row.clientWidth >= row.scrollWidth - 4 ? n - 1 : Math.min(n - 1, Math.round(row.scrollLeft / (step() || 1)));
+    const say = () => { const i = at(); line.firstChild.textContent = `${i + 1} of ${n}`; back.disabled = i === 0; next.disabled = i === n - 1; };
+    back.onclick = () => row.scrollTo({ left: (at() - 1) * step(), behavior: 'smooth' }); next.onclick = () => row.scrollTo({ left: (at() + 1) * step(), behavior: 'smooth' });
+    row.addEventListener('scroll', say, { passive: true }); addEventListener('resize', say); say();
+  }
   addEventListener('hashchange', show); addEventListener('scroll', paint, { passive: true }); addEventListener('resize', paint);
   $('open').addEventListener('click', () => sheet.showModal()); $('shut').addEventListener('click', () => sheet.close());
   sheet.addEventListener('click', (e) => { if (e.target.closest('a')) sheet.close(); });
