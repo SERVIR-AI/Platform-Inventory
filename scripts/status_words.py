@@ -5,7 +5,7 @@ Every tab uses these, so the same colour always means the same thing.
 
 # state: label, colour class, meaning
 WORDS = {
-    "live": ("Live", "fs-live", "answers questions on the SERVIR MCP"),
+    "live": ("Live", "fs-live", "a result of this platform answers questions on the SERVIR MCP"),
     "passed": ("Passes in part", "s-live", "passes its test in some places, and not in others"),
     "test": ("In testing", "fs-test", "has run on real data, with no clear verdict yet"),
     "runs": ("Built, not tested", "s-build", "the code runs, and nobody has tested the results yet"),
