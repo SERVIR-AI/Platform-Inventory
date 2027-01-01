@@ -23,7 +23,7 @@
 .ov-nums dd{margin:0;font-size:clamp(36px,3.6vw,54px);line-height:1;font-weight:500;letter-spacing:-.04em}.ov-nums dt{font-size:16px;line-height:1.4;color:var(--cool-100)}
 .open-in>.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 @media(max-width:1020px){.ov-start ol{grid-template-columns:minmax(0,1fr)}.ov-in{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.ov-plus{grid-template-columns:minmax(0,1fr)}.ov-link{padding:20px}.ov-url{flex-direction:column}.ov-url code{padding:12px 14px;font-size:14px}.ov-url .mp-copy{min-height:44px;border:0;border-top:1px solid var(--cool-600)}.ov-nums{grid-template-columns:repeat(2,minmax(0,1fr))}.ov-q,.ov-a{padding-inline:20px}.ov-win{box-shadow:none}.ov-chat figcaption{margin-top:14px}.ov-a img{aspect-ratio:4/3}}
+@media(max-width:640px){.ov-fit{gap:6px 20px}.ov-fit span{flex-basis:100%}.ov-fit b{font-size:clamp(17px,5.4vw,21px)}.ov-plus{grid-template-columns:minmax(0,1fr)}.ov-link{padding:20px}.ov-url{flex-direction:column}.ov-url code{padding:12px 14px;font-size:14px}.ov-url .mp-copy{min-height:44px;border:0;border-top:1px solid var(--cool-600)}.ov-nums{grid-template-columns:repeat(2,minmax(0,1fr))}.ov-q,.ov-a{padding-inline:20px}.ov-win{box-shadow:none}.ov-chat figcaption{margin-top:14px}.ov-a img{aspect-ratio:4/3}}
 /* The approach: the comparison, how it works and the tests. */
 .sh-dark{background:var(--night);color:var(--paper)}.sh-dark .head-text p{color:var(--cool-100)}
 .sh-loop,.sh-res{list-style:none;margin:0;padding:0}
