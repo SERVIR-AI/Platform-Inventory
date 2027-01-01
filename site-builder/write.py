@@ -20,8 +20,8 @@ c=re.sub(r'(?<![\w-])section\.plan-section','.plan-section',c);c=re.sub(r'\.open
 c=re.sub(r'@font-face\s*\{[^}]*\}|@import[^;]*;','',c)
 put('assets/site/kept.css','/* Made by site-builder/write.py from assets/style.css, nrm.css and methods.css. Do not edit. */\n.keep{\n'+turn(c)+'\n}\n')
 # The styles of this site keep their place; a color that is new in them gets its two values here.
-for f in('inventory','v2','v3','mcp','plan'): put(f'assets/site/{f}.css',turn(open(ROOT+f'assets/site/{f}.css',encoding='utf-8').read()))
-VIEWS_CSS=[open(ROOT+f'assets/site/{f}.css',encoding='utf-8').read() for f in('kept','inventory','v2','v3','mcp','plan')]
+for f in('inventory','v2','v3','mcp','plan','overview'): put(f'assets/site/{f}.css',turn(open(ROOT+f'assets/site/{f}.css',encoding='utf-8').read()))
+VIEWS_CSS=[open(ROOT+f'assets/site/{f}.css',encoding='utf-8').read() for f in('kept','inventory','v2','v3','mcp','plan','overview')]
 for f in('model-map-data.js','model-map.js'):
     s=us(open(ROOT+'assets/'+f,encoding='utf-8').read()).replace('Not modelled','Not modeled')
     put('assets/site/'+f,'// Made by site-builder/write.py from assets/'+f+'. Do not edit.\n'+re.sub(r'(?<=\d)–(?=\d)',' to ',s).replace(' — ',', ').replace(' · ',', '))
@@ -58,7 +58,7 @@ def write(v):
     nav=bar_.replace('<button type="button" class="menu"','<button type="button" class="mode">Dark mode</button><button type="button" class="menu"')
     nav=re.sub(r'(<(?:a|details)\b[^>]*?) data-v="([^"]*)"',lambda m:m[1]+(' data-here' if tab in m[2].split() else ''),nav)
     nav=re.sub(r'<a ([^>]*?) data-here>',r'<a class="here" \1 aria-current="page">',nav);nav=nav.replace('<details class="drop" data-here>','<details class="drop here">')
-    css=''.join(f'<link rel="stylesheet" href="assets/{x}.css">' for x in('tokens','modes','servir','kept','inventory','v2','v3',*(['mcp'] if v=='mcp' else []),*(['plan'] if v in('decisions','appendix') else [])))
+    css=''.join(f'<link rel="stylesheet" href="assets/{x}.css">' for x in('tokens','modes','servir','kept','inventory','v2','v3',*(['mcp'] if v=='mcp' else []),*(['overview'] if v=='overview' else []),*(['plan'] if v in('decisions','appendix') else [])))
     js=''.join(f'<script src="assets/{x}.js"></script>' for x in((['model-map-data','model-map'] if 'id="mm-svg"' in b else [])+['inventory']+(['mcp'] if v=='mcp' else [])))
     s=f'''<!DOCTYPE html>
 <!-- Made by site-builder from source/{FILE[v]}. Edit that file, then run: python site-builder/build.py -->
