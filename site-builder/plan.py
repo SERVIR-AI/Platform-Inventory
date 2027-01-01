@@ -15,7 +15,7 @@ for t in dt[:2]:
 assert [d[0] for d in DC]==list(range(1,24))
 dk={'Resolved':'c-pass','Resolved to a process':'c-pass','Part-resolved':'c-built','Open':'c-fail','New':'c-test'}
 settled=[d for d in DC if d[3].startswith('Resolved')];left=[d for d in DC if d not in settled];n_=C3(d[3] for d in left)
-assert [d[0] for d in settled]==list(range(1,15)) and (n_['Part-resolved'],n_['New'])==(1,1)
+assert [d[0] for d in settled]==[*range(1,12),13,14] and (n_['Part-resolved'],n_['New'])==(1,1)
 strip='<ol class="dq dstrip">'+''.join(f'<li class="{dk[s]}" title="{e(p)}, {txt(s).lower()}"><a href="#decision-{n}"><b>{n}</b><span class="sr">{p}</span><small class="sr">{txt(s)}</small></a></li>' for n,_,p,s,_ in DC)+'</ol>'
 strip+=f'<ul class="ck dkey"><li><i class="c-pass"></i><b>{len(settled)}</b> resolved, with an agreed direction</li><li><i class="c-built"></i><b>1</b> resolved in part</li><li><i class="c-fail"></i><b>{n_["Open"]}</b> open</li><li><i class="c-test"></i><b>1</b> new</li></ul>'
 def dcards(L): return '<ol class="dcs">'+''.join(f'<li id="decision-{n}"><div class="dtop"><b>{n}</b><span><i class="{dk[s]}"></i>{txt(s)}</span></div><h3>{h}</h3><p><small>What is left</small>{r}</p></li>' for n,h,_,s,r in L)+'</ol>'
@@ -34,8 +34,8 @@ NEW['decisions']=page_('decisions','Roadmap to 2030','globe-horizon.webp','Four 
     S_('gate',nb,f'<p>{inner(nt)}</p>',gates)
     +S_('roadmap',fix(h3[2].decode_contents()),f'<p>{inner(rp)}</p>',road,'tint')
     +S_('decisions-board','23 decisions, at a glance',f'<p>{len(settled)} have an agreed direction. {n_["Open"]} are open, one is settled in part and one is new. Settled does not mean finished: most still have a next step.</p>',strip)
-    +S_('decisions-open','Nine decisions still to settle',f'<p>{fix(h3[1].decode_contents())}.</p>',dcards(left),'tint')
-    +S_('decisions-settled','14 decisions with an agreed direction',f'<p>{fix(h3[0].decode_contents())}.</p>',dcards(settled)),
+    +S_('decisions-open',f'{len(left)} decisions still to settle',f'<p>{fix(h3[1].decode_contents())}.</p>',dcards(left),'tint')
+    +S_('decisions-settled',f'{len(settled)} decisions with an agreed direction',f'<p>{fix(h3[0].decode_contents())}.</p>',dcards(settled)),
     E_('Check where a fact comes from','Terms, documents, code and catalogs behind this plan.',('Sources and naming','#appendix')))
 # ---------- SOURCES AND NAMING ----------
 AP=load('sources');ah=AP.select('h3.subhead');T_={bare(r.td):inner(r.find_all('td')[1]) for r in AP.select('table tbody tr')}
