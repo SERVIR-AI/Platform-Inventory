@@ -521,7 +521,7 @@
       {
        "name": "Hunger ratings",
        "test": "passed",
-       "note": "38 countries. Analysts' projections were right for 84% of areas.",
+       "note": "38 countries. Analysts' projections beat repeating the last rating.",
        "jobs": [
         "food_insecurity"
        ],
