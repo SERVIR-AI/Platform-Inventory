@@ -14,7 +14,7 @@ on a specific claude.ai conversation.
 |---|---|
 | [`index.html`](index.html) | Overview and contents |
 | [`01-architecture.html`](01-architecture.html) | How to build this: the shared system and the build order |
-| [`02-gateway.html`](02-gateway.html) | Gateway & integration architecture · 262-repo triage, and what runs today |
+| [`02-gateway.html`](02-gateway.html) | Gateway & integration architecture · 263-repo triage, and what runs today |
 | [`03-geoai.html`](03-geoai.html) | GeoAI strategy alignment |
 | [`04-global-risk.html`](04-global-risk.html) | Global Risk (RiskMap) — 23 hazards × 3 clocks |
 | [`04-global-risk-methods.html`](04-global-risk-methods.html) | Global Risk methods: the front page to the full method of every hazard model |
