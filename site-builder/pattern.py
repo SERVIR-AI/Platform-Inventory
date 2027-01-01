@@ -20,7 +20,7 @@ def own_nums(L):
 def hero_nums(P): return [(re.match(r'\d+',d.get_text(strip=True))[0],txt(d.dd.get_text(' ',strip=True))) for d in P.select('.g4-hero .g4-nums > div')]
 def four_checks(intro,rows):
     return '<div class="fs-checkbox"><h4>Four checks before anyone relies on a result</h4><p>'+intro+'</p><ol class="fs-checks">'+''.join(f'<li><strong>{a} <small>of {n}</small></strong><span class="fs-meter"><i style="width:{100*a/n:.1f}%"></i></span><h5>{h}</h5><p>{p}</p></li>' for a,n,h,p in rows)+'</ol></div>'
-def deeper(p,m,eng): return V.end('Go deeper into the methods',p,V.btn('Methods',m)+V.btn('SERVIR MCP','#mcp','line')+V.btn('Engineering detail',eng,'line'))
+def deeper(p,m,eng): return V.end('Go deeper into the methods',p+' The SERVIR MCP page shows what an AI assistant can ask SERVIR today, and what the three platforms add.',V.btn('Methods',m)+V.btn('SERVIR MCP','#mcp','line')+V.btn('Engineering detail',eng,'line'))
 WHEN={'Alerts':'Now','Each year':'Each year','Looking ahead':'Future','Where it grows':'Each year','How it is doing':'Now','What it will give':'This season','As it warms':'Future'}
 def when(s):
     """A small shared tag over the questions of a table: now, each year or the future."""

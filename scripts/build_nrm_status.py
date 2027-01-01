@@ -86,7 +86,7 @@ def checks(data: dict) -> str:
     passed, services = tests.count("passed"), len(tests)
     rows = [(ran, "It has run on real data", "In at least one place, for all 12 themes. A run is not proof that a result is right."),
             (live, "It runs inside SERVIR", "Only the land cover answers. Hub and partner tools run on their own sites for now."),
-            (passed, "It passes its own test", "Counted by service, because most parts still start from tools that others run. All of these pass only in part, and no outside reviewer has confirmed one yet.", services),
+            (passed, "It passes its own test", "Pass marks are set before scoring, and some data is held back. This is counted by service, because most parts still start from tools that others run. All of these pass only in part, and no outside reviewer has confirmed one yet.", services),
             (live, "It goes live", "A local reviewer has to see each new result first. None has been sent yet.")]
     return '<ol class="fs-checks">' + "".join(
         f'<li><strong>{a} <small>of {(n or [every])[0]}{" services" if n else ""}</small></strong><span class="fs-meter"><i style="width:{100 * a / (n or [every])[0]:.1f}%"></i></span>'
