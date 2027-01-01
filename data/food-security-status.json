@@ -220,7 +220,7 @@
           ],
           "where": "38 countries with a rating for December 2026",
           "works": "Passes analysts' ratings on unchanged, and gives none when there is no recent one. Their projections beat repeating the last rating in 2023 to 2026.",
-          "limit": "Ratings come out about five weeks late, so today is always a projection. One new outbreak in three is missed, most of all in Sudan, Niger and Somalia. Zambia has none from late 2017 to mid 2026."
+          "limit": "Ratings come out about five weeks late, so today is always a projection. Some new outbreaks are missed. Zambia has none from late 2017 to mid 2026."
         },
         {
           "name": "Food aid and hunger surveys",
