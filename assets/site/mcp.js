@@ -1,4 +1,4 @@
-// The MCP page: a copy button on every example, and tabs for the ways to connect. Without this script everything is still on the page.
+// The MCP page, and its band on the Overview page: a copy button on every example, and tabs for the ways to connect. Without this script everything is still on the page.
 {
   const copy = (text, label) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'mp-copy'; b.textContent = 'Copy'; b.setAttribute('aria-label', label);
@@ -11,7 +11,7 @@
   for (const pre of document.querySelectorAll('pre.mp-code')) {
     const box = document.createElement('div'); box.className = 'mp-codebox'; pre.before(box); box.append(pre, copy(pre.textContent, 'Copy this example')); pre.tabIndex = 0;
   }
-  const address = document.getElementById('mcp-addr'); if (address) address.after(copy(address.textContent, 'Copy the address'));
+  for (const address of document.querySelectorAll('#mcp-addr, #ov-addr')) address.after(copy(address.textContent, 'Copy the address'));
   for (const set of document.querySelectorAll('.mp-tabs')) {
     const panes = [...set.children], bar = document.createElement('div'); bar.className = 'mp-bar'; bar.setAttribute('role', 'tablist'); bar.setAttribute('aria-label', 'Ways to connect');
     const pick = (n, focus) => panes.forEach((p, i) => { p.hidden = i !== n; const t = bar.children[i]; t.setAttribute('aria-selected', String(i === n)); t.tabIndex = i === n ? 0 : -1; if (i === n && focus) t.focus(); });
