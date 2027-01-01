@@ -53,7 +53,7 @@ def write(v):
     b=VIEWS[v];tab=msec(v)[3] if msec(v) else v
     h1=html.unescape(re.sub(r'<[^>]+>','',re.search(r'<h1>(.*?)</h1>',b,re.S)[1]));lead=re.search(r'<p class="?open-lead"?>(.*?)</p>',b,re.S)
     if msec(v): d=txt(load(FILE[v][:-5]).find('meta',attrs={'name':'description'})['content'])
-    else: d=' '.join(html.unescape(re.sub(r'<[^>]+>','',lead[1])).split())
+    else: d=' '.join(html.unescape(re.sub(r'<[^>]+>','',OV_DEK if v=='overview' else lead[1])).split())
     title='SERVIR Platform Inventory' if v=='overview' else h1+', SERVIR Platform Inventory'
     nav=bar_.replace('<button type="button" class="menu"','<button type="button" class="mode">Dark mode</button><button type="button" class="menu"')
     nav=re.sub(r'(<(?:a|details)\b[^>]*?) data-v="([^"]*)"',lambda m:m[1]+(' data-here' if tab in m[2].split() else ''),nav)

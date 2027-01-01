@@ -53,11 +53,8 @@ ov_promo=f'''<section class="ov-mcp" id="servir-mcp" aria-labelledby="ov-mcp-h">
 <figcaption>A real answer of October 20, 2026, shortened. Read it as little net change, not as proof of growth. Green is stable mangrove, red is lost and light green is gained. Global Mangrove Watch v3.0. Base map © OpenStreetMap contributors.</figcaption></figure></div>
 <dl class="ov-nums"><div><dt>map layers</dt><dd>{OV_N['map layers']}</dd></div><div><dt>data feeds and tables</dt><dd>{OV_N['data feeds and tables']}</dd></div><div><dt>platforms it can answer for, each in part</dt><dd>{OV_N['platforms it can answer for, each in part']}</dd></div><div><dt>receipt with every checked answer</dt><dd>1</dd></div></dl>
 <div class="ov-start"><h3>Three steps to your first answer</h3><ol><li><b>Get invited</b><span>Access is for invited SERVIR accounts. Each person signs in as themselves, with no shared keys.</span></li><li><b>Paste the link</b><span>Add it once in your assistant's settings. Nothing to install in Claude or ChatGPT.</span></li><li><b>Ask in plain words</b><span>Start with a place and a question. The answer comes back with its sources, its gaps and a receipt.</span></li></ol></div></section>'''
-ov_hero=opener('globe-network.webp','Platform Inventory',dek,tag_,low=False).replace('</div></section>',f'<div class="acts">{V.btn("Meet the SERVIR MCP","#servir-mcp")}{V.btn("See the three platforms","#platforms","line")}</div></div></section>')
-assert 'servir-mcp' in ov_hero
-NEW['overview']=f'''<main id="overview" class="view" hidden>{ov_hero}
-{ov_promo}
-<section class="sec tight"><dl class="nums six">{rg}</dl></section>
+exec(compile(open(ROOT+'site-builder/showcase.py',encoding='utf-8').read(),'showcase.py','exec'))
+NEW['overview']=f'''<main id="overview" class="view" hidden>{OV_TOP}
 {sec_('platforms','Three platforms, one shared system','<p>'+fix(S1[0].select_one('.section-dek').decode_contents())+'</p>',plats)}
 {sec_('progress','How far along each platform is','<p>The same colors mean the same thing on every page. Each platform counts its own parts, so compare the shares and not the totals.</p>',pg,'tint')}
 {sec_('today','What runs today','<p>SERVIR can already answer some questions in all three areas through one connector, the SERVIR MCP. It answers from maps and tables it holds, and cannot start a model yet.</p>',today)}
