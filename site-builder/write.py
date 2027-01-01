@@ -63,7 +63,7 @@ def write(v):
     s=f'''<!DOCTYPE html>
 <!-- Made by site-builder from source/{FILE[v]}. Edit that file, then run: python site-builder/build.py -->
 <html lang="en"><head><meta charset="utf-8"><title>{e(title)}</title>
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{e(d)}"><meta name="color-scheme" content="light"><link rel="icon" href="assets/globe-mark.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{e(d)}"><meta name="color-scheme" content="light"><link rel="icon" href="assets/globe-mark.svg"><link rel="apple-touch-icon" href="assets/app-icon-180.png"><link rel="manifest" href="{'../' if '/' in FILE[v] else ''}site.webmanifest"><meta name="apple-mobile-web-app-title" content="SERVIR">
 {css}</head>
 <body data-theme="website">{MODE}<a class="skip" href="#{v}">Skip to content</a>
 {nav}
