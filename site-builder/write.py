@@ -59,7 +59,7 @@ def write(v):
     nav=re.sub(r'(<(?:a|details)\b[^>]*?) data-v="([^"]*)"',lambda m:m[1]+(' data-here' if tab in m[2].split() else ''),nav)
     nav=re.sub(r'<a ([^>]*?) data-here>',r'<a class="here" \1 aria-current="page">',nav);nav=nav.replace('<details class="drop" data-here>','<details class="drop here">')
     css=''.join(f'<link rel="stylesheet" href="assets/{x}.css">' for x in('tokens','modes','servir','kept','inventory','v2','v3',*(['mcp'] if v=='mcp' else []),*(['overview'] if v=='overview' else []),*(['plan'] if v in('decisions','appendix') else [])))
-    js=''.join(f'<script src="assets/{x}.js"></script>' for x in((['model-map-data','model-map'] if 'id="mm-svg"' in b else [])+['inventory']+(['mcp'] if v=='mcp' else [])))
+    js=''.join(f'<script src="assets/{x}.js"></script>' for x in((['model-map-data','model-map'] if 'id="mm-svg"' in b else [])+['inventory']+(['mcp'] if v in('mcp','overview') else [])))
     s=f'''<!DOCTYPE html>
 <!-- Made by site-builder from source/{FILE[v]}. Edit that file, then run: python site-builder/build.py -->
 <html lang="en"><head><meta charset="utf-8"><title>{e(title)}</title>
