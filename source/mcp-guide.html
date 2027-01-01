@@ -102,6 +102,19 @@ claude mcp add --transport http servirplatform https://servirplatform.sig-gis.co
 claude</pre><p>The first tool call opens your browser for the sign-in. Until then, <code>claude mcp list</code> shows "Needs authentication", which is expected. To sign in ahead of time, or to test the sign-in again:</p><pre class="mp-code">claude mcp logout servirplatform
 claude mcp login servirplatform</pre><p><b>Always register the address, never a folder on your computer.</b> A folder path goes into your global settings and hides the project setting in every other repository you open.</p></div></section>
 <section id="mcp-c-chatgpt"><h3>ChatGPT</h3><div class="mp-pane"><p>ChatGPT can reach the same public address as a custom connector.</p><p>On Plus and Pro plans, custom connectors only read, so they cannot issue receipts. Full use needs a Business or Enterprise workspace.</p><p>This is what the runbook recorded. Plans change, so check yours before you rely on it.</p></div></section>
+<section id="mcp-c-antigravity"><h3>Google Antigravity</h3><div class="mp-pane"><p>The same address works in the Antigravity app, its code editor and its command line. No key to paste into a file.</p><ol class="steps5 one">
+<li><span>In the app, open Plugins, then Installed. Next to MCP Servers choose Add MCP Server, then Custom.</span></li>
+<li><span>Enter the address <code>https://servirplatform.sig-gis.com/mcp</code> as the Server URL and choose Continue. Name it <code>servirplatform</code>.</span></li>
+<li><span>Leave the OAuth client on Automatic, add no headers, and choose Add.</span></li>
+<li><span>Choose Authenticate and sign in with your invited email in the browser. Copy the code it gives you, paste it into Antigravity and submit.</span></li>
+<li><span>When a Sign out button shows next to the server, ask "What can the servirplatform do?" Antigravity asks for your approval before it uses a new tool.</span></li></ol><p>In a terminal, add the server, start Antigravity, then type <code>/mcp</code>, choose <code>servirplatform</code> and choose Authenticate:</p><pre class="mp-code">agy mcp add --type http servirplatform https://servirplatform.sig-gis.com/mcp
+agy</pre><p>To set it up in a file, use <code>~/.gemini/config/mcp_config.json</code> for every project, or <code>.agents/mcp_config.json</code> for one:</p><pre class="mp-code">{
+  "mcpServers": {
+    "servirplatform": {
+      "serverUrl": "https://servirplatform.sig-gis.com/mcp"
+    }
+  }
+}</pre><p>These steps follow <a href="https://antigravity.google/docs/mcp/">Google's guide</a>, read on January 1, 2027. Menus can change.</p></div></section>
 <section id="mcp-c-http"><h3>Your own app</h3><div class="mp-pane"><p>Calls to tools need the access token of a signed-in person. Two checks work without one: the health address answers, and an unsigned call is refused with <code>401</code> and a pointer to the sign-in details. Replies arrive as server-sent events.</p><pre class="mp-code">curl -s https://servirplatform.sig-gis.com/api/health
 curl -s -i -X POST https://servirplatform.sig-gis.com/mcp \
   -H "Content-Type: application/json" \
