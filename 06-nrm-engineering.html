@@ -2,276 +2,12 @@
 <!-- Made by site-builder from source/06-nrm-engineering.html. Edit that file, then run: python site-builder/build.py -->
 <html lang="en"><head><meta charset="utf-8"><title>Natural Resource Management: engineering detail, SERVIR Platform Inventory</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="How the parts were designed to connect."><meta name="color-scheme" content="light"><link rel="icon" href="assets/site/globe-mark.svg">
-<link rel="stylesheet" href="assets/site/tokens.css?v=da4bf234"><link rel="stylesheet" href="assets/site/modes.css?v=14c24d35"><link rel="stylesheet" href="assets/site/servir.css?v=16121f8d"><link rel="stylesheet" href="assets/site/kept.css?v=3cfe4bbd"><link rel="stylesheet" href="assets/site/inventory.css?v=45de16d6"><link rel="stylesheet" href="assets/site/v2.css?v=21ef429d"><link rel="stylesheet" href="assets/site/v3.css?v=ebc0467c"></head>
+<link rel="stylesheet" href="assets/site/tokens.css?v=da4bf234"><link rel="stylesheet" href="assets/site/modes.css?v=2005e378"><link rel="stylesheet" href="assets/site/servir.css?v=16121f8d"><link rel="stylesheet" href="assets/site/kept.css?v=3cfe4bbd"><link rel="stylesheet" href="assets/site/inventory.css?v=45de16d6"><link rel="stylesheet" href="assets/site/v2.css?v=21ef429d"><link rel="stylesheet" href="assets/site/v3.css?v=c1fd16c6"></head>
 <body data-theme="website"><script>{const d=document,q=matchMedia('(prefers-color-scheme: dark)');let s;try{s=localStorage.getItem('mode')}catch{}d.documentElement.classList.add('js');d.body.dataset.theme=(s?s==='dark':q.matches)?'website-dark':'website'}</script><a class="skip" href="#nrm-engineering">Skip to content</a>
 <header class="nav" id="bar"><a class="mark" href="index.html" aria-label="Platform Inventory overview"><img class="on-dark" src="assets/site/servir-white.svg" alt="SERVIR" width="174" height="34"><img class="on-light" src="assets/site/servir-full-color.png" alt="SERVIR" width="155" height="34"></a><nav aria-label="Main"><a href="index.html">Overview</a><details class="drop here"><summary>Platforms</summary><div class="drop-panel p3"><ul><li><a class="drop-link" href="04-global-risk.html"><span>Global Risk<small>23 natural hazards</small></span></a><div class="subl"><a class=drop-link href="04-global-risk-methods.html">Methods</a><a class=drop-link href="04-global-risk-engineering.html">Engineering detail</a></div></li><li><a class="drop-link" href="05-food-security.html"><span>Food Security<small>From the field to the people</small></span></a><div class="subl"><a class=drop-link href="05-food-security-methods.html">Methods</a><a class=drop-link href="05-food-security-engineering.html">Engineering detail</a></div></li><li><a class="drop-link" href="06-nrm.html"><span>Natural Resource Management<small>Change on the land</small></span></a><div class="subl"><a class=drop-link href="06-nrm-methods.html">Methods</a><a class=drop-link href="#nrm-engineering">Engineering detail</a></div></li></ul></div></details><a href="platform-services.html">SERVIR MCP</a><details class="drop"><summary>Services</summary><div class="drop-panel p3"><ul><li><a class="drop-link" href="09-services.html"><span>Hub services<small>123 services in six hubs</small></span></a></li><li><a class="drop-link" href="10-nasa.html"><span>NASA assets<small>34 assets to use, not rebuild</small></span></a></li></ul></div></details><details class="drop"><summary>Architecture</summary><div class="drop-panel p3"><ul><li><a class="drop-link" href="01-architecture.html"><span>How to build this<small>The shared system, top to bottom</small></span></a></li><li><a class="drop-link" href="02-gateway.html"><span>Gateway<small>What runs, and 263 repositories</small></span></a></li><li><a class="drop-link" href="03-geoai.html"><span>GeoAI strategy<small>Principles, technology and skills</small></span></a></li><li><a class="drop-link" href="07-shared-infra.html"><span>Shared parts<small>Built once for all three</small></span></a></li></ul></div></details><details class="drop"><summary>Plan and sources</summary><div class="drop-panel p3"><ul><li><a class="drop-link" href="roadmap.html"><span>Roadmap to 2030<small>Four phases and 23 decisions</small></span></a></li><li><a class="drop-link" href="sources.html"><span>Sources and naming<small>Where facts come from, and which words to use</small></span></a></li></ul></div></details></nav><button type="button" class="mode">Dark mode</button><button type="button" class="menu" id="open">Menu</button></header>
-<main id="nrm-engineering" class="view"><section class="win open pic low" style="background-image:url(assets/maps/hero-mekong-tree-cover.jpg)"><div class="open-in"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Overview</a></li><li><a href="06-nrm.html">Natural Resource Management</a></li><li><span aria-current="page">Natural Resource Management: engineering detail</span></li></ol></nav><h1>Natural Resource Management: engineering detail</h1><p class="open-lead">How the parts were designed to connect.</p><p class=open-p>The background to the <a href="06-nrm.html">Natural Resource Management page</a>: the build matrix, the data layers, how the parts connect, and notes on the use cases.</p></div></section><nav class="jump" aria-label="On this page"><a href="#nrm-matrix"><b>1</b> Build matrix</a><a href="#nrm-engineering-2"><b>2</b> How it connects</a><a href="#nrm-engineering-3"><b>3</b> Rights and accounting</a><a href="#nrm-seams"><b>4</b> Build detail</a><a href="#nrm-engineering-5"><b>5</b> Already built</a><a href="#nrm-engineering-6"><b>6</b> Partners</a><a href="#nrm-engineering-7"><b>7</b> Agents</a><a href="#nrm-cases"><b>8</b> Use cases</a></nav><div class="keep"><div class="plan-section g4"><div class="g4-band alt" id="nrm-engineering-start"><div class="wrap"><p><b>Natural Resource Management (NRM), first named Land Cover and Environmental Monitoring.</b> Five PDD components, Land Cover &amp; Change, Carbon Estimation, Ecosystem Intelligence, NbS Monitoring, Decision Support, which resolve, in build terms, into twelve monitoring themes on the same three-clock structure: a change alert now, an annual accounting number, and a scenario projection. South Asia is the starting hub. Firm guardrail throughout: <b>the platform provides underlying MRV data, it does not issue, register or guarantee carbon credits.</b></p><div class="note">
+<main id="nrm-engineering" class="view"><section class="win open pic low" style="background-image:url(assets/maps/hero-mekong-tree-cover.jpg)"><div class="open-in"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Overview</a></li><li><a href="06-nrm.html">Natural Resource Management</a></li><li><span aria-current="page">Natural Resource Management: engineering detail</span></li></ol></nav><h1>Natural Resource Management: engineering detail</h1><p class="open-lead">How the parts were designed to connect.</p><p class=open-p>The background to the <a href="06-nrm.html">Natural Resource Management page</a>: the build matrix, the data layers, how the parts connect, and notes on the use cases.</p></div></section><nav class="jump" aria-label="On this page"><a href="#nrm-cases"><b>1</b> Use cases</a><a href="#nrm-matrix"><b>2</b> Build matrix</a><a href="#nrm-engineering-2"><b>3</b> How it connects</a><a href="#nrm-engineering-3"><b>4</b> Rights and accounting</a><a href="#nrm-seams"><b>5</b> Build detail</a><a href="#nrm-engineering-5"><b>6</b> Already built</a><a href="#nrm-engineering-6"><b>7</b> Partners</a><a href="#nrm-engineering-7"><b>8</b> Agents</a></nav><div class="keep"><div class="plan-section g4"><div class="g4-band alt" id="nrm-engineering-start"><div class="wrap"><p><b>Natural Resource Management (NRM), first named Land Cover and Environmental Monitoring.</b> Five PDD components, Land Cover &amp; Change, Carbon Estimation, Ecosystem Intelligence, NbS Monitoring, Decision Support, which resolve, in build terms, into twelve monitoring themes on the same three-clock structure: a change alert now, an annual accounting number, and a scenario projection. South Asia is the starting hub. Firm guardrail throughout: <b>the platform provides underlying MRV data, it does not issue, register or guarantee carbon credits.</b></p><div class="note">
 <strong>What runs today.</strong> The live SERVIR Global Platform (Gateway) has a land cover pack. It reports the area of each land cover class in a district, park or country for a mapped year, and the change between years. Coverage includes the Hindu Kush Himalaya (2000 to 2022), and places in Costa Rica, Ecuador, Brazil, Guatemala, Kenya, Indonesia, Thailand, Vietnam and Senegal, many of them focused on mangroves. Alerts and scenarios in the matrix below are still to build.
-    </div></div></div><div class="g4-band" id="nrm-matrix"><div class="wrap"><header class="g4-head solo"><h3>The build matrix</h3><div></div></header><div class="mx-wrap">
-<div class="mx mx-4">
-<div class="mx-corner"></div>
-<div class="mx-colhead"><b>Clock 1, Change alerts</b>Something changed, days to weeks latency, routed to enforcement</div>
-<div class="mx-colhead"><b>Clock 2, Annual accounting</b>The official number, area, stock, emission, reported once a year</div>
-<div class="mx-colhead"><b>Clock 3, Scenario &amp; climate</b>What happens under a policy or climate path</div>
-<div class="mx-rowhead">Land cover &amp; change<span>the backbone</span></div>
-<div class="mx-cell s-live"><span class="lab">Built, reuse</span>RLCMS and UMD GLAD / GFW alert stack</div>
-<div class="mx-cell s-live"><span class="lab">Built, reuse</span>RLCMS annual maps and CEO sample-based accuracy assessment</div>
-<div class="mx-cell s-build"><span class="lab">New build</span>Land-use change scenarios, the TerraClass/InVEST pattern, generalized</div>
-<div class="mx-rowhead">Deforestation &amp; logging<span>near-global coverage</span></div>
-<div class="mx-cell s-partner"><span class="lab">Partner</span>GFW integrated alerts, GLAD-L/S2, RADD, DIST-ALERT</div>
-<div class="mx-cell s-partner"><span class="lab">Partner</span>Annual forest-loss area, reconciled to each country's own forest definition</div>
-<div class="mx-cell s-build"><span class="lab">New build</span>Driver-based deforestation scenarios (road, commodity, price)</div>
-<div class="mx-rowhead">Illegal gold mining<span>SERVIR's own asset</span></div>
-<div class="mx-cell s-live"><span class="lab">Built, reuse</span>CoMiMo (Colombia) and RAMI (Peru), SAR through cloud; <code>mining-detector</code> elsewhere</div>
-<div class="mx-cell s-build"><span class="lab">New build</span>Annual mined-area accounting and rehabilitation tracking</div>
-<div class="mx-cell s-na"><span class="lab">Different driver</span>Driven by gold price and enforcement, not by climate</div>
-<div class="mx-rowhead">Charcoal &amp; fuelwood<span>West Africa</span></div>
-<div class="mx-cell s-live"><span class="lab">Built, regional</span>Ghana Charcoal Production Site Monitoring portal (CERSGIS)</div>
-<div class="mx-cell s-build"><span class="lab">New build</span>Degradation-area accounting, distinct from outright forest loss</div>
-<div class="mx-cell s-gap"><span class="lab">Gap</span>Fuelwood demand projection needs household-energy data the platform lacks</div>
-<div class="mx-rowhead">Forest carbon stock<span>biomass</span></div>
-<div class="mx-cell s-na"><span class="lab">Out of scope</span>Biomass is a stock, not an event, nothing to alert on</div>
-<div class="mx-cell s-partner"><span class="lab">Partner</span>ESA CCI Biomass and NASA GEDI, combined, underused in official FREL submissions</div>
-<div class="mx-cell s-build"><span class="lab">New build</span>Growth and regrowth projection under climate</div>
-<div class="mx-rowhead">REDD+ activity data<span>MRV reporting</span></div>
-<div class="mx-cell s-na"><span class="lab">Out of scope</span>MRV is an annual reporting cycle by construction</div>
-<div class="mx-cell s-partner"><span class="lab">Partner</span>SEPAL (FAO / Open Foris), the standard tool, already in use across hubs</div>
-<div class="mx-cell s-partner"><span class="lab">Partner</span>Forest reference emission level setting, per GFOI/OpenMRV methodology</div>
-<div class="mx-rowhead">Mangroves &amp; coastal<span>two hubs live</span></div>
-<div class="mx-cell s-partner"><span class="lab">Partner</span>Global Mangrove Watch 4 monthly loss alerts (July 2026); coverage and delay to check. A faster radar alert would be a new build</div>
-<div class="mx-cell s-live"><span class="lab">Built, regional</span>MANGLEE (Ecuador) and GuyMIS (Guyana), generalize, don't rebuild</div>
-<div class="mx-cell s-build"><span class="lab">Partner and build</span>Mangrove migration under sea level rise, joins Global Risk's SLR layer directly</div>
-<div class="mx-rowhead">Wetlands &amp; inland water<span>shared with Global Risk</span></div>
-<div class="mx-cell s-live"><span class="lab">Built, reuse</span>Surface-water extent from HydraFloods, the same pipeline as flood monitoring</div>
-<div class="mx-cell s-live"><span class="lab">Built, regional</span>Annual water extent and iSWIM water-quality indicators</div>
-<div class="mx-cell s-build"><span class="lab">Partner and build</span>Water availability in a warmer climate, via open climate runs of river flow</div>
-<div class="mx-rowhead">Biodiversity<span>license-vs-build</span></div>
-<div class="mx-cell s-live"><span class="lab">Built, regional</span>Cambodia Protected Area Alerts, the working pattern for PA-scoped alerting</div>
-<div class="mx-cell s-partner"><span class="lab">Partner</span>IUCN STAR via IBAT (paid) <em>or</em> open GBIF and Planetary Computer intactness</div>
-<div class="mx-cell s-gap"><span class="lab">Gap</span>Species-range shift under climate is research-grade, not decision-grade</div>
-<div class="mx-rowhead">Ecosystem services<span>valuation</span></div>
-<div class="mx-cell s-na"><span class="lab">Out of scope</span>Valuation is an analysis, not a monitoring signal</div>
-<div class="mx-cell s-partner"><span class="lab">Partner</span>InVEST (Natural Capital Project) run against SERVIR's own land cover</div>
-<div class="mx-cell s-live"><span class="lab">Built, regional</span>Acre/Ucayali forest-change scenario service, the precedent to generalize</div>
-<div class="mx-rowhead">Wildlife trafficking<span>architecturally distinct</span></div>
-<div class="mx-cell s-partner"><span class="lab">Partner</span>MegaDetector camera-trap triage feeding SMART patrol case management</div>
-<div class="mx-cell s-partner"><span class="lab">Partner</span>SMART case aggregation and patrol-effort reporting</div>
-<div class="mx-cell s-na"><span class="lab">Not remote sensing</span>Remote sensing cannot detect the trade or movement of wildlife products</div>
-<div class="mx-rowhead">NbS &amp; restoration<span>the newest component</span></div>
-<div class="mx-cell s-build"><span class="lab">New build</span>Restoration-site change detection, same pipeline, opposite sign</div>
-<div class="mx-cell s-build"><span class="lab">New build</span>Restoration area and survival accounting</div>
-<div class="mx-cell s-build"><span class="lab">New build</span>Projected carbon and biodiversity benefit, the NbS business case</div>
-</div>
-</div><div class="legend">
-<span><i class="lg-live"></i>Built inside SERVIR, reuse, do not rebuild</span>
-<span><i class="lg-partner"></i>Adopt an external open tool or dataset</span>
-<span><i class="lg-build"></i>New build work, on top of an open foundation</span>
-<span><i class="lg-gap"></i>Genuine gap, ship with an explicit confidence flag</span>
-<span><i class="lg-na"></i>Deliberately out of scope for this clock</span>
-</div><div class="note">
-<strong>What the matrix says at a glance.</strong> This is the strongest of the three platforms on Clock 1, SERVIR owns working alerting assets for land cover, mining, charcoal, water and protected areas. <b>The weakness is Clock 3</b>: eight of twelve scenario cells are build-or-gap, and scenario projection is precisely what a REDD+ or TFFF conversation asks for. The second pattern worth naming: five of the "built" cells are <em>regional</em>, Ecuador, Guyana, Ghana, Cambodia, Acre/Ucayali. Generalizing five regional tools is a different, and easier, job than building five new ones.
-    </div></div></div><div class="g4-band alt" id="nrm-engineering-2"><div class="wrap"><header class="g4-head solo"><h3>How the elements interact</h3><div></div></header><div class="diagram-wrap">
-<svg aria-label="Interaction diagram: EO sources feed ingestion, a land-cover backbone drives twelve theme modules that emit one change-event schema, which forks into an enforcement path and an accounting path, then to agents, an orchestrator, and finally to open access and a registry-grade MRV output that explicitly never issues credits." height="auto" role="img" viewbox="0 0 1060 700" width="100%">
-<defs>
-<marker id="ar6" markerheight="9" markerwidth="9" orient="auto" refx="7" refy="4.5">
-<path class="dg-arrow" d="M0,1 L7,4.5 L0,8 Z"></path>
-</marker>
-</defs>
-
-<g>
-<rect class="dg-chip" height="32" rx="6" width="160" x="20" y="14"></rect>
-<text class="dg-chip-text" text-anchor="middle" x="100" y="34">Sentinel-1 / -2, Landsat</text>
-<rect class="dg-chip" height="32" rx="6" width="160" x="192" y="14"></rect>
-<text class="dg-chip-text" text-anchor="middle" x="272" y="34">UMD GLAD, GFW alerts</text>
-<rect class="dg-chip" height="32" rx="6" width="160" x="364" y="14"></rect>
-<text class="dg-chip-text" text-anchor="middle" x="444" y="34">NASA GEDI, ESA CCI Biomass</text>
-<rect class="dg-chip" height="32" rx="6" width="160" x="536" y="14"></rect>
-<text class="dg-chip-text" text-anchor="middle" x="616" y="34">AlphaEarth, Planetary Computer</text>
-<rect class="dg-chip" height="32" rx="6" width="160" x="708" y="14"></rect>
-<text class="dg-chip-text" text-anchor="middle" x="788" y="34">Camera traps, SMART</text>
-<rect class="dg-chip" height="32" rx="6" width="160" x="880" y="14"></rect>
-<text class="dg-chip-text" text-anchor="middle" x="960" y="34">WDPA, IBAT, GBIF</text>
-</g>
-<line class="dg-line" marker-end="url(#ar6)" x1="530" x2="530" y1="46" y2="74"></line>
-<rect class="dg-box-space" height="42" rx="8" width="1020" x="20" y="76"></rect>
-<text class="dg-title" x="40" y="102">Ingestion to common staging, every product cataloged as a STAC item</text>
-<text class="dg-label" text-anchor="end" x="1020" y="102">SHARED LAYER</text>
-<line class="dg-line" marker-end="url(#ar6)" x1="530" x2="530" y1="118" y2="140"></line>
-<rect class="dg-box-gold" height="48" rx="8" width="1020" x="20" y="142"></rect>
-<text class="dg-title" text-anchor="middle" x="530" y="163">Land-cover backbone, RLCMS, validated against Collect Earth Online reference samples</text>
-<text class="dg-label" text-anchor="middle" x="530" y="181">ONE CHANGE-DETECTION PIPELINE, READ TWO WAYS (N2)</text>
-<line class="dg-line" marker-end="url(#ar6)" x1="530" x2="530" y1="190" y2="212"></line>
-<rect class="dg-box-accent" height="78" rx="8" width="1020" x="20" y="214"></rect>
-<text class="dg-title" x="40" y="238">Theme modules, twelve themes, three clocks each</text>
-<g>
-<rect class="dg-chip" height="24" rx="5" width="76" x="40" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="78" y="268">LANDCOVER</text>
-<rect class="dg-chip" height="24" rx="5" width="76" x="124" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="162" y="268">DEFOREST</text>
-<rect class="dg-chip" height="24" rx="5" width="76" x="208" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="246" y="268">MINING</text>
-<rect class="dg-chip" height="24" rx="5" width="76" x="292" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="330" y="268">CHARCOAL</text>
-<rect class="dg-chip" height="24" rx="5" width="76" x="376" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="414" y="268">BIOMASS</text>
-<rect class="dg-chip" height="24" rx="5" width="76" x="460" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="498" y="268">REDD+</text>
-<rect class="dg-chip" height="24" rx="5" width="76" x="544" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="582" y="268">MANGROVE</text>
-<rect class="dg-chip" height="24" rx="5" width="76" x="628" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="666" y="268">WETLAND</text>
-<rect class="dg-chip" height="24" rx="5" width="76" x="712" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="750" y="268">BIODIV</text>
-<rect class="dg-chip" height="24" rx="5" width="76" x="796" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="834" y="268">ECOSERV</text>
-<rect class="dg-chip" height="24" rx="5" width="76" x="880" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="918" y="268">WILDLIFE</text>
-<rect class="dg-chip" height="24" rx="5" width="56" x="964" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="992" y="268">NBS</text>
-</g>
-<text class="dg-label-accent" text-anchor="middle" x="530" y="310">every module emits the same object, LandCoverChange (N1)</text>
-<line class="dg-line" marker-end="url(#ar6)" x1="530" x2="530" y1="316" y2="332"></line>
-
-<line class="dg-line" x1="530" x2="280" y1="332" y2="332"></line>
-<line class="dg-line" x1="530" x2="790" y1="332" y2="332"></line>
-<line class="dg-line" marker-end="url(#ar6)" x1="280" x2="280" y1="332" y2="356"></line>
-<line class="dg-line" marker-end="url(#ar6)" x1="790" x2="790" y1="332" y2="356"></line>
-<rect class="dg-box" height="86" rx="8" width="500" x="20" y="358"></rect>
-<text class="dg-title" x="40" y="382">Read 1, Protect Nature</text>
-<text class="dg-sub" x="40" y="402">Is this change unauthorized? Cross-reference protected-area</text>
-<text class="dg-sub" x="40" y="419">and concession boundaries, and community territory.</text>
-<text class="dg-label" x="40" y="437">to ROUTE TO ENFORCEMENT</text>
-<rect class="dg-box" height="86" rx="8" width="500" x="540" y="358"></rect>
-<text class="dg-title" x="560" y="382">Read 2, Nature-Based Solutions &amp; MRV</text>
-<text class="dg-sub" x="560" y="402">Is this change authorized? Compute activity data against</text>
-<text class="dg-sub" x="560" y="419">the national forest monitoring system methodology.</text>
-<text class="dg-label" x="560" y="437">to ROUTE TO ACCOUNTING (N5)</text>
-<text class="dg-label-accent" text-anchor="middle" x="530" y="462">an illegal-mining alert and a REDD+ activity-data update are the same signal, read for two purposes</text>
-<line class="dg-line" marker-end="url(#ar6)" x1="530" x2="530" y1="468" y2="490"></line>
-<rect class="dg-box-accent" height="76" rx="8" width="1020" x="20" y="492"></rect>
-<text class="dg-title" x="40" y="516">Domain agents, MCP-wrapped (N4), registered in the Agent2Agent registry</text>
-<g>
-<rect class="dg-chip" height="26" rx="5" width="188" x="40" y="528"></rect><text class="dg-chip-text" text-anchor="middle" x="134" y="545">Land Cover &amp; Change</text>
-<rect class="dg-chip" height="26" rx="5" width="188" x="238" y="528"></rect><text class="dg-chip-text" text-anchor="middle" x="332" y="545">Illegal Mining</text>
-<rect class="dg-chip" height="26" rx="5" width="188" x="436" y="528"></rect><text class="dg-chip-text" text-anchor="middle" x="530" y="545">Logging / Deforestation</text>
-<rect class="dg-chip" height="26" rx="5" width="188" x="634" y="528"></rect><text class="dg-chip-text" text-anchor="middle" x="728" y="545">REDD+ / MRV</text>
-<rect class="dg-chip" height="26" rx="5" width="188" x="832" y="528"></rect><text class="dg-chip-text" text-anchor="middle" x="926" y="545">Biodiversity &amp; InVEST</text>
-</g>
-<line class="dg-line" marker-end="url(#ar6)" x1="530" x2="530" y1="568" y2="590"></line>
-<rect class="dg-box-space" height="48" rx="8" width="600" x="230" y="592"></rect>
-<text class="dg-title" text-anchor="middle" x="530" y="613">NRM Orchestrator Agent, routes by PDD component</text>
-<text class="dg-label" text-anchor="middle" x="530" y="631">HUMAN-APPROVAL CHECKPOINT, NEVER AUTONOMOUS PUBLICATION</text>
-<line class="dg-line" marker-end="url(#ar6)" x1="380" x2="380" y1="640" y2="660"></line>
-<line class="dg-line" marker-end="url(#ar6)" x1="680" x2="680" y1="640" y2="660"></line>
-<rect class="dg-box" height="36" rx="6" width="640" x="20" y="662"></rect>
-<text class="dg-label-accent" text-anchor="middle" x="340" y="684">OPEN ACCESS, OGC API, STAC, enforcement and planning portals</text>
-<rect class="dg-box-gold" height="36" rx="6" width="364" x="676" y="662"></rect>
-<text class="dg-label-accent" text-anchor="middle" x="858" y="680">MRV DATA TO A REGISTRY, NEVER A CREDIT (N6)</text>
-</svg>
-<p class="diagram-caption">Fig. 7: One pipeline, one fork. The right-hand output stops at MRV data; issuing or guaranteeing a credit is outside the platform boundary by design.</p>
-</div></div></div><div class="g4-band" id="nrm-engineering-3"><div class="wrap"><header class="g4-head"><h3>The rights and accounting layers</h3><div><p>Global Risk asks <em>who is exposed</em>; NRM asks a harder question, <em>whose land is this, who is allowed to change it, and what was the change worth</em>. Those are the companion layers, and two of them are the weakest data in the whole ecosystem.</p></div></header><div class="table-scroll">
-<table class="lb">
-<thead><tr><th>Stack</th><th>Layer</th><th>Source &amp; license</th><th>Resolution / currency</th><th>Open question</th></tr></thead>
-<tbody>
-<tr><td data-l="Stack"><div class="v"><b>Backbone</b><br/><span style="font-size:0.85em;color:var(--ink-faint);">the base map</span></div></td><td data-l="Layer"><div class="v">Land cover &amp; change</div></td><td data-l="Source &amp; license"><div class="v"><b>RLCMS</b> and <b>Collect Earth Online</b>, harmonized with ESA CCI / Esri LULC</div></td><td data-l="Resolution / currency"><div class="v">10 to 30 m, annual from 2000</div></td><td data-l="Open question"><div class="v">None, SERVIR's strongest existing asset</div></td></tr>
-<tr><td data-l="Stack" rowspan="2"><div class="v"><b>People</b><br/><span style="font-size:0.85em;color:var(--ink-faint);">whose land, whose capacity</span></div></td><td data-l="Layer"><div class="v">Indigenous &amp; community territories</div></td><td data-l="Source &amp; license"><div class="v"><b>RAISG</b> (Amazon) and national cadastres, the TerraOnTrack precedent</div></td><td data-l="Resolution / currency"><div class="v">Vector, irregular update</div></td><td data-l="Open question"><div class="v">No global layer exists; coverage is Amazon-strong, elsewhere thin</div></td></tr>
-<tr><td data-l="Layer"><div class="v">Enforcement footprint</div></td><td data-l="Source &amp; license"><div class="v"><b>SMART</b> patrol coverage and effort data</div></td><td data-l="Resolution / currency"><div class="v">Site-level, continuous where deployed</div></td><td data-l="Open question"><div class="v">Held by protected-area authorities, not openly published</div></td></tr>
-<tr><td data-l="Stack" rowspan="2"><div class="v"><b>Environment</b><br/><span style="font-size:0.85em;color:var(--ink-faint);">what is protected</span></div></td><td data-l="Layer"><div class="v">Protected areas</div></td><td data-l="Source &amp; license"><div class="v"><b>WDPA / IUCN</b>, the same layer Global Risk joins as its Nature stack</div></td><td data-l="Resolution / currency"><div class="v">Vector, quarterly</div></td><td data-l="Open question"><div class="v">None, one license decision covers both platforms (Decision #17)</div></td></tr>
-<tr><td data-l="Layer"><div class="v">Biodiversity &amp; species range</div></td><td data-l="Source &amp; license"><div class="v"><b>IBAT</b> (paid, STAR metric) <em>or</em> <b>GBIF and Planetary Computer</b> MoBI/Intactness (open)</div></td><td data-l="Resolution / currency"><div class="v">Varies</div></td><td data-l="Open question"><div class="v">Genuine build-vs-license decision, still open</div></td></tr>
-<tr><td data-l="Stack" rowspan="2"><div class="v"><b>Assets</b><br/><span style="font-size:0.85em;color:var(--ink-faint);">stock and entitlement</span></div></td><td data-l="Layer"><div class="v">Carbon stock</div></td><td data-l="Source &amp; license"><div class="v"><b>ESA CCI Biomass</b> and <b>NASA GEDI</b></div></td><td data-l="Resolution / currency"><div class="v">about 100 m, 1 km, periodic</div></td><td data-l="Open question"><div class="v">Usable today, and underused in official FREL submissions</div></td></tr>
-<tr><td data-l="Layer"><div class="v">Concessions &amp; licenses</div></td><td data-l="Source &amp; license"><div class="v">National mining and forestry concession registries</div></td><td data-l="Resolution / currency"><div class="v">Vector, national, highly variable</div></td><td data-l="Open question"><div class="v"><b>The weakest layer in the platform</b>, and the Illegal Logging Agent cannot separate authorized from unauthorized change without it</div></td></tr>
-</tbody>
-</table>
-</div><div class="note nt-open">
-<strong>The concession-boundary problem is the one to name out loud.</strong> Every enforcement claim this platform makes, "this logging is illegal", "this mine is outside its license", rests on a concession layer that is national, inconsistently published, and in several countries not public at all. The platform can detect change with high confidence and still be unable to say whether it was permitted. Until that layer is sourced country by country, Protect Nature outputs should read as <em>unattributed change detected</em>, not as an allegation.
-    </div></div></div><div class="g4-band alt" id="nrm-seams"><div class="wrap"><header class="g4-head solo"><h3>Build detail, the six seams</h3><div></div></header><div class="elem accent">
-<h4><span class="eid">N1</span> The LandCoverChange contract</h4>
-<p>The third of the three platform contracts, and the same discipline as <code>HazardFootprint</code> and <code>FieldObservation</code>. A mining alert, a mangrove loss and a REDD+ activity-data update are all one object: a polygon, a from-class, a to-class, a date range and a confidence.</p>
-<div class="contract">LandCoverChange
-  geometry       polygon, STAC-catalogued
-  theme          enum(12)                # the matrix row
-  clock          enum(alert|annual|scenario)
-  from_class     to_class                # the change itself
-  detected       date | period | scenario+horizon
-  authorised     enum(yes|no|unknown)    # requires the concession layer
-  provenance     sensor, model, version, reference samples
-  confidence     enum(detection|estimation|proxy) + accuracy figure
-</div>
-<p><b><code>authorised: unknown</code> is the honest default</b>, and it should be the value most of the time until concession data is sourced. A pipeline that defaults to <code>no</code> is producing allegations.</p>
-</div><div class="elem accent">
-<h4><span class="eid">N2</span> One change-detection pipeline, two consumption modes</h4>
-<p>Protect Nature and Nature-Based Solutions are not two systems. An illegal-mining alert and a REDD+ activity-data update are the same kind of signal, a change in land cover, read for two different purposes. Building them separately duplicates the expensive part (detection) to avoid duplicating the cheap part (routing).</p>
-<div class="contract">detect(change) → LandCoverChange
-    ├─ read as ENFORCEMENT   : cross-reference PA, concession, territory
-    │                          → unauthorised? → route to enforcement
-    └─ read as ACCOUNTING    : authorised change → activity data
-                               → NFMS methodology → MRV report (N5)
-</div>
-</div><div class="elem accent">
-<h4><span class="eid">N3</span> The rights-and-accounting join</h4>
-<p>Structurally the same service as Global Risk's E3 and Food Security's F3, a footprint goes in, an annotated bundle comes out with provenance attached. What differs is the stacks: territory, enforcement coverage, protected-area status, carbon stock and concession status. It is also where the <code>authorised</code> field of N1 is actually resolved, which is why the concession gap above is an engineering blocker and not just a data wish.</p>
-</div><div class="elem accent">
-<h4><span class="eid">N4</span> The agent contract, and the one architecturally different agent</h4>
-<p>Five of the six agents follow the standard pattern. The <b>Wildlife Trafficking Signal Agent</b> does not, and it is worth being explicit about why: remote sensing cannot meaningfully detect the trade or movement of wildlife products. That module is a data-integration layer over ground-based systems, MegaDetector inference on camera-trap imagery, SMART for case management, providing aggregation and decision support rather than new detection technology. Scoping it as if it were another EO detector is the mistake to avoid (Decision #4 sequences it behind mining and logging for exactly this reason).</p>
-</div><div class="elem accent">
-<h4><span class="eid">N5</span> The MRV evidentiary envelope</h4>
-<p>The counterpart to Food Security's EUDR channel. An MRV report is submitted to a registry or under a UNFCCC commitment, which makes it an evidentiary record with a defined methodology, a stated uncertainty and a reproducible chain back to reference samples. SEPAL and the FAO Open Foris methodology are the standard; Open Foris Arena's schema and the GFOI/OpenMRV methodology library are what the decision-support report should be built against, since no finished tool for that last step exists.</p>
-<div class="contract">authorised change → activity data (area, from/to class)
-  × emission factor (GEDI + CCI Biomass)
-  → emission estimate + uncertainty
-  → formatted to the receiving registry's standard
-  → reproducible: reference samples, method version, analyst of record
-</div>
-</div><div class="elem accent">
-<h4><span class="eid">N6</span> The credibility guardrail</h4>
-<p>A 2023 investigation (The Guardian, Die Zeit, SourceMaterial) found more than 90% of Verra's rainforest REDD+ offset credits likely did not represent genuine emissions reductions, largely due to inflated deforestation baselines. Verra disputed the findings but substantially overhauled its methodology afterwards, and its CEO resigned shortly after. That history is the direct reason for the boundary drawn in Fig. 7: the platform supplies rigorous MRV data into a contested downstream market, and does not issue, register or guarantee credits. The guardrail is architectural, not editorial, the MRV output path terminates at a report, and no agent in the system has a tool that mints a credit.</p>
-</div><div class="elem accent">
-<h4><span class="eid">N7</span>The layer this plan does not have, intervention prioritization</h4>
-<p>Every capability specified across the three platform pages answers a <b>monitoring</b> question: what is happening now,
-      what the annualized baseline is, how that baseline shifts under climate. That is the three-clock grammar,
-      and it is deliberate. But it stops one step short of the question a land manager actually arrives with,
-      <b>given a fixed budget, where do we intervene, and what do we get for it?</b> No element in this plan
-      answers that, and the omission is easy to miss because it is hidden in plain sight: three of the use cases
-      below already imply it. Where rangers patrol in Prey Lang. Which degraded mining sites in Ghana get
-      remediated first. Which stretches of Vietnamese coast get mangrove protection against shrimp aquaculture.
-      Each is the same constrained-optimization problem, currently answered ad hoc, per use case, by hand.</p>
-<p><b>The reference implementation already exists and is SIG's own.</b>
-<code>github.com/OurPlanscape/Planscape</code>, a wildfire-resilience treatment planner built by SIG for
-      the US Forest Service, about 7,200 commits, Angular and Django and PostGIS, wrapping <b>ForSys</b> (Ager, Day and
-      Evers, USFS) for the optimization itself alongside FVS, GridFire, TreeMap and PROMOTe. Its license is
-      <b>CC0</b>, public domain, no attribution obligation, strictly more permissive than anything else in this
-      plan's dependency set.</p>
-<p><b>And it carries the same constraint as <code>pyretechnics</code>, which is now a pattern rather than a
-      coincidence.</b> Planscape runs on California Regional Resource Kits, ten resilience pillars at 30 m,
-      California-only, with custom dataset upload still unbuilt. <code>pyretechnics</code> runs on LANDFIRE fuel
-      models, US-only. In both cases the <i>method</i> transfers and the <i>data pipeline</i> does not. SIG's fire
-      and land-treatment stack is portable in code and locked in data, and the recurring cost of adopting any of it
-      into SERVIR is the same line item every time: <b>build the regional input layer</b>. That is one procurement
-      question, not two, and it should be scoped as one.</p>
-<p>What to do with this is a scoping decision, not an engineering one, so it is logged as Decision #23
-      rather than specified here. The architectural point stands regardless of that outcome: <b>if the platform
-      only ever tells governments what is happening, it stops exactly where their actual decision begins.</b></p>
-</div></div></div><div class="g4-band" id="nrm-engineering-5"><div class="wrap"><header class="g4-head solo"><h3>Already built</h3><div></div></header><div class="card-grid">
-<div class="card"><span class="tag">Backbone</span><h4>RLCMS and CEO</h4><p>SERVIR's own land-cover product, plus Collect Earth Online for sample-based labeling and accuracy assessment. Repos: <code class="mono" style="font-size:0.85em;">SERVIR/RLCMS</code>, <code class="mono" style="font-size:0.85em;">Servir-Mekong/rlcms</code>.</p></div>
-<div class="card"><span class="tag">Mining</span><h4>CoMiMo and RAMI</h4><p>Live illegal-gold-mining detection, SIG-GIS-led. <code class="mono" style="font-size:0.85em;">SERVIR-Amazonia/comimo</code> is the most recently updated repo across the four hub orgs (July 2026).</p></div>
-<div class="card"><span class="tag">West Africa</span><h4>Galamsey &amp; Charcoal portals</h4><p>Ghana, active mining- and illegal-charcoal-monitoring geoportals with public repos (<code class="mono" style="font-size:0.85em;">SERVIR/galamsey</code>).</p></div>
-<div class="card"><span class="tag">Partners</span><h4>WRI, UMD, Google, FAO, ESRI</h4><p>Already named PDD contributors, plus Sentinel-1/2, Landsat, AlphaEarth, GEDI, GLAD, GFW and SEPAL in the working Nepal prototype.</p></div>
-</div></div></div><div class="g4-band alt" id="nrm-engineering-6"><div class="wrap"><header class="g4-head solo"><h3>Where to partner, what to build</h3><div></div></header><div class="table-scroll">
-<table class="lb">
-<thead><tr><th>Gap</th><th>Status</th><th>Partner</th></tr></thead>
-<tbody>
-<tr><td data-l="Gap"><div class="v">Illegal deforestation/logging alerts</div></td><td data-l="Status"><div class="v"><span class="pill pill-partner">Partner</span></div></td><td data-l="Partner"><div class="v"><b>WRI (Global Forest Watch)</b>, GLAD-L/S2, RADD, DIST-ALERT, shared with Food Security's EUDR module, not built twice.</div></td></tr>
-<tr><td data-l="Gap"><div class="v">Illegal gold mining</div></td><td data-l="Status"><div class="v"><span class="pill pill-build">Reactivate / Scale</span></div></td><td data-l="Partner"><div class="v">SERVIR's own <b>CoMiMo</b>/<b>RAMI</b> (Amazon); <b>earthrise-media/mining-detector</b> (Earth Genome, open) for South Asia expansion, dual-track per Decision #4.</div></td></tr>
-<tr><td data-l="Gap"><div class="v">Concession &amp; license boundaries</div></td><td data-l="Status"><div class="v"><span class="pill pill-new">New build</span></div></td><td data-l="Partner"><div class="v">No global source, country-by-country sourcing. <b>Blocks the <code>authorised</code> field in N1.</b></div></td></tr>
-<tr><td data-l="Gap"><div class="v">REDD+ MRV / TFFF NFMS harmonization</div></td><td data-l="Status"><div class="v"><span class="pill pill-partner">Partner</span></div></td><td data-l="Partner"><div class="v"><b>FAO (Open Foris / SEPAL team)</b>, also coordinating TFFF's cross-country harmonization.</div></td></tr>
-<tr><td data-l="Gap"><div class="v">Biodiversity data / STAR metric</div></td><td data-l="Status"><div class="v"><span class="pill pill-build">Partner and Build</span></div></td><td data-l="Partner"><div class="v"><b>IBAT Alliance</b> (paid) or open <b>GBIF and Planetary Computer</b> stack, genuine build-vs-license decision.</div></td></tr>
-<tr><td data-l="Gap"><div class="v">Ecosystem service valuation</div></td><td data-l="Status"><div class="v"><span class="pill pill-build">Partner and Build</span></div></td><td data-l="Partner"><div class="v"><b>InVEST</b> (Stanford Natural Capital Project), light-touch adoption; running it against SERVIR's own land cover is the integration work.</div></td></tr>
-<tr><td data-l="Gap"><div class="v">Wildlife trafficking</div></td><td data-l="Status"><div class="v"><span class="pill pill-partner">Adopt</span></div></td><td data-l="Partner"><div class="v"><b>MegaDetector</b> (Microsoft AI for Good, self-hostable) and <b>SMART</b> (WCS consortium), sequenced behind mining/logging per Decision #4.</div></td></tr>
-<tr><td data-l="Gap"><div class="v">Land-cover-to-MRV/NbS decision-support report</div></td><td data-l="Status"><div class="v"><span class="pill pill-new">New build</span></div></td><td data-l="Partner"><div class="v">No finished tool exists, build against <b>Open Foris Arena</b>'s schema and the <b>GFOI/OpenMRV</b> methodology library.</div></td></tr>
-</tbody>
-</table>
-</div></div></div><div class="g4-band" id="nrm-engineering-7"><div class="wrap"><header class="g4-head solo"><h3>Domain agents</h3><div></div></header><div class="table-scroll">
-<table class="lb">
-<thead><tr><th>Agent</th><th>MCP-wrapped tools</th><th>Workflow it encodes</th></tr></thead>
-<tbody>
-<tr><td data-l="Agent"><div class="v"><b>Land Cover &amp; Change Agent</b></div></td><td data-l="MCP-wrapped tools"><div class="v">RLCMS and CEO and UMD GLAD/GFW alert stack</div></td><td data-l="Workflow it encodes"><div class="v">Classify/update land cover against CEO reference to detect change to tag each event for Protect Nature or NbS consumption.</div></td></tr>
-<tr><td data-l="Agent"><div class="v"><b>Illegal Mining Detection Agent</b></div></td><td data-l="MCP-wrapped tools"><div class="v">CoMiMo and RAMI and earthrise-media/mining-detector</div></td><td data-l="Workflow it encodes"><div class="v">Candidate mining change to score against the tool with regional authority to route confirmed detections to enforcement.</div></td></tr>
-<tr><td data-l="Agent"><div class="v"><b>Illegal Logging/Deforestation Agent</b></div></td><td data-l="MCP-wrapped tools"><div class="v">GFW alert stack (shared with Food Security's EUDR agent)</div></td><td data-l="Workflow it encodes"><div class="v">Deforestation alerts to cross-reference protected-area/concession boundaries to route unauthorized change to enforcement, authorized change to REDD+/MRV Agent.</div></td></tr>
-<tr><td data-l="Agent"><div class="v"><b>REDD+/MRV Agent</b></div></td><td data-l="MCP-wrapped tools"><div class="v">SEPAL and FAO Open Foris methodology</div></td><td data-l="Workflow it encodes"><div class="v">Authorized change data to compute activity data per NFMS methodology to format MRV report to the receiving registry's standard.</div></td></tr>
-<tr><td data-l="Agent"><div class="v"><b>Biodiversity &amp; Ecosystem Service Valuation Agent</b></div></td><td data-l="MCP-wrapped tools"><div class="v">IBAT/open GBIF+Planetary Computer stack and InVEST</div></td><td data-l="Workflow it encodes"><div class="v">Land-cover and species-range data to run STAR (or open approximation) and InVEST to attach limitations/currency disclosure.</div></td></tr>
-<tr><td data-l="Agent"><div class="v"><b>Wildlife Trafficking Signal Agent</b></div></td><td data-l="MCP-wrapped tools"><div class="v">MegaDetector (inference) and SMART (case management)</div></td><td data-l="Workflow it encodes"><div class="v">Camera-trap imagery to MegaDetector triage to feed confirmed detections to SMART to flag patrol anomalies. <span class="pill pill-open">Scope-contingent, Decision #4</span></div></td></tr>
-<tr><td data-l="Agent"><div class="v"><b>NRM Orchestrator Agent</b></div></td><td data-l="MCP-wrapped tools"><div class="v">All agents above, via A2A</div></td><td data-l="Workflow it encodes"><div class="v">Route by PDD component, never conflate the platform's MRV-data role with issuing or guaranteeing credits.</div></td></tr>
-</tbody>
-</table>
-</div></div></div><div class="g4-band alt" id="nrm-cases"><div class="wrap"><header class="g4-head"><h3>Use cases from the SERVIR archive</h3><div><p>This is the best-documented of the three platforms in the public archive, seventeen of nineteen recovered cases name a specific institution, and an unusually high share of those are ministry-level. That matters for the matrix above: these are not pilots looking for a user.</p></div></header><div class="uc-grid">
+    </div></div></div><div class="g4-band" id="nrm-cases"><div class="wrap"><header class="g4-head"><h3>Use cases from the SERVIR archive</h3><div><p>This is the best-documented of the three platforms in the public archive, seventeen of nineteen recovered cases name a specific institution, and an unusually high share of those are ministry-level. That matters for the matrix above: these are not pilots looking for a user.</p></div></header><div class="uc-grid">
 <div class="uc">
 <span class="uc-hub">Hindu Kush Himalaya, ICIMOD</span>
 <h4>National Land Cover Monitoring System, Nepal</h4>
@@ -407,7 +143,271 @@
 </div>
 </div><p class="g4-after">Seven further NRM services are documented and carried here in brief: <b>Charcoal Production Site Monitoring</b> (Ghana, A Rocha, Solidaridad), <b>Land-cover mapping for GHG inventories</b> (RCMRD, nine countries), <b>REDD+ forest monitoring capacity</b> (Kenya, Uganda, Zambia, mapping cycle shortened from six years to about one), <b>TerraOnTrack</b> (CPI-Acre, Imaflora, SIG, community territorial threat detection), <b>Ecosystem services at the forest-agricultural interface</b> (Imaflora, Brazil/Peru), <b>MOCAF</b> forest-road monitoring (ACCA, ABSAT) and <b>iSWIM</b> inland water quality (RCMRD).</p><div class="note gold">
 <strong>The hub-footprint mismatch, again.</strong> NRM's starting hub is South Asia, and its flagship case there, Nepal's NLCMS with FRTC, is genuinely strong. But six of the twelve documented cases above sit in <b>Amazonia</b>, and the mining, mangrove and scenario-modeling assets that fill the matrix's hardest cells were all built there. Starting in South Asia while the deepest Protect Nature demand and capability sit in Amazonia is a sequencing decision worth making deliberately rather than inheriting (Decision #8).
-    </div></div></div></div></div><footer class="win foot"><section class="end"><h2>Back to the results</h2><div><p>Status, themes, use cases, maps and tests.</p><div class="acts"><a class="pill light" href="06-nrm.html">Natural Resource Management</a><a class="pill line" href="06-nrm-methods.html">Methods</a><a class="pill line" href="06-nrm.html#nrm-themes">Themes in detail</a></div></div></section><div class="foot-in"><div class="foot-top"><a class="mark" href="index.html" aria-label="Platform Inventory overview"><img class="on-dark" src="assets/site/servir-white.svg" alt="SERVIR" width="174" height="34"></a><p class="about">Engineering draft for review, not a final build commitment. It is a working record of three shared platforms and the services behind them.</p></div>
+    </div></div></div><div class="g4-band alt" id="nrm-matrix"><div class="wrap"><header class="g4-head solo"><h3>The build matrix</h3><div></div></header><div class="mx-wrap">
+<div class="mx mx-4">
+<div class="mx-corner"></div>
+<div class="mx-colhead"><b>Clock 1, Change alerts</b>Something changed, days to weeks latency, routed to enforcement</div>
+<div class="mx-colhead"><b>Clock 2, Annual accounting</b>The official number, area, stock, emission, reported once a year</div>
+<div class="mx-colhead"><b>Clock 3, Scenario &amp; climate</b>What happens under a policy or climate path</div>
+<div class="mx-rowhead">Land cover &amp; change<span>the backbone</span></div>
+<div class="mx-cell s-live"><span class="lab">Built, reuse</span>RLCMS and UMD GLAD / GFW alert stack</div>
+<div class="mx-cell s-live"><span class="lab">Built, reuse</span>RLCMS annual maps and CEO sample-based accuracy assessment</div>
+<div class="mx-cell s-build"><span class="lab">New build</span>Land-use change scenarios, the TerraClass/InVEST pattern, generalized</div>
+<div class="mx-rowhead">Deforestation &amp; logging<span>near-global coverage</span></div>
+<div class="mx-cell s-partner"><span class="lab">Partner</span>GFW integrated alerts, GLAD-L/S2, RADD, DIST-ALERT</div>
+<div class="mx-cell s-partner"><span class="lab">Partner</span>Annual forest-loss area, reconciled to each country's own forest definition</div>
+<div class="mx-cell s-build"><span class="lab">New build</span>Driver-based deforestation scenarios (road, commodity, price)</div>
+<div class="mx-rowhead">Illegal gold mining<span>SERVIR's own asset</span></div>
+<div class="mx-cell s-live"><span class="lab">Built, reuse</span>CoMiMo (Colombia) and RAMI (Peru), SAR through cloud; <code>mining-detector</code> elsewhere</div>
+<div class="mx-cell s-build"><span class="lab">New build</span>Annual mined-area accounting and rehabilitation tracking</div>
+<div class="mx-cell s-na"><span class="lab">Different driver</span>Driven by gold price and enforcement, not by climate</div>
+<div class="mx-rowhead">Charcoal &amp; fuelwood<span>West Africa</span></div>
+<div class="mx-cell s-live"><span class="lab">Built, regional</span>Ghana Charcoal Production Site Monitoring portal (CERSGIS)</div>
+<div class="mx-cell s-build"><span class="lab">New build</span>Degradation-area accounting, distinct from outright forest loss</div>
+<div class="mx-cell s-gap"><span class="lab">Gap</span>Fuelwood demand projection needs household-energy data the platform lacks</div>
+<div class="mx-rowhead">Forest carbon stock<span>biomass</span></div>
+<div class="mx-cell s-na"><span class="lab">Out of scope</span>Biomass is a stock, not an event, nothing to alert on</div>
+<div class="mx-cell s-partner"><span class="lab">Partner</span>ESA CCI Biomass and NASA GEDI, combined, underused in official FREL submissions</div>
+<div class="mx-cell s-build"><span class="lab">New build</span>Growth and regrowth projection under climate</div>
+<div class="mx-rowhead">REDD+ activity data<span>MRV reporting</span></div>
+<div class="mx-cell s-na"><span class="lab">Out of scope</span>MRV is an annual reporting cycle by construction</div>
+<div class="mx-cell s-partner"><span class="lab">Partner</span>SEPAL (FAO / Open Foris), the standard tool, already in use across hubs</div>
+<div class="mx-cell s-partner"><span class="lab">Partner</span>Forest reference emission level setting, per GFOI/OpenMRV methodology</div>
+<div class="mx-rowhead">Mangroves &amp; coastal<span>two hubs live</span></div>
+<div class="mx-cell s-partner"><span class="lab">Partner</span>Global Mangrove Watch 4 monthly loss alerts (July 2026); coverage and delay to check. A faster radar alert would be a new build</div>
+<div class="mx-cell s-live"><span class="lab">Built, regional</span>MANGLEE (Ecuador) and GuyMIS (Guyana), generalize, don't rebuild</div>
+<div class="mx-cell s-build"><span class="lab">Partner and build</span>Mangrove migration under sea level rise, joins Global Risk's SLR layer directly</div>
+<div class="mx-rowhead">Wetlands &amp; inland water<span>shared with Global Risk</span></div>
+<div class="mx-cell s-live"><span class="lab">Built, reuse</span>Surface-water extent from HydraFloods, the same pipeline as flood monitoring</div>
+<div class="mx-cell s-live"><span class="lab">Built, regional</span>Annual water extent and iSWIM water-quality indicators</div>
+<div class="mx-cell s-build"><span class="lab">Partner and build</span>Water availability in a warmer climate, via open climate runs of river flow</div>
+<div class="mx-rowhead">Biodiversity<span>license-vs-build</span></div>
+<div class="mx-cell s-live"><span class="lab">Built, regional</span>Cambodia Protected Area Alerts, the working pattern for PA-scoped alerting</div>
+<div class="mx-cell s-partner"><span class="lab">Partner</span>IUCN STAR via IBAT (paid) <em>or</em> open GBIF and Planetary Computer intactness</div>
+<div class="mx-cell s-gap"><span class="lab">Gap</span>Species-range shift under climate is research-grade, not decision-grade</div>
+<div class="mx-rowhead">Ecosystem services<span>valuation</span></div>
+<div class="mx-cell s-na"><span class="lab">Out of scope</span>Valuation is an analysis, not a monitoring signal</div>
+<div class="mx-cell s-partner"><span class="lab">Partner</span>InVEST (Natural Capital Project) run against SERVIR's own land cover</div>
+<div class="mx-cell s-live"><span class="lab">Built, regional</span>Acre/Ucayali forest-change scenario service, the precedent to generalize</div>
+<div class="mx-rowhead">Wildlife trafficking<span>architecturally distinct</span></div>
+<div class="mx-cell s-partner"><span class="lab">Partner</span>MegaDetector camera-trap triage feeding SMART patrol case management</div>
+<div class="mx-cell s-partner"><span class="lab">Partner</span>SMART case aggregation and patrol-effort reporting</div>
+<div class="mx-cell s-na"><span class="lab">Not remote sensing</span>Remote sensing cannot detect the trade or movement of wildlife products</div>
+<div class="mx-rowhead">NbS &amp; restoration<span>the newest component</span></div>
+<div class="mx-cell s-build"><span class="lab">New build</span>Restoration-site change detection, same pipeline, opposite sign</div>
+<div class="mx-cell s-build"><span class="lab">New build</span>Restoration area and survival accounting</div>
+<div class="mx-cell s-build"><span class="lab">New build</span>Projected carbon and biodiversity benefit, the NbS business case</div>
+</div>
+</div><div class="legend">
+<span><i class="lg-live"></i>Built inside SERVIR, reuse, do not rebuild</span>
+<span><i class="lg-partner"></i>Adopt an external open tool or dataset</span>
+<span><i class="lg-build"></i>New build work, on top of an open foundation</span>
+<span><i class="lg-gap"></i>Genuine gap, ship with an explicit confidence flag</span>
+<span><i class="lg-na"></i>Deliberately out of scope for this clock</span>
+</div><div class="note">
+<strong>What the matrix says at a glance.</strong> This is the strongest of the three platforms on Clock 1, SERVIR owns working alerting assets for land cover, mining, charcoal, water and protected areas. <b>The weakness is Clock 3</b>: eight of twelve scenario cells are build-or-gap, and scenario projection is precisely what a REDD+ or TFFF conversation asks for. The second pattern worth naming: five of the "built" cells are <em>regional</em>, Ecuador, Guyana, Ghana, Cambodia, Acre/Ucayali. Generalizing five regional tools is a different, and easier, job than building five new ones.
+    </div></div></div><div class="g4-band" id="nrm-engineering-2"><div class="wrap"><header class="g4-head solo"><h3>How the elements interact</h3><div></div></header><div class="diagram-wrap">
+<svg aria-label="Interaction diagram: EO sources feed ingestion, a land-cover backbone drives twelve theme modules that emit one change-event schema, which forks into an enforcement path and an accounting path, then to agents, an orchestrator, and finally to open access and a registry-grade MRV output that explicitly never issues credits." height="auto" role="img" viewbox="0 0 1060 700" width="100%">
+<defs>
+<marker id="ar6" markerheight="9" markerwidth="9" orient="auto" refx="7" refy="4.5">
+<path class="dg-arrow" d="M0,1 L7,4.5 L0,8 Z"></path>
+</marker>
+</defs>
+
+<g>
+<rect class="dg-chip" height="32" rx="6" width="160" x="20" y="14"></rect>
+<text class="dg-chip-text" text-anchor="middle" x="100" y="34">Sentinel-1 / -2, Landsat</text>
+<rect class="dg-chip" height="32" rx="6" width="160" x="192" y="14"></rect>
+<text class="dg-chip-text" text-anchor="middle" x="272" y="34">UMD GLAD, GFW alerts</text>
+<rect class="dg-chip" height="32" rx="6" width="160" x="364" y="14"></rect>
+<text class="dg-chip-text" text-anchor="middle" x="444" y="34">NASA GEDI, ESA CCI Biomass</text>
+<rect class="dg-chip" height="32" rx="6" width="160" x="536" y="14"></rect>
+<text class="dg-chip-text" text-anchor="middle" x="616" y="34">AlphaEarth, Planetary Computer</text>
+<rect class="dg-chip" height="32" rx="6" width="160" x="708" y="14"></rect>
+<text class="dg-chip-text" text-anchor="middle" x="788" y="34">Camera traps, SMART</text>
+<rect class="dg-chip" height="32" rx="6" width="160" x="880" y="14"></rect>
+<text class="dg-chip-text" text-anchor="middle" x="960" y="34">WDPA, IBAT, GBIF</text>
+</g>
+<line class="dg-line" marker-end="url(#ar6)" x1="530" x2="530" y1="46" y2="74"></line>
+<rect class="dg-box-space" height="42" rx="8" width="1020" x="20" y="76"></rect>
+<text class="dg-title" x="40" y="102">Ingestion to common staging, every product cataloged as a STAC item</text>
+<text class="dg-label" text-anchor="end" x="1020" y="102">SHARED LAYER</text>
+<line class="dg-line" marker-end="url(#ar6)" x1="530" x2="530" y1="118" y2="140"></line>
+<rect class="dg-box-gold" height="48" rx="8" width="1020" x="20" y="142"></rect>
+<text class="dg-title" text-anchor="middle" x="530" y="163">Land-cover backbone, RLCMS, validated against Collect Earth Online reference samples</text>
+<text class="dg-label" text-anchor="middle" x="530" y="181">ONE CHANGE-DETECTION PIPELINE, READ TWO WAYS (N2)</text>
+<line class="dg-line" marker-end="url(#ar6)" x1="530" x2="530" y1="190" y2="212"></line>
+<rect class="dg-box-accent" height="78" rx="8" width="1020" x="20" y="214"></rect>
+<text class="dg-title" x="40" y="238">Theme modules, twelve themes, three clocks each</text>
+<g>
+<rect class="dg-chip" height="24" rx="5" width="76" x="40" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="78" y="268">LANDCOVER</text>
+<rect class="dg-chip" height="24" rx="5" width="76" x="124" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="162" y="268">DEFOREST</text>
+<rect class="dg-chip" height="24" rx="5" width="76" x="208" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="246" y="268">MINING</text>
+<rect class="dg-chip" height="24" rx="5" width="76" x="292" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="330" y="268">CHARCOAL</text>
+<rect class="dg-chip" height="24" rx="5" width="76" x="376" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="414" y="268">BIOMASS</text>
+<rect class="dg-chip" height="24" rx="5" width="76" x="460" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="498" y="268">REDD+</text>
+<rect class="dg-chip" height="24" rx="5" width="76" x="544" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="582" y="268">MANGROVE</text>
+<rect class="dg-chip" height="24" rx="5" width="76" x="628" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="666" y="268">WETLAND</text>
+<rect class="dg-chip" height="24" rx="5" width="76" x="712" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="750" y="268">BIODIV</text>
+<rect class="dg-chip" height="24" rx="5" width="76" x="796" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="834" y="268">ECOSERV</text>
+<rect class="dg-chip" height="24" rx="5" width="76" x="880" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="918" y="268">WILDLIFE</text>
+<rect class="dg-chip" height="24" rx="5" width="56" x="964" y="252"></rect><text class="dg-chip-text" text-anchor="middle" x="992" y="268">NBS</text>
+</g>
+<text class="dg-label-accent" text-anchor="middle" x="530" y="310">every module emits the same object, LandCoverChange (N1)</text>
+<line class="dg-line" marker-end="url(#ar6)" x1="530" x2="530" y1="316" y2="332"></line>
+
+<line class="dg-line" x1="530" x2="280" y1="332" y2="332"></line>
+<line class="dg-line" x1="530" x2="790" y1="332" y2="332"></line>
+<line class="dg-line" marker-end="url(#ar6)" x1="280" x2="280" y1="332" y2="356"></line>
+<line class="dg-line" marker-end="url(#ar6)" x1="790" x2="790" y1="332" y2="356"></line>
+<rect class="dg-box" height="86" rx="8" width="500" x="20" y="358"></rect>
+<text class="dg-title" x="40" y="382">Read 1, Protect Nature</text>
+<text class="dg-sub" x="40" y="402">Is this change unauthorized? Cross-reference protected-area</text>
+<text class="dg-sub" x="40" y="419">and concession boundaries, and community territory.</text>
+<text class="dg-label" x="40" y="437">to ROUTE TO ENFORCEMENT</text>
+<rect class="dg-box" height="86" rx="8" width="500" x="540" y="358"></rect>
+<text class="dg-title" x="560" y="382">Read 2, Nature-Based Solutions &amp; MRV</text>
+<text class="dg-sub" x="560" y="402">Is this change authorized? Compute activity data against</text>
+<text class="dg-sub" x="560" y="419">the national forest monitoring system methodology.</text>
+<text class="dg-label" x="560" y="437">to ROUTE TO ACCOUNTING (N5)</text>
+<text class="dg-label-accent" text-anchor="middle" x="530" y="462">an illegal-mining alert and a REDD+ activity-data update are the same signal, read for two purposes</text>
+<line class="dg-line" marker-end="url(#ar6)" x1="530" x2="530" y1="468" y2="490"></line>
+<rect class="dg-box-accent" height="76" rx="8" width="1020" x="20" y="492"></rect>
+<text class="dg-title" x="40" y="516">Domain agents, MCP-wrapped (N4), registered in the Agent2Agent registry</text>
+<g>
+<rect class="dg-chip" height="26" rx="5" width="188" x="40" y="528"></rect><text class="dg-chip-text" text-anchor="middle" x="134" y="545">Land Cover &amp; Change</text>
+<rect class="dg-chip" height="26" rx="5" width="188" x="238" y="528"></rect><text class="dg-chip-text" text-anchor="middle" x="332" y="545">Illegal Mining</text>
+<rect class="dg-chip" height="26" rx="5" width="188" x="436" y="528"></rect><text class="dg-chip-text" text-anchor="middle" x="530" y="545">Logging / Deforestation</text>
+<rect class="dg-chip" height="26" rx="5" width="188" x="634" y="528"></rect><text class="dg-chip-text" text-anchor="middle" x="728" y="545">REDD+ / MRV</text>
+<rect class="dg-chip" height="26" rx="5" width="188" x="832" y="528"></rect><text class="dg-chip-text" text-anchor="middle" x="926" y="545">Biodiversity &amp; InVEST</text>
+</g>
+<line class="dg-line" marker-end="url(#ar6)" x1="530" x2="530" y1="568" y2="590"></line>
+<rect class="dg-box-space" height="48" rx="8" width="600" x="230" y="592"></rect>
+<text class="dg-title" text-anchor="middle" x="530" y="613">NRM Orchestrator Agent, routes by PDD component</text>
+<text class="dg-label" text-anchor="middle" x="530" y="631">HUMAN-APPROVAL CHECKPOINT, NEVER AUTONOMOUS PUBLICATION</text>
+<line class="dg-line" marker-end="url(#ar6)" x1="380" x2="380" y1="640" y2="660"></line>
+<line class="dg-line" marker-end="url(#ar6)" x1="680" x2="680" y1="640" y2="660"></line>
+<rect class="dg-box" height="36" rx="6" width="640" x="20" y="662"></rect>
+<text class="dg-label-accent" text-anchor="middle" x="340" y="684">OPEN ACCESS, OGC API, STAC, enforcement and planning portals</text>
+<rect class="dg-box-gold" height="36" rx="6" width="364" x="676" y="662"></rect>
+<text class="dg-label-accent" text-anchor="middle" x="858" y="680">MRV DATA TO A REGISTRY, NEVER A CREDIT (N6)</text>
+</svg>
+<p class="diagram-caption">Fig. 7: One pipeline, one fork. The right-hand output stops at MRV data; issuing or guaranteeing a credit is outside the platform boundary by design.</p>
+</div></div></div><div class="g4-band alt" id="nrm-engineering-3"><div class="wrap"><header class="g4-head"><h3>The rights and accounting layers</h3><div><p>Global Risk asks <em>who is exposed</em>; NRM asks a harder question, <em>whose land is this, who is allowed to change it, and what was the change worth</em>. Those are the companion layers, and two of them are the weakest data in the whole ecosystem.</p></div></header><div class="table-scroll">
+<table class="lb">
+<thead><tr><th>Stack</th><th>Layer</th><th>Source &amp; license</th><th>Resolution / currency</th><th>Open question</th></tr></thead>
+<tbody>
+<tr><td data-l="Stack"><div class="v"><b>Backbone</b><br/><span style="font-size:0.85em;color:var(--ink-faint);">the base map</span></div></td><td data-l="Layer"><div class="v">Land cover &amp; change</div></td><td data-l="Source &amp; license"><div class="v"><b>RLCMS</b> and <b>Collect Earth Online</b>, harmonized with ESA CCI / Esri LULC</div></td><td data-l="Resolution / currency"><div class="v">10 to 30 m, annual from 2000</div></td><td data-l="Open question"><div class="v">None, SERVIR's strongest existing asset</div></td></tr>
+<tr><td data-l="Stack" rowspan="2"><div class="v"><b>People</b><br/><span style="font-size:0.85em;color:var(--ink-faint);">whose land, whose capacity</span></div></td><td data-l="Layer"><div class="v">Indigenous &amp; community territories</div></td><td data-l="Source &amp; license"><div class="v"><b>RAISG</b> (Amazon) and national cadastres, the TerraOnTrack precedent</div></td><td data-l="Resolution / currency"><div class="v">Vector, irregular update</div></td><td data-l="Open question"><div class="v">No global layer exists; coverage is Amazon-strong, elsewhere thin</div></td></tr>
+<tr><td data-l="Layer"><div class="v">Enforcement footprint</div></td><td data-l="Source &amp; license"><div class="v"><b>SMART</b> patrol coverage and effort data</div></td><td data-l="Resolution / currency"><div class="v">Site-level, continuous where deployed</div></td><td data-l="Open question"><div class="v">Held by protected-area authorities, not openly published</div></td></tr>
+<tr><td data-l="Stack" rowspan="2"><div class="v"><b>Environment</b><br/><span style="font-size:0.85em;color:var(--ink-faint);">what is protected</span></div></td><td data-l="Layer"><div class="v">Protected areas</div></td><td data-l="Source &amp; license"><div class="v"><b>WDPA / IUCN</b>, the same layer Global Risk joins as its Nature stack</div></td><td data-l="Resolution / currency"><div class="v">Vector, quarterly</div></td><td data-l="Open question"><div class="v">None, one license decision covers both platforms (Decision #17)</div></td></tr>
+<tr><td data-l="Layer"><div class="v">Biodiversity &amp; species range</div></td><td data-l="Source &amp; license"><div class="v"><b>IBAT</b> (paid, STAR metric) <em>or</em> <b>GBIF and Planetary Computer</b> MoBI/Intactness (open)</div></td><td data-l="Resolution / currency"><div class="v">Varies</div></td><td data-l="Open question"><div class="v">Genuine build-vs-license decision, still open</div></td></tr>
+<tr><td data-l="Stack" rowspan="2"><div class="v"><b>Assets</b><br/><span style="font-size:0.85em;color:var(--ink-faint);">stock and entitlement</span></div></td><td data-l="Layer"><div class="v">Carbon stock</div></td><td data-l="Source &amp; license"><div class="v"><b>ESA CCI Biomass</b> and <b>NASA GEDI</b></div></td><td data-l="Resolution / currency"><div class="v">about 100 m, 1 km, periodic</div></td><td data-l="Open question"><div class="v">Usable today, and underused in official FREL submissions</div></td></tr>
+<tr><td data-l="Layer"><div class="v">Concessions &amp; licenses</div></td><td data-l="Source &amp; license"><div class="v">National mining and forestry concession registries</div></td><td data-l="Resolution / currency"><div class="v">Vector, national, highly variable</div></td><td data-l="Open question"><div class="v"><b>The weakest layer in the platform</b>, and the Illegal Logging Agent cannot separate authorized from unauthorized change without it</div></td></tr>
+</tbody>
+</table>
+</div><div class="note nt-open">
+<strong>The concession-boundary problem is the one to name out loud.</strong> Every enforcement claim this platform makes, "this logging is illegal", "this mine is outside its license", rests on a concession layer that is national, inconsistently published, and in several countries not public at all. The platform can detect change with high confidence and still be unable to say whether it was permitted. Until that layer is sourced country by country, Protect Nature outputs should read as <em>unattributed change detected</em>, not as an allegation.
+    </div></div></div><div class="g4-band" id="nrm-seams"><div class="wrap"><header class="g4-head solo"><h3>Build detail, the six seams</h3><div></div></header><div class="elem accent">
+<h4><span class="eid">N1</span> The LandCoverChange contract</h4>
+<p>The third of the three platform contracts, and the same discipline as <code>HazardFootprint</code> and <code>FieldObservation</code>. A mining alert, a mangrove loss and a REDD+ activity-data update are all one object: a polygon, a from-class, a to-class, a date range and a confidence.</p>
+<div class="contract">LandCoverChange
+  geometry       polygon, STAC-catalogued
+  theme          enum(12)                # the matrix row
+  clock          enum(alert|annual|scenario)
+  from_class     to_class                # the change itself
+  detected       date | period | scenario+horizon
+  authorised     enum(yes|no|unknown)    # requires the concession layer
+  provenance     sensor, model, version, reference samples
+  confidence     enum(detection|estimation|proxy) + accuracy figure
+</div>
+<p><b><code>authorised: unknown</code> is the honest default</b>, and it should be the value most of the time until concession data is sourced. A pipeline that defaults to <code>no</code> is producing allegations.</p>
+</div><div class="elem accent">
+<h4><span class="eid">N2</span> One change-detection pipeline, two consumption modes</h4>
+<p>Protect Nature and Nature-Based Solutions are not two systems. An illegal-mining alert and a REDD+ activity-data update are the same kind of signal, a change in land cover, read for two different purposes. Building them separately duplicates the expensive part (detection) to avoid duplicating the cheap part (routing).</p>
+<div class="contract">detect(change) → LandCoverChange
+    ├─ read as ENFORCEMENT   : cross-reference PA, concession, territory
+    │                          → unauthorised? → route to enforcement
+    └─ read as ACCOUNTING    : authorised change → activity data
+                               → NFMS methodology → MRV report (N5)
+</div>
+</div><div class="elem accent">
+<h4><span class="eid">N3</span> The rights-and-accounting join</h4>
+<p>Structurally the same service as Global Risk's E3 and Food Security's F3, a footprint goes in, an annotated bundle comes out with provenance attached. What differs is the stacks: territory, enforcement coverage, protected-area status, carbon stock and concession status. It is also where the <code>authorised</code> field of N1 is actually resolved, which is why the concession gap above is an engineering blocker and not just a data wish.</p>
+</div><div class="elem accent">
+<h4><span class="eid">N4</span> The agent contract, and the one architecturally different agent</h4>
+<p>Five of the six agents follow the standard pattern. The <b>Wildlife Trafficking Signal Agent</b> does not, and it is worth being explicit about why: remote sensing cannot meaningfully detect the trade or movement of wildlife products. That module is a data-integration layer over ground-based systems, MegaDetector inference on camera-trap imagery, SMART for case management, providing aggregation and decision support rather than new detection technology. Scoping it as if it were another EO detector is the mistake to avoid (Decision #4 sequences it behind mining and logging for exactly this reason).</p>
+</div><div class="elem accent">
+<h4><span class="eid">N5</span> The MRV evidentiary envelope</h4>
+<p>The counterpart to Food Security's EUDR channel. An MRV report is submitted to a registry or under a UNFCCC commitment, which makes it an evidentiary record with a defined methodology, a stated uncertainty and a reproducible chain back to reference samples. SEPAL and the FAO Open Foris methodology are the standard; Open Foris Arena's schema and the GFOI/OpenMRV methodology library are what the decision-support report should be built against, since no finished tool for that last step exists.</p>
+<div class="contract">authorised change → activity data (area, from/to class)
+  × emission factor (GEDI + CCI Biomass)
+  → emission estimate + uncertainty
+  → formatted to the receiving registry's standard
+  → reproducible: reference samples, method version, analyst of record
+</div>
+</div><div class="elem accent">
+<h4><span class="eid">N6</span> The credibility guardrail</h4>
+<p>A 2023 investigation (The Guardian, Die Zeit, SourceMaterial) found more than 90% of Verra's rainforest REDD+ offset credits likely did not represent genuine emissions reductions, largely due to inflated deforestation baselines. Verra disputed the findings but substantially overhauled its methodology afterwards, and its CEO resigned shortly after. That history is the direct reason for the boundary drawn in Fig. 7: the platform supplies rigorous MRV data into a contested downstream market, and does not issue, register or guarantee credits. The guardrail is architectural, not editorial, the MRV output path terminates at a report, and no agent in the system has a tool that mints a credit.</p>
+</div><div class="elem accent">
+<h4><span class="eid">N7</span>The layer this plan does not have, intervention prioritization</h4>
+<p>Every capability specified across the three platform pages answers a <b>monitoring</b> question: what is happening now,
+      what the annualized baseline is, how that baseline shifts under climate. That is the three-clock grammar,
+      and it is deliberate. But it stops one step short of the question a land manager actually arrives with,
+      <b>given a fixed budget, where do we intervene, and what do we get for it?</b> No element in this plan
+      answers that, and the omission is easy to miss because it is hidden in plain sight: three of the use cases
+      below already imply it. Where rangers patrol in Prey Lang. Which degraded mining sites in Ghana get
+      remediated first. Which stretches of Vietnamese coast get mangrove protection against shrimp aquaculture.
+      Each is the same constrained-optimization problem, currently answered ad hoc, per use case, by hand.</p>
+<p><b>The reference implementation already exists and is SIG's own.</b>
+<code>github.com/OurPlanscape/Planscape</code>, a wildfire-resilience treatment planner built by SIG for
+      the US Forest Service, about 7,200 commits, Angular and Django and PostGIS, wrapping <b>ForSys</b> (Ager, Day and
+      Evers, USFS) for the optimization itself alongside FVS, GridFire, TreeMap and PROMOTe. Its license is
+      <b>CC0</b>, public domain, no attribution obligation, strictly more permissive than anything else in this
+      plan's dependency set.</p>
+<p><b>And it carries the same constraint as <code>pyretechnics</code>, which is now a pattern rather than a
+      coincidence.</b> Planscape runs on California Regional Resource Kits, ten resilience pillars at 30 m,
+      California-only, with custom dataset upload still unbuilt. <code>pyretechnics</code> runs on LANDFIRE fuel
+      models, US-only. In both cases the <i>method</i> transfers and the <i>data pipeline</i> does not. SIG's fire
+      and land-treatment stack is portable in code and locked in data, and the recurring cost of adopting any of it
+      into SERVIR is the same line item every time: <b>build the regional input layer</b>. That is one procurement
+      question, not two, and it should be scoped as one.</p>
+<p>What to do with this is a scoping decision, not an engineering one, so it is logged as Decision #23
+      rather than specified here. The architectural point stands regardless of that outcome: <b>if the platform
+      only ever tells governments what is happening, it stops exactly where their actual decision begins.</b></p>
+</div></div></div><div class="g4-band alt" id="nrm-engineering-5"><div class="wrap"><header class="g4-head solo"><h3>Already built</h3><div></div></header><div class="card-grid">
+<div class="card"><span class="tag">Backbone</span><h4>RLCMS and CEO</h4><p>SERVIR's own land-cover product, plus Collect Earth Online for sample-based labeling and accuracy assessment. Repos: <code class="mono" style="font-size:0.85em;">SERVIR/RLCMS</code>, <code class="mono" style="font-size:0.85em;">Servir-Mekong/rlcms</code>.</p></div>
+<div class="card"><span class="tag">Mining</span><h4>CoMiMo and RAMI</h4><p>Live illegal-gold-mining detection, SIG-GIS-led. <code class="mono" style="font-size:0.85em;">SERVIR-Amazonia/comimo</code> is the most recently updated repo across the four hub orgs (July 2026).</p></div>
+<div class="card"><span class="tag">West Africa</span><h4>Galamsey &amp; Charcoal portals</h4><p>Ghana, active mining- and illegal-charcoal-monitoring geoportals with public repos (<code class="mono" style="font-size:0.85em;">SERVIR/galamsey</code>).</p></div>
+<div class="card"><span class="tag">Partners</span><h4>WRI, UMD, Google, FAO, ESRI</h4><p>Already named PDD contributors, plus Sentinel-1/2, Landsat, AlphaEarth, GEDI, GLAD, GFW and SEPAL in the working Nepal prototype.</p></div>
+</div></div></div><div class="g4-band" id="nrm-engineering-6"><div class="wrap"><header class="g4-head solo"><h3>Where to partner, what to build</h3><div></div></header><div class="table-scroll">
+<table class="lb">
+<thead><tr><th>Gap</th><th>Status</th><th>Partner</th></tr></thead>
+<tbody>
+<tr><td data-l="Gap"><div class="v">Illegal deforestation/logging alerts</div></td><td data-l="Status"><div class="v"><span class="pill pill-partner">Partner</span></div></td><td data-l="Partner"><div class="v"><b>WRI (Global Forest Watch)</b>, GLAD-L/S2, RADD, DIST-ALERT, shared with Food Security's EUDR module, not built twice.</div></td></tr>
+<tr><td data-l="Gap"><div class="v">Illegal gold mining</div></td><td data-l="Status"><div class="v"><span class="pill pill-build">Reactivate / Scale</span></div></td><td data-l="Partner"><div class="v">SERVIR's own <b>CoMiMo</b>/<b>RAMI</b> (Amazon); <b>earthrise-media/mining-detector</b> (Earth Genome, open) for South Asia expansion, dual-track per Decision #4.</div></td></tr>
+<tr><td data-l="Gap"><div class="v">Concession &amp; license boundaries</div></td><td data-l="Status"><div class="v"><span class="pill pill-new">New build</span></div></td><td data-l="Partner"><div class="v">No global source, country-by-country sourcing. <b>Blocks the <code>authorised</code> field in N1.</b></div></td></tr>
+<tr><td data-l="Gap"><div class="v">REDD+ MRV / TFFF NFMS harmonization</div></td><td data-l="Status"><div class="v"><span class="pill pill-partner">Partner</span></div></td><td data-l="Partner"><div class="v"><b>FAO (Open Foris / SEPAL team)</b>, also coordinating TFFF's cross-country harmonization.</div></td></tr>
+<tr><td data-l="Gap"><div class="v">Biodiversity data / STAR metric</div></td><td data-l="Status"><div class="v"><span class="pill pill-build">Partner and Build</span></div></td><td data-l="Partner"><div class="v"><b>IBAT Alliance</b> (paid) or open <b>GBIF and Planetary Computer</b> stack, genuine build-vs-license decision.</div></td></tr>
+<tr><td data-l="Gap"><div class="v">Ecosystem service valuation</div></td><td data-l="Status"><div class="v"><span class="pill pill-build">Partner and Build</span></div></td><td data-l="Partner"><div class="v"><b>InVEST</b> (Stanford Natural Capital Project), light-touch adoption; running it against SERVIR's own land cover is the integration work.</div></td></tr>
+<tr><td data-l="Gap"><div class="v">Wildlife trafficking</div></td><td data-l="Status"><div class="v"><span class="pill pill-partner">Adopt</span></div></td><td data-l="Partner"><div class="v"><b>MegaDetector</b> (Microsoft AI for Good, self-hostable) and <b>SMART</b> (WCS consortium), sequenced behind mining/logging per Decision #4.</div></td></tr>
+<tr><td data-l="Gap"><div class="v">Land-cover-to-MRV/NbS decision-support report</div></td><td data-l="Status"><div class="v"><span class="pill pill-new">New build</span></div></td><td data-l="Partner"><div class="v">No finished tool exists, build against <b>Open Foris Arena</b>'s schema and the <b>GFOI/OpenMRV</b> methodology library.</div></td></tr>
+</tbody>
+</table>
+</div></div></div><div class="g4-band alt" id="nrm-engineering-7"><div class="wrap"><header class="g4-head solo"><h3>Domain agents</h3><div></div></header><div class="table-scroll">
+<table class="lb">
+<thead><tr><th>Agent</th><th>MCP-wrapped tools</th><th>Workflow it encodes</th></tr></thead>
+<tbody>
+<tr><td data-l="Agent"><div class="v"><b>Land Cover &amp; Change Agent</b></div></td><td data-l="MCP-wrapped tools"><div class="v">RLCMS and CEO and UMD GLAD/GFW alert stack</div></td><td data-l="Workflow it encodes"><div class="v">Classify/update land cover against CEO reference to detect change to tag each event for Protect Nature or NbS consumption.</div></td></tr>
+<tr><td data-l="Agent"><div class="v"><b>Illegal Mining Detection Agent</b></div></td><td data-l="MCP-wrapped tools"><div class="v">CoMiMo and RAMI and earthrise-media/mining-detector</div></td><td data-l="Workflow it encodes"><div class="v">Candidate mining change to score against the tool with regional authority to route confirmed detections to enforcement.</div></td></tr>
+<tr><td data-l="Agent"><div class="v"><b>Illegal Logging/Deforestation Agent</b></div></td><td data-l="MCP-wrapped tools"><div class="v">GFW alert stack (shared with Food Security's EUDR agent)</div></td><td data-l="Workflow it encodes"><div class="v">Deforestation alerts to cross-reference protected-area/concession boundaries to route unauthorized change to enforcement, authorized change to REDD+/MRV Agent.</div></td></tr>
+<tr><td data-l="Agent"><div class="v"><b>REDD+/MRV Agent</b></div></td><td data-l="MCP-wrapped tools"><div class="v">SEPAL and FAO Open Foris methodology</div></td><td data-l="Workflow it encodes"><div class="v">Authorized change data to compute activity data per NFMS methodology to format MRV report to the receiving registry's standard.</div></td></tr>
+<tr><td data-l="Agent"><div class="v"><b>Biodiversity &amp; Ecosystem Service Valuation Agent</b></div></td><td data-l="MCP-wrapped tools"><div class="v">IBAT/open GBIF+Planetary Computer stack and InVEST</div></td><td data-l="Workflow it encodes"><div class="v">Land-cover and species-range data to run STAR (or open approximation) and InVEST to attach limitations/currency disclosure.</div></td></tr>
+<tr><td data-l="Agent"><div class="v"><b>Wildlife Trafficking Signal Agent</b></div></td><td data-l="MCP-wrapped tools"><div class="v">MegaDetector (inference) and SMART (case management)</div></td><td data-l="Workflow it encodes"><div class="v">Camera-trap imagery to MegaDetector triage to feed confirmed detections to SMART to flag patrol anomalies. <span class="pill pill-open">Scope-contingent, Decision #4</span></div></td></tr>
+<tr><td data-l="Agent"><div class="v"><b>NRM Orchestrator Agent</b></div></td><td data-l="MCP-wrapped tools"><div class="v">All agents above, via A2A</div></td><td data-l="Workflow it encodes"><div class="v">Route by PDD component, never conflate the platform's MRV-data role with issuing or guaranteeing credits.</div></td></tr>
+</tbody>
+</table>
+</div></div></div></div></div><footer class="win foot"><section class="end"><h2>Back to the results</h2><div><p>Status, themes, use cases, maps and tests.</p><div class="acts"><a class="pill light" href="06-nrm.html">Natural Resource Management</a><a class="pill line" href="06-nrm-methods.html">Methods</a><a class="pill line" href="06-nrm.html#nrm-themes">Themes in detail</a></div></div></section><div class="foot-in"><div class="foot-top"><a class="mark" href="index.html" aria-label="Platform Inventory overview"><img class="on-dark" src="assets/site/servir-white.svg" alt="SERVIR" width="174" height="34"></a><p class="about">Engineering draft for review, not a final build commitment. It is a working record of three shared platforms and the services behind them.</p></div>
 <nav class="foot-links" aria-label="Footer">
 <div><h3>Platforms</h3><ul><li><a href="04-global-risk.html">Global Risk</a></li><li><a href="05-food-security.html">Food Security</a></li><li><a href="06-nrm.html">Natural Resource Management</a></li></ul></div>
 <div><h3>Services</h3><ul><li><a href="platform-services.html">Platform services</a></li><li><a href="09-services.html">Hub services</a></li><li><a href="10-nasa.html">NASA assets</a></li></ul></div>
