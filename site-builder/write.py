@@ -46,7 +46,7 @@ def href(v,u):
     return ('../' if '/' in FILE[v] else '')+u
 def asset(v,f):
     p=next(p for p in('assets/site/','assets/maps/','assets/') if os.path.exists(ROOT+p+f))+f
-    q='?v='+hashlib.sha256(open(ROOT+p,'rb').read()).hexdigest()[:8] if f.endswith(('.css','.js')) else ''
+    q='?v='+hashlib.sha256(open(ROOT+p,'rb').read()).hexdigest()[:8] if f.endswith(('.css','.js')) or f.startswith('app-icon') else ''
     return ('../' if '/' in FILE[v] else '')+p+q
 bar_=re.search(r'<header class="nav".*?</header>',page,re.S)[0]
 def write(v):
