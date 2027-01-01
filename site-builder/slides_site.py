@@ -133,12 +133,59 @@ def site(k):
         n,h,p=head('04-global-risk','#gr-at-risk-plan');it=[]
         for i,l in enumerate(n.select('ol li')): b=gt(l.b);it.append(dict(n=str(i+1),head=b,body=gt(l)[len(b):].strip()))
         return dict(title=h,sub=p,blocks=[dict(t='steps',items=it)])
+    if k in('risk-lifelines','risk-power','nrm-actions'):
+        n,h,p=head(*(('04-global-risk','#gr-lifelines') if k[0]=='r' else ('06-nrm','#nrm-actions')));C=n.select('.ll-3 > div');C=C[:2] if k=='risk-lifelines' else C[-1:];one=len(C)==1;pw=k=='risk-power';g=40;cw=(W-g*(len(C)-1))/len(C);rh=44 if k[0]=='r' else 48;nr=len(C[0].select('.gx-row'))
+        pc=lambda q,a:float(re.search(a+r':([\d.]+)%',q['style'])[1])/100
+        def d(y):
+            r=[]
+            for i,c in enumerate(C):
+                x=X0+i*(cw+g);lw=228 if not one else 480;vw=82 if not one else 180;tx=x+lw+8;tw_=cw-lw-vw-16;z=y+(0 if one else 98)
+                if not one: r+=[T(x,y,cw,24,gt(c.h4),13,wt=500),T(x,y+26,cw,70,gt(c.p),10,Q)]
+                ax=c.select('.gx-axis i');sc=[pc(q,'left') for q in ax]
+                if k[0]=='r': r.append(R(tx+tw_*sc[1],z+22,tw_*(sc[3]-sc[1]),rh*len(c.select('.gx-row')),'EBF1F6','within a factor of three'))
+                for a,q in enumerate(ax):
+                    if 1: r.append(T(tx+tw_*sc[a]-45,z,90,20,gt(q),10,Q,al='center'))
+                if k[0]=='r': r.append(T(x+cw-vw,z,vw,20,'Million $',10,Q,al='right'))
+                z+=24;r.append(Ln(tx+tw_*.5,z-2,0,rh*len(c.select('.gx-row')),STRONG))
+                for q in c.select('.gx-row'):
+                    b=gt(q.b);l=gt(q.select_one('.gx-lab'))[len(b):].strip();l=l if one else l.replace(', 37 of 163 schools on the map','').replace(', recorded as',', record');e,o=q.select_one('.gx-range'),q.select_one('.gx-dot');m=z+rh/2-3
+                    r+=[T(x,z,lw,rh-4,[[b+'\n',{'b':1}],[l,{'c':Q}]],10,va='middle')]
+                    if e: r.append(R(tx+tw_*pc(e,'left'),m-2,tw_*pc(e,'width'),5,STEEL,'range'))
+                    v=q.select_one('.gx-val');r+=[R(tx+tw_*pc(o,'left')-6,m-6,12,12,BLUE,gt(v.b),'ellipse'),T(x+cw-vw,z,vw,rh-4,[[gt(v.b)+'\n',{'b':1}],[gt(v.span).replace(' against ',' / ') if k[0]=='r' else gt(v.span),{'c':Q}]],10,va='middle',al='right'),Ln(x,z+rh-2,cw,0)];z+=rh
+            return r
+        if pw:
+            K=n.select('.g4-also')[1];b=[[gt(q) for q in r.find_all(['th','td'])] for r in n.select('table')[1].find_all('tr')]
+            return dict(title='Power, replayed on four of them, and what an average year costs',sub=gt(C[0].p)+' Dot, line, band and numbers as on the slide before. Below, million dollars, middle (low to high): '+(lambda q:q[:1].lower()+q[1:])(gt(K.find_next('table').find_next('p')).replace(' See the method, every test and the limits','')),blocks=[dict(t='raw',h=24+rh*nr,draw=d,gap=10),dict(t='table',tight=1,head=['Damage in an average year']+b[0][1:],rows=b[1:])])
+        if one: bl=[dict(t='note',lead='',text=gt(C[0].p))]
+        else:
+            bl=[]
+            for a,b in (('falls inside our range','falls inside our range (the line)'),('our middle result is within a factor of three.','our middle result (the dot) is within a factor of three (the pale band).')): assert a in p;p=p.replace(a,b)
+        if not one: p=p.replace('of 18 comparisons the recorded','of 18 the recorded').replace('so these results show the size of a problem and not a budget','so they show the size of a problem, not a budget')
+        return dict(title=h if not one else 'Did it work? The check, asked about real actions',sub=p,blocks=[dict(t='raw',h=(122 if not one else 24)+rh*nr,draw=d,gap=10)]+bl,notes='')
+    if k=='risk-kinds':
+        n=page('04-global-risk').select_one('#gr-lifelines');K=n.select('.g4-also');TT=n.select('table');cells=lambda t:[[gt(q) for q in r.find_all(['th','td'])] for r in t.find_all('tr')];a,b=cells(TT[0]),cells(TT[1])
+        return dict(title=gt(K[0]),sub=gt(K[0].find_next('p')),blocks=[dict(t='table',tight=1,head=a[0],rows=[q[:2]+[re.sub(r' (\d+%)$',r' (\1)',v) for v in q[2:]] for q in a[1:]]),dict(t='note',lead='How to read it',text=gt(TT[0].find_next('p')).replace(', and the shading shows the share',''))])
+    if k in('nrm-verdicts','nrm-verdicts-all'):
+        n,h,p=head('06-nrm','#nrm-verdicts');D=n.select('.sv-g > div');col={'p':LGREEN,'tc':YEL,'f':RED,'n':PALE}
+        if k=='nrm-verdicts':
+            def d(y):
+                r=[];x=X0;tot=sum(int(gt(q.dt.b)) for q in D)
+                for q in D: v=int(gt(q.dt.b));w=(W-4*(len(D)-1))*v/tot;c=col[q['class'][0]];f=INK if c in(YEL,PALE) else 'FFFFFF';r+=[R(x,y,w,54,c,gt(q.dt)),T(x+10,y,w-14,54,str(v),18,f,'middle',wt=500)];x+=w+4
+                cw=(W-4*24)/5;z=y+76
+                for i,q in enumerate(D): X=X0+i*(cw+24);v=gt(q.dt);r+=[R(X,z,cw,4,col[q['class'][0]],v),T(X,z+12,cw,44,v,12,wt=600),T(X,z+64,cw,240,'\n'.join(gt(a) for a in q.select('dd a')),11)]
+                return r
+            return dict(title=h,sub=p,blocks=[dict(t='raw',h=362,draw=d),dict(t='note',lead='A pass holds only in the places it names',text='Not every pass gives an amount.')],notes=gt(n.select_one('dl').find_next_sibling('p')))
+        t=n.select_one('details table');w={'p':'Passed in the places named'}
+        return dict(title='All 28: what was tested, where, and what to measure on site',sub='The best model of each service. A pass holds only in the places it names.',blocks=[dict(t='table',head=[gt(q) for q in t.select('thead th')],rows=[[gt(q) for q in r.find_all('td')] for r in t.select('tbody tr')])])
+    if k=='nrm-places':
+        n=page('06-nrm').select_one('#nrm-actions');a,b=n.select('.g4-two > div');c=[[gt(q) for q in r.find_all(['th','td'])] for r in a.find_all('tr')]
+        return dict(title=gt(a.h4),sub=gt(a.p),blocks=[dict(t='table',head=c[0],rows=c[1:]),dict(t='note',lead='So plan on 40 places, and never read one alone',text=gt(a.find_all('p')[-1]).split('never read one alone. ')[1])]+[dict(t='note',lead=gt(l.strong),text=gt(l)[len(gt(l.strong)):].strip()) for l in b.select('li')])
     raise SystemExit('no slide called '+k)
 class R_uns(str):
     """Table text that keeps its colored squares."""
     def __new__(c,runs): o=str.__new__(c,''.join(t for t,_ in runs));o.runs=runs;return o
 HUBNAME={'2380B0':'Mesoamerica and the Caribbean','91AF3D':'Tropical South America','FFAB40':'West Africa','E2725B':'Eastern and Southern Africa','8E7CC3':'South Asia','26A69A':'East Asia and the Pacific'}
-SQ_SV={'passed':LGREEN,'test':PUR,'runs':YEL,'tool':'9DC3DD','each':'9DC3DD','':'9DC3DD','u':'9DC3DD'}
-SQ_NM={'Passes in part':LGREEN,'In testing':PUR,'Built, not tested':YEL,'Tested each time':'9DC3DD'}
+SQ_SV={'failed':RED,'passed':LGREEN,'test':PUR,'runs':YEL,'tool':'9DC3DD','each':'9DC3DD','':'9DC3DD','u':'9DC3DD'}
+SQ_NM={'Failed its test':RED,'Passes in part':LGREEN,'In testing':PUR,'Built, not tested':YEL,'Tested each time':'9DC3DD'}
 _cr=cellruns
 def cellruns(v): return v.runs if isinstance(v,R_uns) else _cr(v)

@@ -7,8 +7,8 @@
     "sub": "One shared system: Global Risk, Food Security and Natural Resource Management.\nWhat has to be built, on three clocks, and how the pieces interoperate.",
     "more": [
      "“Connecting space to village.”",
-     "3 platforms, 1 gateway, 23 decisions, 262 repos, 123 hub services, 34 NASA assets",
-     "Prepared September 2, 2026, updated December 30, 2026, Claude with David, SIG-NAL, Source of record: Master Architecture v1.7"
+     "3 platforms, 1 gateway, 23 decisions, 263 repos, 123 hub services, 34 NASA assets",
+     "Prepared September 2, 2026, updated December 31, 2026, Claude with David, SIG-NAL, Source of record: Master Architecture v1.7"
     ],
     "blocks": [],
     "notes": "",
@@ -420,8 +420,8 @@
      },
      {
       "t": "note",
-      "lead": "Status on December 24, 2026: tested, not yet approved for decisions",
-      "text": "21 of 23 hazards have been checked against real records, by the team that built the models. Air quality and dust have had their first real runs. No outside review yet. Do not use the loss figures for decisions."
+      "lead": "Status on December 31, 2026: tested, not yet approved for decisions",
+      "text": "21 of 23 hazards have been checked against real records, by the team that built the models. Air quality has now run in all 17 test regions, and dust has had its first real runs. No outside review yet. Do not use the loss figures for decisions."
      },
      {
       "t": "note",
@@ -1848,6 +1848,15 @@
     "site": "risk-covered"
    },
    {
+    "site": "risk-lifelines"
+   },
+   {
+    "site": "risk-power"
+   },
+   {
+    "site": "risk-kinds"
+   },
+   {
     "site": "risk-steps"
    },
    {
@@ -2113,7 +2122,7 @@
        [
         "European windstorm losses",
         "12 storms, insured losses",
-        "1.42×",
+        "1.43×",
         "0.35 to 8.60"
        ],
        [
@@ -2177,18 +2186,18 @@
       "items": [
        {
         "head": "On data the model had not seen",
-        "text": "71% pass (836 of 1,183)"
+        "text": "71% pass (922 of 1,302)"
        },
        {
         "head": "On data used to set the model",
-        "text": "83% pass (1,175 of 1,412)"
+        "text": "83% pass (1,176 of 1,414)"
        }
       ]
      },
      {
       "t": "note",
       "lead": "Newest tests, both ways",
-      "text": "US hail, gust and tornado maps now cover 48 states and pass every national test. The coastal flood map still misses its mark, now on seven surveyed coasts. The full record holds 4,280 results for all 25 models, repeat runs and rejected options included, and 682 of them are fails. The 71% was 67% a day earlier; without the new US hail, gust and tornado maps it is 65%."
+      "text": "US hail, gust and tornado maps now cover 48 states and pass every national test. The coastal flood map still misses its mark, now on seven surveyed coasts. It is the same share as on 24 December, now with 119 more tests, nearly all of them on rain and air quality. The US hail, gust and tornado maps lift it: without that model it is 66%. The full record holds 4,483 results for all 25 models, repeat runs and rejected options included, and 716 of them are fails."
      }
     ],
     "notes": "",
@@ -2250,8 +2259,8 @@
        ],
        [
         "Tsunami",
-        8,
-        6,
+        9,
+        7,
         2
        ],
        [
@@ -2292,9 +2301,9 @@
        ],
        [
         "Extreme heat, cold and frost, and extreme rain",
-        39,
-        22,
-        47
+        109,
+        51,
+        69
        ],
        [
         "Drought",
@@ -2310,9 +2319,9 @@
        ],
        [
         "Air quality and smoke",
-        12,
-        3,
-        57
+        27,
+        6,
+        117
        ],
        [
         "Dust and sand storm",
@@ -2360,7 +2369,7 @@
     ],
     "notes": "",
     "title": "Test scores for every hazard",
-    "sub": "On real data the models had not used, 836 scores met their limit, 347 missed and 815 have no limit yet."
+    "sub": "On real data the models had not used, 922 scores met their limit, 380 missed and 897 have no limit yet."
    },
    {
     "blocks": [
@@ -4190,7 +4199,7 @@
      {
       "t": "note",
       "lead": "All 12 themes have run on real data somewhere, and none is confirmed yet",
-      "text": "No outside reviewer has checked a result. This table shows 31 of the 49 parts. The rest are shared layers, such as park boundaries. Status on December 30, 2026."
+      "text": "No outside reviewer has checked a result. This table shows 31 of the 49 parts. The rest are shared layers, such as park boundaries. Status on December 31, 2026."
      }
     ],
     "notes": "",
@@ -4323,8 +4332,8 @@
       "rows": [
        [
         "Land cover",
-        "In Nepal, a model taught with local labels told forest from other land on about nine plots in ten.",
-        "None of ten existing maps reached the mark for forest in Nepal. A cropland map that passed in Rwanda failed in Zambia."
+        "In Nepal, a model taught with local labels told forest from other land on about nine plots in ten. A new detector found 58% of new cropland in Brazil.",
+        "None of ten existing maps reached the mark for forest in Nepal. A cropland map that passed in Rwanda failed in Zambia. New water after floods is undecided."
        ],
        [
         "Deforestation",
@@ -4334,7 +4343,7 @@
        [
         "Gold mining",
         "With local labels, small mines in the eastern Democratic Republic of the Congo were found, as places to look at.",
-        "Our own alerts for new mines are undecided in Peru and in the eastern Brazilian Amazon."
+        "Our own alerts failed in the eastern Brazilian Amazon: 61% of new mines got one, and the mark is 70%. In Peru they are undecided."
        ],
        [
         "Charcoal",
@@ -4390,8 +4399,8 @@
        ],
        [
         "Ecosystem services",
-        "A year's river water came within about 15% of the gauges in southern Brazil and the Alps.",
-        "Borrowing a published value from another place, even inside one country."
+        "Of 28 services, 10 have a model that passed somewhere. A year's river water came within about 15% of the gauges in tropical Brazil, and 8% in the Alps.",
+        "Five services have a best model that failed: wood, wild fish, wild foods, pollination and nurseries. So did borrowing a published value from another place."
        ],
        [
         "Wildlife trafficking",
@@ -4405,8 +4414,8 @@
        ],
        [
         "Did it work?",
-        "Over many countries together, the shared check rarely claimed a change where nothing had been done.",
-        "It missed more than half of the cases where forest loss was cut by half in small areas."
+        "Over many countries together, the shared check rarely claimed a change where nothing had been done. It also saw real dams, real river mines and real tree plantations, with 40 places or more.",
+        "It missed more than half of the cases where forest loss was cut by half in small areas, and most groups of 5 or 10 real dams."
        ]
       ]
      },
@@ -4419,6 +4428,18 @@
     "notes": "",
     "title": "What the first NRM tests found: water, nature and recovery",
     "sub": "We ran and read these tests ourselves, so none of them is ready to act on."
+   },
+   {
+    "site": "nrm-verdicts"
+   },
+   {
+    "site": "nrm-verdicts-all"
+   },
+   {
+    "site": "nrm-actions"
+   },
+   {
+    "site": "nrm-places"
    },
    {
     "blocks": [
@@ -4905,49 +4926,49 @@
        [
         "Global Risk",
         "0",
-        "37",
+        "38",
         "0",
         "0",
         "0",
-        "25 of 37"
+        "25 of 38"
        ],
        [
         "Food Security",
         "0",
-        "9",
+        "11",
         "0",
         "0",
         "0",
-        "8 of 9"
+        "9 of 11"
        ],
        [
         "Natural Resource Management",
         "0",
-        "56",
+        "81",
         "0",
         "0",
         "0",
-        "39 of 56"
+        "47 of 81"
        ],
        [
         "All three",
         "0",
-        "102",
+        "130",
         "0",
         "0",
         "0",
-        "72 of 102"
+        "81 of 130"
        ]
       ]
      },
      {
       "t": "note",
       "lead": "Every service still runs on one computer",
-      "text": "The MCP answers from what it already holds, and it cannot start a model yet. So a finished map can reach it sooner than the service that made it. None has been reviewed by outside experts. Status on December 30, 2026."
+      "text": "The MCP answers from what it already holds, and it cannot start a model yet. So a finished map can reach it sooner than the service that made it. None has been reviewed by outside experts. Status on December 31, 2026."
      }
     ],
     "notes": "",
-    "title": "102 services, and none on the SERVIR MCP yet",
+    "title": "130 services, and none on the SERVIR MCP yet",
     "sub": "The MCP is the connector that lets an AI assistant use SERVIR’s maps, tables and tools."
    },
    {
@@ -5007,7 +5028,7 @@
        [
         "Global Risk",
         "Across all hazards",
-        "4",
+        "5",
         "0",
         "All hazards on one timeline; Hazard by district, province and country"
        ],
@@ -5028,21 +5049,21 @@
        [
         "Food Security",
         "Infrastructure and trade",
-        "2",
-        "2",
-        "Roads and detours; Crop trade between countries"
+        "3",
+        "3",
+        "Roads and detours; Crop trade between countries; Market prices"
        ],
        [
         "Food Security",
         "The people",
+        "3",
         "2",
-        "2",
-        "Hunger ratings; Global shock watch"
+        "Hunger ratings; Global shock watch; What a food shock would do"
        ],
        [
         "NRM",
         "Forest and mining",
-        "9",
+        "10",
         "7",
         "Find change in a place; Did a flagged patch of forest really become barer?"
        ],
@@ -5056,23 +5077,23 @@
        [
         "NRM",
         "Carbon",
-        "11",
+        "13",
         "7",
         "Tonnes of CO2 from cleared forest; Were emissions lower than in an earlier period?"
        ],
        [
         "NRM",
         "Did it work?",
-        "6",
-        "4",
-        "Did one place change because of what was done?; Did an action at many places work?"
+        "12",
+        "8",
+        "Did one place change because of what was done?; Did an action at many places work?; Did large rivers get clearer or muddier?"
        ],
        [
         "NRM",
         "Water, heat and daily life",
-        "13",
-        "11",
-        "Did a reservoir gain or lose water?; Did water come where wetlands were restored?"
+        "29",
+        "15",
+        "Did a reservoir gain or lose water?; Did water come where wetlands were restored?; Did the land cool where trees were planted?"
        ],
        [
         "NRM",
@@ -5091,7 +5112,7 @@
     ],
     "notes": "",
     "title": "What the services cover",
-    "sub": "102 services in 17 groups. The full list, with each test, is on the site’s MCP page."
+    "sub": "130 services in 17 groups. The full list, with each test, is on the site’s MCP page."
    }
   ]
  },
@@ -5807,7 +5828,7 @@
       "t": "stats",
       "items": [
        {
-        "n": "262",
+        "n": "263",
         "text": "Public repos: across 7 orgs"
        },
        {
@@ -5843,8 +5864,8 @@
       "rows": [
        [
         "github.com/SERVIR-AI",
-        "4",
-        "Consolidation target. global-platform is the live MCP server; two repos stay in place",
+        "5",
+        "Consolidation target. global-platform is the live MCP server; three repos stay in place",
         "1"
        ],
        [
@@ -5888,7 +5909,7 @@
      {
       "t": "note",
       "lead": "The headline finding",
-      "text": "Only 52 of 262 repos carry a platform capability worth wrapping. The migration is far smaller than the repo count suggests, but it gates two of Decision #9's first three agents."
+      "text": "Only 52 of 263 repos carry a platform capability worth wrapping. The migration is far smaller than the repo count suggests, but it gates two of Decision #9's first three agents."
      }
     ],
     "notes": "",
@@ -6447,7 +6468,7 @@
        {
         "n": "2",
         "head": "Move the chosen repositories",
-        "body": "262 repos inventoried; 52 wrap candidates identified. Start with the ones two of the first three agents depend on."
+        "body": "263 repos inventoried; 52 wrap candidates identified. Start with the ones two of the first three agents depend on."
        },
        {
         "n": "3",

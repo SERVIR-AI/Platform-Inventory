@@ -1,5 +1,5 @@
 {
- "as_of": "30 December 2026",
+ "as_of": "31 December 2026",
  "themes": [
   {"id": "land", "n": "01", "name": "Land cover and change", "group": "base", "result": "A working answer today, for mapped years only", "from": "The regional system (RLCMS), Nepal's own system and foundation models", "first": "Nepal",
    "weak": "Several hub land cover services overlap, each with its own classes and years.", "next": "Agree one set of classes, then have people label the places that a map is checked on.",
@@ -110,18 +110,18 @@
   {"name": "SWARM, Vietnam (retired)", "decision": "How to share water in a basin", "covers": ["nature", "ahead"], "themes": ["water"], "hub": "Southeast Asia", "title": "Sharing water, SWARM: Vietnam", "who": "<b>NAWAPI</b>, the national center for water resources planning; ADPC; Stockholm Environment Institute", "choice": "Which way of sharing water guides basin development", "tool": "Water sharing scenarios for Lower Mekong catchments", "needs": "Scenarios of water", "have": "Nothing running. The App Center lists SWARM as inactive.", "missing": "A decision to restart it. It has a named user and a written method.", "url": "https://appcenter.servirglobal.net/detail/77"}
  ],
  "tests": [
-  ["Land cover", "In Nepal, a model taught with local labels told forest from other land on about nine plots in ten.", "None of ten existing maps reached the mark for forest in Nepal. A cropland map that passed in Rwanda failed in Zambia."],
+  ["Land cover", "In Nepal, a model taught with local labels told forest from other land on about nine plots in ten. A new detector found 58% of new cropland in Brazil.", "None of ten existing maps reached the mark for forest in Nepal. A cropland map that passed in Rwanda failed in Zambia. New water after floods is undecided."],
   ["Deforestation", "Our own detector found nearly all the clearings that Peru's forest service mapped in its Amazon.", "The same detector fell short in western Brazil and failed in Nepal. Most logging is missed."],
-  ["Gold mining", "With local labels, small mines in the eastern Democratic Republic of the Congo were found, as places to look at.", "Our own alerts for new mines are undecided in Peru and in the eastern Brazilian Amazon."],
+  ["Gold mining", "With local labels, small mines in the eastern Democratic Republic of the Congo were found, as places to look at.", "Our own alerts failed in the eastern Brazilian Amazon: 61% of new mines got one, and the mark is 70%. In Peru they are undecided."],
   ["Charcoal", "A model of tree density held in northern Malawi, once it was refitted there.", "Most damage in the dry forests of Central Africa was missed."],
   ["Forest carbon", "Plots measured twice showed carbon gained or lost in a place, in Mexico only.", "A global carbon map was about 40% too low in Nepal and 40% too high in Gabon."],
   ["REDD+", "The margin of error for a change between two periods held on labelled places in the Amazon and Nepal.", "No way of setting a baseline passed both of its tests in Peru."],
   ["Blue carbon", "Five or more soil sites, picked by chance, gave a fair range for the carbon in a coast's soil.", "No map tried could reliably show mangroves turned into ponds. Our own detector of mangrove loss failed too."],
   ["Wetlands and water", "In the United States, satellites showed whether a known reservoir had gained or lost a fifth or more of its water.", "High wetlands in the Andes and mud in rivers. Most of the first tests failed."],
   ["Biodiversity", "In the United States, we can say how many places a bird survey has to visit to see a change.", "Open species records found only about a third of the real changes in birds."],
-  ["Ecosystem services", "A year's river water came within about 15% of the gauges in southern Brazil and the Alps.", "Borrowing a published value from another place, even inside one country."],
+  ["Ecosystem services", "Of 28 services, 10 have a model that passed somewhere. A year's river water came within about 15% of the gauges in tropical Brazil, and 8% in the Alps.", "Five services have a best model that failed: wood, wild fish, wild foods, pollination and nurseries. So did borrowing a published value from another place."],
   ["Wildlife trafficking", "A check that a park can run itself, on how well the photo sorter keeps pictures of animals.", "Naming deer in camera trap photos."],
   ["Restoration", "Nothing firm yet. In Brazil, open land near standing trees seems to return to forest more often.", "Following planted sites by height, greenness or radar."],
-  ["Did it work?", "Over many countries together, the shared check rarely claimed a change where nothing had been done.", "It missed more than half of the cases where forest loss was cut by half in small areas."]
+  ["Did it work?", "Over many countries together, the shared check rarely claimed a change where nothing had been done. It also saw real dams, real river mines and real tree plantations, with 40 places or more.", "It missed more than half of the cases where forest loss was cut by half in small areas, and most groups of 5 or 10 real dams."]
  ]
 }

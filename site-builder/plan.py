@@ -66,10 +66,10 @@ for p in ps:
     SR.append((t,fix(when),ls))
 assert len(SR)==8
 ic=lambda i:f'source-{i+1}'
-why=['PDDs, guides and the service inventory','The live MCP server and its runbook','Hazard methods and shared parts','262 public repositories, seven organizations','Pyregence, Planscape and GEOGloWS','123 services across six hubs',f'{SR[6][2].count("<li>")} tools, models and data layers','The atlas and the action plan']
+why=['PDDs, guides and the service inventory','The live MCP server and its runbook','Hazard methods and shared parts','263 public repositories, seven organizations','Pyregence, Planscape and GEOGloWS','123 services across six hubs',f'{SR[6][2].count("<li>")} tools, models and data layers','The atlas and the action plan']
 tree='<div class="stree"><ul>'+''.join(f'<li><a href="#{ic(i)}"><b>{t}</b><span>{why[i]}</span></a></li>' for i,(t,_,_) in enumerate(SR))+f'</ul><div class="srec"><small>Source of record</small><p>{inner(rec)}</p></div></div>'
 srcs='<ol class="srows">'+''.join(f'<li id="{ic(i)}"><div><h3>{t}</h3>{f"<small>{w[:1].upper()+w[1:]}</small>" if w else ""}</div><div>{b}</div></li>' for i,(t,w,b) in enumerate(SR))+'</ol>'
-NEW['appendix']=page_('appendix','Sources and naming','globe-africa.webp','Where each fact comes from, and which words to use.',inner(AP.select_one('.section-dek')),onum([(8,'kinds of source'),(262,'public repositories listed'),(123,'hub services checked'),(10,'naming rules')]),
+NEW['appendix']=page_('appendix','Sources and naming','globe-africa.webp','Where each fact comes from, and which words to use.',inner(AP.select_one('.section-dek')),onum([(8,'kinds of source'),(263,'public repositories listed'),(123,'hub services checked'),(10,'naming rules')]),
     [('source-map',1,'What the plan rests on'),('source-list',2,'Every source'),('naming',3,'Which words to use')],
     S_('source-map','What the plan rests on','<p>Eight kinds of source, and the two master documents that settle every claim.</p>',tree)
     +S_('source-list','Source documents','<p>What was read, when, and what it was used for.</p>',srcs,'tint')
