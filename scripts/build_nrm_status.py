@@ -83,7 +83,7 @@ def checks(data: dict) -> str:
     ran = sum(bool(t[c].get("ran")) for t in data["themes"] for c in CLOCKS)
     rows = [(ran, "It has run on real data", "In at least one place, for all 12 themes. A run is not proof that a result is right."),
             (live, "It runs inside SERVIR", "Only the land cover answers. Hub and partner tools run on their own sites for now."),
-            (0, "It passes its own test", "Pass marks are set before scoring, and some data is held back. Some first tests passed in some places and many failed. A part counts here once an outside reviewer confirms it."),
+            (0, "It passes its own test", "Pass marks are set before scoring, and some data is held back. This platform counts a part here only once an outside reviewer confirms it. By our own tests alone, many services below already pass in part."),
             (live, "It goes live", "A local reviewer has to see each new result first. None has been sent yet.")]
     return '<ol class="fs-checks">' + "".join(
         f'<li><strong>{a} <small>of {every}</small></strong><span class="fs-meter"><i style="width:{100 * a / every:.1f}%"></i></span>'

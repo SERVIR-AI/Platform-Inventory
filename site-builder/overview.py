@@ -6,8 +6,10 @@ def keyw(P,sel): return [(int(li.b.get_text()),re.sub(r'^\s*\d+\s*','',''.join(l
 def prog(name,href,P,sel,unit):
     b=pbar(P,sel);k=[]
     for li in P.select(sel+' .fs-key')[0].find_all('li'):
-        z=BeautifulSoup(str(li),'html.parser');[s.extract() for s in z.select('span')];k.append(re.sub(r'^\d+\s*','',z.get_text(' ',strip=True)))
-    b=[('c-tool' if w=='SERVIR tool exists' else c,n,w) for (c,n),w in zip(b,k)];T_=sum(n for _,n,_ in b)
+        z=BeautifulSoup(str(li),'html.parser');[s.extract() for s in z.select('span')];n,w=re.match(r'(\d+)\s*(.*)',z.get_text(' ',strip=True)).groups()
+        if int(n): k.append((int(n),w))  # a state that holds nothing has no piece in the bar
+    assert [n for _,n in b]==[n for n,_ in k],(name,b,k)
+    b=[('c-tool' if w=='SERVIR tool exists' else c,n,w) for (c,n),(_,w) in zip(b,k)];T_=sum(n for _,n,_ in b)
     return f'<li><h4><a href="{href}">{name}</a> <small>{T_} parts: {unit}</small></h4>{sbar(b)}<ul class="ck">'+''.join(f'<li><i class="{c}"></i><b>{n}</b> {txt(w)}</li>' for c,n,w in b)+'</ul></li>'
 pg='<ul class="prog">'+prog('Global Risk','#global-risk',GR,'#gr-matrix','23 hazards on three clocks, less three that are out of scope')+prog('Food Security','#food-security',FS_,'#fs-status','from the field to the people')+prog('Natural Resource Management','#nrm',NP,'#nrm-dashboard','12 themes, from first alert to recovery')+'</ul>'
 def pc(k,pic,alt,cap,q):
