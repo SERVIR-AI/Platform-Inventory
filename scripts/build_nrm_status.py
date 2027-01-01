@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "source/06-nrm.html"
 THEMES = ROOT / "source/06-nrm-themes.html"
 DETAIL = ROOT / "source/06-nrm-engineering.html"
+SERVICES = ROOT / "data/platform-services.json"
 # The full method page of each theme, in source/methods-nrm/.
 METHOD = {"land": "land-cover", "forest": "deforestation", "mining": "gold-mining", "charcoal": "charcoal", "carbon": "forest-carbon", "redd": "redd",
           "mangrove": "blue-carbon", "water": "wetlands", "species": "biodiversity", "services": "ecosystem-services", "wildlife": "wildlife-trafficking",
@@ -30,8 +31,8 @@ METHOD = {"land": "land-cover", "forest": "deforestation", "mining": "gold-minin
 # state: label, colour class, meaning. The words and colours are shared by all three platforms.
 STATES = {
     "live": word("live"),
-    "tool": word("tool", "SERVIR tool exists", "works in some countries, and has to be joined to the platform"),
-    "partner": word("tool", "Partner has it", "a tool or data set from others, ready to connect"),
+    "tool": word("tool", "Existing tool, SERVIR", "works in some countries, and has to be joined to the platform"),
+    "partner": word("tool", "Existing tool, partner", "a tool or data set from others, ready to connect"),
     "test": word("test", meaning="our own first version has run on real data, and is not ready to use"),
     "check": word("runs", meaning="SERVIR built something, and we have to confirm that it works"),
     "gap": word("wait", meaning="the data or the science is not there yet"),
@@ -81,13 +82,15 @@ def checks(data: dict) -> str:
     """The four checks a part has to get through, and how many are through each."""
     live, every = count(data)["live"], total(data)
     ran = sum(bool(t[c].get("ran")) for t in data["themes"] for c in CLOCKS)
+    tests = [s["test"] for p in json.loads(SERVICES.read_text(encoding="utf-8"))["platforms"] if p["id"] == "nrm" for g in p["groups"] for s in g["services"]]
+    passed, services = tests.count("passed"), len(tests)
     rows = [(ran, "It has run on real data", "In at least one place, for all 12 themes. A run is not proof that a result is right."),
             (live, "It runs inside SERVIR", "Only the land cover answers. Hub and partner tools run on their own sites for now."),
-            (0, "It passes its own test", "Pass marks are set before scoring, and some data is held back. This platform counts a part here only once an outside reviewer confirms it. By our own tests alone, many services below already pass in part."),
+            (passed, "It passes its own test", "Pass marks are set before scoring, and some data is held back. This is counted by service, because most parts still start from tools that others run. All of these pass only in part, and no outside reviewer has confirmed one yet.", services),
             (live, "It goes live", "A local reviewer has to see each new result first. None has been sent yet.")]
     return '<ol class="fs-checks">' + "".join(
-        f'<li><strong>{a} <small>of {every}</small></strong><span class="fs-meter"><i style="width:{100 * a / every:.1f}%"></i></span>'
-        f"<h5>{b}</h5><p>{c}</p></li>" for a, b, c in rows) + "</ol>"
+        f'<li><strong>{a} <small>of {(n or [every])[0]}{" services" if n else ""}</small></strong><span class="fs-meter"><i style="width:{100 * a / (n or [every])[0]:.1f}%"></i></span>'
+        f"<h5>{b}</h5><p>{c}</p></li>" for a, b, c, *n in rows) + "</ol>"
 
 
 def starts(data: dict) -> str:

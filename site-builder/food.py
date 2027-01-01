@@ -1,48 +1,4 @@
-"""The Food Security page, kept whole and put in order."""
-import json,re,html,glob,os
-from bs4 import BeautifulSoup,NavigableString
-import base as V
-ROOT=V.ROOT;R=V.R;LIVE=V.LIVE;e=html.escape;L=V.L
-G=json.load(open(ROOT+'site-builder/world.json'))
-S=json.load(open(ROOT+'data/platform-services.json'))
-MONTH='January February March April May June July August September October November December'.split()
-def txt(t):
-    t=re.sub(r' ?\((?:see )?§\d+\)','',t)
-    t=re.sub(r'\b(\d{1,2}) ('+'|'.join(MONTH)+r') (\d{4})',r'\2 \1, \3',t)
-    t=re.sub(r'(?<=\d)–(?=\d)',' to ',t);t=re.sub(r'~(?=\d)','about ',t)
-    for a,b in {' · ':', ',' — ':', ','—':', ','–':' to ',' + ':', ','inter-annual':'year on year','>85%':'over 85%','→':'to','the SERVIR global collaborative':'SERVIR',**{k:v for k,v in V.US.items()}}.items():
-        t=re.sub(rf'\b{re.escape(a)}\b',b,t) if a.isalpha() else t.replace(a,b)
-    return t
-HUBN=[('Hindu Kush Himalaya','sa'),('South Asia','sa'),('Eastern & Southern','esa'),('Southern Africa','esa'),('West Africa','wa'),('Southeast','eap'),('Amazonia','tsa'),('Tropical South','tsa'),('Mesoamerica','mac'),('Nepal','sa'),('Bhutan','sa'),('Zambia','esa')]
-def keep(n):
-    """Take part of today's page whole. Only links, dates, spelling and hub names change."""
-    n=BeautifulSoup(str(n),'html.parser')
-    for h in n.select('.g4-hub'):
-        t=h.get_text();k=next(k for a,k in HUBN if a in t);inst=t.split(' · ')[1] if ' · ' in t else ''
-        place=f'{t}, ' if t in('Nepal','Bhutan','Zambia and Kenya') else ''
-        h.clear();h['style']=f'--hub:{V.HUB[k][1]}';h.append(n.new_tag('i'));h.append(place+V.HUB[k][0]+(', '+inst if inst else ''))
-    for a in n.find_all('a',href=True):
-        u=a['href']
-        if u.startswith('#'): a['href']={'#fs-status':'#fs-status'}.get(u,u)
-        elif not u.startswith('http'): a['href']=LIVE+u
-    for i in n.find_all('img'): i['src']='assets/'+i['src'].split('/')[-1]; i['alt']=txt(i.get('alt',''))
-    for t in n.find_all(string=True):
-        if type(t) is NavigableString: t.replace_with(txt(str(t)))
-        elif t.strip().startswith('food-status') or t.strip().startswith('/food'): t.extract()
-    for x in n.find_all(title=True): x['title']=txt(x['title'])
-    return str(n)
-# ---------- FOOD SECURITY ----------
-P=BeautifulSoup(open(R+'05-food-security.html').read(),'html.parser')
-B=lambda i:P.find(id=i)
-hero=P.select_one('.g4-hero');fig=hero.figure
-hp=[p for p in hero.select('.g4-intro p')]
-nums=''.join(f'<div><dt>{txt(x[1])}</dt><dd>{x[0]}</dd></div>' for x in re.findall(r'(\d+)\s*<span>([^<]+)',str(hero))) 
-if not nums:
-    ns=hero.select('.g4-intro li, .g4-intro dl > div, .g4-nums > *');nums=''.join(f'<div><dt>{txt(re.sub(r"^\d+\s*","",x.get_text(" ",strip=True)))}</dt><dd>{re.match(r"\d+",x.get_text(strip=True))[0]}</dd></div>' for x in ns)
-status=keep(P.select_one('.g4-status'))
-def chap(i,n,h,p): return f'<header class="chap" id="{i}"><div class="chap-in"><span class="chap-n">{n}</span><h2>{h}</h2><p>{p}</p></div></header>'
-# split the architecture section so partners and the list of pieces sit where they are read
-def worldmap(inner,label,vb='60 20 900 420'): return f'<svg class="world" viewBox="{vb}" role="img" aria-label="{e(label)}"><path class="land" d="{G["land"]}"/>{inner}</svg>'
+"""The Food Security page, put in the order all three platforms share."""
 # where the work is: 12 services and 6 test places (positions are by country, not exact sites)
 SV=[('Senegal','wa','Crop mapping and condition','Senegal'),('Senegal2','wa','Water ponds for herders, WENDOU','Senegal'),('WAfrica','wa','Desert locust risk, P-LOCUST','West Africa'),('Afghanistan','sa','In-season wheat mapping','Afghanistan'),('Nepal','sa','Rice mapping from phones and satellites','Nepal'),('Nepal2','sa','Agriculture Atlas of Nepal','Nepal'),('Kenya','esa','National crop monitor','Kenya'),('Kenya2','esa','Crop insurance payouts','Kenya'),('Horn','esa','Crop insurance sampling','Greater Horn of Africa'),('ESAfrica','esa','Climate-informed decisions','Eastern and Southern Africa'),('Myanmar','eap','Land and Agriculture Monitoring Project','Myanmar'),('Ecuador2','tsa','Mapping soil fertility','Ecuador')]
 PL=[('Zambia','esa','Zambia','maize','passed'),('Ecuador','tsa','Ecuador','rice','runs'),('DryCorridor','mac','Dry Corridor','maize and coffee','held'),('Niger','wa','Niger and Burkina Faso','sorghum and millet','passed'),('NepalW','sa','Nepal','wheat','passed'),('Thailand','eap','Thailand','cassava','held')]
@@ -68,24 +24,27 @@ ok=[t for t in tr if t[1]!='Failed'];tally='<figure class="tally"><figcaption><b
 tests=keep(B('fs-tests')).replace('<div class="g4-two">',tally+'<div class="g4-two">',1)
 arch=BeautifulSoup(str(B('fs-architecture')),'html.parser');
 crumbs='<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="'+LIVE+'">Overview</a></li><li><span>Platforms</span></li><li><span aria-current="page">Food Security</span></li></ol></nav>'
-JF=[('fs-1','1','The picture'),('fs-2','2','Who needs it'),('fs-3','3','Crops and climate'),('fs-4','4','Evidence'),('fs-5','5','How it fits'),('fs-6','6','What comes next')]
+JF=spine('fs','Crops and climate');FN=hero_nums(P);assert [b for _,b in FN][0]=='parts in the plan'
+status=caution(status,'Work in progress, not ready for decisions.','')
 def jump(J): return '<nav class="jump" aria-label="On this page">'+''.join(f'<a href="#{i}"><b>{n}</b> {t}</a>' for i,n,t in J)+'</nav>'
 food=f'''<main id="food-security" class="view" hidden>
-<section class="win open pic" style="background-image:url(assets/{fig.img['src'].split('/')[-1]})"><div class="open-in">{crumbs}<h1>Food Security</h1><p class="open-lead">{txt(hp[0].get_text())}</p><p class="open-p">{txt(hp[1].get_text())}</p><dl class="onum">{nums}</dl></div><p class="pic-cap">{txt(fig.figcaption.get_text(' ',strip=True))}</p></section>
+<section class="win open pic" style="background-image:url(assets/{fig.img['src'].split('/')[-1]})"><div class="open-in">{crumbs}<h1>Food Security</h1><p class="open-lead">{txt(hp[0].get_text())}</p><p class="open-p">{txt(hp[1].get_text())}</p><dl class="onum">{nums4(FN[0][0],FN[1][0],"food")}</dl></div><p class="pic-cap">{txt(fig.figcaption.get_text(' ',strip=True))}</p></section>
 {jump(JF)}<div class="keep"><div class="plan-section g4">{status}
 {chap('fs-1','1','The picture, from the field to the people','Why this is needed, how we chose to build it, and the state of every part.')}
-{need}{keep(st)}{keep(B('fs-status'))}
+{own_nums([FN[2]])}{need}{keep(st)}{keep(B('fs-status'))}
 {chap('fs-2','2','Who needs it, and for which decision','Twelve services that ministries and hubs already use, and the gaps between them.')}
 {where}{keep(B('fs-users'))}
-{chap('fs-3','3','Crop by crop, and a warmer climate','What we know about each of eleven crops today, and what changes by 2050.')}
-{keep(B('fs-crops'))}{keep(B('fs-climate'))}
-{chap('fs-4','4','The evidence so far','Maps the models draw today, how they scored, and the places where the whole chain is tested.')}
+{chap('fs-3','3','What we have built','The services that other software can call, with the test each one has had. The state of every part is on the board in chapter 1.')}
+{keep(B('food-services'))}<p class="wrap mcplink"><a class="go" href="#mcp">See what the SERVIR MCP holds, and what each platform adds</a></p>
+{chap('fs-4','4','Crop by crop, and a warmer climate','What we know about each of eleven crops today, and what changes by 2050.')}
+{when(keep(B('fs-crops')))}{keep(B('fs-climate'))}
+{chap('fs-5','5','The evidence so far','Maps the models draw today, how they scored, and the places where the whole chain is tested.')}
 {keep(B('fs-maps'))}{tests}{keep(B('fs-places'))}
-{chap('fs-5','5','How it fits with others, and with SERVIR','What others do better, what runs on the shared platform, and what is on its way to the MCP.')}
-{keep(B('fs-compare'))}{keep(arch.div)}{keep(B('food-services'))}<p class="wrap mcplink"><a class="go" href="#mcp">See what the SERVIR MCP holds, and what each platform adds</a></p>
-{chap('fs-6','6','What comes next','Ten steps, the risks, and where to read more.')}
+{chap('fs-6','6','How it fits with others, and with SERVIR','What others do better, what runs on the shared platform, and what is on its way to the MCP.')}
+{keep(B('fs-compare'))}{keep(arch.div)}
+{chap('fs-7','7','What comes next','Ten steps, the risks, and where to read more.')}
 {keep(B('fs-next'))}</div></div>
-{V.end('See the MCP page','What an AI assistant can ask SERVIR today, and what the three platforms add.',V.btn('SERVIR MCP','#mcp')+V.btn('Methods','#food-security-methods','line')+V.btn('Overview','#overview','line'))}</main>'''
+{deeper('One page for each part, with equations, data, test results, limits and papers.','#food-security-methods','#food-security-engineering')}</main>'''
 def drop(c,pat):
     while (m:=re.search(pat,c)):
         i=c.index('{',m.start());d=0
