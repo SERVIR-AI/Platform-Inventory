@@ -19,9 +19,9 @@ STK=[('South Asia and neighbors','Himalaya land cover, ICIMOD',2000,2022,9),
 ('Indonesia','Global Mangrove Watch, Demak coast',1996,2020,2),('Indonesia','Mangrove extent',2017,2024,2),('Indonesia','Landforms, South Sumatra',2026,2026,15),
 ('Thailand','Global Mangrove Watch, Phuket',1996,2020,2),('Thailand','ESA WorldCover, Phuket',2021,2021,11),
 ('Vietnam','Global Mangrove Watch, Cà Mau coast',1996,2020,2),('Vietnam','Protected areas, Cà Mau coast',2026,2026,3)]
-TW={'passed':'Passes in part','test':'In testing','runs':'Built, not tested','each':'Tested each time'}
-TC={'passed':'passed','test':'test','runs':'runs','each':'each'}
-ALL=[(p,g,s) for p in S['platforms'] for g in p['groups'] for s in g['services']];assert len(ALL)==102
+TW={'failed':'Failed its test','passed':'Passes in part','test':'In testing','runs':'Built, not tested','each':'Tested each time'}
+TC={'failed':'failed','passed':'passed','test':'test','runs':'runs','each':'each'}
+ALL=[(p,g,s) for p in S['platforms'] for g in p['groups'] for s in g['services']];assert len(ALL)==130
 from collections import Counter as Ct
 TOT=Ct(s['test'] for _,_,s in ALL)
 PID={'risk':'Global Risk','food':'Food Security','nrm':'Natural Resource Management'}
@@ -49,7 +49,7 @@ def col(p):
     return f'''<div class="ic"><h3>{p['name']}</h3><div class="now"><b>{h}</b><ul>{''.join(f'<li>{i}</li>' for i in items)}</ul><p>{wh}</p></div>
 <div class="next"><span class="up" aria-hidden="true"></span><h4>First to be added</h4><b>{FIRST[p['id']]}</b><ol>{nx}</ol></div>
 <div class="line"><span class="up dash" aria-hidden="true"></span><h4><strong>{len(sv)}</strong> services waiting in line</h4>{un}</div></div>'''
-key=''.join(f'<li><i class="u {k}"></i><b>{TOT[k]}</b> {TW[k]}</li>' for k in('passed','test','runs','each'))
+key=''.join(f'<li><i class="u {k}"></i><b>{TOT[k]}</b> {TW[k]}</li>' for k in('passed','test','runs','failed','each'))
 info=f'''<section class="info" id="mcp-picture" aria-labelledby="ih"><div class="info-in"><div class="info-h"><h2 id="ih">In the MCP today, and what comes next</h2><p>Read from top to bottom: what an assistant can use now, the first results to add, and every service built so far. Choose a square to see what it does.</p></div>
 <div class="ask"><span>A person asks an AI assistant</span><span>The SERVIR MCP gathers the evidence</span><span>The answer comes back with sources and a receipt</span></div>
 <div class="rowl"><span class="l1">In the MCP today</span><span class="l2">Added next</span><span class="l3">Built, on one computer</span></div>
@@ -85,8 +85,8 @@ LK={'risk':L('04-global-risk.html'),'food':'#food-security','nrm':L('06-nrm.html
 plats=''
 for p in S['platforms']:
     k=p['id'];sv=[s for g in p['groups'] for s in g['services']];c=Ct(s['test'] for s in sv)
-    bar=''.join(f'<span class="{t}" style="flex:{c[t]}"><b>{c[t]}</b></span>' for t in('passed','test','runs','each') if c[t])
-    plats+=f'''<section class="sec pf" id="mcp-{k}" aria-labelledby="h-{k}"><div class="pfh"><div><h2 id="h-{k}">{p['name']}</h2><p class="lead2">{txt(p['mcp_today'])}</p><h3>What happens next</h3><ol class="steps5 one">{''.join(f'<li><span>{txt(n)}</span></li>' for n in p['next'])}</ol><h3>{len(sv)} services to bring over, by test result</h3><div class="sbar2">{bar}</div><ul class="ukey">{''.join(f'<li><i class="u {t}"></i><b>{c[t]}</b> {TW[t]}</li>' for t in('passed','test','runs','each') if c[t])}</ul><a class="go" href="{LK[k]}">See {p['name']}</a></div><figure><img src="assets/{IMG[k][0]}" alt="{IMG[k][1]}" loading="lazy" width="1500" height="1140"><figcaption>{IMG[k][1]}</figcaption></figure></div>
+    bar=''.join(f'<span class="{t}" style="flex:{c[t]}"><b>{c[t]}</b></span>' for t in('passed','test','runs','failed','each') if c[t])
+    plats+=f'''<section class="sec pf" id="mcp-{k}" aria-labelledby="h-{k}"><div class="pfh"><div><h2 id="h-{k}">{p['name']}</h2><p class="lead2">{txt(p['mcp_today'])}</p><h3>What happens next</h3><ol class="steps5 one">{''.join(f'<li><span>{txt(n)}</span></li>' for n in p['next'])}</ol><h3>{len(sv)} services to bring over, by test result</h3><div class="sbar2">{bar}</div><ul class="ukey">{''.join(f'<li><i class="u {t}"></i><b>{c[t]}</b> {TW[t]}</li>' for t in('passed','test','runs','failed','each') if c[t])}</ul><a class="go" href="{LK[k]}">See {p['name']}</a></div><figure><img src="assets/{IMG[k][0]}" alt="{IMG[k][1]}" loading="lazy" width="1500" height="1140"><figcaption>{IMG[k][1]}</figcaption></figure></div>
 {adds(p)}<div class="gaps"><h3>What the MCP itself says is missing</h3><ul>{''.join(f'<li>{g}</li>' for g in GAP[k])}</ul></div></section>'''
 O=BeautifulSoup(open(R+'platform-services.html').read(),'html.parser');om=O.find(id='platform-services')
 bands=om.select('.g4-band');kb=''.join(keep(b) for b in bands if b.get('id')!='x')
@@ -96,7 +96,7 @@ gd={x['id']:str(x) for x in GD.find_all('section',recursive=False)}
 def guide(k): return gd.pop(k)
 ADDR='https://servirplatform.sig-gis.com/mcp'
 JM=[('mcp-why','1','Why it is different'),('mcp-proof','2','A real answer'),('mcp-picture','3','What it holds'),('mcp-tools','4','How it works'),('mcp-use','5','Uses'),('mcp-connect','6','Connect'),('mcp-trust','7','Security'),('mcp-add','8','Add your data'),('mcp-risk','9','Coming next'),('mcp-ref','10','Reference'),('mcp-help','11','Help')]
-mcp=f'''<main id="mcp" class="view" hidden><section class="win open mo" style="background-image:url(assets/globe-network.webp)"><div class="open-in"><h1>The SERVIR MCP</h1><p class="open-lead">Give your AI assistant SERVIR's maps, data and reports. Get answers that carry their sources, their gaps and a receipt.</p><div class="acts">{V.btn('Connect your assistant','#mcp-connect')}{V.btn('See a real answer','#mcp-proof','line')}</div><dl class="onum"><div><dt>platforms it can answer for, each in part</dt><dd>3</dd></div><div><dt>map layers</dt><dd>644</dd></div><div><dt>data feeds and tables</dt><dd>{FT}</dd></div><div><dt>services built and not yet added</dt><dd>102</dd></div></dl></div></section>
+mcp=f'''<main id="mcp" class="view" hidden><section class="win open mo" style="background-image:url(assets/globe-network.webp)"><div class="open-in"><h1>The SERVIR MCP</h1><p class="open-lead">Give your AI assistant SERVIR's maps, data and reports. Get answers that carry their sources, their gaps and a receipt.</p><div class="acts">{V.btn('Connect your assistant','#mcp-connect')}{V.btn('See a real answer','#mcp-proof','line')}</div><dl class="onum"><div><dt>platforms it can answer for, each in part</dt><dd>3</dd></div><div><dt>map layers</dt><dd>644</dd></div><div><dt>data feeds and tables</dt><dd>{FT}</dd></div><div><dt>services built and not yet added</dt><dd>130</dd></div></dl></div></section>
 <div class="mp-addr"><p><b>One address for every assistant</b><code id="mcp-addr">{ADDR}</code></p><p>Works with Claude, ChatGPT and other apps that speak MCP. By invitation.</p></div>
 {jump(JM)}{guide('mcp-why')}{guide('mcp-proof')}{info}
 <section class="sec" id="mcp-holds"><div class="head"><h2>Where it can answer today</h2><div class="head-text"><p>Three packs, three different reaches. A question outside the colored places gets a plain "not covered", never a guess.</p></div></div><div class="maps3">{maps3}</div><p class="note">Colored where the MCP holds at least one map or table for the pack. Outlines from Natural Earth, which imply no position on status.</p>
@@ -105,7 +105,7 @@ mcp=f'''<main id="mcp" class="view" hidden><section class="win open mo" style="b
 <section class="sec" id="mcp-tools"><div class="head"><h2>How it answers, step by step</h2><div class="head-text"><p>Twenty tools do the work. One step is missing: the MCP cannot start a model yet. So a finished map can be added sooner than the service that made it.</p></div></div><ol class="pipe">{pipe}</ol><p class="note">Four more tools help people build their own screens, and one lists what the server holds.</p></section>
 {guide('mcp-loop')}{guide('mcp-output')}{guide('mcp-use')}{guide('mcp-connect')}{guide('mcp-trust')}{guide('mcp-add')}
 {plats}
-<div class="keep" id="mcp-all"><div class="plan-section g4">{chap('mcp-all-h','9','All 102 services, and how far each one is','The five steps, what could go on the MCP, each service with its test, and the status words.')}<div class="g4-band"><div class="wrap"><p class="mcp-lead">What Global Risk, Food Security and Natural Resource Management can already answer, and how far each service is from the shared connector.</p><p class="g4-after"><b>Work in progress, not ready for decisions.</b> Tests were run by the teams that built the services. None is on the SERVIR MCP so far. Status on December 30, 2026.</p></div></div>{kb}</div></div>
+<div class="keep" id="mcp-all"><div class="plan-section g4">{chap('mcp-all-h','9','All 130 services, and how far each one is','The five steps, what could go on the MCP, each service with its test, and the status words.')}<div class="g4-band"><div class="wrap"><p class="mcp-lead">What Global Risk, Food Security and Natural Resource Management can already answer, and how far each service is from the shared connector.</p><p class="g4-after"><b>Work in progress, not ready for decisions.</b> Tests were run by the teams that built the services. None is on the SERVIR MCP so far. Status on December 30, 2026.</p></div></div>{kb}</div></div>
 {guide('mcp-ref')}{guide('mcp-help')}
 <p class="srcline">The guide sections follow the <a href="https://servirplatform.sig-gis.com/runbook/">MCP runbook</a>, checked against the live server. What the MCP holds was read from the live server on December 30, 2026. The services come from the three platforms' own records on the same day.</p>
 {V.end('Put your assistant to work','Connect in minutes with an invited SERVIR account, or see the platforms behind it.',V.btn('Connect your assistant','#mcp-connect')+V.btn('Overview','#overview','line'))}</main>'''

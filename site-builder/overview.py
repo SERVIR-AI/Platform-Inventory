@@ -22,7 +22,7 @@ def full(k):
     return fix(t)
 GRP=[('Services',['09-services','10-nasa']),('Architecture',['01-architecture','02-gateway','03-geoai','07-shared-infra']),('Plan and sources',['roadmap','sources'])]
 find=''.join(f'<h3 class="mid">{g}</h3><ul class="rows3">'+''.join(f'<li><h4><a href="#{VIEW[k]}">{fix(cards_[k].h3.decode_contents())}</a></h4><p>{full(k)}</p></li>' for k in ks)+'</ul>' for g,ks in GRP)
-find='<h3 class="mid">SERVIR MCP</h3><ul class="rows3"><li><h4><a href="#mcp">The SERVIR MCP</a></h4><p>What the connector holds today, and what each platform will add, led by an infographic. It also lists all 102 platform services with their test results.</p></li></ul>'+find
+find='<h3 class="mid">SERVIR MCP</h3><ul class="rows3"><li><h4><a href="#mcp">The SERVIR MCP</a></h4><p>What the connector holds today, and what each platform will add, led by an infographic. It also lists all 130 platform services with their test results.</p></li></ul>'+find
 S1=IX.select('section.plan-section');reg=S1[1].select('.stat');note=S1[1].select_one('.note')
 rg=''.join(f'<div><dt>{fix(x.select_one(".k").decode_contents()).replace("<br/>",", ")}</dt><dd>{x.select_one(".n").get_text()}</dd></div>' for x in reg)
 meta=''.join(f'<div><dt>{txt(m.select_one(".k").get_text(strip=True))}</dt><dd>{txt(re.sub(chr(92)+"s+"," ",m.select_one(".v").get_text(" ",strip=True)))}</dd></div>' for m in hd.select('.meta-item'))
@@ -31,7 +31,7 @@ ticks=''.join(f'<span style="--hub:{V.HUB[k][1]};--n:{c}" title="{V.HUB[k][0]}: 
 hl=''.join(f'<li>{V.hub(k)} <b>{c}</b></li>' for k,c in HC)
 today='''<table class="tt"><thead><tr><th scope="col">Part</th><th scope="col">What it does</th><th scope="col">Today</th></tr></thead><tbody>
 <tr><th scope="row"><a href="#mcp">SERVIR MCP</a></th><td data-label="What it does">Lets an AI assistant use SERVIR maps, tables and tools</td><td data-label="Today"><span class="tag is-on">In use</span></td></tr>
-<tr><th scope="row"><a href="#all-services">Platform services</a></th><td data-label="What it does">102 services that other software can call. 72 pass a test in part. Each still runs on one computer, and none is on the MCP</td><td data-label="Today"><span class="tag">In development</span></td></tr>
+<tr><th scope="row"><a href="#all-services">Platform services</a></th><td data-label="What it does">130 services that other software can call. 81 pass a test in part. Each still runs on one computer, and none is on the MCP</td><td data-label="Today"><span class="tag">In development</span></td></tr>
 <tr><th scope="row"><a href="#shared-infra">Job layer and data catalog</a></th><td data-label="What it does">Run the models, then publish results with their source and license</td><td data-label="Today"><span class="tag">In development</span></td></tr>
 <tr><th scope="row"><a href="#gateway">Gateway</a></th><td data-label="What it does">One sign-in and one address for every part</td><td data-label="Today"><span class="tag">Not built yet</span></td></tr></tbody></table>'''
 dek=txt(re.sub(r'\s+',' ',hd.select_one('.dek').get_text(' ',strip=True)));tag_=hd.select_one('.tagline').get_text(strip=True)

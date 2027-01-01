@@ -30,7 +30,7 @@ on a specific claude.ai conversation.
 | [`06-nrm-engineering.html`](06-nrm-engineering.html) | Natural Resource Management engineering detail: build matrix, data layers, contracts and agents |
 | [`06-nrm-methods.html`](06-nrm-methods.html) | Natural Resource Management methods: the front page to the full method of every theme |
 | [`methods-nrm/`](methods-nrm/) | One full page per theme, plus the change detector and the shared tools: maps, charts, test results, equations, every method in full, data, limits and papers |
-| [`platform-services.html`](platform-services.html) | The SERVIR MCP: what it holds today, what each platform will add, and all 102 platform services |
+| [`platform-services.html`](platform-services.html) | The SERVIR MCP: what it holds today, what each platform will add, and all 130 platform services |
 | [`07-shared-infra.html`](07-shared-infra.html) | Cross-platform shared infrastructure |
 | [`roadmap.html`](roadmap.html) | Roadmap to 2030: what comes first, four phases, 23 tracked decisions (was `08-decisions.html`) |
 | [`09-services.html`](09-services.html) | 123 hub services, with status and user institution |

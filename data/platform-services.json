@@ -1,6 +1,6 @@
 {
- "as_of": "30 December 2026",
- "mcp_checked": "30 December 2026",
+ "as_of": "31 December 2026",
+ "mcp_checked": "31 December 2026",
  "platforms": [
   {
    "id": "risk",
@@ -254,7 +254,7 @@
       {
        "name": "Air quality and smoke",
        "test": "test",
-       "note": "Daily particles pass in all four regions scored. Many regions still have no run.",
+       "note": "Daily particles pass in 10 of the 12 regions with open stations. Four of the 12 have one station only.",
        "jobs": [
         "air_quality_annual",
         "air_quality_check"
@@ -386,11 +386,20 @@
        "step": 2
       },
       {
-       "name": "Roads and power lines at risk",
+       "name": "Roads, power, schools and clinics at risk",
        "test": "test",
-       "note": "Compared with one global study and one hurricane.",
+       "note": "Replayed on seven past disasters: our middle result is within a factor of three in 11 of 18 comparisons.",
        "jobs": [
         "infrastructure"
+       ],
+       "step": 2
+      },
+      {
+       "name": "Vulnerable people, year by year",
+       "test": "runs",
+       "note": "Adds women, older people, children and wealth to the people each hazard meets. Not compared with an outside count.",
+       "jobs": [
+        "vulnerable_populations"
        ],
        "step": 2
       },
@@ -487,6 +496,15 @@
        "step": 2
       },
       {
+       "name": "Market prices",
+       "test": "passed",
+       "note": "96 countries from one source and 64 from another, eleven crops. Three quarters of shared prices agree within 10%.",
+       "jobs": [
+        "food_prices"
+       ],
+       "step": 2
+      },
+      {
        "name": "Crop trade between countries",
        "test": "passed",
        "note": "Shows who buys from whom, not who will import less.",
@@ -515,6 +533,15 @@
        "note": "Passes for maize worldwide, but not in Africa on its own.",
        "jobs": [
         "global_watch"
+       ],
+       "step": 2
+      },
+      {
+       "name": "What a food shock would do",
+       "test": "failed",
+       "note": "For what-if questions only. It has not reproduced a past shock.",
+       "jobs": [
+        "food_shock"
        ],
        "step": 2
       }
@@ -555,6 +582,12 @@
        "step": 2
       },
       {
+       "name": "The same, within two months of an alert",
+       "test": "test",
+       "note": "Undecided by one point. Right for 93% of cleared and 88% of damaged places.",
+       "step": 2
+      },
+      {
        "name": "Where did light logging open the canopy?",
        "test": "passed",
        "note": "Ranks hectares in Brazil's Amazon. Gives no area.",
@@ -574,8 +607,8 @@
       },
       {
        "name": "Find new mines in a forest",
-       "test": "test",
-       "note": "Undecided in Brazil and Peru.",
+       "test": "failed",
+       "note": "Failed in the eastern Brazilian Amazon: 61% of new mines got an alert, and the mark is 70%. Undecided in Peru.",
        "step": 2
       },
       {
@@ -703,6 +736,12 @@
        "step": 2
       },
       {
+       "name": "Where does mangrove look lost over three years?",
+       "test": "test",
+       "note": "A trial in the Americas, Africa and South and Southeast Asia. Gives places, never hectares.",
+       "step": 2
+      },
+      {
        "name": "Wood that charcoal took",
        "test": "passed",
        "note": "Holds as a wide range only.",
@@ -724,6 +763,12 @@
        "name": "Wood burned as fuel in a country",
        "test": "runs",
        "note": "Shows every estimate, because they rarely agree.",
+       "step": 2
+      },
+      {
+       "name": "Share of the wood taken that does not grow back",
+       "test": "runs",
+       "note": "A sum, with growth from your own plots. Published growth rates failed.",
        "step": 2
       }
      ]
@@ -759,6 +804,42 @@
        "name": "Did many places with one action change together?",
        "test": "test",
        "note": "False alarms are undecided.",
+       "step": 2
+      },
+      {
+       "name": "Can a change in this service be shown, before anybody measures?",
+       "test": "each",
+       "note": "Lists how the check did for each of the services.",
+       "step": 2
+      },
+      {
+       "name": "Did an action at many places work, straight from field sheets?",
+       "test": "passed",
+       "note": "Both halves passed their tests. The join was tried on made-up farms and rivers only.",
+       "step": 2
+      },
+      {
+       "name": "Did harvests rise where a project worked?",
+       "test": "passed",
+       "note": "By district names. Few false alarms over Brazil and Africa together. Only tried in four other places.",
+       "step": 2
+      },
+      {
+       "name": "Did firewood, charcoal, wild foods or farmed fish change in Brazil?",
+       "test": "passed",
+       "note": "Passed on farmed fish. Undecided on firewood and charcoal.",
+       "step": 2
+      },
+      {
+       "name": "Did less land burn where fire was fought?",
+       "test": "passed",
+       "note": "All four marks passed on made-up cuts, in warm lands of the world. Large cuts only.",
+       "step": 2
+      },
+      {
+       "name": "Did large rivers get clearer or muddier?",
+       "test": "test",
+       "note": "Tried on 38 new dams together, where it saw 38% less mud.",
        "step": 2
       },
       {
@@ -805,7 +886,7 @@
       {
        "name": "How much water a river carries",
        "test": "passed",
-       "note": "Only with a gauge in the same river basin.",
+       "note": "Tropical Brazil and the Alps, and only with a gauge in the same river basin.",
        "step": 2
       },
       {
@@ -821,6 +902,12 @@
        "step": 2
       },
       {
+       "name": "Which of two rivers is stronger in one substance?",
+       "test": "passed",
+       "note": "Oxygen demand in India and Mexico, nitrate in Brazil and Uruguay, phosphorus in Brazil.",
+       "step": 2
+      },
+      {
        "name": "Did a place get warmer or cooler?",
        "test": "passed",
        "note": "The lowland Amazon of Peru and Brazil only.",
@@ -833,15 +920,105 @@
        "step": 2
       },
       {
+       "name": "Did the land cool where trees were planted?",
+       "test": "test",
+       "note": "Tried on 43 real projects together, which looked 0.8 °C cooler. Never a firm answer.",
+       "step": 2
+      },
+      {
+       "name": "How much cooler is the air under trees?",
+       "test": "test",
+       "note": "Measured with two thermometers. The rule without them is undecided.",
+       "step": 2
+      },
+      {
+       "name": "How much fine dust do trees take out of the air?",
+       "test": "runs",
+       "note": "A sum, mostly around one percent. Only its settling speed passed, outside the tropics.",
+       "step": 2
+      },
+      {
+       "name": "How much less does it rain where forest went?",
+       "test": "test",
+       "note": "A borrowed figure for blocks of 200 to 500 km. Undecided on rain gauges.",
+       "step": 2
+      },
+      {
+       "name": "How much sound do trees take away?",
+       "test": "runs",
+       "note": "From your own sound meters. The rules of thumb are not tested.",
+       "step": 2
+      },
+      {
+       "name": "How much height do waves lose behind mangrove or marsh?",
+       "test": "test",
+       "note": "From two loggers. The first guess is undecided, and it failed for reefs.",
+       "step": 2
+      },
+      {
        "name": "From where can people see a natural place?",
        "test": "passed",
-       "note": "Passed for where it is out of sight, in three countries.",
+       "note": "Passed for where it is out of sight, in all six places tried.",
+       "step": 2
+      },
+      {
+       "name": "How many homes see a natural place?",
+       "test": "each",
+       "note": "From homes that chance chose and a look at each.",
        "step": 2
       },
       {
        "name": "Which parks likely draw more visits?",
        "test": "passed",
        "note": "Puts parks in order. Never gives a number of visits.",
+       "step": 2
+      },
+      {
+       "name": "Visits in a year, from one month in each quarter",
+       "test": "passed",
+       "note": "Brazil only: 16% off at the middle park.",
+       "step": 2
+      },
+      {
+       "name": "Which of two parks has more visits?",
+       "test": "passed",
+       "note": "Brazil only, for parks clearly apart: right for 86% of pairs.",
+       "step": 2
+      },
+      {
+       "name": "Samples registered or people taught, from a register",
+       "test": "each",
+       "note": "A count. It has a range only where somebody checked what is missing.",
+       "step": 2
+      },
+      {
+       "name": "To how many people does a place matter?",
+       "test": "each",
+       "note": "A survey, with a range by village.",
+       "step": 2
+      },
+      {
+       "name": "A harvest from your own plots, and what nature gave it",
+       "test": "test",
+       "note": "The plots are a measurement. The share from the soil is undecided.",
+       "step": 2
+      },
+      {
+       "name": "Farmed fish that bought feed does not explain",
+       "test": "runs",
+       "note": "A sum from farm records. No open records exist to test it.",
+       "step": 2
+      },
+      {
+       "name": "Catch for each hour fished",
+       "test": "passed",
+       "note": "The range passed on small boats in Mexico. It tells nothing about other waters.",
+       "step": 2
+      },
+      {
+       "name": "Young fish in a bay, and beside it",
+       "test": "each",
+       "note": "From your own hauls only. The published world model failed.",
        "step": 2
       },
       {

@@ -97,3 +97,12 @@
 .keep .wr-sum{list-style:none;margin:22px 0 26px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px}.wr-sum h4{margin:0 0 6px;font-size:17px}.wr-sum p{margin:6px 0 0;font-size:15px;color:var(--ink-soft)}.wr-sum .cb span{background:var(--k);color:var(--t);box-shadow:inset 0 0 0 1.5px var(--b)}
 .keep .wr-t td{vertical-align:top}.keep .wr-t tbody th{text-align:left;font-weight:600;vertical-align:top}.keep .wr-t .wr-gr th{background:var(--g-e1eaf1);font-size:15px}
 @media (max-width:700px){.keep .wr-l,.keep .wr-sum{grid-template-columns:minmax(0,1fr)}}
+/* Hazards met by each kind of place: a bar behind the number shows the share. */
+.keep .sh-t td.sh{background:linear-gradient(to right,var(--g-bcd8ea) var(--s),transparent var(--s));font-variant-numeric:tabular-nums}.keep .sh-t td b{font-weight:600}.keep .sh-t td small{margin-left:8px;color:var(--ink-soft)}.keep .sh-t tbody th{text-align:left;font-weight:600}
+.keep .ll-3{display:grid;gap:34px}.keep .ll-3 .gx-row,.keep .ll-3 .gx-axis{grid-template-columns:minmax(0,190px) minmax(0,1fr) 118px}.keep .ll-3 .gx-val{white-space:nowrap}
+@media (max-width:700px){.keep .ll-3 .gx-row{grid-template-columns:minmax(0,1fr) auto}}
+/* Twenty-eight services by verdict. */
+.keep #nrm-verdicts{--mf-p:#2380b0;--mf-f:var(--f-c2521c);--mf-n:var(--f-b4bec8);--nx-u:var(--f-dba520)}
+.keep .sv-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;margin:22px 0 26px}.keep .sv-g>div{border-top:4px solid var(--mf-n);padding-top:12px}.keep .sv-g .p{border-color:var(--mf-p)}.keep .sv-g .tc{border-color:var(--nx-u)}.keep .sv-g .f{border-color:var(--mf-f)}.keep .sv-g dt{font-weight:600}.keep .sv-g dt b{display:block;font-size:34px;line-height:1.1;font-weight:500}.keep .sv-g dd{margin:8px 0 0;line-height:1.7}
+.keep .sv-d{margin:18px 0}.keep .sv-d summary{cursor:pointer;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.keep .sv-d .table-scroll{margin-top:14px}
+.keep .pc{margin-bottom:34px}.keep .pc .gx-track{background:linear-gradient(var(--ink-faint),var(--ink-faint)) 50% 0/1px 100% no-repeat}.keep .sv-l li{margin:0 0 12px}

@@ -3,7 +3,7 @@ import base64
 DOCN=[('Global Risk',4,'risk'),('Food Security',5,'food'),('Natural Resource Management',6,'nrm'),('The SERVIR MCP',0,'mcp'),('Hub services',9,'hubs'),('NASA assets',10,'nasa'),('How to build this',1,'build'),('Gateway and repositories',2,'gateway'),('GeoAI strategy',3,'geoai'),('Shared parts',7,'shared'),('Roadmap to 2030',8,'decisions'),('Sources and naming',11,'sources')]
 # chapter -> [(words in a heading, where the picture goes, picture, caption)]
 PICT={1:[('The shared system','diagram','shared-system','The shared system, from the people who use it down to the data it stands on.'),('The shared system','end','built-today','How much of it exists today. Status on December 21, 2026.')],
-2:[('The GitHub migration inventory','start','repositories','262 repositories, and what to do with each. Counted from the tables below.')],
+2:[('The GitHub migration inventory','start','repositories','263 repositories, and what to do with each. Counted from the tables below.')],
 4:[('1. Who needs it','start','risk-where','Where the twelve documented services are, and the hazard and clock each one needs.'),('Fig. 2: The build matrix','start','risk-glance','23 hazards on three clocks, at a glance. Drawn from the table below.'),('5. By country','start','risk-country','The model version used in each country, here for river flood. The live map on the Global Risk page shows all 23 hazards.'),('Fig. 3a','diagram','risk-elements','How the elements interact, from the data sources to the people who use the answers.')],
 5:[('1. Following','before','food-need','The need is growing while the money shrinks.'),('3. Twelve services','start','food-where','Where the work is. Numbers mark the six places where the whole chain is tested.'),('Fig. 5','diagram','food-elements','How the elements interact, from the data sources to the people who use the answers.')],
 6:[('1. Following','start','nrm-layers','How one change is read: a picture of the land, a land cover map, what changed, and whether it was allowed.'),('3. Twelve services','start','nrm-where','Where the twelve documented services are.'),('4. Twelve themes','start','nrm-glance','Twelve themes and three questions, at a glance. Drawn from the table below.'),('7. Some first tests','start','nrm-rules','Three rules hold the platform together.'),('Fig. 7','diagram','nrm-elements','How the elements interact, from the data sources to the people who use the answers.')],
@@ -61,7 +61,7 @@ def mcp_chapter():
     p=B(open(ROOT+'platform-services.html').read(),'html.parser');o=[]
     P=lambda q:[f'<p>{x.decode_contents()}</p>' for x in p.select(q)]
     fig=lambda n,c:str(figure(n,c))
-    o+=P('.open-lead');o.append('<h2>In the MCP today, and what comes next</h2><p>Read from top to bottom: what an assistant can use now, the first results to add, and every service built so far.</p>'+fig('mcp-picture','What the MCP holds today, what is added first, and the 102 services waiting in line. Each square is one service.'))
+    o+=P('.open-lead');o.append('<h2>In the MCP today, and what comes next</h2><p>Read from top to bottom: what an assistant can use now, the first results to add, and every service built so far.</p>'+fig('mcp-picture','What the MCP holds today, what is added first, and the 130 services waiting in line. Each square is one service.'))
     o+=P('#mcp-picture .info-n')
     o.append(f'<p>How to connect, what comes back, security, adding data, reference and help are on the <a href="{LIVE}platform-services.html">SERVIR MCP page</a>.</p>')
     o.append('<h2>Where it can answer today</h2>');o+=P('#mcp-holds .head-text p');o.append(fig('mcp-where','Colored where the MCP holds at least one map or table for the pack.'))
@@ -107,6 +107,35 @@ def at_risk_part():
     o+=f'<h3>{hd(b)}</h3><p>{ld(b)}</p><ol>'+''.join(f'<li><b>{l.b.get_text()}:</b> {l.decode_contents().split("</b>",1)[1]}</li>' for l in b.select('ol li'))+'</ol>'
     return [n for n in B(o,'html.parser').find_all(True,recursive=False)]
 i=next(i for i,n in enumerate(chap[4]) if n.name=='h2' and n.get_text().startswith('3. What you get'));chap[4][i:i]=at_risk_part()
+def plot_rows(n): return [(gt_(r.b),gt_(r.select_one('.gx-lab'))[len(gt_(r.b)):].strip(),gt_(r.select_one('.gx-val b')),gt_(r.select_one('.gx-val span')),r['title'].split(': ',1)[1]) for r in n.select('.gx-row')]
+gt_=lambda n:re.sub(r'\s+',' ',n.get_text(' ',strip=True)).replace(' ,',',').replace(' .','.')
+tab_=lambda h,rows:'<table><tr>'+''.join(f'<th>{x}</th>' for x in h)+'</tr>'+''.join('<tr><td><b>'+r[0]+'</b></td>'+''.join(f'<td>{x}</td>' for x in r[1:])+'</tr>' for r in rows)+'</table>'
+def table_of(t):
+    c=[[gt_(x) for x in r.find_all(['th','td'])] for r in t.find_all('tr')];return tab_(c[0],c[1:])
+def nodes(o):
+    x=B(o,'html.parser')
+    for a in x.find_all('a',href=True):
+        if not re.match(r'[a-z]+:|#',a['href']): a['href']=LIVE+a['href']
+    return [n for n in x.find_all(True,recursive=False)]
+def lifelines_part():
+    """Schools, clinics and power on seven past disasters, from the Global Risk page."""
+    n=B(open(R+'04-global-risk.html',encoding='utf-8').read(),'html.parser').select_one('#gr-lifelines');o=f'<h2>{gt_(n.h3)}</h2><p>{gt_(n.select_one(".g4-head p"))}</p>'
+    for c in n.select('.ll-3 > div'): o+=f'<h3>{gt_(c.h4)}</h3><p>{gt_(c.p)}</p>'+tab_(['Event','Place','Ours ÷ record','Million dollars, ours against the record'],[r[:4] for r in plot_rows(c)])
+    k=n.select('.g4-also');T=n.select('table');o+=f'<h3>{gt_(k[0])}</h3><p>{gt_(k[0].find_next("p"))}</p>{table_of(T[0])}<p>{gt_(T[0].find_next("p")).replace(", and the shading shows the share","")}</p><h3>{gt_(k[1])}</h3>{table_of(T[1])}<p>{gt_(T[1].find_next("p")).replace(" See the method, every test and the limits","")} <a href="methods/who-and-what-is-at-risk.html#infrastructure">See the method, every test and the limits</a></p>'
+    return nodes(o)
+def nrm_part():
+    """One verdict for each of 28 services, and the check on real actions, from the NRM page."""
+    p=B(open(R+'06-nrm.html',encoding='utf-8').read(),'html.parser');v,a=p.select_one('#nrm-verdicts'),p.select_one('#nrm-actions')
+    o=f'<h2>{gt_(v.h3)}</h2><p>{gt_(v.select_one(".g4-head p"))}</p>'+tab_(['Verdict','Services'],[(gt_(d.dt),d.dd.decode_contents()) for d in v.select('.sv-g > div')])
+    t=v.select_one('details table');h=[gt_(x) for x in t.select('thead th')];o+=f'<p>{v.select_one("dl").find_next_sibling("p").decode_contents()}</p>'+tab_(h,[[gt_(x) for x in r.find_all('td')] for r in t.select('tbody tr')])
+    c=a.select_one('.ll-3 > div');o+=f'<h2>{gt_(a.h3)}</h2><p>{gt_(a.select_one(".g4-head p"))}</p><h3>{gt_(c.h4)}</h3><p>{gt_(c.p).replace("The line is the 95% range.","The range in brackets is the 95% range.")}</p>'+tab_(['What','Where','Change against places nearby'],[(r[0],r[1],r[4]) for r in plot_rows(c)])
+    for d in a.select('.g4-two > div'): 
+        o+=f'<h3>{gt_(d.h4)}</h3>'
+        for x in d.find_all(['p','ul'],recursive=False): o+=str(x) if x.name=='ul' else f'<p>{x.decode_contents()}</p>'
+        if d.table: o+=table_of(d.table)
+    return nodes(o.replace(' class="sv-l"',''))
+i=next(i for i,n in enumerate(chap[4]) if n.name=='h2' and n.get_text().startswith('3. What you get'));chap[4][i:i]=lifelines_part()
+i=next(i for i,n in enumerate(chap[6]) if n.name=='h2' and n.get_text().startswith('8. Nepal and Peru'));chap[6][i:i]=nrm_part()
 mcpc=mcp_chapter()
 out=[];used=set()
 for name,k,i in DOCN:
