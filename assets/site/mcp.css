@@ -1,6 +1,12 @@
 /* The MCP page: the product and guide sections from source/mcp-guide.html. */
 .mp-addr{background:var(--night);color:var(--paper);padding:22px max(var(--web-gap),50% - 46.5rem);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 40px;border-top:1px solid rgb(235 241 246/.18)}
 .mp-addr p{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:16px;color:var(--t-c4d2dd)}.mp-addr b{font-weight:500;color:var(--t-ffffff)}
+/* the turning Earth behind the opening. mcp.js plays it, and the first picture stays for anyone who asks for less motion */
+.mp-top{background:var(--night);overflow:hidden}.mp-earth{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:60% 50%;pointer-events:none}
+.mp-credit{position:absolute;right:max(var(--web-gap),50% - 46.5rem);bottom:20px;z-index:1;display:flex;align-items:center;gap:14px;font-size:13px;color:var(--t-c4d2dd)}.mp-credit button{min-height:32px;padding:0 12px;border:1px solid currentColor;background:rgb(5 8 13/.6);color:inherit;font:500 13px/1 var(--font-body);cursor:pointer}.mp-credit button:hover{background:var(--paper);color:var(--ink)}
+.win.open.mp-top::before{background:linear-gradient(90deg,rgb(5 8 13/.86) 36%,rgb(5 8 13/.45) 50%,transparent 64%)!important}
+@media(max-width:1100px){.mp-earth{object-position:40% 50%}.win.open.mp-top::before{background:linear-gradient(90deg,rgb(5 8 13/.9) 40%,rgb(5 8 13/.66) 78%,rgb(5 8 13/.3))!important}}
+@media(max-width:640px){.win.open.mp-top::before{background:none!important}.mp-earth{height:min(54%,440px);object-position:71% 50%;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}.mp-credit{position:static;padding:0 var(--side) 24px;justify-content:space-between}}
 .view code{font-family:"Roboto Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.88em;overflow-wrap:anywhere}.mp-addr code{font-size:17px;color:var(--t-9fd0ee)}
 .mp-copy{min-height:32px;padding:0 12px;border:1px solid currentColor;background:transparent;color:inherit;font:500 13px/1 var(--font-body);cursor:pointer}.mp-copy:hover{background:var(--g-ffffff);color:var(--t-111a23)}
 .view .sec[id^=mcp]{scroll-margin-top:0}.view .sec[id^=mcp] h3[id]{scroll-margin-top:24px}

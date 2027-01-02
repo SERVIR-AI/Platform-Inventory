@@ -8,6 +8,18 @@
     });
     return b;
   };
+  // The Earth turns only while it is on screen, and never by itself for anyone who asks for less motion or less data.
+  const earth = document.querySelector('.mp-earth');
+  if (earth) {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)'), button = document.createElement('button'); button.type = 'button';
+    let on = !calm.matches && !navigator.connection?.saveData, seen = true;
+    const say = () => { button.textContent = on ? 'Pause the globe' : 'Turn the globe'; };
+    const run = () => { if (on && seen) earth.play().catch((e) => { if (e.name === 'NotAllowedError') { on = false; say(); } }); else earth.pause(); say(); };
+    button.addEventListener('click', () => { on = !on; run(); });
+    calm.addEventListener('change', () => { on = !calm.matches; run(); });
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(earth);
+    document.querySelector('.mp-credit').append(button); say();
+  }
   for (const pre of document.querySelectorAll('pre.mp-code')) {
     const box = document.createElement('div'); box.className = 'mp-codebox'; pre.before(box); box.append(pre, copy(pre.textContent, 'Copy this example')); pre.tabIndex = 0;
   }

@@ -72,7 +72,7 @@ def write(v):
 {js}</body></html>
 '''
     s=re.sub(r'href="?((?:#|'+re.escape(LIVE)+r')[^"\s>]*)"?',lambda m:f'href="{href(v,m[1])}"',s)
-    s=re.sub(r'((?:src|href)="|url\()assets/([^"/)]+)',lambda m:m[1]+asset(v,m[2]),s)
+    s=re.sub(r'((?:src|href|poster)="|url\()assets/([^"/)]+)',lambda m:m[1]+asset(v,m[2]),s)
     for a in('id','for','aria-labelledby','aria-controls','popovertarget'): s=re.sub(rf'(\s{a}=")([^"]+)"',lambda m:m[1]+was(v,m[2])+'"',s)
     s=re.sub(r'url\(#([^)]+)\)',lambda m:f'url(#{was(v,m[1])})',s)
     put(FILE[v],s)
