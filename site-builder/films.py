@@ -14,7 +14,7 @@ def film(v):
 <header><h2 id="{v}-film-h">{e(f["heading"])}</h2><p>{e(f["lead"])}</p></header>
 <div class="film-box"{f' data-youtube="{e(f["youtube"])}"' if f.get("youtube") else ""}>{f'<img src="assets/film-{f["key"]}.jpg" alt="" width="1280" height="720">' if f.get("youtube") else f"""<video playsinline preload="none" poster="assets/film-{f["key"]}.jpg" src="{f["src"]}" aria-label="Film: {e(f["title"])}"></video>"""}<button type="button" class="film-go" aria-label="Play the film, {f["length"]} minutes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>Play film</span><small>{f["length"]}</small></button><p class="film-no" role="status" hidden>The film did not load. Check your connection and try again.</p></div>
 <ol class="film-parts" aria-label="Chapters of the film">{ps}</ol>
-<div class="film-more"><p>{e(f["note"])}</p><details><summary>Read the words of the film</summary><div class="film-words">{spoken(f)}</div></details></div>
+<div class="film-more"><p>{e(f["note"])}{f' <a href="https://www.youtube.com/watch?v={e(f["youtube"])}">Watch on YouTube</a>' if f.get("youtube") else ""}</p><details><summary>Read the words of the film</summary><div class="film-words">{spoken(f)}</div></details></div>
 </div></section>'''
 def add_film(s,v):
     """Right after the caution line of a platform page, or after the page menu where there is none."""

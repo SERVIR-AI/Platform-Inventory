@@ -23,6 +23,7 @@
 .film-parts [aria-current]{box-shadow:inset 4px 0 var(--film);background:var(--space-800);padding-left:16px}
 .film-more{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;align-items:baseline}
 .view .film-more>p{font-size:14px;color:var(--text-on-dark-caption)}
+.view .film-more a{color:var(--text-on-dark);text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:8px 0}
 .film-more summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:16px;text-decoration:underline;text-underline-offset:4px}
 .film-more details[open]{flex-basis:100%}
 .film-words{columns:2;column-gap:40px;max-height:60vh;overflow:auto;padding:8px 0}
