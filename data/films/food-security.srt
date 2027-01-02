@@ -1,0 +1,640 @@
+1
+00:00:01,800 --> 00:00:05,150
+Picture a family near Monze, in southern Zambia.
+
+2
+00:00:05,750 --> 00:00:08,900
+They have one field of maize, and one grain store.
+
+3
+00:00:09,500 --> 00:00:12,929
+In February of 2024, the rain stopped.
+
+4
+00:00:13,529 --> 00:00:17,809
+Across their province, for every 10 hectares of maize that were planted,
+
+5
+00:00:17,809 --> 00:00:20,019
+about 9 were never harvested.
+
+6
+00:00:21,070 --> 00:00:24,250
+But a family doesn’t go hungry the day the rain stops.
+
+7
+00:00:24,250 --> 00:00:26,410
+There’s still some food in the store.
+
+8
+00:00:26,410 --> 00:00:30,289
+It runs down, week by week, and the hardest months come later,
+
+9
+00:00:30,289 --> 00:00:32,210
+before the next harvest.
+
+10
+00:00:32,210 --> 00:00:36,990
+So there’s a gap between the day the crop fails and the day the store is empty.
+
+11
+00:00:36,990 --> 00:00:39,740
+That gap is the time we have to help.
+
+12
+00:00:40,890 --> 00:00:44,909
+If it were your job to send that help, you’d have four questions.
+
+13
+00:00:44,909 --> 00:00:48,390
+Where will food run short? When? For whom?
+
+14
+00:00:48,390 --> 00:00:49,960
+And how sure are we?
+
+15
+00:00:51,009 --> 00:00:52,450
+Here’s our vision.
+
+16
+00:00:52,450 --> 00:00:57,950
+Any country that works with SERVIR should be able to ask those four questions while there’s still food in the store,
+
+17
+00:00:57,950 --> 00:01:01,710
+and get an answer it can check, and improve with its own data.
+
+18
+00:01:01,710 --> 00:01:04,359
+That’s the Food Security Platform.
+
+19
+00:01:05,939 --> 00:01:09,280
+Today, the answers sit in different places.
+
+20
+00:01:09,280 --> 00:01:13,180
+One group watches the crops. Another tracks prices.
+
+21
+00:01:13,180 --> 00:01:17,239
+Another rates hunger. Each of them sees one piece,
+
+22
+00:01:17,239 --> 00:01:20,590
+and it’s hard to follow the trouble from one piece to the next.
+
+23
+00:01:21,540 --> 00:01:24,780
+So our approach is to follow the shock.
+
+24
+00:01:24,780 --> 00:01:28,060
+A drought doesn’t go straight from the sky to the dinner table.
+
+25
+00:01:28,060 --> 00:01:32,439
+It passes through five links. The field. The farm.
+
+26
+00:01:32,439 --> 00:01:35,719
+The harvest. The roads, mills and stores.
+
+27
+00:01:35,719 --> 00:01:37,799
+And then the people.
+
+28
+00:01:37,799 --> 00:01:41,840
+At every link it can get worse, or somebody can soften it.
+
+29
+00:01:41,840 --> 00:01:44,849
+And at every link, there’s something we can measure.
+
+30
+00:01:45,900 --> 00:01:48,280
+We watch the whole world first,
+
+31
+00:01:48,280 --> 00:01:50,760
+197 countries and territories,
+
+32
+00:01:50,760 --> 00:01:52,329
+so we know where to look.
+
+33
+00:01:52,930 --> 00:01:57,450
+Then, in six places, we test the whole chain up close.
+
+34
+00:01:57,450 --> 00:01:58,739
+Zambia is one of them.
+
+35
+00:01:59,489 --> 00:02:02,739
+So let’s go back to that February, and follow the drought.
+
+36
+00:02:04,439 --> 00:02:07,640
+This is the picture at the center of our page.
+
+37
+00:02:07,640 --> 00:02:12,270
+Five rows, one for each link, and every box is a part we’re building.
+
+38
+00:02:12,870 --> 00:02:15,629
+Green passes its test in some places.
+
+39
+00:02:15,629 --> 00:02:19,610
+Amber is built, but not tested. Red failed.
+
+40
+00:02:19,610 --> 00:02:22,180
+And a dashed line means it isn’t built yet.
+
+41
+00:02:22,830 --> 00:02:25,039
+Now let that drought walk down it.
+
+42
+00:02:25,889 --> 00:02:29,449
+Row one is the field. What’s growing, and when?
+
+43
+00:02:29,449 --> 00:02:31,229
+There are three parts.
+
+44
+00:02:31,229 --> 00:02:33,389
+Field boundaries find the farmland.
+
+45
+00:02:33,389 --> 00:02:35,289
+Crop type picks out the maize,
+
+46
+00:02:35,289 --> 00:02:38,360
+starting from a satellite map called WorldCereal.
+
+47
+00:02:38,960 --> 00:02:41,840
+And crop calendars, from a network called GEOGLAM,
+
+48
+00:02:41,840 --> 00:02:44,370
+give the planting and harvest dates.
+
+49
+00:02:45,219 --> 00:02:47,080
+Row two is the farm.
+
+50
+00:02:47,080 --> 00:02:51,400
+What could make a dry year better, or worse? Four parts.
+
+51
+00:02:51,400 --> 00:02:55,669
+Irrigation, fertilizer, plowing, and pests and disease.
+
+52
+00:02:56,270 --> 00:02:58,099
+Fertilizer passes in part.
+
+53
+00:02:58,699 --> 00:03:02,469
+Irrigation failed its test in Africa, so we don’t lean on it.
+
+54
+00:03:03,419 --> 00:03:07,360
+Row three is the harvest. What will survive?
+
+55
+00:03:07,360 --> 00:03:08,740
+Three parts.
+
+56
+00:03:08,740 --> 00:03:11,330
+Crop condition watches the season from space.
+
+57
+00:03:11,930 --> 00:03:15,259
+Here are the fields near Monze in February of 2020.
+
+58
+00:03:16,110 --> 00:03:18,840
+And here they are in February of 2024.
+
+59
+00:03:20,490 --> 00:03:23,830
+Yield and production estimates how much grain is left.
+
+60
+00:03:23,830 --> 00:03:27,979
+And rangeland follows the grass, for families who live from their herds.
+
+61
+00:03:28,930 --> 00:03:32,169
+Row four is the roads, mills and stores.
+
+62
+00:03:32,169 --> 00:03:34,460
+Can food get there? Two parts.
+
+63
+00:03:35,060 --> 00:03:38,580
+Mills and storage maps where grain is kept and milled,
+
+64
+00:03:38,580 --> 00:03:40,849
+and that map still has too many gaps.
+
+65
+00:03:41,449 --> 00:03:44,909
+Roads and markets holds the road network, the trade between countries,
+
+66
+00:03:44,909 --> 00:03:46,319
+and the prices.
+
+67
+00:03:47,270 --> 00:03:51,870
+And row five is the people. Who runs short? Three parts.
+
+68
+00:03:51,870 --> 00:03:56,229
+Who is hungry passes on the ratings of trained analysts, unchanged.
+
+69
+00:03:56,229 --> 00:04:01,669
+Food shocks works out what a lost harvest or a lost road does to the food people can get.
+
+70
+00:04:01,669 --> 00:04:04,139
+And help to farmers isn’t built yet.
+
+71
+00:04:05,090 --> 00:04:09,229
+Down the side runs climate change, because it touches every row.
+
+72
+00:04:11,150 --> 00:04:13,069
+So those are the parts.
+
+73
+00:04:13,069 --> 00:04:15,800
+Here’s how they work together, on our one drought.
+
+74
+00:04:16,399 --> 00:04:19,519
+The calendar says which weeks the maize needs rain.
+
+75
+00:04:19,519 --> 00:04:22,579
+The crop map says which fields to look at.
+
+76
+00:04:22,579 --> 00:04:24,589
+Crop condition shows that they’re failing.
+
+77
+00:04:25,189 --> 00:04:27,350
+Now take what the country needs to eat,
+
+78
+00:04:27,350 --> 00:04:31,389
+subtract the harvest and what’s in store, and you have the gap.
+
+79
+00:04:31,389 --> 00:04:33,389
+For three past droughts in Zambia,
+
+80
+00:04:33,389 --> 00:04:36,870
+our gap came within eight percent of the nearest record.
+
+81
+00:04:36,870 --> 00:04:40,660
+Other records are lower, so that’s a good sign, and not a proof.
+
+82
+00:04:41,709 --> 00:04:45,350
+Next, the roads say how food can reach that gap.
+
+83
+00:04:45,350 --> 00:04:47,610
+Close this one, the Luangwa Bridge,
+
+84
+00:04:47,610 --> 00:04:52,639
+and the drive from Lusaka to Chipata gets 316 kilometers longer.
+
+85
+00:04:53,240 --> 00:04:56,250
+And prices say who can still afford what arrives.
+
+86
+00:04:56,850 --> 00:05:00,579
+Each part answers one question, and hands the answer to the next.
+
+87
+00:05:01,930 --> 00:05:03,730
+Why not build just one of them?
+
+88
+00:05:03,730 --> 00:05:07,110
+Because any one part, on its own, can fool you.
+
+89
+00:05:07,110 --> 00:05:12,310
+Take Abala, a district in Niger that lost nearly all its harvest in 2021.
+
+90
+00:05:12,310 --> 00:05:16,730
+In our model, with the roads open, it loses about a third of its food.
+
+91
+00:05:16,730 --> 00:05:20,129
+With the roads cut, it loses almost all of it.
+
+92
+00:05:20,129 --> 00:05:23,050
+Same failed harvest, very different year.
+
+93
+00:05:23,050 --> 00:05:27,720
+That model hasn’t passed its tests, so take it as a lesson, and not a finding.
+
+94
+00:05:28,970 --> 00:05:31,920
+What holds it all together is one shared table.
+
+95
+00:05:32,519 --> 00:05:35,199
+Every part writes its answer the same way.
+
+96
+00:05:35,199 --> 00:05:39,350
+What, where, when, how sure, and where it came from.
+
+97
+00:05:39,949 --> 00:05:44,350
+So if your hub has a better crop map, we can test it, swap in that one part,
+
+98
+00:05:44,350 --> 00:05:46,319
+and leave the rest as it was.
+
+99
+00:05:47,470 --> 00:05:49,230
+And it doesn’t stop at food.
+
+100
+00:05:49,230 --> 00:05:52,050
+A flood map from our sister platform, Global Risk,
+
+101
+00:05:52,050 --> 00:05:54,040
+could show which roads to close.
+
+102
+00:05:54,689 --> 00:05:58,290
+Results that pass review go into one SERVIR data catalog,
+
+103
+00:05:58,290 --> 00:06:01,269
+and from there you’ll be able to ask about them in plain words,
+
+104
+00:06:01,269 --> 00:06:03,740
+and see where each answer came from.
+
+105
+00:06:05,519 --> 00:06:07,730
+So here’s the real question.
+
+106
+00:06:07,730 --> 00:06:09,959
+Would it have warned that family in time?
+
+107
+00:06:10,899 --> 00:06:12,610
+We went back and checked.
+
+108
+00:06:12,610 --> 00:06:16,110
+We write down what counts as a pass before we look at the score,
+
+109
+00:06:16,110 --> 00:06:19,810
+and a forecast can only use what was known on that day.
+
+110
+00:06:20,759 --> 00:06:24,550
+First, could we see the damage from space? Yes.
+
+111
+00:06:24,550 --> 00:06:28,199
+We ranked Zambia’s ten provinces by how green the maize was,
+
+112
+00:06:28,199 --> 00:06:30,970
+and compared that with the harvest survey.
+
+113
+00:06:30,970 --> 00:06:34,899
+The order was nearly the same, and the south was hit hardest.
+
+114
+00:06:35,939 --> 00:06:39,750
+Second, could we have forecast that harvest? No.
+
+115
+00:06:39,750 --> 00:06:43,310
+For the south, we said 23 percent below normal.
+
+116
+00:06:43,310 --> 00:06:45,480
+It was closer to 93.
+
+117
+00:06:45,480 --> 00:06:48,889
+That’s the difference between a hard year and an empty store.
+
+118
+00:06:50,329 --> 00:06:52,379
+So we went looking for the reason.
+
+119
+00:06:52,379 --> 00:06:55,810
+Our model was built to guess how much grain a field gives.
+
+120
+00:06:55,810 --> 00:06:59,250
+But most of these fields were never harvested at all.
+
+121
+00:06:59,250 --> 00:07:01,620
+We’d been asking the wrong question.
+
+122
+00:07:01,620 --> 00:07:04,009
+Now we’re teaching it to ask a new one.
+
+123
+00:07:04,009 --> 00:07:05,949
+How many fields will be lost?
+
+124
+00:07:07,290 --> 00:07:09,670
+Our first two tries at that have failed.
+
+125
+00:07:09,670 --> 00:07:13,730
+So that one is still open, and it’s on the page for everyone to see.
+
+126
+00:07:15,610 --> 00:07:17,230
+So where are we?
+
+127
+00:07:17,230 --> 00:07:20,910
+This is the whole plan, at the start of 2027.
+
+128
+00:07:20,910 --> 00:07:23,170
+It has 79 parts.
+
+129
+00:07:23,170 --> 00:07:26,209
+27 pass their test in some places.
+
+130
+00:07:26,209 --> 00:07:28,850
+14 are built, but not tested.
+
+131
+00:07:28,850 --> 00:07:32,009
+23 have failed, and we hold those back.
+
+132
+00:07:32,009 --> 00:07:35,079
+The rest are waiting for data, or not built yet.
+
+133
+00:07:36,129 --> 00:07:38,870
+We’re better at watching than at forecasting.
+
+134
+00:07:38,870 --> 00:07:41,699
+We can follow maize through a season in Zambia.
+
+135
+00:07:42,300 --> 00:07:44,060
+In the dry counties of Kenya,
+
+136
+00:07:44,060 --> 00:07:47,889
+we can see a few months ahead for the pasture that herds depend on.
+
+137
+00:07:48,490 --> 00:07:53,370
+But in most of Africa, a simple guess still beats our harvest forecast.
+
+138
+00:07:53,370 --> 00:07:58,779
+And the model that follows a shock all the way to prices hasn’t matched a past crisis yet.
+
+139
+00:07:59,930 --> 00:08:03,730
+None of it is live, and nobody outside our team has reviewed it.
+
+140
+00:08:03,730 --> 00:08:06,699
+So please, don’t use it for decisions yet.
+
+141
+00:08:08,689 --> 00:08:10,529
+Three things come next.
+
+142
+00:08:10,529 --> 00:08:13,970
+First, one full maize season in Zambia.
+
+143
+00:08:13,970 --> 00:08:15,990
+We write down our view before the harvest,
+
+144
+00:08:15,990 --> 00:08:19,720
+and then put it next to the official numbers, right or wrong.
+
+145
+00:08:20,319 --> 00:08:23,269
+Second, take what works to the other five places.
+
+146
+00:08:23,870 --> 00:08:27,379
+And third, get people outside our team to check it.
+
+147
+00:08:28,730 --> 00:08:30,670
+And that’s where you come in.
+
+148
+00:08:30,670 --> 00:08:34,230
+Every hub knows things that no satellite can see.
+
+149
+00:08:34,230 --> 00:08:36,509
+Harvest records, district by district.
+
+150
+00:08:36,509 --> 00:08:37,909
+Which mills are really open.
+
+151
+00:08:37,909 --> 00:08:40,549
+Which road washes out first.
+
+152
+00:08:40,549 --> 00:08:44,210
+Each one can fix a link in the chain, or show us that we’re wrong,
+
+153
+00:08:44,210 --> 00:08:46,120
+and both of those help.
+
+154
+00:08:47,269 --> 00:08:49,629
+So let’s go back to that family near Monze.
+
+155
+00:08:49,629 --> 00:08:52,990
+The next time the rain stops, we can see it from space.
+
+156
+00:08:52,990 --> 00:08:55,730
+We can follow it from the field to the road.
+
+157
+00:08:55,730 --> 00:08:58,330
+But we can’t tell you how much is left in that store,
+
+158
+00:08:58,330 --> 00:09:01,190
+because no satellite can see inside it.
+
+159
+00:09:01,190 --> 00:09:03,919
+But somebody knows. Maybe it’s you.
+
+160
+00:09:05,669 --> 00:09:08,460
+SERVIR. Connecting space to village.
+

@@ -1,0 +1,576 @@
+1
+00:00:01,800 --> 00:00:04,549
+Picture a school on the coast of Jamaica.
+
+2
+00:00:05,500 --> 00:00:10,169
+A few hundred children, a metal roof, and a yard that looks out at the sea.
+
+3
+00:00:10,769 --> 00:00:14,529
+If you were responsible for it, you’d have three questions.
+
+4
+00:00:14,529 --> 00:00:16,850
+What is heading our way right now?
+
+5
+00:00:16,850 --> 00:00:20,850
+What should we expect in an ordinary year, and in a terrible one?
+
+6
+00:00:20,850 --> 00:00:23,960
+And how will that change as the climate warms?
+
+7
+00:00:24,910 --> 00:00:27,390
+Today the answers are scattered.
+
+8
+00:00:27,390 --> 00:00:30,910
+One group has a flood map, another has an earthquake model,
+
+9
+00:00:30,910 --> 00:00:33,630
+and somebody else keeps the hurricane records.
+
+10
+00:00:33,630 --> 00:00:38,030
+They use different units, and a different idea of what a bad year looks like.
+
+11
+00:00:38,030 --> 00:00:42,859
+So you can’t compare them, and you can’t tell which danger deserves the money.
+
+12
+00:00:43,810 --> 00:00:45,369
+Here’s our vision.
+
+13
+00:00:45,369 --> 00:00:49,649
+Any country that works with SERVIR should be able to ask those three questions,
+
+14
+00:00:49,649 --> 00:00:54,609
+about any community and any natural hazard, and get answers it can compare,
+
+15
+00:00:54,609 --> 00:00:57,530
+check, and improve with its own data.
+
+16
+00:00:57,530 --> 00:00:59,840
+That’s the Global Risk Platform.
+
+17
+00:01:01,359 --> 00:01:04,480
+The approach is one chain with four links.
+
+18
+00:01:04,480 --> 00:01:08,400
+The hazard: how strong, how often, and where.
+
+19
+00:01:08,400 --> 00:01:11,760
+The exposure: who and what is in the way.
+
+20
+00:01:11,760 --> 00:01:17,120
+The damage: what that strength does to that kind of building, crop, or person.
+
+21
+00:01:17,120 --> 00:01:21,230
+And the risk: what it adds up to over many years.
+
+22
+00:01:22,180 --> 00:01:24,859
+Every hazard goes through that same chain.
+
+23
+00:01:24,859 --> 00:01:26,459
+There are 23 of them,
+
+24
+00:01:26,459 --> 00:01:30,900
+from river floods and hurricanes to earthquakes, drought, wildfire,
+
+25
+00:01:30,900 --> 00:01:33,010
+landslides, and dust.
+
+26
+00:01:33,959 --> 00:01:37,840
+And every model starts with open data that covers the whole world,
+
+27
+00:01:37,840 --> 00:01:41,790
+so no country has to wait for perfect data before it begins.
+
+28
+00:01:42,439 --> 00:01:46,519
+Where somebody has something better, it replaces just that one link,
+
+29
+00:01:46,519 --> 00:01:49,109
+and the rest of the chain stays as it was.
+
+30
+00:01:50,819 --> 00:01:54,659
+Let’s walk down the chain with one hazard, hurricane wind,
+
+31
+00:01:54,659 --> 00:01:57,060
+and look at what goes into each link.
+
+32
+00:01:57,060 --> 00:02:01,219
+Jamaica’s own storm records are far too short to plan with.
+
+33
+00:02:01,219 --> 00:02:04,219
+So we start with a data set called STORM.
+
+34
+00:02:04,219 --> 00:02:07,579
+It holds 10,000 years of simulated hurricanes,
+
+35
+00:02:07,579 --> 00:02:10,289
+built from the statistics of real ones.
+
+36
+00:02:10,939 --> 00:02:14,939
+For each storm, a wind model turns the track, the pressure,
+
+37
+00:02:14,939 --> 00:02:18,530
+and the size into wind speed on the ground.
+
+38
+00:02:19,280 --> 00:02:21,960
+Other hazards have their own starting point.
+
+39
+00:02:21,960 --> 00:02:26,759
+River floods use depth maps from the European Commission’s Joint Research Centre.
+
+40
+00:02:26,759 --> 00:02:30,870
+Earthquakes use shaking maps from the Global Earthquake Model.
+
+41
+00:02:31,919 --> 00:02:33,919
+Next, exposure.
+
+42
+00:02:33,919 --> 00:02:38,400
+WorldPop estimates how many people live in each small square of land.
+
+43
+00:02:38,400 --> 00:02:41,520
+Satellite maps, like the Global Human Settlement Layer,
+
+44
+00:02:41,520 --> 00:02:44,669
+show where the buildings are and how large they are.
+
+45
+00:02:45,719 --> 00:02:47,400
+Then damage.
+
+46
+00:02:47,400 --> 00:02:52,800
+A damage curve says what share of a building’s value is lost at a given wind speed.
+
+47
+00:02:52,800 --> 00:02:55,319
+One school has a roof that is strapped down.
+
+48
+00:02:55,319 --> 00:02:57,639
+Another has loose metal sheets.
+
+49
+00:02:57,639 --> 00:03:00,150
+Same wind, very different curve.
+
+50
+00:03:01,199 --> 00:03:03,199
+And last, the years.
+
+51
+00:03:03,199 --> 00:03:08,000
+We run thousands of simulated years, and write down what each one costs.
+
+52
+00:03:08,000 --> 00:03:10,639
+That list is called a year loss table.
+
+53
+00:03:10,639 --> 00:03:15,469
+It tells you what an average year costs, and how bad a rare one can get.
+
+54
+00:03:16,979 --> 00:03:20,580
+Now, that table is what holds the platform together,
+
+55
+00:03:20,580 --> 00:03:24,289
+because every hazard ends in the same kind of table.
+
+56
+00:03:25,240 --> 00:03:26,759
+Think about a hurricane.
+
+57
+00:03:26,759 --> 00:03:30,199
+The wind and the rising sea arrive on the same day,
+
+58
+00:03:30,199 --> 00:03:33,840
+so in our simulated years they come from the same storm.
+
+59
+00:03:33,840 --> 00:03:38,280
+Count them separately, and you miss how bad that one day really is.
+
+60
+00:03:38,280 --> 00:03:41,360
+We also decide which model owns each loss,
+
+61
+00:03:41,360 --> 00:03:44,789
+so a flooded house is never counted twice.
+
+62
+00:03:45,840 --> 00:03:49,240
+Once that works, our school gets an answer it can use.
+
+63
+00:03:49,240 --> 00:03:51,139
+Is it the wind, the water,
+
+64
+00:03:51,139 --> 00:03:54,469
+or the shaking ground that costs this place the most?
+
+65
+00:03:55,719 --> 00:03:57,719
+And it doesn’t stop at buildings.
+
+66
+00:03:57,719 --> 00:04:01,629
+Our two sister platforms follow food and the land itself.
+
+67
+00:04:01,629 --> 00:04:05,180
+A flood map from here can meet a crop map from Food Security,
+
+68
+00:04:05,180 --> 00:04:08,270
+or a wetland map from Natural Resource Management.
+
+69
+00:04:08,270 --> 00:04:11,900
+Results that pass review go into one SERVIR data catalog,
+
+70
+00:04:11,900 --> 00:04:15,389
+and from there you’ll be able to ask about them in plain words,
+
+71
+00:04:15,389 --> 00:04:19,230
+through an AI assistant, and see where each answer came from.
+
+72
+00:04:20,939 --> 00:04:23,980
+So how do we know if any of it is right?
+
+73
+00:04:23,980 --> 00:04:26,459
+Every model is built the same way.
+
+74
+00:04:26,459 --> 00:04:30,060
+We start from a published method, run it on open data,
+
+75
+00:04:30,060 --> 00:04:33,170
+and then compare it with something that really happened.
+
+76
+00:04:33,769 --> 00:04:36,209
+Measured winds. River gauges.
+
+77
+00:04:36,209 --> 00:04:38,519
+Floods that satellites saw.
+
+78
+00:04:39,569 --> 00:04:43,370
+Wherever we can, we use records the model has never seen,
+
+79
+00:04:43,370 --> 00:04:46,680
+and we write down the failures next to the passes.
+
+80
+00:04:48,129 --> 00:04:49,129
+Here’s one.
+
+81
+00:04:49,129 --> 00:04:53,759
+In October of 2025, Hurricane Melissa hit Jamaica.
+
+82
+00:04:54,360 --> 00:04:57,079
+We asked our model how strong the wind had been,
+
+83
+00:04:57,079 --> 00:05:00,389
+and compared that with weather stations.
+
+84
+00:05:00,990 --> 00:05:02,790
+We were much too high.
+
+85
+00:05:02,790 --> 00:05:05,149
+(The film shows both figures.)
+
+87
+00:05:08,649 --> 00:05:10,689
+So we went looking for the reason.
+
+88
+00:05:10,689 --> 00:05:14,529
+Melissa was fierce, but its core was very small.
+
+89
+00:05:14,529 --> 00:05:17,610
+Our model had guessed the storm’s width from its pressure,
+
+90
+00:05:17,610 --> 00:05:19,879
+and drew it far too wide.
+
+91
+00:05:20,480 --> 00:05:24,519
+When we gave it the measured width, the answer came down.
+
+92
+00:05:24,519 --> 00:05:27,360
+Still a little high, but close enough to pass,
+
+93
+00:05:27,360 --> 00:05:30,269
+and now we know what to check in the next storm.
+
+94
+00:05:31,720 --> 00:05:33,879
+Not every story ends that well.
+
+95
+00:05:33,879 --> 00:05:36,639
+For the 2023 earthquake in Türkiye,
+
+96
+00:05:36,639 --> 00:05:40,439
+our model gives only about a sixth of the loss that was reported.
+
+97
+00:05:40,439 --> 00:05:44,310
+That one is still open, and it’s on our list for everyone to see.
+
+98
+00:05:45,660 --> 00:05:48,060
+Every hazard gets that treatment.
+
+99
+00:05:48,060 --> 00:05:51,529
+This is the full list, with the latest test for each one.
+
+100
+00:05:56,579 --> 00:06:01,170
+For coasts, the 10-year water level comes out 9 centimeters off.
+
+101
+00:06:05,220 --> 00:06:09,850
+For wildfire, 104 of 108 checks pass.
+
+102
+00:06:13,899 --> 00:06:15,339
+Dust is weaker.
+
+103
+00:06:15,339 --> 00:06:19,769
+It finds the dusty places, but it miscounts the dusty days.
+
+104
+00:06:26,069 --> 00:06:27,589
+So where are we?
+
+105
+00:06:27,589 --> 00:06:31,459
+This is the status at the end of 2026.
+
+106
+00:06:32,310 --> 00:06:35,509
+The average year is the clock that’s furthest along.
+
+107
+00:06:35,509 --> 00:06:38,310
+All 23 hazards have a working model.
+
+108
+00:06:38,310 --> 00:06:41,949
+21 pass their tests in some places and not in others,
+
+109
+00:06:41,949 --> 00:06:44,259
+and 2 are still in testing.
+
+110
+00:06:45,209 --> 00:06:48,410
+And these are real results, not drawings.
+
+111
+00:06:48,410 --> 00:06:50,490
+Landslides in Costa Rica.
+
+112
+00:06:50,490 --> 00:06:54,839
+An ice storm in southern China. Water stress in Kenya.
+
+113
+00:06:58,389 --> 00:07:00,629
+Coastal floods in Bangladesh.
+
+114
+00:07:00,629 --> 00:07:02,870
+Avalanches in the Swiss Alps.
+
+115
+00:07:02,870 --> 00:07:07,860
+Each one has been checked on real data, and each one still has its limits.
+
+116
+00:07:11,910 --> 00:07:13,990
+The other two clocks are behind.
+
+117
+00:07:13,990 --> 00:07:18,149
+For what’s happening now, we mostly have existing tools to connect to,
+
+118
+00:07:18,149 --> 00:07:19,589
+or nothing yet.
+
+119
+00:07:19,589 --> 00:07:22,389
+For the future climate, 5 models are built,
+
+120
+00:07:22,389 --> 00:07:24,579
+and none of those has been tested.
+
+121
+00:07:25,629 --> 00:07:28,389
+The hazard maps are stronger than the loss figures,
+
+122
+00:07:28,389 --> 00:07:30,790
+so please don’t rely on the losses yet.
+
+123
+00:07:30,790 --> 00:07:34,029
+We’ve joined the hazards together only on practice data,
+
+124
+00:07:34,029 --> 00:07:35,980
+never for a real country.
+
+125
+00:07:36,829 --> 00:07:39,750
+And nobody outside our team has reviewed this work.
+
+126
+00:07:39,750 --> 00:07:43,060
+It’s tested, but it’s not approved for decisions.
+
+127
+00:07:45,149 --> 00:07:46,990
+Three things come next.
+
+128
+00:07:46,990 --> 00:07:50,819
+First, connect these models to live forecasts.
+
+129
+00:07:51,420 --> 00:07:54,540
+SERVIR has 12 documented hazard services,
+
+130
+00:07:54,540 --> 00:07:58,009
+and 11 of them need answers in near real time.
+
+131
+00:07:59,660 --> 00:08:03,180
+Second, get outside experts to review the work.
+
+132
+00:08:03,180 --> 00:08:07,769
+And third, add up every hazard for one real country.
+
+133
+00:08:09,120 --> 00:08:10,800
+And that’s where you come in.
+
+134
+00:08:10,800 --> 00:08:13,920
+Every hub knows things that no satellite can see.
+
+135
+00:08:13,920 --> 00:08:15,319
+A river gauge record.
+
+136
+00:08:15,319 --> 00:08:17,759
+A map of a flood that people remember.
+
+137
+00:08:17,759 --> 00:08:19,959
+A survey of school buildings.
+
+138
+00:08:19,959 --> 00:08:24,040
+Each one can replace a link in the chain, or show us that we’re wrong,
+
+139
+00:08:24,040 --> 00:08:25,949
+and both of those help.
+
+140
+00:08:27,000 --> 00:08:29,000
+So let’s go back to that school.
+
+141
+00:08:29,000 --> 00:08:32,519
+Today, we can estimate how often strong wind reaches it.
+
+142
+00:08:32,519 --> 00:08:34,759
+We can’t tell you whether the roof would hold,
+
+143
+00:08:34,759 --> 00:08:37,559
+because nobody has told us how that roof was built.
+
+144
+00:08:37,559 --> 00:08:40,149
+But somebody knows. Maybe it’s you.
+
+145
+00:08:41,600 --> 00:08:44,990
+SERVIR. Connecting space to village.
+

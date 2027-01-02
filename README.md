@@ -134,6 +134,16 @@ the sandbox, not the script. GitHub Actions runners reach it fine.
 
 The build also writes the document export from `source/document.html`.
 
+## Changing a film
+
+Each platform page and `01-architecture.html` have a film near the top. Everything about it is in [`data/films.json`](data/films.json).
+
+1. Put the new film in [`films/`](films/), at most 100 MB, and its captions in `data/films/`. The captions also make the written words on the page.
+2. Save a picture from the film as `assets/site/film-<key>.jpg` (1280 by 720).
+3. In `data/films.json`, set the length and the second at which each chapter starts. Then build as above.
+
+If a film is on YouTube, add `"youtube": "<video id>"` to its entry. The page then plays it from there, and `src` is not used.
+
 ## Updating the document and the slides
 
 The document and the slides have their own words, so change a fact in `source/document.html` and `source/slides.json` too.

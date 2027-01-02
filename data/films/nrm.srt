@@ -1,0 +1,864 @@
+1
+00:00:01,800 --> 00:00:07,269
+Picture a forest in Peru’s Amazon, and say it’s your job to look after it.
+
+2
+00:00:07,870 --> 00:00:11,210
+In one satellite picture, it’s solid green.
+
+3
+00:00:11,210 --> 00:00:14,269
+In the next, there’s a pale hole in it.
+
+4
+00:00:14,269 --> 00:00:17,379
+Something happened here, and you weren’t there to see it.
+
+5
+00:00:18,329 --> 00:00:22,789
+You’d have five questions. What changed? Was it allowed?
+
+6
+00:00:22,789 --> 00:00:25,469
+What went with it? Did it come back?
+
+7
+00:00:25,469 --> 00:00:27,179
+And what should we do next?
+
+8
+00:00:28,329 --> 00:00:30,789
+Today the answers are scattered.
+
+9
+00:00:30,789 --> 00:00:32,250
+One system sends you an alert.
+
+10
+00:00:32,250 --> 00:00:34,990
+Another keeps the park boundaries.
+
+11
+00:00:34,990 --> 00:00:37,969
+Somebody else knows how much carbon was standing there.
+
+12
+00:00:37,969 --> 00:00:41,810
+And who goes back in five years, to see if the trees returned?
+
+13
+00:00:41,810 --> 00:00:43,990
+Each of them has one piece.
+
+14
+00:00:43,990 --> 00:00:47,219
+Nobody can tell you the whole story of that one patch.
+
+15
+00:00:48,170 --> 00:00:49,649
+Here’s our vision.
+
+16
+00:00:49,649 --> 00:00:53,649
+Any country that works with SERVIR should be able to pick any patch of its land,
+
+17
+00:00:53,649 --> 00:00:58,270
+and follow its story, from the first alert all the way to a decision.
+
+18
+00:00:58,270 --> 00:01:01,670
+And it should be able to check every step with its own data.
+
+19
+00:01:01,670 --> 00:01:04,980
+That’s the Natural Resource Management Platform.
+
+20
+00:01:06,569 --> 00:01:10,329
+The approach is to turn those five questions into one chain,
+
+21
+00:01:10,329 --> 00:01:12,680
+where each answer feeds the next.
+
+22
+00:01:13,629 --> 00:01:16,829
+Every patch of land goes through that same chain.
+
+23
+00:01:16,829 --> 00:01:21,099
+It could be a gold mine, a new field, or a mangrove that washed away.
+
+24
+00:01:22,049 --> 00:01:24,049
+And we don’t start from zero.
+
+25
+00:01:24,049 --> 00:01:28,670
+Where a good tool exists, we connect it, and we test our own beside it.
+
+26
+00:01:28,670 --> 00:01:32,480
+Then in each place, we use the most local one that passes.
+
+27
+00:01:33,329 --> 00:01:35,739
+So let’s find out what happened to your forest.
+
+28
+00:01:36,939 --> 00:01:40,959
+What changed? You can’t see a change without a before.
+
+29
+00:01:40,959 --> 00:01:44,620
+So first, we need a map of the land for every year.
+
+30
+00:01:44,620 --> 00:01:48,099
+That starts with SERVIR’s regional land cover system.
+
+31
+00:01:48,099 --> 00:01:51,620
+Then foundation models, like AlphaEarth and OlmoEarth,
+
+32
+00:01:51,620 --> 00:01:55,510
+help by reading a whole year of satellite pictures at once.
+
+33
+00:01:56,109 --> 00:01:58,189
+After the map come the alerts.
+
+34
+00:01:58,189 --> 00:02:01,930
+In Peru, a tool called RAMI watches for mining with radar,
+
+35
+00:02:01,930 --> 00:02:04,180
+and radar sees through clouds.
+
+36
+00:02:04,829 --> 00:02:08,250
+Before an alert goes anywhere, a person should look at the pictures,
+
+37
+00:02:08,250 --> 00:02:12,819
+before and after. That checking step isn’t online yet.
+
+38
+00:02:13,469 --> 00:02:16,419
+But now your patch has a place, and a date.
+
+39
+00:02:17,370 --> 00:02:20,409
+Mining is only one of the threats we follow.
+
+40
+00:02:20,409 --> 00:02:24,310
+For clearing and logging, we start from Global Forest Watch alerts.
+
+41
+00:02:24,310 --> 00:02:29,129
+For charcoal, SERVIR built a tool in Ghana, and it still has to be tested.
+
+42
+00:02:29,129 --> 00:02:33,400
+And for wildlife trafficking, we start from patrol records and camera traps.
+
+43
+00:02:34,650 --> 00:02:37,349
+Was it allowed? It’s the first thing people ask,
+
+44
+00:02:37,349 --> 00:02:40,280
+and it’s the one thing you can’t see from space.
+
+45
+00:02:40,879 --> 00:02:44,759
+We lay the patch over the maps of parks and Indigenous territories.
+
+46
+00:02:44,759 --> 00:02:49,240
+But a satellite can’t see a permit, and most permit records aren’t open.
+
+47
+00:02:49,240 --> 00:02:52,250
+So for your patch, we write down, unknown.
+
+48
+00:02:52,849 --> 00:02:56,419
+We report the change. We never accuse anyone.
+
+49
+00:02:57,469 --> 00:02:58,550
+For the rights,
+
+50
+00:02:58,550 --> 00:03:02,949
+protected areas come from a world database that’s updated every quarter.
+
+51
+00:03:02,949 --> 00:03:05,490
+Community territories are well mapped in the Amazon,
+
+52
+00:03:05,490 --> 00:03:08,000
+and thin almost everywhere else.
+
+53
+00:03:09,250 --> 00:03:12,050
+What went with it? First, the carbon.
+
+54
+00:03:12,050 --> 00:03:15,490
+The European Space Agency maps how much of it is standing in the trees,
+
+55
+00:03:15,490 --> 00:03:19,490
+and a NASA laser on the space station, called GEDI,
+
+56
+00:03:19,490 --> 00:03:21,520
+measures the forest from above.
+
+57
+00:03:22,120 --> 00:03:24,620
+But a forest does more than store carbon.
+
+58
+00:03:24,620 --> 00:03:26,620
+It keeps the ground cool.
+
+59
+00:03:26,620 --> 00:03:29,139
+Stand where the trees used to be, in this part of Peru,
+
+60
+00:03:29,139 --> 00:03:30,960
+on a dry season morning.
+
+61
+00:03:30,960 --> 00:03:35,889
+The ground there is almost three degrees Celsius hotter than in the forest beside it.
+
+62
+00:03:36,740 --> 00:03:39,379
+The coast has its own set of parts.
+
+63
+00:03:39,379 --> 00:03:43,460
+Mangroves, tidal marshes, seagrass, and the soil underneath them,
+
+64
+00:03:43,460 --> 00:03:45,330
+where much of the carbon is.
+
+65
+00:03:45,930 --> 00:03:48,349
+After the coast comes the water.
+
+66
+00:03:48,349 --> 00:03:51,210
+SERVIR tools already send flood alerts in Southeast Asia,
+
+67
+00:03:51,210 --> 00:03:54,210
+and map the large lakes of eastern Africa.
+
+68
+00:03:54,210 --> 00:03:56,430
+For wildlife, there are alerts in Cambodia,
+
+69
+00:03:56,430 --> 00:03:59,520
+and open species records for the whole world.
+
+70
+00:04:00,169 --> 00:04:02,629
+And when a country has to report on its forests,
+
+71
+00:04:02,629 --> 00:04:05,330
+there’s a tool from the United Nations, called SEPAL,
+
+72
+00:04:05,330 --> 00:04:07,379
+that helps it count the change.
+
+73
+00:04:08,530 --> 00:04:10,590
+And did it come back?
+
+74
+00:04:10,590 --> 00:04:14,370
+That one takes years, and it’s the easiest one to forget.
+
+75
+00:04:14,370 --> 00:04:18,980
+So we keep looking at the same patch, long after the alert is old news.
+
+76
+00:04:19,930 --> 00:04:22,009
+Recovery has two parts.
+
+77
+00:04:22,009 --> 00:04:25,649
+One tracks whether a restored place is really growing back.
+
+78
+00:04:25,649 --> 00:04:29,810
+The other works out where to act first, when there’s only so much money.
+
+79
+00:04:29,810 --> 00:04:31,040
+Both are in testing.
+
+80
+00:04:32,860 --> 00:04:36,800
+Now, what holds this together is one shared table.
+
+81
+00:04:36,800 --> 00:04:40,459
+Every answer is written down the same way. Where it is.
+
+82
+00:04:40,459 --> 00:04:44,259
+What happened. When it was seen. Whether it was allowed.
+
+83
+00:04:44,259 --> 00:04:47,569
+How sure we are. And where the answer came from.
+
+84
+00:04:48,620 --> 00:04:52,939
+And once you have enough patches in there, you can ask the hardest question.
+
+85
+00:04:52,939 --> 00:04:56,560
+Did it work? Take community forests in Cambodia.
+
+86
+00:04:56,560 --> 00:05:00,139
+We compared them with similar land, nine to twelve years on.
+
+87
+00:05:00,139 --> 00:05:03,360
+They had lost 46 percent less forest.
+
+88
+00:05:03,360 --> 00:05:06,540
+But they were already losing less before they were recognized,
+
+89
+00:05:06,540 --> 00:05:08,680
+so we can’t say that’s the reason.
+
+90
+00:05:08,680 --> 00:05:11,009
+That’s what an honest check looks like.
+
+91
+00:05:12,259 --> 00:05:14,459
+And it doesn’t stop at the forest.
+
+92
+00:05:14,459 --> 00:05:17,639
+A flood map from Global Risk can meet our wetlands.
+
+93
+00:05:17,639 --> 00:05:21,069
+Our map of the land can meet a crop map from Food Security.
+
+94
+00:05:21,670 --> 00:05:26,790
+The plan is that results that pass review go into one SERVIR data catalog,
+
+95
+00:05:26,790 --> 00:05:28,790
+where you can ask about them in plain words,
+
+96
+00:05:28,790 --> 00:05:31,399
+and see where each answer came from.
+
+97
+00:05:32,850 --> 00:05:35,930
+Here’s the whole design, from top to bottom.
+
+98
+00:05:35,930 --> 00:05:38,399
+And this is where the twelve themes come in.
+
+99
+00:05:39,050 --> 00:05:42,790
+They all read that same table, in three groups.
+
+100
+00:05:42,790 --> 00:05:48,209
+Protect is deforestation, gold mining, charcoal and wildlife trafficking.
+
+101
+00:05:48,209 --> 00:05:52,050
+Account is land cover, forest carbon, biodiversity,
+
+102
+00:05:52,050 --> 00:05:55,410
+and the yearly numbers a country reports on its forests.
+
+103
+00:05:55,410 --> 00:05:59,209
+And nature is blue carbon, wetlands, restoration,
+
+104
+00:05:59,209 --> 00:06:01,500
+and everything the land does for people.
+
+105
+00:06:02,649 --> 00:06:06,769
+A person approves anything that goes out, whether it’s to an agency,
+
+106
+00:06:06,769 --> 00:06:10,589
+a national forest team, a park or an Indigenous community.
+
+107
+00:06:10,589 --> 00:06:13,069
+And what those people know comes back to the top,
+
+108
+00:06:13,069 --> 00:06:15,160
+and makes the next answer better.
+
+109
+00:06:16,939 --> 00:06:19,660
+So now you know what happened to your forest.
+
+110
+00:06:19,660 --> 00:06:23,050
+That leaves the fifth question. What should we do next?
+
+111
+00:06:24,000 --> 00:06:27,000
+Start with what that patch was doing for people.
+
+112
+00:06:27,000 --> 00:06:29,500
+A forest can hold the soil in place.
+
+113
+00:06:29,500 --> 00:06:31,040
+It cools the ground.
+
+114
+00:06:31,040 --> 00:06:34,029
+It shapes the water that reaches the towns downstream.
+
+115
+00:06:34,680 --> 00:06:39,079
+Those are called ecosystem services, and we list 28 of them,
+
+116
+00:06:39,079 --> 00:06:41,149
+from clean water to pollination.
+
+117
+00:06:43,100 --> 00:06:46,420
+For ten, a model has passed a test somewhere.
+
+118
+00:06:46,420 --> 00:06:50,019
+For the rest, the way to know is to go and measure.
+
+119
+00:06:50,019 --> 00:06:53,740
+And one of them, the spiritual and cultural value of a place,
+
+120
+00:06:53,740 --> 00:06:56,129
+stays with the communities it belongs to.
+
+121
+00:06:57,379 --> 00:07:01,980
+Once you can show what a forest does, you can ask who would pay to keep it.
+
+122
+00:07:01,980 --> 00:07:03,579
+Some people already do.
+
+123
+00:07:03,579 --> 00:07:07,740
+In Vietnam, hydropower and water companies pay into a fund,
+
+124
+00:07:07,740 --> 00:07:10,899
+and the fund pays the people who look after the forest.
+
+125
+00:07:10,899 --> 00:07:15,139
+In Peru, part of the water bill can go back to the land the water comes from.
+
+126
+00:07:15,139 --> 00:07:20,779
+And a new global fund plans to pay countries for the tropical forest they keep standing.
+
+127
+00:07:20,779 --> 00:07:24,730
+Those are ecosystem markets, and carbon is one of them.
+
+128
+00:07:25,579 --> 00:07:27,680
+They all need the same thing.
+
+129
+00:07:27,680 --> 00:07:30,720
+Honest numbers, that somebody else can check.
+
+130
+00:07:30,720 --> 00:07:33,180
+That’s our part, and we stop there.
+
+131
+00:07:33,180 --> 00:07:35,980
+We don’t issue credits. We don’t set a price.
+
+132
+00:07:35,980 --> 00:07:38,610
+And we don’t promise that anyone gets paid.
+
+133
+00:07:39,860 --> 00:07:43,259
+So now you have choices. Protect what’s left.
+
+134
+00:07:43,259 --> 00:07:46,240
+Restore what was lost. Or leave it as it is.
+
+135
+00:07:46,240 --> 00:07:48,500
+And there’s only so much money.
+
+136
+00:07:48,500 --> 00:07:52,980
+Scenario planning puts those choices side by side, what each one costs,
+
+137
+00:07:52,980 --> 00:07:54,759
+and what each one protects.
+
+138
+00:07:54,759 --> 00:07:58,829
+Then it asks if the choice still makes sense in a warmer 2050.
+
+139
+00:07:59,779 --> 00:08:01,500
+There are tools to start from.
+
+140
+00:08:01,500 --> 00:08:03,779
+One of them, from the United Nations,
+
+141
+00:08:03,779 --> 00:08:07,519
+maps where restoration could work in 139 countries.
+
+142
+00:08:07,519 --> 00:08:11,170
+We haven’t run it here yet, and most of this step is still to build.
+
+143
+00:08:12,019 --> 00:08:14,259
+But one rule is already set.
+
+144
+00:08:14,259 --> 00:08:16,860
+A scenario never makes the decision.
+
+145
+00:08:16,860 --> 00:08:20,850
+People do, and the people who live on that land have a say first.
+
+146
+00:08:22,730 --> 00:08:25,709
+So how do we know if any of it is right?
+
+147
+00:08:25,709 --> 00:08:29,509
+We write down what counts as a pass before we see a score.
+
+148
+00:08:29,509 --> 00:08:33,000
+And then we test on places the model has never seen.
+
+149
+00:08:34,149 --> 00:08:35,230
+Here’s one.
+
+150
+00:08:35,230 --> 00:08:39,919
+In Nepal, we wanted a forest map that’s right at least nine times out of ten.
+
+151
+00:08:40,519 --> 00:08:43,100
+The free world map got 86 percent.
+
+152
+00:08:43,100 --> 00:08:45,799
+Close, but not good enough.
+
+153
+00:08:45,799 --> 00:08:49,820
+So we went looking for what was missing, and it was local knowledge.
+
+154
+00:08:49,820 --> 00:08:53,980
+People had gone through thousands of small plots in Nepal, one by one,
+
+155
+00:08:53,980 --> 00:08:56,279
+and labeled what was really there.
+
+156
+00:08:56,279 --> 00:08:59,590
+We taught the map with some of those, and it got 92.
+
+157
+00:09:00,639 --> 00:09:03,879
+Then we tried it on 10,000 plots it had never seen,
+
+158
+00:09:03,879 --> 00:09:09,470
+for every year from 2017 to 2025. It passed every time.
+
+159
+00:09:10,820 --> 00:09:13,100
+Not every story ends that well.
+
+160
+00:09:13,100 --> 00:09:16,720
+Our own detector for forest loss passed in Peru’s Amazon.
+
+161
+00:09:16,720 --> 00:09:19,740
+So we took it to Nepal, and it failed.
+
+162
+00:09:19,740 --> 00:09:23,879
+Dry leaves, ground fires and monsoon clouds all looked like clearing.
+
+163
+00:09:23,879 --> 00:09:27,120
+We taught it to wait, and look again a season later.
+
+164
+00:09:27,120 --> 00:09:29,659
+It got better, and it still failed.
+
+165
+00:09:29,659 --> 00:09:32,950
+So a pass only counts in the place where you tested it.
+
+166
+00:09:34,299 --> 00:09:37,059
+And sometimes, nobody cut anything.
+
+167
+00:09:37,059 --> 00:09:40,179
+This is the Ucayali River, also in Peru.
+
+168
+00:09:40,179 --> 00:09:43,039
+The river moved, and it took the forest with it.
+
+169
+00:09:43,039 --> 00:09:46,200
+If you’d sent a team to find out who did it, they’d have found a river,
+
+170
+00:09:46,200 --> 00:09:47,940
+doing what rivers do.
+
+171
+00:09:47,940 --> 00:09:50,590
+That’s why every alert needs a second look.
+
+172
+00:09:52,190 --> 00:09:57,129
+So where are we? This is the status at the end of 2026.
+
+173
+00:09:57,129 --> 00:09:59,649
+The plan has 49 parts.
+
+174
+00:09:59,649 --> 00:10:03,269
+One is live today, the yearly map of the land.
+
+175
+00:10:03,269 --> 00:10:08,389
+25 are tools that already exist, and our job is to join them up.
+
+176
+00:10:08,389 --> 00:10:10,990
+Eight are built or in testing.
+
+177
+00:10:10,990 --> 00:10:12,610
+Four are waiting for data.
+
+178
+00:10:12,610 --> 00:10:14,940
+And eleven, we still have to build.
+
+179
+00:10:15,889 --> 00:10:17,970
+Here are the twelve themes.
+
+180
+00:10:17,970 --> 00:10:20,669
+Most of them have something to start from today.
+
+181
+00:10:20,669 --> 00:10:22,840
+Looking ahead is the thin part.
+
+182
+00:10:23,889 --> 00:10:26,929
+And these are real maps, not drawings.
+
+183
+00:10:26,929 --> 00:10:29,049
+Land cover in Nepal.
+
+184
+00:10:29,049 --> 00:10:31,379
+Forest loss in Vietnam’s Central Highlands.
+
+185
+00:10:31,980 --> 00:10:34,250
+Mangroves in Costa Rica’s Gulf of Nicoya.
+
+186
+00:10:34,250 --> 00:10:36,500
+They’re our partners’ data.
+
+187
+00:10:36,500 --> 00:10:40,669
+It’s what we start from, and each map says what it can’t tell you.
+
+188
+00:10:41,919 --> 00:10:44,820
+So please don’t make decisions with this yet.
+
+189
+00:10:44,820 --> 00:10:49,669
+Nobody outside our team has confirmed a result, and this work is unfunded.
+
+190
+00:10:51,480 --> 00:10:53,720
+Three things come next.
+
+191
+00:10:53,720 --> 00:10:58,899
+First, build that shared table, and prove it on two very different things:
+
+192
+00:10:58,899 --> 00:11:02,899
+mining alerts from Peru, and land cover from Nepal.
+
+193
+00:11:02,899 --> 00:11:06,379
+Second, add boundaries and permits, country by country,
+
+194
+00:11:06,379 --> 00:11:09,740
+so that unknown can turn into a real answer.
+
+195
+00:11:09,740 --> 00:11:12,980
+And third, take one result the whole way.
+
+196
+00:11:12,980 --> 00:11:17,850
+A local reviewer checks it, it goes in the catalog, and an agency uses it.
+
+197
+00:11:19,000 --> 00:11:20,279
+And that’s where you come in.
+
+198
+00:11:20,279 --> 00:11:23,799
+Every hub knows things that no satellite can see.
+
+199
+00:11:23,799 --> 00:11:25,919
+Where the boundary really runs.
+
+200
+00:11:25,919 --> 00:11:29,080
+Which clearing is a farm, and which one was a storm.
+
+201
+00:11:29,080 --> 00:11:31,240
+What was planted, and when.
+
+202
+00:11:31,240 --> 00:11:35,519
+Each one can fill in a box that’s empty today, or show us that we’re wrong,
+
+203
+00:11:35,519 --> 00:11:37,470
+and both of those help.
+
+204
+00:11:38,519 --> 00:11:41,779
+So let’s go back to your forest. What changed?
+
+205
+00:11:41,779 --> 00:11:44,580
+That, we can tell you. Was it allowed?
+
+206
+00:11:44,580 --> 00:11:47,779
+We don’t know, because nobody has shown us the permit.
+
+207
+00:11:47,779 --> 00:11:48,720
+What went with it?
+
+208
+00:11:48,720 --> 00:11:53,259
+We can start from world maps, but they still need checking on the ground.
+
+209
+00:11:53,259 --> 00:11:54,860
+Did the forest come back?
+
+210
+00:11:54,860 --> 00:11:58,299
+It’s too soon to say, and somebody has to keep looking.
+
+211
+00:11:58,299 --> 00:12:01,779
+And what should we do next? We can lay out the choices.
+
+212
+00:12:01,779 --> 00:12:04,830
+The choice itself belongs to the people who live there.
+
+213
+00:12:05,779 --> 00:12:07,899
+A satellite can show you the hole.
+
+214
+00:12:07,899 --> 00:12:11,759
+It takes somebody who knows that land to tell the rest of the story.
+
+215
+00:12:11,759 --> 00:12:12,809
+Maybe that’s you.
+
+216
+00:12:14,259 --> 00:12:17,110
+SERVIR. Connecting space to village.
+

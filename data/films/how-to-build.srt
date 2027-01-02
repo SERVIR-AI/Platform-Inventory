@@ -1,0 +1,480 @@
+1
+00:00:01,800 --> 00:00:06,070
+Somewhere in the hills of Nepal, a community looks after a forest.
+
+2
+00:00:06,669 --> 00:00:09,910
+To help them plan, you need to know something simple.
+
+3
+00:00:09,910 --> 00:00:12,640
+Where is the forest, and where isn’t it?
+
+4
+00:00:13,689 --> 00:00:17,449
+That sounds easy. We tried ten maps that will tell you.
+
+5
+00:00:17,449 --> 00:00:20,780
+And when we checked them, not one was right often enough.
+
+6
+00:00:21,929 --> 00:00:23,910
+So that’s the part we pick.
+
+7
+00:00:23,910 --> 00:00:26,410
+Not because there’s a new tool we’d like to try.
+
+8
+00:00:26,410 --> 00:00:29,600
+Because a better answer would change what somebody does.
+
+9
+00:00:30,649 --> 00:00:33,310
+This film is about what happens next.
+
+10
+00:00:33,310 --> 00:00:35,450
+How one part of a platform gets better,
+
+11
+00:00:35,450 --> 00:00:38,390
+and how the better version reaches everybody.
+
+12
+00:00:38,390 --> 00:00:42,880
+It works the same way for a forest map, a flood model, or a crop forecast.
+
+13
+00:00:44,479 --> 00:00:49,090
+First, score what we have today, before anyone touches anything.
+
+14
+00:00:49,840 --> 00:00:54,740
+In Nepal, people had already looked at more than 36,000 places,
+
+15
+00:00:54,740 --> 00:00:58,780
+one by one, and written down what was there. Forest.
+
+16
+00:00:58,780 --> 00:01:00,820
+A field. A village.
+
+17
+00:01:00,820 --> 00:01:04,500
+So we took about 4,000 of them, laid the maps over the top,
+
+18
+00:01:04,500 --> 00:01:05,370
+and counted.
+
+19
+00:01:06,319 --> 00:01:10,799
+The world map was right about forest on 86 places in 100.
+
+20
+00:01:10,799 --> 00:01:12,359
+That’s our starting line.
+
+21
+00:01:12,359 --> 00:01:14,840
+Without it, we could never say a new map is better.
+
+22
+00:01:14,840 --> 00:01:16,689
+Only that it’s newer.
+
+23
+00:01:17,739 --> 00:01:21,099
+And there’s one more question to ask before you build anything.
+
+24
+00:01:21,099 --> 00:01:23,480
+Does another team already have this?
+
+25
+00:01:23,480 --> 00:01:26,879
+There are three platforms here and one shared system.
+
+26
+00:01:26,879 --> 00:01:28,489
+Sometimes the answer is yes.
+
+27
+00:01:30,109 --> 00:01:33,430
+Now go and see what’s out there. Read the papers.
+
+28
+00:01:33,430 --> 00:01:37,819
+Find out what worked, where it worked, and what went wrong for other people.
+
+29
+00:01:38,769 --> 00:01:41,670
+And something has changed in the last few years.
+
+30
+00:01:41,670 --> 00:01:46,450
+There are now models that have studied satellite pictures from all over the planet.
+
+31
+00:01:46,450 --> 00:01:50,730
+They turn each patch of land into a set of numbers that describes it.
+
+32
+00:01:50,730 --> 00:01:54,069
+Show one of them a few thousand examples from a single country,
+
+33
+00:01:54,069 --> 00:01:56,340
+and it can learn to read that country.
+
+34
+00:01:57,390 --> 00:02:00,810
+We put three on our list. I’ll tell you about two.
+
+35
+00:02:00,810 --> 00:02:05,819
+OlmoEarth, from the Allen Institute for AI, and AlphaEarth, from Google.
+
+36
+00:02:06,670 --> 00:02:08,770
+But new doesn’t mean better.
+
+37
+00:02:08,770 --> 00:02:12,370
+So a simple, older method goes on the list as well.
+
+38
+00:02:12,370 --> 00:02:16,199
+If the clever one can’t beat the simple one, we keep the simple one.
+
+39
+00:02:17,150 --> 00:02:20,949
+And read the license before you fall in love with anything.
+
+40
+00:02:20,949 --> 00:02:23,909
+OlmoEarth’s rules out policing and surveillance,
+
+41
+00:02:23,909 --> 00:02:26,819
+and that carries over to every map you make with it.
+
+42
+00:02:28,530 --> 00:02:31,030
+Here’s the step people like to skip.
+
+43
+00:02:31,030 --> 00:02:34,719
+Before we build, we write down what counts as a pass.
+
+44
+00:02:34,719 --> 00:02:37,150
+And then we don’t touch it.
+
+45
+00:02:37,150 --> 00:02:40,120
+For this map, it’s 90 places in 100,
+
+46
+00:02:40,120 --> 00:02:43,229
+and it has to beat the simple method by at least two.
+
+47
+00:02:44,389 --> 00:02:46,830
+It also has to be a fair test.
+
+48
+00:02:46,830 --> 00:02:49,370
+One hillside looks a lot like the next one.
+
+49
+00:02:49,370 --> 00:02:53,330
+So if a model learns on this hill and gets tested on that one,
+
+50
+00:02:53,330 --> 00:02:55,219
+it’ll look smarter than it is.
+
+51
+00:02:55,819 --> 00:02:58,699
+We hide whole blocks of the country instead.
+
+52
+00:02:58,699 --> 00:03:01,289
+The model doesn’t see them until test day.
+
+53
+00:03:02,439 --> 00:03:06,699
+We’re asking all three platforms to work to the same five rules.
+
+54
+00:03:06,699 --> 00:03:08,560
+Write the mark down first.
+
+55
+00:03:08,560 --> 00:03:12,060
+Test on places or years the method hasn’t seen.
+
+56
+00:03:12,060 --> 00:03:15,479
+Beat what you have today, and beat something simple.
+
+57
+00:03:15,479 --> 00:03:18,240
+Show the likely range, not just one number.
+
+58
+00:03:18,240 --> 00:03:21,650
+And keep every result, including the ones that hurt.
+
+59
+00:03:23,439 --> 00:03:27,599
+Now build. Keep it small, just enough to test.
+
+60
+00:03:27,599 --> 00:03:30,360
+We teach the models with Nepal’s own places,
+
+61
+00:03:30,360 --> 00:03:32,629
+and then we open the hidden blocks.
+
+62
+00:03:33,580 --> 00:03:35,680
+OlmoEarth gets 92.
+
+63
+00:03:35,680 --> 00:03:40,180
+Its likely range runs from just under 91 to just over 93,
+
+64
+00:03:40,180 --> 00:03:43,520
+so all of it clears the mark. That’s a pass.
+
+65
+00:03:43,520 --> 00:03:47,860
+The simple method, taught with the very same places, gets 89.
+
+66
+00:03:47,860 --> 00:03:51,289
+That’s the fair comparison, and the new model still wins.
+
+67
+00:03:52,240 --> 00:03:54,259
+AlphaEarth gets 91.
+
+68
+00:03:54,259 --> 00:03:56,479
+That sounds like a pass too, doesn’t it?
+
+69
+00:03:56,479 --> 00:03:59,610
+But the bottom of its range dips just below 90.
+
+70
+00:04:00,210 --> 00:04:03,479
+So we call it what it is. Too close to call.
+
+71
+00:04:04,629 --> 00:04:08,849
+Then we test the winner again, on places none of our tests had used.
+
+72
+00:04:08,849 --> 00:04:10,159
+It passes again.
+
+73
+00:04:11,210 --> 00:04:13,389
+Now here’s the part we don’t hide.
+
+74
+00:04:13,389 --> 00:04:15,810
+We took the same idea to Côte d’Ivoire,
+
+75
+00:04:15,810 --> 00:04:19,230
+where a cocoa farm can look like a forest from space.
+
+76
+00:04:19,230 --> 00:04:21,050
+Local examples helped a lot.
+
+77
+00:04:21,050 --> 00:04:25,670
+But the model still found only about six in ten of the real forests.
+
+78
+00:04:25,670 --> 00:04:28,509
+That’s a fail. It stays on the record,
+
+79
+00:04:28,509 --> 00:04:31,459
+and it sends us back to the research with a better question.
+
+80
+00:04:32,610 --> 00:04:35,220
+A pass in Nepal is a pass in Nepal.
+
+81
+00:04:37,019 --> 00:04:41,259
+So now we have a better map, and it’s sitting on one team’s computer.
+
+82
+00:04:41,259 --> 00:04:42,670
+That helps nobody.
+
+83
+00:04:43,269 --> 00:04:45,649
+This is where the architecture comes in.
+
+84
+00:04:46,589 --> 00:04:50,879
+Think of it as a road with six stops. First, a card.
+
+85
+00:04:50,879 --> 00:04:55,009
+It says what this is, who looks after it, and how to call it.
+
+86
+00:04:55,009 --> 00:04:58,480
+Second, automatic checks. Is the card complete?
+
+87
+00:04:58,480 --> 00:05:02,379
+Is the license clear? Does the code pass its own checks?
+
+88
+00:05:02,379 --> 00:05:04,180
+Third, the job layer.
+
+89
+00:05:04,180 --> 00:05:08,410
+It runs the model the same way every time, and writes down the data,
+
+90
+00:05:08,410 --> 00:05:10,480
+the code and the settings it used.
+
+91
+00:05:11,430 --> 00:05:13,089
+Fourth, a person.
+
+92
+00:05:13,089 --> 00:05:16,470
+Somebody looks at the result and says yes, or no.
+
+93
+00:05:16,470 --> 00:05:20,230
+Fifth, the data catalog, where a finished map can be found.
+
+94
+00:05:20,230 --> 00:05:22,829
+And last, the SERVIR MCP,
+
+95
+00:05:22,829 --> 00:05:26,310
+where anyone who’s been invited can ask a question in plain words
+
+96
+00:05:26,310 --> 00:05:28,819
+and get an answer that shows its sources.
+
+97
+00:05:29,870 --> 00:05:31,189
+Why all six?
+
+98
+00:05:31,189 --> 00:05:33,670
+Because the next team shouldn’t have to build it again.
+
+99
+00:05:33,670 --> 00:05:37,180
+And because nobody should have to take our word for it.
+
+100
+00:05:38,329 --> 00:05:40,949
+So how much of that road is built?
+
+101
+00:05:40,949 --> 00:05:42,629
+The last stop is open.
+
+102
+00:05:42,629 --> 00:05:45,360
+The job layer and the catalog are partly built.
+
+103
+00:05:45,959 --> 00:05:49,060
+The checks are written, but they don’t look at test scores yet,
+
+104
+00:05:49,060 --> 00:05:50,360
+and they need to.
+
+105
+00:05:50,360 --> 00:05:53,339
+And Nepal’s map is still waiting at the first stop.
+
+106
+00:05:53,339 --> 00:05:54,529
+It needs its card.
+
+107
+00:05:55,680 --> 00:05:57,720
+You don’t have to wait for all of it.
+
+108
+00:05:57,720 --> 00:06:01,180
+If you have a finished map, or a table, or a simple rule,
+
+109
+00:06:01,180 --> 00:06:04,050
+you can offer it through the SERVIR MCP today.
+
+110
+00:06:05,860 --> 00:06:10,399
+And once it’s in, we’re not finished. Forests change.
+
+111
+00:06:10,399 --> 00:06:15,089
+So we test again, with fresh places, and if it slips, we say so.
+
+112
+00:06:16,139 --> 00:06:18,079
+Then we pick the next part.
+
+113
+00:06:18,079 --> 00:06:20,579
+Maybe it’s a flood map that misses your river.
+
+114
+00:06:20,579 --> 00:06:24,100
+Maybe it’s a crop forecast that’s never been right in your district.
+
+115
+00:06:24,100 --> 00:06:26,629
+You probably know already which one it is.
+
+116
+00:06:27,680 --> 00:06:29,220
+So bring us that one.
+
+117
+00:06:29,220 --> 00:06:32,689
+Tell us what’s wrong, and show us a place where we can test it.
+
+118
+00:06:33,839 --> 00:06:35,579
+That’s how this gets built.
+
+119
+00:06:35,579 --> 00:06:39,769
+One part at a time, and each one a little better than the last.
+
+120
+00:06:40,819 --> 00:06:43,589
+SERVIR. Connecting space to village.
+
